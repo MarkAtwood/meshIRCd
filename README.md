@@ -18,7 +18,10 @@ Servers find peers by polling a `servers.json` file in a GitHub repo. Join the n
 Users can attach Decentralized Identifiers to their presence. Prove you control `did:key:...` or `did:web:example.com`. Identity propagates across the federation and shows in WHOIS.
 
 **IRCv3 Features**  
-SASL EXTERNAL (TLS client certs mapped to DIDs), message IDs, echo-message, chathistory, labeled-response. Modern client UX on a modern server.
+SASL EXTERNAL (TLS client certs mapped to DIDs), SASL GITHUB (device flow login), SASL OAUTHBEARER, message IDs, echo-message, chathistory, labeled-response. Modern client UX on a modern server.
+
+**GitHub Login**  
+Users can authenticate with their GitHub account. No NickServ, no password registration — just `AUTHENTICATE GITHUB`, authorize in browser, done. Verified users get `+r` mode and nick protection.
 
 **Soft Mesh Topology**  
 Servers connect to all peers they can reach. Messages flood with deduplication. No spanning tree, no single point of failure. Partitions heal automatically.
@@ -81,6 +84,57 @@ meshircd \
 }
 ```
 
+## GitHub OAuth Setup
+
+MeshIRCd supports GitHub-based authentication via SASL GITHUB mechanism and `did:github` identity verification. This requires a GitHub OAuth App.
+
+### Creating the OAuth App
+
+1. Go to **GitHub Settings > Developer settings > OAuth Apps > New OAuth App**
+2. Fill in the application details:
+   - **Application name**: MeshIRCd (or your network name)
+   - **Homepage URL**: Your server's URL or GitHub repo
+   - **Authorization callback URL**: `http://localhost` (not used, but required)
+3. Click **Register application**
+4. Copy the **Client ID**
+5. Click **Generate a new client secret** and copy it immediately
+
+### Required Settings
+
+- **Device flow must be enabled**: On the OAuth App settings page, check **Enable Device Flow**
+- **Scopes**: Only `read:user` is needed (for username lookup)
+
+### Configuring MeshIRCd
+
+OAuth credentials can be provided via:
+
+**1. Init wizard (recommended)**
+```bash
+meshircd --init --hostname irc.example.com --admin you@example.com
+# Follow prompts for GitHub OAuth setup
+```
+
+**2. Environment variables**
+```bash
+export GITHUB_CLIENT_ID=your_client_id
+export GITHUB_CLIENT_SECRET=your_client_secret
+```
+
+**3. Command-line flags**
+```bash
+meshircd --github-client-id=xxx --github-client-secret=xxx
+```
+
+**4. Config file** (`/data/github-oauth.json`)
+```json
+{
+  "client_id": "your_client_id",
+  "client_secret": "your_client_secret"
+}
+```
+
+Priority: flags > env vars > config file.
+
 ## Identity
 
 Users can attach DIDs to their IRC presence:
@@ -100,6 +154,7 @@ Identity shows in WHOIS and propagates across the federation.
 | [IDENTITY.md](IDENTITY.md) | DID-based identity extension |
 | [IRCV3.md](IRCV3.md) | IRCv3 client protocol extensions |
 | [DISCOVERY.md](DISCOVERY.md) | GitHub-based peer discovery |
+| [GITHUB.md](GITHUB.md) | GitHub OAuth authentication |
 
 ## Building
 
@@ -136,6 +191,8 @@ Environment variables:
 - `MESHIRCD_NETWORK` — network name (default: MeshIRCd)
 - `MESHIRCD_ADMIN` — admin email (for init)
 - `MESHIRCD_DATA` — data directory (default: /data)
+- `GITHUB_CLIENT_ID` — GitHub OAuth app client ID (enables GitHub login)
+- `GITHUB_CLIENT_SECRET` — GitHub OAuth app client secret
 
 Keys persist in the `/data` volume. First run with `--init`, PR the output block to the network repo, then run normally.
 
