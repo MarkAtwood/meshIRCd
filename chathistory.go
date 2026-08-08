@@ -18,15 +18,14 @@ const (
 
 // StoredMessage represents a message stored in history
 type StoredMessage struct {
-	MsgID     string    // server/seq format
-	Time      time.Time // server timestamp
-	Prefix    string    // sender's prefix (nick!user@host)
-	Account   string    // sender's account name
-	DID       string    // sender's DID
-	Command   string    // PRIVMSG or NOTICE
-	Target    string    // channel or nick
-	Text      string    // message content
-	IsNotice  bool
+	MsgID   string    // server/seq format
+	Time    time.Time // server timestamp
+	Prefix  string    // sender's prefix (nick!user@host)
+	Account string    // sender's account name
+	DID     string    // sender's DID
+	Command string    // PRIVMSG or NOTICE
+	Target  string    // channel or nick
+	Text    string    // message content
 }
 
 // HistoryBuffer is a ring buffer for storing messages
@@ -72,7 +71,7 @@ func (b *HistoryBuffer) GetAll() []StoredMessage {
 
 // ChatHistoryStore manages message history for channels and DMs
 type ChatHistoryStore struct {
-	mu       sync.RWMutex
+	mu       sync.RWMutex            // guards channels and dms maps
 	channels map[string]*HistoryBuffer // lowercase channel -> buffer
 	dms      map[string]*HistoryBuffer // sorted nick pair -> buffer
 }
@@ -342,15 +341,17 @@ func (h *ChatHistoryHandler) handleAround(c *Client, target string, params []str
 		return
 	}
 
-	// Get half before, half after
-	halfBefore := limit / 2
-	halfAfter := limit - halfBefore
+	// Distribute limit around the reference message. The reference message itself
+	// counts as one of the limit, so we split (limit-1) between before and after.
+	// For limit=10: halfBefore=4, halfAfter=5, plus the reference = 10 total.
+	halfBefore := (limit - 1) / 2
+	halfAfter := limit - 1 - halfBefore
 
 	start := idx - halfBefore
 	if start < 0 {
 		start = 0
 	}
-	end := idx + halfAfter + 1
+	end := idx + halfAfter + 1 // +1 to include messages[idx] through messages[idx+halfAfter]
 	if end > len(messages) {
 		end = len(messages)
 	}
@@ -389,7 +390,8 @@ func (h *ChatHistoryHandler) handleBetween(c *Client, target string, params []st
 		startIdx, endIdx = endIdx, startIdx
 	}
 
-	// Exclude the boundary messages themselves
+	// Exclude the boundary messages themselves per IRCv3 CHATHISTORY spec:
+	// BETWEEN returns messages strictly between the two references, not including them.
 	startIdx++
 	if startIdx > endIdx {
 		h.sendEmptyBatch(c, target, label)
@@ -406,7 +408,8 @@ func (h *ChatHistoryHandler) handleBetween(c *Client, target string, params []st
 
 // getHistory retrieves history for a target, checking permissions
 func (h *ChatHistoryHandler) getHistory(c *Client, target string) []StoredMessage {
-	if isValidChannel(target) {
+	switch {
+	case isValidChannel(target):
 		// Channel history - check membership
 		ch := h.server.getChannel(target)
 		if ch == nil {
@@ -419,18 +422,21 @@ func (h *ChatHistoryHandler) getHistory(c *Client, target string) []StoredMessag
 			return nil
 		}
 		return h.store.GetChannelHistory(target)
-	} else if target == "*" {
-		// All DMs for this user
+	case target == "*":
+		// All DMs for this user - returns only DMs where requesting user is a participant
 		return h.store.GetAllDMsForUser(c.Nick())
-	} else {
-		// DM with specific user
+	default:
+		// DM with specific user - GetDMHistory uses dmKey which canonicalizes the pair,
+		// and the key includes c.Nick(), so this only returns history the requester
+		// participated in. No additional access control needed.
 		return h.store.GetDMHistory(c.Nick(), target)
 	}
 }
 
 // findByReference finds a message by msgid or timestamp reference
 func (h *ChatHistoryHandler) findByReference(messages []StoredMessage, ref string) int {
-	if strings.HasPrefix(ref, "msgid=") {
+	switch {
+	case strings.HasPrefix(ref, "msgid="):
 		msgid := ref[6:]
 		for i, m := range messages {
 			if m.MsgID == msgid {
@@ -438,24 +444,27 @@ func (h *ChatHistoryHandler) findByReference(messages []StoredMessage, ref strin
 			}
 		}
 		return -1
-	}
 
-	if strings.HasPrefix(ref, "timestamp=") {
+	case strings.HasPrefix(ref, "timestamp="):
 		tsStr := ref[10:]
 		ts, err := time.Parse(time.RFC3339, tsStr)
 		if err != nil {
 			return -1
 		}
-		// Find first message at or after timestamp
-		for i, m := range messages {
-			if !m.Time.Before(ts) {
-				return i
-			}
+		// Find first message at or after timestamp using binary search (O(log n))
+		// Messages are sorted chronologically by the ring buffer
+		idx := sort.Search(len(messages), func(i int) bool {
+			return !messages[i].Time.Before(ts)
+		})
+		if idx >= len(messages) {
+			// Timestamp is past all messages - return -1 so callers know "not found"
+			return -1
 		}
-		return len(messages) // Past end
-	}
+		return idx
 
-	return -1
+	default:
+		return -1
+	}
 }
 
 // sendBatch sends a batch of history messages
@@ -474,7 +483,8 @@ func (h *ChatHistoryHandler) sendBatch(c *Client, target string, messages []Stor
 		tags := map[string]string{
 			"batch": batchID,
 			"msgid": msg.MsgID,
-			"time":  msg.Time.Format("2006-01-02T15:04:05.000Z"),
+			// Convert to UTC before formatting with Z suffix (ircd-jwsy.2/ircd-3sgi.1)
+			"time":  msg.Time.UTC().Format("2006-01-02T15:04:05.000Z"),
 		}
 		if msg.Account != "" && c.caps["account-tag"] {
 			tags["account"] = msg.Account

@@ -19,7 +19,9 @@ import (
 	"math/big"
 	"net"
 	"os"
+	"path/filepath"
 	"sort"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -185,6 +187,7 @@ type Client struct {
 	conn       net.Conn
 	server     *Server
 	send       chan string
+	sendOnce   sync.Once // ensures send channel is closed exactly once
 	nick       string
 	user       string
 	realname   string
@@ -208,8 +211,8 @@ type Client struct {
 	lastChallengeTime time.Time   // rate limiting for IDENTITY CHALLENGE
 	monitor           map[string]bool // MONITOR list (lowercase nicks)
 	watch             map[string]bool // WATCH list (lowercase nicks)
-	floodTokens       float64         // ponytail: token bucket, 5 msg/sec burst 10
-	floodLastTime     time.Time
+	floodTokens       float64         // ponytail: token bucket, 5 msg/sec burst 10; only accessed from readLoop
+	floodLastTime     time.Time       // only accessed from readLoop
 }
 
 func newClient(conn net.Conn, server *Server) *Client {
@@ -263,20 +266,35 @@ func (c *Client) DID() string {
 }
 
 func (c *Client) Send(line string) {
+	// Use defer/recover to handle the race between quit check and channel send.
+	// If closeSendChannel runs between our quit check and the send, the send
+	// will panic; we recover and silently drop the message.
+	defer func() {
+		if r := recover(); r != nil {
+			// Channel was closed between quit check and send - message dropped
+		}
+	}()
+
 	c.mu.RLock()
 	quit := c.quit
 	c.mu.RUnlock()
 	if quit {
 		return
 	}
-	defer func() {
-		recover() // ignore send on closed channel (race between quit check and close)
-	}()
+	// Non-blocking send to avoid deadlocks
 	select {
 	case c.send <- line:
 	default:
-		// buffer full, drop — could log this
+		// buffer full, drop
+		log.Printf("warning: dropped message to %s (send buffer full)", c.Nick())
 	}
+}
+
+// closeSendChannel safely closes the send channel exactly once
+func (c *Client) closeSendChannel() {
+	c.sendOnce.Do(func() {
+		close(c.send)
+	})
 }
 
 func (c *Client) SendNumeric(numeric, params string) {
@@ -328,6 +346,10 @@ func (c *Client) readLoop() {
 			c.mu.Unlock()
 			c.server.handleMessageWithTags(c, parsed)
 		}
+	}
+	// Log read errors for debugging (distinguishes clean disconnect from network failure)
+	if err := scanner.Err(); err != nil {
+		log.Printf("read error from %s: %v", c.Nick(), err)
 	}
 }
 
@@ -467,8 +489,20 @@ func newChannel(name string, server *Server) *Channel {
 
 func (ch *Channel) run() {
 	defer close(ch.done)
+	defer func() {
+		if r := recover(); r != nil {
+			log.Printf("panic in channel %s goroutine: %v", ch.name, r)
+		}
+	}()
 	for ev := range ch.events {
-		ev.handle(ch)
+		func() {
+			defer func() {
+				if r := recover(); r != nil {
+					log.Printf("panic handling %T in channel %s: %v", ev, ch.name, r)
+				}
+			}()
+			ev.handle(ch)
+		}()
 		if _, ok := ev.(evShutdown); ok {
 			return
 		}
@@ -490,10 +524,12 @@ func (ch *Channel) trySendChanEvent(ev chanEvent) bool {
 // sendChanEventWithTimeout sends an event and waits for up to timeout.
 // Returns true if sent, false if timed out.
 func (ch *Channel) sendChanEventWithTimeout(ev chanEvent, timeout time.Duration) bool {
+	timer := time.NewTimer(timeout)
+	defer timer.Stop()
 	select {
 	case ch.events <- ev:
 		return true
-	case <-time.After(timeout):
+	case <-timer.C:
 		log.Printf("warning: timed out sending %T event for channel %s", ev, ch.name)
 		return false
 	}
@@ -519,10 +555,6 @@ func (ch *Channel) isOp(c *Client) bool {
 func (ch *Channel) isVoice(c *Client) bool {
 	m := ch.members[c]
 	return strings.Contains(m, "o") || strings.Contains(m, "v")
-}
-
-func (ch *Channel) memberCount() int {
-	return len(ch.members)
 }
 
 // Event handlers - all run in channel's goroutine, no locks needed
@@ -799,10 +831,12 @@ func (ev evMode) handle(ch *Channel) {
 			}
 			target := ch.server.getClient(params[paramIdx])
 			paramIdx++
-			if target == nil || !ch.isMember(target) {
-				if target != nil {
-					c.SendNumeric(ERR_USERNOTINCHANNEL, fmt.Sprintf("%s %s :They aren't on that channel", target.Nick(), ch.name))
-				}
+			if target == nil {
+				c.SendNumeric(ERR_NOSUCHNICK, fmt.Sprintf("%s :No such nick/channel", params[paramIdx-1]))
+				continue
+			}
+			if !ch.isMember(target) {
+				c.SendNumeric(ERR_USERNOTINCHANNEL, fmt.Sprintf("%s %s :They aren't on that channel", target.Nick(), ch.name))
 				continue
 			}
 			modes := ch.members[target]
@@ -856,16 +890,18 @@ func (ev evMode) handle(ch *Channel) {
 		case 'l':
 			if add {
 				if paramIdx >= len(params) {
+					c.SendNumeric(ERR_NEEDMOREPARAMS, "MODE +l :Not enough parameters")
 					continue
 				}
-				var limit int
-				fmt.Sscanf(params[paramIdx], "%d", &limit)
+				limit, err := strconv.Atoi(params[paramIdx])
 				paramIdx++
-				if limit > 0 {
-					ch.limit = limit
-					changes = append(changes, "+l")
-					changeParams = append(changeParams, fmt.Sprintf("%d", limit))
+				if err != nil || limit <= 0 {
+					c.Send(fmt.Sprintf(":%s FAIL MODE INVALID_VALUE l :Invalid limit value", ch.server.name))
+					continue
 				}
+				ch.limit = limit
+				changes = append(changes, "+l")
+				changeParams = append(changeParams, fmt.Sprintf("%d", limit))
 			} else {
 				ch.limit = 0
 				changes = append(changes, "-l")
@@ -899,7 +935,10 @@ func (ev evMode) handle(ch *Channel) {
 			}
 			modeChange += mode
 		}
-		allParams := append([]string{ch.name, modeChange}, changeParams...)
+		// Pre-allocate with exact capacity to avoid potential backing array sharing
+		allParams := make([]string, 0, 2+len(changeParams))
+		allParams = append(allParams, ch.name, modeChange)
+		allParams = append(allParams, changeParams...)
 		line := fmt.Sprintf(":%s MODE %s", c.Prefix(), strings.Join(allParams, " "))
 		ch.broadcast(line, nil)
 
@@ -938,7 +977,14 @@ func (ev evTopic) handle(ch *Channel) {
 		return
 	}
 
-	ch.topic = *ev.newTopic
+	// Enforce TOPICLEN limit (390 as advertised in ISUPPORT)
+	const maxTopicLen = 390
+	topic := *ev.newTopic
+	if len(topic) > maxTopicLen {
+		topic = topic[:maxTopicLen]
+	}
+
+	ch.topic = topic
 	ch.topicWho = c.Prefix()
 	ch.topicTime = time.Now()
 
@@ -967,9 +1013,9 @@ func (ev evKick) handle(ch *Channel) {
 
 	delete(ch.members, ev.target)
 
-	ch.server.mu.Lock()
+	ev.target.mu.Lock()
 	delete(ev.target.channels, strings.ToLower(ch.name))
-	ch.server.mu.Unlock()
+	ev.target.mu.Unlock()
 
 	// Broadcast Kick to federation
 	if ch.server.federation != nil {
@@ -1223,10 +1269,18 @@ func (s *Server) removeChannel(ch *Channel) {
 	delete(s.channels, strings.ToLower(ch.name))
 	s.mu.Unlock()
 
-	// Send shutdown event (blocking) and wait for goroutine acknowledgment
-	ch.events <- evShutdown{}
-	<-ch.done
-	close(ch.events)
+	// Send shutdown via goroutine to avoid deadlock when called from within
+	// the channel's own event handler (e.g., evPart/evQuit when last member leaves).
+	// The channel goroutine will process evShutdown and exit, closing ch.done.
+	go func() {
+		select {
+		case ch.events <- evShutdown{}:
+			<-ch.done
+			close(ch.events)
+		case <-ch.done:
+			// Channel already shutting down
+		}
+	}()
 }
 
 func (s *Server) removeClient(c *Client) {
@@ -1238,6 +1292,9 @@ func (s *Server) removeClient(c *Client) {
 	c.quit = true
 	nick := c.nick
 	c.mu.Unlock()
+
+	// Clear pending identity challenge to prevent memory leak (ircd-wjir.1/ircd-pycg.2)
+	s.challenges.Clear(c)
 
 	// Broadcast UserOffline to federation before removing from server state
 	if s.federation != nil && nick != "" {
@@ -1261,16 +1318,17 @@ func (s *Server) removeClient(c *Client) {
 	c.channels = make(map[string]*Channel)
 	c.mu.Unlock()
 
-	// notify all channels
+	// notify all channels - log drops for critical QUIT events
 	for _, ch := range chans {
 		select {
 		case ch.events <- evQuit{client: c, reason: "Connection closed"}:
 		default:
+			log.Printf("warning: dropped QUIT event for channel %s (queue full)", ch.name)
 		}
 	}
 
-	close(c.send)
-	c.conn.Close()
+	c.closeSendChannel()
+	_ = c.conn.Close()
 }
 
 func (s *Server) handleMessageWithTags(c *Client, parsed *ParsedIRCMessage) {
@@ -1496,11 +1554,12 @@ func (s *Server) handleNICK(c *Client, msg *Message) {
 		// notify client
 		c.Send(fmt.Sprintf(":%s!%s@%s NICK %s", oldNick, c.user, c.hostname, nick))
 
-		// notify all channels
+		// notify all channels - log drops for critical NICK events
 		for _, ch := range chans {
 			select {
 			case ch.events <- evNickChange{client: c, oldNick: oldNick, newNick: nick}:
 			default:
+				log.Printf("warning: dropped NICK event for channel %s (queue full)", ch.name)
 			}
 		}
 
@@ -1672,6 +1731,7 @@ func (s *Server) handleQUIT(c *Client, msg *Message) {
 		select {
 		case ch.events <- evQuit{client: c, reason: reason}:
 		default:
+			log.Printf("warning: dropped QUIT event for %s in channel %s (buffer full)", c.Nick(), ch.name)
 		}
 	}
 
@@ -1812,15 +1872,14 @@ func (s *Server) handlePRIVMSG(c *Client, msg *Message, isNotice bool) {
 
 			// Store in history
 			s.history.StoreChannelMessage(StoredMessage{
-				MsgID:    msgID,
-				Time:     time.Now(),
-				Prefix:   c.Prefix(),
-				Account:  account,
-				DID:      did,
-				Command:  cmd,
-				Target:   target,
-				Text:     text,
-				IsNotice: isNotice,
+				MsgID:   msgID,
+				Time:    time.Now(),
+				Prefix:  c.Prefix(),
+				Account: account,
+				DID:     did,
+				Command: cmd,
+				Target:  target,
+				Text:    text,
 			})
 		} else {
 			tgt := s.getClient(target)
@@ -1870,15 +1929,14 @@ func (s *Server) handlePRIVMSG(c *Client, msg *Message, isNotice bool) {
 
 			// Store in DM history
 			s.history.StoreDMMessage(c.Nick(), tgt.Nick(), StoredMessage{
-				MsgID:    msgID,
-				Time:     time.Now(),
-				Prefix:   c.Prefix(),
-				Account:  account,
-				DID:      did,
-				Command:  cmd,
-				Target:   target,
-				Text:     text,
-				IsNotice: isNotice,
+				MsgID:   msgID,
+				Time:    time.Now(),
+				Prefix:  c.Prefix(),
+				Account: account,
+				DID:     did,
+				Command: cmd,
+				Target:  target,
+				Text:    text,
 			})
 		}
 	}
@@ -2045,8 +2103,13 @@ func (s *Server) handleLIST(c *Client, msg *Message) {
 		if !ch.sendChanEventWithTimeout(evListInfo{reply: reply}, 5*time.Second) {
 			continue // skip this channel if event send timed out
 		}
-		count := <-reply
-		c.SendNumeric(RPL_LIST, fmt.Sprintf("%s %d :", ch.name, count))
+		// Use select with timeout to prevent blocking forever if channel crashes
+		select {
+		case count := <-reply:
+			c.SendNumeric(RPL_LIST, fmt.Sprintf("%s %d :", ch.name, count))
+		case <-time.After(5 * time.Second):
+			log.Printf("warning: LIST reply timeout for channel %s", ch.name)
+		}
 	}
 	c.SendNumeric(RPL_LISTEND, ":End of LIST")
 }
@@ -2171,19 +2234,22 @@ func (s *Server) handleWHOIS(c *Client, msg *Message) {
 	if identityJSON != "" {
 		// Parse the identity document to extract fields
 		var doc IdentityDocument
-		if err := json.Unmarshal([]byte(identityJSON), &doc); err == nil {
-			// DID line
-			c.SendNumeric(RPL_WHOISIDENTITY, fmt.Sprintf("%s :DID %s", target.Nick(), doc.ID))
-			// Verified line (only true if this server verified the proof)
-			c.SendNumeric(RPL_WHOISIDENTITY, fmt.Sprintf("%s :Verified %t", target.Nick(), identityVerified))
-			// AKA lines for each alsoKnownAs
-			for _, aka := range doc.AlsoKnownAs {
-				c.SendNumeric(RPL_WHOISIDENTITY, fmt.Sprintf("%s :AKA %s", target.Nick(), aka))
-			}
-			// Homepage from LinkedDomains service
-			for _, svc := range doc.Service {
-				if svc.Type == "LinkedDomains" {
-					c.SendNumeric(RPL_WHOISIDENTITY, fmt.Sprintf("%s :Homepage %s", target.Nick(), svc.ServiceEndpoint))
+		// Validate depth before parsing to prevent stack exhaustion
+		if err := validateJSONDepth([]byte(identityJSON), maxJSONDepth); err == nil {
+			if err := json.Unmarshal([]byte(identityJSON), &doc); err == nil {
+				// DID line
+				c.SendNumeric(RPL_WHOISIDENTITY, fmt.Sprintf("%s :DID %s", target.Nick(), doc.ID))
+				// Verified line (only true if this server verified the proof)
+				c.SendNumeric(RPL_WHOISIDENTITY, fmt.Sprintf("%s :Verified %t", target.Nick(), identityVerified))
+				// AKA lines for each alsoKnownAs
+				for _, aka := range doc.AlsoKnownAs {
+					c.SendNumeric(RPL_WHOISIDENTITY, fmt.Sprintf("%s :AKA %s", target.Nick(), aka))
+				}
+				// Homepage from LinkedDomains service
+				for _, svc := range doc.Service {
+					if svc.Type == "LinkedDomains" {
+						c.SendNumeric(RPL_WHOISIDENTITY, fmt.Sprintf("%s :Homepage %s", target.Nick(), svc.ServiceEndpoint))
+					}
 				}
 			}
 		}
@@ -2193,12 +2259,12 @@ func (s *Server) handleWHOIS(c *Client, msg *Message) {
 	}
 
 	// channels - snapshot channel list, then query each channel's goroutine for modes
-	s.mu.RLock()
+	target.mu.RLock()
 	channelList := make([]*Channel, 0, len(target.channels))
 	for _, ch := range target.channels {
 		channelList = append(channelList, ch)
 	}
-	s.mu.RUnlock()
+	target.mu.RUnlock()
 
 	var chans []string
 	for _, ch := range channelList {
@@ -2208,7 +2274,14 @@ func (s *Server) handleWHOIS(c *Client, msg *Message) {
 		if !ch.sendChanEventWithTimeout(evMemberModes{target: target, reply: reply}, 5*time.Second) {
 			continue // skip this channel if event send timed out
 		}
-		modes := <-reply
+		// Use select with timeout to prevent blocking forever if channel crashes
+		var modes string
+		select {
+		case modes = <-reply:
+		case <-time.After(5 * time.Second):
+			log.Printf("warning: WHOIS member modes reply timeout for channel %s", ch.name)
+			continue
+		}
 		if strings.Contains(modes, "o") {
 			prefix = "@"
 		} else if strings.Contains(modes, "v") {
@@ -2251,19 +2324,22 @@ func (s *Server) sendRemoteWhois(c *Client, ru *RemoteUser) {
 	// Remote identities are NOT verified by this server - the origin server verified them
 	if ru.Identity != "" {
 		var doc IdentityDocument
-		if err := json.Unmarshal([]byte(ru.Identity), &doc); err == nil {
-			// DID line
-			c.SendNumeric(RPL_WHOISIDENTITY, fmt.Sprintf("%s :DID %s", ru.Nick, doc.ID))
-			// Verified false - this server did not verify the proof; origin server did
-			c.SendNumeric(RPL_WHOISIDENTITY, fmt.Sprintf("%s :Verified false", ru.Nick))
-			// AKA lines
-			for _, aka := range doc.AlsoKnownAs {
-				c.SendNumeric(RPL_WHOISIDENTITY, fmt.Sprintf("%s :AKA %s", ru.Nick, aka))
-			}
-			// Homepage from LinkedDomains service
-			for _, svc := range doc.Service {
-				if svc.Type == "LinkedDomains" {
-					c.SendNumeric(RPL_WHOISIDENTITY, fmt.Sprintf("%s :Homepage %s", ru.Nick, svc.ServiceEndpoint))
+		// Validate depth before parsing to prevent stack exhaustion
+		if err := validateJSONDepth([]byte(ru.Identity), maxJSONDepth); err == nil {
+			if err := json.Unmarshal([]byte(ru.Identity), &doc); err == nil {
+				// DID line
+				c.SendNumeric(RPL_WHOISIDENTITY, fmt.Sprintf("%s :DID %s", ru.Nick, doc.ID))
+				// Verified false - this server did not verify the proof; origin server did
+				c.SendNumeric(RPL_WHOISIDENTITY, fmt.Sprintf("%s :Verified false", ru.Nick))
+				// AKA lines
+				for _, aka := range doc.AlsoKnownAs {
+					c.SendNumeric(RPL_WHOISIDENTITY, fmt.Sprintf("%s :AKA %s", ru.Nick, aka))
+				}
+				// Homepage from LinkedDomains service
+				for _, svc := range doc.Service {
+					if svc.Type == "LinkedDomains" {
+						c.SendNumeric(RPL_WHOISIDENTITY, fmt.Sprintf("%s :Homepage %s", ru.Nick, svc.ServiceEndpoint))
+					}
 				}
 			}
 		}
@@ -2279,24 +2355,36 @@ func (s *Server) handleAWAY(c *Client, msg *Message) {
 	c.mu.Lock()
 	if len(msg.Params) == 0 {
 		c.away = ""
+		// Capture channels while holding lock to avoid TOCTOU
+		chans := make([]*Channel, 0, len(c.channels))
+		for _, ch := range c.channels {
+			chans = append(chans, ch)
+		}
 		c.mu.Unlock()
 		c.SendNumeric(RPL_UNAWAY, ":You are no longer marked as being away")
+
+		// notify channels with away-notify
+		for _, ch := range chans {
+			select {
+			case ch.events <- evAwayNotify{client: c, awayMsg: ""}:
+			default:
+				// channel event queue full, skip
+			}
+		}
 		return
 	}
 
-	c.away = msg.Trailing()
-	c.mu.Unlock()
-	c.SendNumeric(RPL_NOWAWAY, ":You have been marked as being away")
-
-	// notify channels with away-notify via channel events
-	c.mu.RLock()
+	awayMsg := msg.Trailing()
+	c.away = awayMsg
+	// Capture channels while holding lock to avoid TOCTOU
 	chans := make([]*Channel, 0, len(c.channels))
 	for _, ch := range c.channels {
 		chans = append(chans, ch)
 	}
-	c.mu.RUnlock()
+	c.mu.Unlock()
+	c.SendNumeric(RPL_NOWAWAY, ":You have been marked as being away")
 
-	awayMsg := c.Away()
+	// notify channels with away-notify via channel events
 	for _, ch := range chans {
 		select {
 		case ch.events <- evAwayNotify{client: c, awayMsg: awayMsg}:
@@ -2367,7 +2455,8 @@ func (s *Server) handleMONITOR(c *Client, msg *Message) {
 			return
 		}
 		nicks := strings.Split(msg.Params[1], ",")
-		var online, offline []string
+		// First pass: add to monitor list (holding c.mu)
+		var addedNicks []string
 		c.mu.Lock()
 		for _, nick := range nicks {
 			nick = strings.TrimSpace(nick)
@@ -2380,13 +2469,18 @@ func (s *Server) handleMONITOR(c *Client, msg *Message) {
 				return
 			}
 			c.monitor[strings.ToLower(nick)] = true
+			addedNicks = append(addedNicks, nick)
+		}
+		c.mu.Unlock()
+		// Second pass: check online status (without holding c.mu to avoid lock ordering issues)
+		var online, offline []string
+		for _, nick := range addedNicks {
 			if target := s.getClient(nick); target != nil {
 				online = append(online, target.Nick())
 			} else {
 				offline = append(offline, nick)
 			}
 		}
-		c.mu.Unlock()
 		if len(online) > 0 {
 			c.SendNumeric(RPL_MONONLINE, ":"+strings.Join(online, ","))
 		}
@@ -2427,16 +2521,21 @@ func (s *Server) handleMONITOR(c *Client, msg *Message) {
 
 	case "S":
 		// Status - report online/offline for all monitored
+		// Copy monitor list first to avoid holding lock while calling getClient
 		c.mu.RLock()
-		var online, offline []string
+		monitoredNicks := make([]string, 0, len(c.monitor))
 		for nick := range c.monitor {
+			monitoredNicks = append(monitoredNicks, nick)
+		}
+		c.mu.RUnlock()
+		var online, offline []string
+		for _, nick := range monitoredNicks {
 			if target := s.getClient(nick); target != nil {
 				online = append(online, target.Nick())
 			} else {
 				offline = append(offline, nick)
 			}
 		}
-		c.mu.RUnlock()
 		if len(online) > 0 {
 			c.SendNumeric(RPL_MONONLINE, ":"+strings.Join(online, ","))
 		}
@@ -2458,8 +2557,14 @@ func (s *Server) handleWATCH(c *Client, msg *Message) {
 	switch strings.ToUpper(arg) {
 	case "L", "l":
 		// List watched nicks with status
+		// Copy watch list first to avoid holding lock while calling getClient
 		c.mu.RLock()
+		watchedNicks := make([]string, 0, len(c.watch))
 		for nick := range c.watch {
+			watchedNicks = append(watchedNicks, nick)
+		}
+		c.mu.RUnlock()
+		for _, nick := range watchedNicks {
 			if target := s.getClient(nick); target != nil {
 				target.mu.RLock()
 				c.SendNumeric(RPL_NOWON, fmt.Sprintf("%s %s %s %d :is online", target.Nick(), target.user, target.hostname, target.signon.Unix()))
@@ -2468,7 +2573,6 @@ func (s *Server) handleWATCH(c *Client, msg *Message) {
 				c.SendNumeric(RPL_NOWOFF, fmt.Sprintf("%s * * 0 :is offline", nick))
 			}
 		}
-		c.mu.RUnlock()
 		c.SendNumeric(RPL_ENDOFWATCHLIST, ":End of WATCH l")
 
 	case "C", "c":
@@ -2499,6 +2603,7 @@ func (s *Server) handleWATCH(c *Client, msg *Message) {
 				c.mu.Lock()
 				c.watch[nickLower] = true
 				c.mu.Unlock()
+				// Check online status after releasing lock to avoid lock ordering issues
 				if target := s.getClient(nick); target != nil {
 					target.mu.RLock()
 					c.SendNumeric(RPL_NOWON, fmt.Sprintf("%s %s %s %d :is online", target.Nick(), target.user, target.hostname, target.signon.Unix()))
@@ -2660,6 +2765,13 @@ func (s *Server) handleMetadataSet(c *Client, msg *Message, target string) {
 	// Reject oversized identity documents to prevent memory exhaustion
 	if len(value) > maxIdentitySize {
 		c.Send(fmt.Sprintf(":%s FAIL METADATA INVALID_VALUE identity :Identity document too large (max %d bytes)", s.name, maxIdentitySize))
+		return
+	}
+
+	// Reject deeply nested JSON to prevent stack exhaustion during unmarshal
+	if err := validateJSONDepth([]byte(value), maxJSONDepth); err != nil {
+		log.Printf("METADATA SET identity: JSON too deeply nested from %s", c.Nick())
+		c.Send(fmt.Sprintf(":%s FAIL METADATA INVALID_VALUE identity :JSON nesting too deep", s.name))
 		return
 	}
 
@@ -2876,9 +2988,9 @@ func matchMask(s, mask string) bool {
 
 // runInit handles the --init mode: generates ECDSA for TLS + Ed25519 for federation
 func runInit(hostname, admin, addr, dataPath string) error {
-	keyFile := dataPath + "/server.key"
-	certFile := dataPath + "/server.crt"
-	fedKeyFile := dataPath + "/fed.key"
+	keyFile := filepath.Join(dataPath, "server.key")
+	certFile := filepath.Join(dataPath, "server.crt")
+	fedKeyFile := filepath.Join(dataPath, "fed.key")
 
 	// Ensure data directory exists
 	if err := os.MkdirAll(dataPath, 0755); err != nil {
@@ -2974,7 +3086,9 @@ func runInit(hostname, admin, addr, dataPath string) error {
 	// Extract port from addr
 	port := 6697
 	if _, portStr, err := net.SplitHostPort(addr); err == nil {
-		fmt.Sscanf(portStr, "%d", &port)
+		if p, err := strconv.Atoi(portStr); err == nil {
+			port = p
+		}
 	}
 
 	// Output JSON block for servers.json
@@ -3059,11 +3173,11 @@ func main() {
 
 	certPath := *certFile
 	if certPath == "" {
-		certPath = dataPath + "/server.crt"
+		certPath = filepath.Join(dataPath, "server.crt")
 	}
 	keyPath := *keyFile
 	if keyPath == "" {
-		keyPath = dataPath + "/server.key"
+		keyPath = filepath.Join(dataPath, "server.key")
 	}
 
 	// Handle init mode
@@ -3102,7 +3216,7 @@ func main() {
 	}
 	if motdPath == "" {
 		// Try default path
-		defaultMOTD := dataPath + "/motd.txt"
+		defaultMOTD := filepath.Join(dataPath, "motd.txt")
 		if _, err := os.Stat(defaultMOTD); err == nil {
 			motdPath = defaultMOTD
 		}
@@ -3118,7 +3232,7 @@ func main() {
 	if discURL != "" {
 		cachePath := *discoveryCache
 		if cachePath == "" {
-			cachePath = dataPath + "/servers.json"
+			cachePath = filepath.Join(dataPath, "servers.json")
 		}
 
 		discovery := NewDiscovery(discURL, cachePath, discToken)
@@ -3126,7 +3240,7 @@ func main() {
 		// Load Ed25519 federation key (separate from TLS cert)
 		fedKeyPath := *fedKeyFile
 		if fedKeyPath == "" {
-			fedKeyPath = dataPath + "/fed.key"
+			fedKeyPath = filepath.Join(dataPath, "fed.key")
 		}
 
 		var edPrivKey ed25519.PrivateKey

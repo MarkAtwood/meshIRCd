@@ -2,6 +2,7 @@ package main
 
 import (
 	"crypto/ed25519"
+	"crypto/subtle"
 	"crypto/tls"
 	"encoding/base64"
 	"encoding/json"
@@ -23,6 +24,7 @@ const (
 	DiscoveryCacheMaxAge  = 24 * time.Hour
 	HTTPTimeout           = 30 * time.Second
 	DefaultS2SPort        = 6697
+	MaxConfigSize         = 1 << 20 // 1MB max for config/MOTD to prevent memory DoS
 )
 
 // ServerConfig represents a server entry in servers.json
@@ -85,7 +87,7 @@ func (nc *NetworkConfig) Validate() error {
 	if nc.Network == "" {
 		return errors.New("network name is required")
 	}
-	if nc.Servers == nil || len(nc.Servers) == 0 {
+	if len(nc.Servers) == 0 {
 		return errors.New("at least one server is required")
 	}
 
@@ -221,7 +223,7 @@ func (d *Discovery) Fetch() (bool, error) {
 	if err != nil {
 		return false, fmt.Errorf("fetch: %w", err)
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }() // best-effort cleanup
 
 	switch resp.StatusCode {
 	case http.StatusNotModified:
@@ -234,8 +236,8 @@ func (d *Discovery) Fetch() (bool, error) {
 		return false, nil
 
 	case http.StatusOK:
-		// Parse new config
-		body, err := io.ReadAll(resp.Body)
+		// Parse new config with size limit to prevent memory DoS
+		body, err := io.ReadAll(io.LimitReader(resp.Body, MaxConfigSize))
 		if err != nil {
 			return false, fmt.Errorf("read body: %w", err)
 		}
@@ -305,13 +307,13 @@ func (d *Discovery) FetchMOTD() error {
 	if d.token != "" {
 		req.Header.Set("Authorization", "Bearer "+d.token)
 	}
-	req.Header.Set("User-Agent", "meshircd/1.0")
+	req.Header.Set("User-Agent", "ircd-federation/1.0")
 
 	resp, err := d.client.Do(req)
 	if err != nil {
 		return fmt.Errorf("fetch motd: %w", err)
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }() // best-effort cleanup
 
 	if resp.StatusCode == http.StatusNotFound {
 		// No network MOTD, that's fine
@@ -325,7 +327,8 @@ func (d *Discovery) FetchMOTD() error {
 		return fmt.Errorf("unexpected status: %d", resp.StatusCode)
 	}
 
-	body, err := io.ReadAll(resp.Body)
+	// Limit MOTD size to prevent memory DoS
+	body, err := io.ReadAll(io.LimitReader(resp.Body, MaxConfigSize))
 	if err != nil {
 		return fmt.Errorf("read motd: %w", err)
 	}
@@ -338,11 +341,17 @@ func (d *Discovery) FetchMOTD() error {
 	return nil
 }
 
-// GetMOTD returns the cached network MOTD lines
+// GetMOTD returns a copy of the cached network MOTD lines
 func (d *Discovery) GetMOTD() []string {
 	d.mu.RLock()
 	defer d.mu.RUnlock()
-	return d.motd
+	if d.motd == nil {
+		return nil
+	}
+	// Return a copy to prevent caller from modifying internal state
+	result := make([]string, len(d.motd))
+	copy(result, d.motd)
+	return result
 }
 
 // GetConfig returns the current config
@@ -439,7 +448,7 @@ func (p *Peer) Connect(ownPrivKey ed25519.PrivateKey) error {
 
 	// Verify peer certificate against expected pubkey
 	if err := p.verifyPeerCert(conn); err != nil {
-		conn.Close()
+		_ = conn.Close() // best-effort cleanup
 		return err
 	}
 
@@ -464,18 +473,8 @@ func (p *Peer) verifyPeerCert(conn *tls.Conn) error {
 		return errors.New("peer certificate is not Ed25519")
 	}
 
-	if len(peerPubkey) != len(p.Pubkey) {
-		return errors.New("pubkey length mismatch")
-	}
-
-	// Constant-time comparison
-	match := true
-	for i := range peerPubkey {
-		if peerPubkey[i] != p.Pubkey[i] {
-			match = false
-		}
-	}
-	if !match {
+	// Constant-time comparison to prevent timing side-channel attacks
+	if subtle.ConstantTimeCompare(peerPubkey, p.Pubkey) != 1 {
 		return errors.New("pubkey mismatch")
 	}
 
@@ -488,7 +487,7 @@ func (p *Peer) Disconnect() {
 	defer p.mu.Unlock()
 
 	if p.Conn != nil {
-		p.Conn.Close()
+		_ = p.Conn.Close() // best-effort cleanup
 		p.Conn = nil
 	}
 	p.Connected = false
@@ -501,11 +500,14 @@ func (p *Peer) IsConnected() bool {
 	return p.Connected
 }
 
-// UpdateVector updates the peer's reported vector
+// UpdateVector updates the peer's reported vector (deep copy to prevent external modification)
 func (p *Peer) UpdateVector(v map[string]int64) {
 	p.mu.Lock()
 	defer p.mu.Unlock()
-	p.Vector = v
+	p.Vector = make(map[string]int64, len(v))
+	for k, val := range v {
+		p.Vector[k] = val
+	}
 }
 
 // PeerManager manages connections to all peers

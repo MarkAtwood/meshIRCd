@@ -2,7 +2,9 @@ package main
 
 import (
 	"bufio"
+	"context"
 	"crypto/ed25519"
+	"crypto/subtle"
 	"crypto/tls"
 	"encoding/json"
 	"errors"
@@ -113,18 +115,24 @@ func (p *PeerConnection) GetVector() map[string]int64 {
 	return v
 }
 
-// UpdateVector updates the peer's reported vector clock
+// UpdateVector updates the peer's reported vector clock (deep copy to prevent external modification)
 func (p *PeerConnection) UpdateVector(v map[string]int64) {
 	p.mu.Lock()
 	defer p.mu.Unlock()
-	p.vector = v
+	// Copy map to prevent caller from modifying internal state
+	p.vector = make(map[string]int64, len(v))
+	for k, val := range v {
+		p.vector[k] = val
+	}
 }
 
-// SetCaps updates the peer's capabilities
+// SetCaps updates the peer's capabilities (deep copy to prevent external modification)
 func (p *PeerConnection) SetCaps(caps []string) {
 	p.mu.Lock()
 	defer p.mu.Unlock()
-	p.caps = caps
+	// Copy slice to prevent caller from modifying internal state
+	p.caps = make([]string, len(caps))
+	copy(p.caps, caps)
 }
 
 // HasCap returns true if the peer has the specified capability
@@ -154,21 +162,39 @@ func (p *PeerConnection) Connect(ownCert tls.Certificate) error {
 	addr := fmt.Sprintf("%s:%d", p.Hostname, p.Port)
 
 	// Configure TLS
+	// InsecureSkipVerify is set because we do NOT use CA-based certificate verification.
+	// Instead, we verify the peer's Ed25519 public key directly via verifyPeerCert(),
+	// which compares the certificate's public key against the pre-shared pubkey from
+	// servers.json. This provides cryptographic identity verification (pubkey pinning)
+	// that is stronger than CA verification for our federation model.
 	config := &tls.Config{
 		Certificates:       []tls.Certificate{ownCert},
 		MinVersion:         tls.VersionTLS13,
-		InsecureSkipVerify: true, // We verify pubkey manually
+		InsecureSkipVerify: true,
 	}
 
-	conn, err := tls.Dial("tcp", addr, config)
+	// Use context-aware dialer for proper cancellation and timeout control
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancel()
+
+	dialer := &tls.Dialer{Config: config}
+	netConn, err := dialer.DialContext(ctx, "tcp", addr)
 	if err != nil {
 		p.setState(PeerStateDisconnected)
 		return fmt.Errorf("dial: %w", err)
 	}
 
+	// Type assert to *tls.Conn for certificate verification
+	conn, ok := netConn.(*tls.Conn)
+	if !ok {
+		_ = netConn.Close()
+		p.setState(PeerStateDisconnected)
+		return errors.New("connection is not TLS")
+	}
+
 	// Verify peer certificate against expected pubkey
 	if err := p.verifyPeerCert(conn); err != nil {
-		conn.Close()
+		_ = conn.Close() // best-effort cleanup
 		p.setState(PeerStateDisconnected)
 		return err
 	}
@@ -206,18 +232,8 @@ func (p *PeerConnection) verifyPeerCert(conn *tls.Conn) error {
 		return errors.New("peer certificate is not Ed25519")
 	}
 
-	if len(peerPubkey) != len(p.Pubkey) {
-		return errors.New("pubkey length mismatch")
-	}
-
-	// Constant-time comparison
-	match := true
-	for i := range peerPubkey {
-		if peerPubkey[i] != p.Pubkey[i] {
-			match = false
-		}
-	}
-	if !match {
+	// Constant-time comparison to prevent timing side-channel attacks
+	if subtle.ConstantTimeCompare(peerPubkey, p.Pubkey) != 1 {
 		return errors.New("pubkey mismatch")
 	}
 
@@ -241,7 +257,7 @@ func (p *PeerConnection) Disconnect() {
 	}
 
 	if p.conn != nil {
-		p.conn.Close()
+		_ = p.conn.Close() // best-effort cleanup; error only on already-closed conn
 		p.conn = nil
 	}
 	p.state = PeerStateDisconnected
@@ -297,7 +313,7 @@ func (p *PeerConnection) writeLoop() {
 				return
 			}
 
-			// Set write deadline
+			// Set write deadline (error only on closed conn, which Write will catch)
 			_ = conn.SetWriteDeadline(time.Now().Add(30 * time.Second))
 
 			// Write message with newline (NDJSON framing)
@@ -329,13 +345,14 @@ func (p *PeerConnection) readLoop() {
 			return
 		}
 
-		// Set read deadline
+		// Set read deadline (error only on closed conn, which ReadBytes will catch)
 		_ = conn.SetReadDeadline(time.Now().Add(60 * time.Second))
 
 		// Read line (NDJSON framing)
 		line, err := reader.ReadBytes('\n')
 		if err != nil {
-			if err != io.EOF {
+			// Use errors.Is for proper EOF detection with wrapped errors
+			if !errors.Is(err, io.EOF) {
 				p.handleDisconnect(err)
 			}
 			return
@@ -391,7 +408,7 @@ func (p *PeerConnection) keepaliveLoop() {
 	}
 }
 
-// sendPing sends a ping message
+// sendPing sends a ping message to the peer
 func (p *PeerConnection) sendPing() {
 	nonce := GenerateNonce()
 
@@ -400,9 +417,14 @@ func (p *PeerConnection) sendPing() {
 	p.pendingPing = nonce
 	p.mu.Unlock()
 
-	// Create ping envelope - note: this requires access to server URN and clock
-	// In practice, this would be called via the federation manager
-	// For now, mark that a ping is expected
+	// Send ping envelope with the nonce
+	env := &Envelope{
+		Type: "ping",
+		Payload: map[string]interface{}{
+			"nonce": nonce,
+		},
+	}
+	_ = p.SendEnvelope(env) // best-effort; failure will be caught by pong timeout
 }
 
 // HandlePong processes a pong response
@@ -433,7 +455,7 @@ func (p *PeerConnection) handleDisconnect(err error) {
 	}
 
 	if p.conn != nil {
-		p.conn.Close()
+		_ = p.conn.Close() // best-effort cleanup; error only on already-closed conn
 		p.conn = nil
 	}
 	p.state = PeerStateDisconnected
@@ -453,6 +475,11 @@ func (p *PeerConnection) ReconnectWithBackoff(ownCert tls.Certificate) {
 	p.mu.Unlock()
 
 	// Calculate backoff: 5s, 10s, 20s, 40s, ... up to 5 minutes
+	// Cap cnt to prevent overflow: 1<<30 * 5s = ~170 years, well above ReconnectMax
+	// Without this cap, 1<<63 overflows to negative, causing immediate retry loops
+	if cnt > 30 {
+		cnt = 30
+	}
 	backoff := ReconnectInitial * time.Duration(1<<uint(cnt-1))
 	if backoff > ReconnectMax {
 		backoff = ReconnectMax

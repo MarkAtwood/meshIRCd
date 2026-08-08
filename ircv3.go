@@ -2,10 +2,11 @@ package main
 
 import (
 	"crypto/ed25519"
+	"crypto/subtle"
 	"crypto/tls"
-	"crypto/x509"
 	"encoding/base64"
 	"fmt"
+	"sort"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -46,7 +47,7 @@ type SASLSession struct {
 type Account struct {
 	Name     string // nick/account name
 	DID      string // did:key or did:web
-	Password string // hashed password for PLAIN (optional)
+	Password string // plaintext password for PLAIN (ponytail: production would use argon2/bcrypt)
 }
 
 // AccountStore manages user accounts
@@ -83,6 +84,22 @@ func (s *AccountStore) GetByDID(did string) *Account {
 	s.mu.RLock()
 	defer s.mu.RUnlock()
 	return s.byDID[did]
+}
+
+// RegisterOrGet atomically registers a new account or returns the existing one if the DID is already registered.
+// This prevents race conditions where two connections with the same DID register simultaneously.
+func (s *AccountStore) RegisterOrGet(account *Account) *Account {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if existing := s.byDID[account.DID]; existing != nil {
+		return existing
+	}
+	key := strings.ToLower(account.Name)
+	s.accounts[key] = account
+	if account.DID != "" {
+		s.byDID[account.DID] = account
+	}
+	return account
 }
 
 // MessageIDGenerator generates unique message IDs in server/seq format
@@ -181,16 +198,23 @@ func ParseMessageWithTags(line string) *ParsedIRCMessage {
 }
 
 // unescapeTagValue unescapes IRCv3 tag values
+// IMPORTANT: Backslash must be processed FIRST to avoid double-unescaping.
+// Example: input "\\:" should become "\:" (escaped backslash + literal colon),
+// not ";" (which would happen if we processed \: before \\).
 func unescapeTagValue(s string) string {
+	s = strings.ReplaceAll(s, "\\\\", "\x00") // placeholder for literal backslash
 	s = strings.ReplaceAll(s, "\\:", ";")
 	s = strings.ReplaceAll(s, "\\s", " ")
 	s = strings.ReplaceAll(s, "\\r", "\r")
 	s = strings.ReplaceAll(s, "\\n", "\n")
-	s = strings.ReplaceAll(s, "\\\\", "\\")
+	s = strings.ReplaceAll(s, "\x00", "\\") // restore literal backslashes
 	return s
 }
 
 // escapeTagValue escapes a value for IRCv3 message tags
+// IMPORTANT: Backslash must be escaped FIRST to avoid double-escaping other sequences.
+// Example: if we escaped ";" to "\:" first, then escaped "\" to "\\",
+// the result would be "\\:" instead of the correct "\:".
 func escapeTagValue(s string) string {
 	s = strings.ReplaceAll(s, "\\", "\\\\")
 	s = strings.ReplaceAll(s, ";", "\\:")
@@ -200,14 +224,24 @@ func escapeTagValue(s string) string {
 	return s
 }
 
-// FormatTags formats tags for an IRC message
+// FormatTags formats tags for an IRC message per IRCv3 message-tags spec.
+// Returns empty string if no tags, otherwise "@key=value;key2=value2 " with trailing space.
+// Keys are sorted for deterministic output (aids testing and debugging).
 func FormatTags(tags map[string]string) string {
 	if len(tags) == 0 {
 		return ""
 	}
 
-	var parts []string
-	for k, v := range tags {
+	// Sort keys for deterministic output
+	keys := make([]string, 0, len(tags))
+	for k := range tags {
+		keys = append(keys, k)
+	}
+	sort.Strings(keys)
+
+	parts := make([]string, 0, len(tags))
+	for _, k := range keys {
+		v := tags[k]
 		if v == "" {
 			parts = append(parts, k)
 		} else {
@@ -217,7 +251,8 @@ func FormatTags(tags map[string]string) string {
 	return "@" + strings.Join(parts, ";") + " "
 }
 
-// ServerTime returns the current time in IRCv3 server-time format
+// ServerTime returns the current time in IRCv3 server-time format (ISO 8601 with milliseconds).
+// Format: "2006-01-02T15:04:05.000Z"
 func ServerTime() string {
 	return time.Now().UTC().Format("2006-01-02T15:04:05.000Z")
 }
@@ -236,23 +271,11 @@ func ExtractDIDFromTLSCert(tlsState *tls.ConnectionState) (string, error) {
 	cert := tlsState.PeerCertificates[0]
 
 	// Extract public key from certificate
-	switch pubKey := cert.PublicKey.(type) {
-	case ed25519.PublicKey:
+	// Only Ed25519 keys are supported for DID derivation
+	if pubKey, ok := cert.PublicKey.(ed25519.PublicKey); ok {
 		return CreateDIDKey(pubKey), nil
-	default:
-		// Try to extract raw public key for other key types
-		// This handles certificates where the key is stored differently
-		if pkBytes, err := x509.MarshalPKIXPublicKey(cert.PublicKey); err == nil {
-			// Check if it's an Ed25519 key wrapped in PKIX format
-			parsed, err := x509.ParsePKIXPublicKey(pkBytes)
-			if err == nil {
-				if edKey, ok := parsed.(ed25519.PublicKey); ok {
-					return CreateDIDKey(edKey), nil
-				}
-			}
-		}
-		return "", fmt.Errorf("certificate does not contain Ed25519 key")
 	}
+	return "", fmt.Errorf("certificate does not contain Ed25519 key")
 }
 
 // SASL PLAIN authentication
@@ -304,13 +327,20 @@ func (h *IRCv3Handler) HandleAUTHENTICATE(c *Client, msg *Message) {
 		return
 	}
 
-	// Check if already authenticated
-	if c.account != "" {
+	// Check if already authenticated (read under lock for safety)
+	c.mu.RLock()
+	account := c.account
+	saslState := c.sasl.State
+	c.mu.RUnlock()
+
+	if account != "" {
 		c.SendNumeric(ERR_SASLALREADY, ":You have already authenticated")
 		return
 	}
 
 	// Check if SASL capability was requested
+	// Note: c.caps is populated during CAP negotiation before registration
+	// and is not modified after, so this read is safe without locks
 	if !c.caps["sasl"] {
 		c.SendNumeric(ERR_SASLFAIL, ":SASL authentication failed (capability not enabled)")
 		return
@@ -318,7 +348,7 @@ func (h *IRCv3Handler) HandleAUTHENTICATE(c *Client, msg *Message) {
 
 	param := msg.Params[0]
 
-	switch c.sasl.State {
+	switch saslState {
 	case SASLNone:
 		// Initial mechanism selection
 		mechanism := strings.ToUpper(param)
@@ -340,6 +370,11 @@ func (h *IRCv3Handler) HandleAUTHENTICATE(c *Client, msg *Message) {
 			c.SendNumeric(RPL_SASLMECHS, "EXTERNAL,PLAIN :are available SASL mechanisms")
 		}
 
+	case SASLInitiated:
+		// Unexpected message in SASLInitiated state - abort
+		c.sasl = SASLSession{}
+		c.SendNumeric(ERR_SASLFAIL, ":Unexpected AUTHENTICATE in initiated state")
+
 	case SASLWaitingResponse:
 		if param == "*" {
 			// Abort
@@ -356,17 +391,30 @@ func (h *IRCv3Handler) HandleAUTHENTICATE(c *Client, msg *Message) {
 
 		// Accumulate data (for multi-line responses)
 		if len(param) == 400 {
-			// More data coming
-			c.sasl.Buffer = append(c.sasl.Buffer, []byte(param)...)
-			if len(c.sasl.Buffer) > 8192 {
+			// Check if adding this chunk would exceed the limit
+			if len(c.sasl.Buffer)+len(param) > 8192 {
 				c.sasl = SASLSession{}
 				c.SendNumeric(ERR_SASLTOOLONG, ":SASL message too long")
+				return
 			}
+			// More data coming - store result of append back to Buffer
+			c.sasl.Buffer = append(c.sasl.Buffer, []byte(param)...)
 			return
 		}
 
-		// Final chunk
+		// Final chunk - check size limit before combining
+		// (ircd-kb6u.1/ircd-8osl.2: final chunk could exceed 8192 limit)
+		if len(c.sasl.Buffer)+len(param) > 8192 {
+			c.sasl = SASLSession{}
+			c.SendNumeric(ERR_SASLTOOLONG, ":SASL message too long")
+			return
+		}
+
+		// Final chunk - combine accumulated buffer with final param
+		// Note: data captures the result (intentionally not assigned back to c.sasl.Buffer)
+		// because we clear the buffer next line and pass data to finishSASL
 		data := append(c.sasl.Buffer, []byte(param)...)
+		c.sasl.Buffer = nil // clear buffer before finishing
 		h.finishSASL(c, data)
 
 	case SASLCompleted:
@@ -405,16 +453,11 @@ func (h *IRCv3Handler) authExternal(c *Client) {
 		return
 	}
 
-	// Look up account by DID
-	account := h.accounts.GetByDID(did)
-	if account == nil {
-		// Auto-register: create account with this DID
-		account = &Account{
-			Name: c.Nick(),
-			DID:  did,
-		}
-		h.accounts.Register(account)
-	}
+	// Look up account by DID, or auto-register atomically to prevent race conditions
+	account := h.accounts.RegisterOrGet(&Account{
+		Name: c.Nick(),
+		DID:  did,
+	})
 
 	h.completeAuth(c, account)
 }
@@ -434,7 +477,8 @@ func (h *IRCv3Handler) authPlain(c *Client, data []byte) {
 	}
 
 	// ponytail: simple password check, production would use argon2/bcrypt
-	if account.Password != password {
+	// Use constant-time comparison to prevent timing attacks
+	if subtle.ConstantTimeCompare([]byte(account.Password), []byte(password)) != 1 {
 		c.SendNumeric(ERR_SASLFAIL, ":SASL authentication failed")
 		return
 	}
@@ -507,7 +551,10 @@ func (h *IRCv3Handler) SendEchoMessage(c *Client, target, text string, isNotice 
 	h.SendWithTags(c, tags, line)
 }
 
-// BroadcastWithTags sends a message to all channel members with appropriate tags
+// BroadcastWithTags sends a message to all channel members with appropriate tags.
+// IMPORTANT: This function must only be called from within a channel event handler,
+// where access to ch.members is serialized by the channel's goroutine. Calling from
+// outside the channel goroutine would create a data race.
 func (h *IRCv3Handler) BroadcastWithTags(ch *Channel, sender *Client, line string, excludeSender bool) {
 	// Build base tags (without label, labels are per-request)
 	baseTags := h.BuildMessageTags(sender, "")
@@ -523,7 +570,9 @@ func (h *IRCv3Handler) BroadcastWithTags(ch *Channel, sender *Client, line strin
 	}
 }
 
-// filterTagsForClient filters tags based on client capabilities
+// filterTagsForClient filters tags based on client capabilities.
+// Note: c.caps is populated during CAP negotiation before registration completes
+// and is not modified afterward, so reading it without locks is safe.
 func (h *IRCv3Handler) filterTagsForClient(c *Client, tags map[string]string) map[string]string {
 	result := make(map[string]string)
 
