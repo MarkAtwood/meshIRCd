@@ -1,0 +1,29 @@
+{
+  "id": "ircd-stq1.1",
+  "title": "pollLoop goroutine has no sync on shutdown",
+  "description": "**File:** federation.go:207-210 (Start) and 213-218 (Stop)\n\n**Problem:** `Start()` launches `go fm.pollLoop()` but `Stop()` only closes `stopCh` and stops the ticker - it does not wait for the goroutine to exit.\n\n**Trigger:** Server shutdown while pollLoop is mid-iteration (e.g., during `discovery.Fetch()` which may be doing HTTP). The goroutine continues running after Stop() returns.\n\n**Impact:** Race between goroutine accessing fm fields and caller assuming shutdown is complete. Could cause panic on closed channel or nil dereference if fm is reused or fields are cleared.\n\n**Fix:** Add a `sync.WaitGroup` or done channel. Stop() should `wg.Wait()` before returning.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:48:47.163877Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:05:33.911806Z",
+  "closed_at": "2026-08-08T07:05:33.911806Z",
+  "close_reason": "Duplicate of ircd-jz2k.1",
+  "labels": [
+    "correctness",
+    "goroutine-leak",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-stq1.1",
+      "depends_on_id": "ircd-stq1",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:48:47.199408Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "ircd-yslu.2",
+  "title": "UsedChallengeTracker cleanup latency undocumented",
+  "description": "**Location:** identity.go lines 47-88\n\n**Issue:** The amortized cleanup in `MarkUsed` runs synchronously while holding the lock, iterating over all entries every 100 insertions. For a high-traffic server with thousands of concurrent challenge validations, this could cause periodic latency spikes.\n\n**Impact:** No correctness issue, but could affect P99 latency under load.\n\n**Recommendation:** Add a comment documenting the expected entry count and cleanup cost, or consider:\n1. Background cleanup goroutine (adds complexity)\n2. Sharded tracker (adds complexity)\n3. Accept current behavior with documentation (simplest)\n\nThe current approach is reasonable for expected traffic levels - just document the tradeoff.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:16:56.440787Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:24:59.463962Z",
+  "closed_at": "2026-08-08T09:24:59.463962Z",
+  "close_reason": "Fixed in review round 1",
+  "labels": [
+    "readability",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-yslu.2",
+      "depends_on_id": "ircd-yslu",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:16:56.482988Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

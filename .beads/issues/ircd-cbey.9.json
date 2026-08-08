@@ -1,0 +1,27 @@
+{
+  "id": "ircd-cbey.9",
+  "title": "Good: CreateDIDKey defensive copy of pubkey",
+  "description": "The CreateDIDKey function explicitly copies the public key bytes to avoid modifying the caller's slice backing array.\n\nLocation: identity.go:821-829\n\n```go\n// Use explicit copy to avoid modifying caller's slice backing array\ndata := make([]byte, 2+len(pubkey))\ndata[0], data[1] = 0xed, 0x01\ncopy(data[2:], pubkey)\n```\n\nThis is a subtle correctness issue that many implementations miss. The comment makes the intent explicit. Worth defending.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:55:06.571681Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:10:03.039175Z",
+  "closed_at": "2026-08-08T22:10:03.039175Z",
+  "close_reason": "Fixed in convergence iteration 5: Positive finding - defensive copy is correct",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-cbey.9",
+      "depends_on_id": "ircd-cbey",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:55:06.624851Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "ircd-7de4.8",
+  "title": "Client.Send uses recover() to handle race condition",
+  "description": "Location: main.go:268-283\n\nThe Send method uses a fragile pattern to handle the race between quit check and channel close:\n\n```go\nc.mu.RLock()\nquit := c.quit\nc.mu.RUnlock()\nif quit {\n    return\n}\ndefer func() {\n    recover() // ignore send on closed channel\n}()\nselect {\ncase c.send \u003c- line:\n...\n```\n\nBetween checking `quit` and the actual send, the channel could be closed by removeClient. The recover() handles this but:\n1. Silently swallows any panic, not just channel-send panics\n2. The pattern is a code smell per Go review conventions\n\nAlternative: Use a select with done channel, or sync.Cond, or accept the recover() but scope it to only channel panics.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:40:30.544087Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:07:29.135123Z",
+  "closed_at": "2026-08-08T07:07:29.135123Z",
+  "close_reason": "Duplicate of ircd-ljml.5",
+  "labels": [
+    "go-idiom",
+    "elegance",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-7de4.8",
+      "depends_on_id": "ircd-7de4",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:40:30.574899Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

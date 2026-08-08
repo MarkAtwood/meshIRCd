@@ -1,0 +1,28 @@
+{
+  "id": "ircd-juww.11",
+  "title": "peer.go:602-605 - ReconnectWithBackoff spawns unbounded goroutines on persistent failure",
+  "description": "When Connect() fails, ReconnectWithBackoff spawns another goroutine to retry:\n\n```go\nif err := p.Connect(ownCert); err != nil {\n    go p.ReconnectWithBackoff(ownCert, stopCh)\n}\n```\n\nLocation: peer.go:602-605\n\nWhat goes wrong: If the peer is permanently unreachable, this creates a chain of goroutines:\n1. Each attempt waits backoff time (up to 5 minutes)\n2. Then spawns a new goroutine for the next attempt\n\nThe stopCh allows cancellation, but if the federation manager doesn't close stopCh promptly, goroutines accumulate (one per backoff period until max backoff is reached, then one per 5 minutes).\n\nThis is not a leak since stopCh is checked, but it's a goroutine accumulation pattern. The counter p.reconnectCnt grows unbounded too.\n\nConsider: Use a single persistent reconnect goroutine with a for loop instead of recursive spawning, or add a max reconnect attempts limit.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:44:15.156183Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:47:39.970068Z",
+  "closed_at": "2026-08-08T08:47:39.970068Z",
+  "close_reason": "Fixed: Changed from recursive goroutines to single loop",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-juww.11",
+      "depends_on_id": "ircd-juww",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:44:15.193011Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

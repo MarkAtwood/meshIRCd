@@ -1,0 +1,29 @@
+{
+  "id": "ircd-xhat.4",
+  "title": "Multicodec prefix stripping in resolveVerificationMethod is ambiguous",
+  "description": "**Location:** identity.go:571-573\n\n**Issue:**\n```go\n// Check for multicodec prefix\nif len(decoded) \u003e= 2 \u0026\u0026 decoded[0] == 0xed \u0026\u0026 decoded[1] == 0x01 {\n    decoded = decoded[2:]\n}\n```\n\nThis optionally strips the Ed25519 multicodec prefix (0xed 0x01) from decoded key material. However, if the raw key bytes (without prefix) happen to start with 0xed 0x01, this code incorrectly strips 2 bytes of the actual key.\n\nProbability: ~1/65536 for random Ed25519 public keys.\n\n**What goes wrong:** For keys where this collision occurs, signature verification will fail (key truncated by 2 bytes). This is a correctness bug, not a security bug (no false positives, only false negatives).\n\n**Fix:** The publicKeyMultibase field should either:\n1. Always include multicodec prefix (per spec) - then unconditionally strip it\n2. Never include multicodec prefix - then never strip it\n\nCheck the spec for Ed25519VerificationKey2020 to determine which is correct, and remove the conditional.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:07:01.455647Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:14:50.428285Z",
+  "closed_at": "2026-08-08T21:14:50.428285Z",
+  "close_reason": "Fixed in convergence iteration 2 - requires multicodec prefix, rejects keys without",
+  "labels": [
+    "correctness",
+    "crypto-security",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-xhat.4",
+      "depends_on_id": "ircd-xhat",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:07:01.505641Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

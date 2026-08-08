@@ -1,0 +1,28 @@
+{
+  "id": "ircd-cqvw.1",
+  "title": "Tag unescape order bug: backslash must be processed first",
+  "description": "Location: ircv3.go:184-190, unescapeTagValue()\n\nThe escape sequence `\\\\` must be unescaped BEFORE other sequences like `\\:`, `\\s`, etc. Current order processes `\\\\` last.\n\n**Trigger:** Tag value containing `\\\\:` (escaped backslash followed by literal colon)\n\n**Wrong behavior:** \n- Input: `\\\\:` \n- Current code replaces `\\:` first → `\\;`\n- Then `\\\\` → nothing to replace\n- Result: `\\;` instead of correct `\\:`\n\n**Fix:** Move `strings.ReplaceAll(s, \"\\\\\\\\\", \"\\\\\")` to be the FIRST replacement, not last.\n\nIRCv3 spec requires processing `\\\\` before other escapes to avoid this ambiguity.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:20:22.898377Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:34:39.324548Z",
+  "closed_at": "2026-08-08T21:34:39.324548Z",
+  "close_reason": "Fixed in convergence iteration 3: Fixed unescape order with placeholder pattern",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-cqvw.1",
+      "depends_on_id": "ircd-cqvw",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:20:22.948633Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "ircd-5tcv.9",
+  "title": "Good: Constant-time pubkey comparison (line 477)",
+  "description": "subtle.ConstantTimeCompare(peerPubkey, p.Pubkey) - Correctly uses constant-time comparison to prevent timing side-channel attacks when verifying peer certificate pubkey matches expected. This is the right pattern for cryptographic comparisons.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:46:20.35481Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:52:29.261481Z",
+  "closed_at": "2026-08-08T21:52:29.261481Z",
+  "close_reason": "P3 positive finding: constant-time comparison",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-5tcv.9",
+      "depends_on_id": "ircd-5tcv",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:46:20.405154Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

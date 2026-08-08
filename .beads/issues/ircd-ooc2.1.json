@@ -1,0 +1,29 @@
+{
+  "id": "ircd-ooc2.1",
+  "title": "Data race in PollAuth modifies pending without lock",
+  "description": "Location: github.go:469-492\n\nAfter releasing RLock (line 471), PollAuth modifies pending.LastPoll (line 488) and pending.Interval (line 492) without holding any lock. CleanupExpired() and concurrent PollAuth() calls can access the same PendingDeviceAuth struct, causing a data race.\n\nTrigger: Two goroutines poll simultaneously for the same client, or one polls while CleanupExpired runs.\n\nBad behavior: Corrupt reads/writes to LastPoll and Interval fields. On architectures without atomic 64-bit writes for time.Time, can produce garbage timestamps.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:52:28.74005Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:42.773153Z",
+  "closed_at": "2026-08-08T07:04:42.773153Z",
+  "close_reason": "Duplicate of ircd-84is.1",
+  "labels": [
+    "correctness",
+    "concurrency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-ooc2.1",
+      "depends_on_id": "ircd-ooc2",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:52:28.77865Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

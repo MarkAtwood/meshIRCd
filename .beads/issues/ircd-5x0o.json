@@ -1,0 +1,19 @@
+{
+  "id": "ircd-5x0o",
+  "title": "Review: IRCD 2026-08-08",
+  "notes": "Review confidence: 15% chance of missed bug.\nLeast confident areas: W3C spec compliance, edge cases in multicodec parsing.\nWould raise confidence if: fuzz testing on DID parsing, interop tests with other DID implementations.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:44:56.799043Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:11:27.008235Z",
+  "started_at": "2026-08-08T20:44:56.914647Z",
+  "closed_at": "2026-08-08T22:11:27.008235Z",
+  "close_reason": "Review epic complete",
+  "labels": [
+    "review"
+  ]
+}

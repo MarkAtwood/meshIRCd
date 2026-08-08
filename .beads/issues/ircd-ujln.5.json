@@ -1,0 +1,28 @@
+{
+  "id": "ircd-ujln.5",
+  "title": "pollGitHubAuth ignores GitHub-specified polling interval",
+  "description": "ircv3.go:741,759 -- The GitHub device flow polling uses hardcoded intervals:\n- Line 741: Initial ticker uses 5 seconds hardcoded\n- Line 759: ErrSlowDown resets ticker to 10 seconds hardcoded\n\nBut DeviceFlowResponse.Interval (github.go:80) contains GitHub's specified polling interval. While 5 seconds is the default, GitHub may specify a different value, and slow_down errors include a specific interval to use.\n\nThe pending struct returned by StartAuth (line 715) contains Interval as a time.Duration field. This should be used:\n- Initial ticker: use pending.Interval or fallback to 5s\n- On ErrSlowDown: use the interval from the error response\n\nImpact: Minor. If GitHub specifies \u003e5s interval, we poll too aggressively until we get slow_down. If they specify \u003c5s, we're slower than needed.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:47:56.596007Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:07:22.559945Z",
+  "closed_at": "2026-08-08T07:07:22.559945Z",
+  "close_reason": "Duplicate of ircd-uiju.10",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-ujln.5",
+      "depends_on_id": "ircd-ujln",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:47:56.621794Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

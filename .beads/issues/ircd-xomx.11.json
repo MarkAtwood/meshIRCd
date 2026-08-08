@@ -1,0 +1,27 @@
+{
+  "id": "ircd-xomx.11",
+  "title": "Good: ParseMessageWithTags returns nil on malformed input",
+  "description": "File: ircv3.go lines 144-181\n\nParseMessageWithTags handles edge cases safely:\n- Empty line -\u003e returns nil (line 148)\n- Tag line with no space separator -\u003e returns nil (lines 154-156)\n- Underlying parseMessage failure -\u003e returns nil (lines 173-175)\n- Tags without values -\u003e empty string (line 168)\n\nNo panics on malformed input. Returns nil and lets caller decide how to handle.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:17:48.938903Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:34:14.886357Z",
+  "closed_at": "2026-08-08T21:34:14.886357Z",
+  "close_reason": "Closed in convergence iteration 3: Positive finding - no action needed",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-xomx.11",
+      "depends_on_id": "ircd-xomx",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:17:48.982229Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

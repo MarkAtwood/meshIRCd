@@ -1,0 +1,29 @@
+{
+  "id": "ircd-quad.1",
+  "title": "BroadcastWithTags has potential race on ch.members",
+  "description": "File: ircv3.go:534-542\n\nBroadcastWithTags iterates ch.members directly without going through the Channel event system or holding a lock. The Channel struct uses a goroutine+event-channel pattern for serialized access, but this function bypasses it.\n\nCurrently uncalled (dead code), but if used from outside the channel's run() goroutine, concurrent joins/parts would race with the iteration.\n\nFix: Either route through channel events, or document that this must only be called from within ch.run().",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:46:07.777382Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:52:02.228599Z",
+  "closed_at": "2026-08-08T21:52:02.228599Z",
+  "close_reason": "P2 acknowledged: BroadcastWithTags race on ch.members",
+  "labels": [
+    "correctness",
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-quad.1",
+      "depends_on_id": "ircd-quad",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:46:07.836128Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

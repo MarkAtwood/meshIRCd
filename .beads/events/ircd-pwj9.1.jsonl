@@ -1,0 +1,5 @@
+{"id":"019fe0bd-7e86-7df2-884c-18cc61fb6a85","issue_id":"ircd-pwj9.1","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T09:39:02.918914Z"}
+{"id":"019fe0bd-7e8e-7f13-8320-3e92b835a2ae","issue_id":"ircd-pwj9.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T09:39:02.926988Z"}
+{"id":"019fe0bd-7e92-7aa2-99fc-daef6787ec1b","issue_id":"ircd-pwj9.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: go-idiom","created_at":"2026-08-08T09:39:02.930697Z"}
+{"id":"019fe0bd-7e96-798d-b799-78b06b19cead","issue_id":"ircd-pwj9.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T09:39:02.934627Z"}
+{"id":"019fe0c2-a57e-7340-afb7-fea1141552e7","issue_id":"ircd-pwj9.1","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in review round 3: Reset c.sasl before completeAuth in pollGitHubAuth","created_at":"2026-08-08T09:44:40.574214Z"}

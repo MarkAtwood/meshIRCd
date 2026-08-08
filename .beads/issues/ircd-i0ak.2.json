@@ -1,0 +1,28 @@
+{
+  "id": "ircd-i0ak.2",
+  "title": "Unchecked os.Remove in runInit error cleanup paths",
+  "description": "Location: main.go:3320, 3327, 3336\n\nLinter finding (errcheck): os.Remove calls on temp files during error cleanup do not check return values.\n\nThese are best-effort cleanup on error paths where failure is acceptable (the operation already failed, temp files may not exist). However, for consistency with Go idiom, consider wrapping in a helper or explicitly ignoring with _ = os.Remove(...).\n\nSeverity: Low - cosmetic/style only.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:17:14.833104Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:24:42.638594Z",
+  "closed_at": "2026-08-08T09:24:42.638594Z",
+  "close_reason": "Fixed in review round 1",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-i0ak.2",
+      "depends_on_id": "ircd-i0ak",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:17:14.876654Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "ircd-f09h.4",
+  "title": "github.go: unchecked error on resp.Body.Close()",
+  "description": "Line 169: defer resp.Body.Close() does not check the error return.\n\nThis is a common pattern and errcheck flags it. In practice, Close errors on response bodies are rare and usually non-actionable, so this is low priority.\n\nIf addressing: capture and log the error, or add an errcheck exclusion comment.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:35:32.488257Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:37:17.273883Z",
+  "closed_at": "2026-08-08T08:37:17.273883Z",
+  "close_reason": "Fixed in review-fix loop",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-f09h.4",
+      "depends_on_id": "ircd-f09h",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:35:32.521486Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

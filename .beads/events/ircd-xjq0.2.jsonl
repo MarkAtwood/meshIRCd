@@ -1,0 +1,4 @@
+{"id":"019fe31c-a812-7cdc-85b4-a96948aede00","issue_id":"ircd-xjq0.2","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T20:42:13.906844Z"}
+{"id":"019fe31c-a819-7e01-a846-6944508e4b0e","issue_id":"ircd-xjq0.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T20:42:13.913918Z"}
+{"id":"019fe31c-a81d-7246-b25d-2aed3e159270","issue_id":"ircd-xjq0.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T20:42:13.91715Z"}
+{"id":"019fe327-54ed-717a-9816-f22b63be190b","issue_id":"ircd-xjq0.2","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed: Restructured handleMONITOR to release c.mu before calling s.getClient","created_at":"2026-08-08T20:53:53.517098Z"}

@@ -1,0 +1,28 @@
+{
+  "id": "ircd-z5fk.14",
+  "title": "Redundant JSON marshal/unmarshal in handleSyncResponse",
+  "description": "handleSyncResponse (line 937-941) marshals then immediately unmarshals:\n\n```go\nvar evEnv Envelope\ndata, _ := json.Marshal(evMap)\nif json.Unmarshal(data, \u0026evEnv) == nil {\n```\n\nevMap is already a map[string]interface{}, so this round-trip through JSON is wasteful. The Envelope struct could be populated directly from the map.\n\nSuggested refactor:\n```go\nevEnv := Envelope{\n    ID:     evMap[\"id\"].(string),\n    Type:   evMap[\"type\"].(string),\n    Origin: evMap[\"origin\"].(string),\n    // etc.\n}\n```\n\nOr use a helper function that extracts envelope fields from a map with proper type checking.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:26:40.410045Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:13:45.727385Z",
+  "closed_at": "2026-08-08T09:13:45.727385Z",
+  "close_reason": "Won't fix: Marshal/unmarshal is necessary to convert map[string]interface{} to Envelope struct; direct field assignment would require extensive type checking",
+  "labels": [
+    "elegance",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-z5fk.14",
+      "depends_on_id": "ircd-z5fk",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:26:40.433282Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

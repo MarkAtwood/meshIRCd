@@ -1,0 +1,17 @@
+{
+  "id": "ircd-s6rx",
+  "title": "Review: IRCD 2026-08-08 main.go round 2",
+  "description": "Code review of main.go focusing on map-based indexes.\n\n## Review Focus\n- Map initialization in constructors\n- Add/remove paths updating indexes\n- Locking correctness for concurrent access\n- Nil map panic prevention\n\n## Summary\n- 1 bug found (P0): Data race on c.caps map\n- 2 positive findings documenting good patterns\n\n## Confidence Calibration\nReview confidence: 15% chance of missed bug in map-related code.\nLeast confident areas: The federation integration (remoteMembers map) spans multiple files and was not fully traced.\nWould raise confidence if: Full review of federation.go and how remoteMembers is populated/accessed.\n\nLabels: correctness, concurrency, go-idiom",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T19:48:48.362426Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T19:54:23.069079Z",
+  "closed_at": "2026-08-08T19:54:23.069079Z",
+  "close_reason": "Fixed in review round 2",
+  "labels": [
+    "review"
+  ]
+}

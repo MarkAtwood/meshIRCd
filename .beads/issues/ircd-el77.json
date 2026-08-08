@@ -1,0 +1,19 @@
+{
+  "id": "ircd-el77",
+  "title": "Review: IRCD main.go 2026-08-08 iter3-r2",
+  "description": "Review of main.go in IRCD project.\n\n**Language detected:** Go (go.mod present)\n**Mode:** my-oss (personal project)\n**Supplements loaded:** review-crypto.md (crypto/ecdsa, crypto/ed25519, crypto/tls, crypto/subtle detected)\n\n**Linters run:** golangci-lint with staticcheck, gocritic, errorlint, bodyclose, contextcheck, makezero, noctx, exhaustive, nilnil, reassign, wastedassign\n\n**Review confidence:** 15% chance of missed bug.\n**Least confident areas:** Federation integration (not reviewed, separate files), identity proof verification (relies on external identity.go)\n**Would raise confidence if:** Full review of federation.go, peer.go, discovery.go, identity.go\n\n**Crypto assessment:**\n- Password/oper password comparison uses subtle.ConstantTimeCompare (correct)\n- Key generation uses crypto/rand.Reader (CSPRNG, correct)\n- No secret logging found\n- No weak primitives\n\n**Concurrency assessment:**\n- Lock ordering appears consistent (s.mu before c.mu when both needed)\n- removeClient releases c.mu before acquiring s.mu (safe)\n- Channel actor model provides isolation for channel state",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:18:58.320317Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:34:38.025426Z",
+  "started_at": "2026-08-08T21:20:26.036723Z",
+  "closed_at": "2026-08-08T21:34:38.025426Z",
+  "close_reason": "Closed in convergence iteration 3: All child issues resolved",
+  "labels": [
+    "review"
+  ]
+}

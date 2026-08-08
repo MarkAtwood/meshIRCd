@@ -1,0 +1,28 @@
+{
+  "id": "ircd-ntbo.2",
+  "title": "identity.go: critical functions lack test coverage",
+  "description": "**File:** identity.go, identity_test.go\n\n**Issue:** identity_test.go only tests `validateJSONDepth`. Critical identity verification functions have no direct test coverage:\n\n- `ParseDID` - DID string parsing\n- `DecodeBase58` / `EncodeBase58` - cryptographic encoding\n- `DeriveEd25519FromDIDKey` - key derivation from did:key\n- `ParseChallenge` / `Challenge.IsValid` / `Challenge.Matches` - challenge handling\n- `VerifyIdentityProof` - the main verification entry point\n- `CreateIdentityProof` - proof creation\n- `resolveDIDWeb` - SSRF-protected web fetch\n- `resolveVerificationMethod` - key resolution from documents\n- `dataIntegritySigningInput` - W3C signing input computation\n\n**Risk:** Bugs in these functions could silently break identity verification or introduce security vulnerabilities. Round-trip testing (CreateIdentityProof + VerifyIdentityProof) would catch obvious issues.\n\n**Recommendation:** Add table-driven tests for:\n1. Base58 encode/decode round-trip with known test vectors\n2. DID parsing with valid/invalid/edge-case inputs\n3. Challenge parsing and validation\n4. Full proof creation + verification round-trip",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:47:17.278361Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:51:55.43341Z",
+  "closed_at": "2026-08-08T21:51:55.43341Z",
+  "close_reason": "P2 acknowledged: critical functions lack test coverage",
+  "labels": [
+    "test-coverage",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-ntbo.2",
+      "depends_on_id": "ircd-ntbo",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:47:17.329793Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

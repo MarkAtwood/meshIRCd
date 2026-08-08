@@ -1,0 +1,5 @@
+{"id":"019fe0b3-ac65-7e11-9061-3432c31185d5","issue_id":"ircd-hg9s.1","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T09:28:19.301922Z"}
+{"id":"019fe0b3-ac6b-7d94-b417-53c6f6a15ea9","issue_id":"ircd-hg9s.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T09:28:19.30789Z"}
+{"id":"019fe0b3-ac6f-79f6-8b45-6c2c9f898c02","issue_id":"ircd-hg9s.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: go-idiom","created_at":"2026-08-08T09:28:19.311653Z"}
+{"id":"019fe0b3-ac73-7a2d-afff-c2b336d592be","issue_id":"ircd-hg9s.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T09:28:19.315667Z"}
+{"id":"019fe0ba-6bc7-7e09-872f-78d60a38639e","issue_id":"ircd-hg9s.1","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in review round 2: MarshalJSON now strips reserved keys from Payload to prevent override","created_at":"2026-08-08T09:35:41.51192Z"}

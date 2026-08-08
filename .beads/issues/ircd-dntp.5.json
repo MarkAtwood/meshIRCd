@@ -1,0 +1,28 @@
+{
+  "id": "ircd-dntp.5",
+  "title": "processFullSyncUsers: per-user lock causes partial visibility during sync",
+  "description": "Lines 966-1016: Each user is added with a separate lock/unlock cycle (lines 1004-1015). During a full sync of N users, another goroutine could observe the map with only K\u003cN users present. For correctness this may be acceptable, but it violates the principle that a sync should be atomic. Consider holding the lock for the entire loop, or document that partial visibility is intentional.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:20:32.782999Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:24:26.704463Z",
+  "closed_at": "2026-08-08T08:24:26.704463Z",
+  "close_reason": "Duplicate of ircd-jz2k.4 (processFullSyncUsers per-user lock)",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-dntp.5",
+      "depends_on_id": "ircd-dntp",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:20:32.807083Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

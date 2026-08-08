@@ -1,0 +1,29 @@
+{
+  "id": "ircd-ar96.1",
+  "title": "resolveDIDWeb uses client.Get without context",
+  "description": "identity.go:266 - Uses client.Get(url) instead of client.Do(req) with context. This means request cancellation via context doesn't work, and the noctx linter flags it.\n\nFix: Create an http.Request with context.WithTimeout and use client.Do(req).\n\n",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:52:52.45854Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:24:11.218479Z",
+  "closed_at": "2026-08-08T08:24:11.218479Z",
+  "close_reason": "Duplicate of ircd-huro.2 (HTTP request without context in identity.go)",
+  "labels": [
+    "correctness",
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-ar96.1",
+      "depends_on_id": "ircd-ar96",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:52:52.500235Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

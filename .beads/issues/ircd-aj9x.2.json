@@ -1,0 +1,30 @@
+{
+  "id": "ircd-aj9x.2",
+  "title": "Unchecked error: rand.Read in enforceNickOwnership",
+  "description": "File: main.go\nLine: 1229\n\nrand.Read(buf[:]) return value not checked. If crypto/rand fails (extremely rare but possible on systems with exhausted entropy), buf remains all zeros. All generated guest nicks would collide: '_00000000'.\n\nImpact: Low - loop tries 100 times and failure just means nick reclaim fails. But this violates exit-code discipline.\n\nFix: Check error and log/handle appropriately.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T07:26:35.28507Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:05:02.512617Z",
+  "started_at": "2026-08-08T09:04:55.364135Z",
+  "closed_at": "2026-08-08T09:05:02.512617Z",
+  "close_reason": "Closed",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-aj9x.2",
+      "depends_on_id": "ircd-aj9x",
+      "type": "parent-child",
+      "created_at": "2026-08-08T07:26:35.318281Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

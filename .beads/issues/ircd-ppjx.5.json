@@ -1,0 +1,31 @@
+{
+  "id": "ircd-ppjx.5",
+  "title": "API functions lack context.Context parameter",
+  "description": "File: github.go, multiple locations\n\nPublic functions that make HTTP calls do not accept context.Context:\n- InitiateDeviceFlow() (line 136)\n- PollForToken() (line 197) \n- ValidateToken() (line 281)\n- ValidateTokenWithClient() (line 333)\n\nWhile each uses an http.Client with 30s timeout, callers cannot:\n1. Cancel operations early (e.g., when IRC client disconnects)\n2. Propagate deadline from a parent context\n\nPattern for fix: func (df *DeviceFlow) InitiateDeviceFlow(ctx context.Context)\n\nThis is a maintainer-burden issue (my-oss mode): contributors may copy this pattern without understanding the limitation.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "task",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T07:25:12.066377Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:51:28.995026Z",
+  "started_at": "2026-08-08T08:33:43.793755Z",
+  "closed_at": "2026-08-08T08:51:28.995026Z",
+  "close_reason": "Fixed in cleanup workflow",
+  "labels": [
+    "risk",
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-ppjx.5",
+      "depends_on_id": "ircd-ppjx",
+      "type": "parent-child",
+      "created_at": "2026-08-08T07:25:12.104009Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

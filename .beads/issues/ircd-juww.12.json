@@ -1,0 +1,29 @@
+{
+  "id": "ircd-juww.12",
+  "title": "peer.go:228-230 - InsecureSkipVerify=true without documenting security model",
+  "description": "TLS config sets InsecureSkipVerify=true with custom VerifyPeerCertificate:\n\n```go\nInsecureSkipVerify: true,\nVerifyPeerCertificate: func(rawCerts [][]byte, _ [][]*x509.Certificate) error {\n    // ... custom pubkey pinning\n}\n```\n\nLocation: peer.go:228-260\n\nWhat goes wrong: This pattern is correct (pubkey pinning replaces CA validation), but InsecureSkipVerify triggers security scanners and code review flags. The comment at lines 225-228 partially explains but doesn't make clear this is a deliberate security model choice.\n\nDocument: Add a security model comment explaining:\n1. Federation peers are authenticated by Ed25519 pubkey pinning, not CA chain\n2. InsecureSkipVerify skips CA validation only; VerifyPeerCertificate enforces pubkey match\n3. Certificates are still checked for validity period (NotBefore/NotAfter)\n\nThis prevents future maintainers from 'fixing' the InsecureSkipVerify flag.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:44:25.446613Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:47:40.592585Z",
+  "closed_at": "2026-08-08T08:47:40.592585Z",
+  "close_reason": "Fixed: Added security model comment explaining pubkey pinning",
+  "labels": [
+    "go-idiom",
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-juww.12",
+      "depends_on_id": "ircd-juww",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:44:25.486416Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

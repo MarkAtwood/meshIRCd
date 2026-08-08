@@ -1,0 +1,28 @@
+{
+  "id": "ircd-mvmq.14",
+  "title": "notifyWatchers iterates all clients on every login/logout",
+  "description": "Lines 1640-1677 in `notifyWatchers`:\n\n```go\ns.mu.RLock()\nclients := make([]*Client, 0, len(s.clients))\nfor _, c := range s.clients {\n    clients = append(clients, c)\n}\ns.mu.RUnlock()\n\nfor _, c := range clients {\n    // ... check if monitoring this nick\n}\n```\n\nThis iterates all connected clients on every login/logout to check if they're watching the target. For N clients, each login triggers O(N) work.\n\nConsider inverting the data structure: maintain a map from watched nick -\u003e set of watchers. Then notification is O(watchers) not O(total clients).",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:26:27.744378Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:05:09.159173Z",
+  "closed_at": "2026-08-08T07:05:09.159173Z",
+  "close_reason": "Duplicate of ircd-2mk1.6",
+  "labels": [
+    "risk",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-mvmq.14",
+      "depends_on_id": "ircd-mvmq",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:26:27.762721Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

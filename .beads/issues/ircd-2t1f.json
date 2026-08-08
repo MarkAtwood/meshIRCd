@@ -1,0 +1,19 @@
+{
+  "id": "ircd-2t1f",
+  "title": "Review: github.go HTTP client 2026-08-08",
+  "description": "Review confidence: 15% chance of missed bug.\n\nLeast confident areas: \n- The rate limiting state machine (retryAfter handling) was reviewed but not deeply traced through all concurrent scenarios\n- Interaction with calling code in ircv3.go not examined\n\nWould raise confidence if: Full integration test or call-site review performed.\n\nHTTP client focus areas from request:\n- Shared client properly initialized: YES\n- All HTTP calls using shared client: YES (new paths), deprecated paths use defaultHTTPClient\n- Context cancellation wired correctly: YES\n- Resource leaks (unclosed response bodies): NONE found",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:08:53.547136Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:13:01.503584Z",
+  "started_at": "2026-08-08T20:08:53.670973Z",
+  "closed_at": "2026-08-08T20:13:01.503584Z",
+  "close_reason": "All child issues fixed in review round 1",
+  "labels": [
+    "review"
+  ]
+}

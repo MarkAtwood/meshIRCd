@@ -1,0 +1,4 @@
+{"id":"019fe33c-cdfe-766c-b86c-d1ea11251ceb","issue_id":"ircd-xomx.5","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:17:20.766422Z"}
+{"id":"019fe33c-ce03-7733-a817-d382146e62ad","issue_id":"ircd-xomx.5","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: go-idiom","created_at":"2026-08-08T21:17:20.771473Z"}
+{"id":"019fe33c-ce06-718e-9412-9d722a5a9a6a","issue_id":"ircd-xomx.5","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:17:20.774102Z"}
+{"id":"019fe34c-26cf-7d4a-9c56-36c01c181a3e","issue_id":"ircd-xomx.5","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Closed in convergence iteration 3: Not a bug - errors without underlying errors dont need wrapping","created_at":"2026-08-08T21:34:06.543872Z"}

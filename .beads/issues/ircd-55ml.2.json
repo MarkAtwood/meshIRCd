@@ -1,0 +1,28 @@
+{
+  "id": "ircd-55ml.2",
+  "title": "federation.go:575-586 - Hello handshake state machine may resend Hello incorrectly",
+  "description": "In handleHello, the logic at lines 575-586 may cause duplicate Hello messages:\n\n```go\noldState, _ := peer.compareAndSetState(PeerStateConnected, PeerStateSyncing)\nif oldState != PeerStateConnected {\n    peer.setState(PeerStateSyncing)\n}\nif oldState != PeerStateConnected {\n    fm.sendHello(peer)\n}\n```\n\nIf a peer is already in Syncing state (from a previous Hello), receiving another Hello will trigger sendHello again. This could cause unnecessary protocol overhead or infinite Hello loops under specific timing conditions.\n\nFailure scenario: Peer A connects, sends Hello, enters Syncing. Before A's Hello is processed, B's Hello arrives. handleHello runs twice in quick succession; second invocation sees Syncing state, sends Hello again.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:37:53.928789Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:44:43.871063Z",
+  "closed_at": "2026-08-08T09:44:43.871063Z",
+  "close_reason": "Fixed in review round 3: Fixed Hello handshake to only send Hello when successfully transitioning from Connected state",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-55ml.2",
+      "depends_on_id": "ircd-55ml",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:37:53.970014Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

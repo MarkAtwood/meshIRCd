@@ -1,0 +1,4 @@
+{"id":"019fe025-702c-7bbf-9e7a-768315defdc0","issue_id":"ircd-5meb.10","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T06:52:57.77277Z"}
+{"id":"019fe025-7033-7094-9af5-a77feeae1faf","issue_id":"ircd-5meb.10","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: elegance","created_at":"2026-08-08T06:52:57.779039Z"}
+{"id":"019fe025-7036-7315-95f4-21867832daf7","issue_id":"ircd-5meb.10","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T06:52:57.782203Z"}
+{"id":"019fe0a5-f8c4-7441-9e64-f69855f06c7c","issue_id":"ircd-5meb.10","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Already documented: matchMask has ponytail comment explaining the algorithm; stdlib path.Match doesn't support IRC wildcards","created_at":"2026-08-08T09:13:21.34828Z"}

@@ -1,0 +1,29 @@
+{
+  "id": "ircd-mvmq.13",
+  "title": "Scanner buffer allocation per client may cause memory pressure",
+  "description": "Line 339:\n\n```go\nscanner.Buffer(make([]byte, maxLineLen), maxLineLen)\n```\n\nEach client allocates a 512-byte buffer. With many connections, this adds up. Consider:\n1. Using a sync.Pool for scanner buffers\n2. Using smaller default with growth on demand\n3. Documenting expected connection count limits\n\nFor 10,000 connections, that's ~5MB just in scanner buffers, which is manageable but worth noting.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:26:23.34368Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:08:10.45352Z",
+  "closed_at": "2026-08-08T09:08:10.45352Z",
+  "close_reason": "Closed",
+  "labels": [
+    "risk",
+    "maintainer-burden",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-mvmq.13",
+      "depends_on_id": "ircd-mvmq",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:26:23.37102Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

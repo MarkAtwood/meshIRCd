@@ -1,0 +1,28 @@
+{
+  "id": "ircd-5meb.7",
+  "title": "main.go:1639-1671: notifyWatchers iterates all clients for every user online/offline",
+  "description": "The notifyWatchers function iterates through ALL connected clients to check if any are monitoring the target:\n\ns.mu.RLock()\nclients := make([]*Client, 0, len(s.clients))\nfor _, c := range s.clients {\n    clients = append(clients, c)\n}\ns.mu.RUnlock()\n\nfor _, c := range clients {\n    // ...\n    c.mu.RLock()\n    inMonitor := c.monitor[targetNickLower]\n    inWatch := c.watch[targetNickLower]\n    c.mu.RUnlock()\n    // ...\n}\n\nThis is O(n) per user connect/disconnect where n is total connected users. With 1000 users and frequent connects/disconnects, this becomes expensive.\n\nConsider maintaining an inverted index: nick -\u003e set of clients watching that nick.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:52:41.13398Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:05:09.12395Z",
+  "closed_at": "2026-08-08T07:05:09.12395Z",
+  "close_reason": "Duplicate of ircd-2mk1.6",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-5meb.7",
+      "depends_on_id": "ircd-5meb",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:52:41.163374Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

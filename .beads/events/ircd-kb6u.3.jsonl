@@ -1,0 +1,4 @@
+{"id":"019fe34f-acd6-70d6-a049-821d14eb9982","issue_id":"ircd-kb6u.3","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:37:57.462056Z"}
+{"id":"019fe34f-acdd-765c-9e61-5dcbdf988fbf","issue_id":"ircd-kb6u.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: go-idiom","created_at":"2026-08-08T21:37:57.469417Z"}
+{"id":"019fe34f-ace2-7603-a85b-85df37e77d52","issue_id":"ircd-kb6u.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:37:57.474394Z"}
+{"id":"019fe35b-5ac9-7b3e-9ae9-eb54510f260d","issue_id":"ircd-kb6u.3","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"P2 non-deterministic output: map iteration order, protocol-compliant","created_at":"2026-08-08T21:50:42.889738Z"}

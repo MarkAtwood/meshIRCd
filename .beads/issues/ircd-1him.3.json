@@ -1,0 +1,27 @@
+{
+  "id": "ircd-1him.3",
+  "title": "main.go: No HTTP client code present",
+  "description": "Note: main.go contains no HTTP client code. All HTTP client usage is in other files:\n- github.go: Properly uses shared GitHubClient with connection pooling, all calls use context\n- discovery.go: Has shared client but missing context (see ircd-1him.1)\n- identity.go: Creates local clients per request (see ircd-1him.2)\n\nThe review focus on main.go yielded no findings because HTTP client operations are delegated to other modules.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:10:03.033509Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:12:57.476128Z",
+  "closed_at": "2026-08-08T20:12:57.476128Z",
+  "close_reason": "Acknowledged: informational finding noting main.go has no HTTP client code",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-1him.3",
+      "depends_on_id": "ircd-1him",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:10:03.070809Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

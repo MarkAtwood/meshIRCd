@@ -1,0 +1,4 @@
+{"id":"019fe357-446e-7459-854c-9b626869b4a6","issue_id":"ircd-5tcv.7","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:46:15.022286Z"}
+{"id":"019fe357-4473-7d71-b3c1-bd134a12004e","issue_id":"ircd-5tcv.7","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: go-idiom","created_at":"2026-08-08T21:46:15.027881Z"}
+{"id":"019fe357-4477-7af8-81a9-96083a468dd7","issue_id":"ircd-5tcv.7","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:46:15.031719Z"}
+{"id":"019fe35c-f577-7f03-89b7-f34a68330ef0","issue_id":"ircd-5tcv.7","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"P2 acknowledged: GetConfig returns pointer (same as ircd-l4b1.9)","created_at":"2026-08-08T21:52:28.023984Z"}

@@ -1,0 +1,19 @@
+{
+  "id": "ircd-lhw1",
+  "title": "Review: identity.go 2026-08-08 round-3",
+  "description": "## Review: identity.go (round 3/3)\n\n**Language:** Go\n**Mode:** my-oss\n**Supplements:** review-crypto.md\n\n### Findings Summary\n- P2 bugs: 1 (CreateDIDKey panic)\n- P3 elegance: 2 (future timestamps, typed errors)\n- Positive decisions: 2 (SSRF protection, replay ordering)\n\n### Confidence Calibration\nReview confidence: 15% chance of missed bug.\nLeast confident areas: Base58 encoding/decoding edge cases (existing issue ircd-ar96.10 covers this), JSON canonicalization (defined in s2s.go).\nWould raise confidence if: Fuzz testing on DecodeBase58 and challenge parsing, integration tests for did:web/did:github resolution.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:38:05.618067Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:45:19.638472Z",
+  "started_at": "2026-08-08T09:38:05.727714Z",
+  "closed_at": "2026-08-08T09:45:19.638472Z",
+  "close_reason": "All children fixed in review round 3",
+  "labels": [
+    "review"
+  ]
+}

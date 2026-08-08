@@ -1,0 +1,29 @@
+{
+  "id": "ircd-ktej.2",
+  "title": "ircv3.go: fragile error string matching in authOAuthBearer",
+  "description": "Line 621: Error handling uses string matching instead of sentinel error:\n\n```go\ncase strings.Contains(err.Error(), \"invalid or expired token\"):\n    c.SendNumeric(ERR_SASLFAIL, \":SASL OAUTHBEARER: invalid or expired token\")\n```\n\nThis is fragile - if ValidateToken's error message changes, this branch won't match. The code correctly uses errors.Is for ErrRateLimited but falls back to string matching for invalid token.\n\nFix: Add ErrInvalidToken sentinel in github.go and use errors.Is here:\n```go\nvar ErrInvalidToken = errors.New(\"invalid or expired token\")\n// Then:\ncase errors.Is(err, ErrInvalidToken):\n```",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:28:32.822222Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:35:18.262963Z",
+  "closed_at": "2026-08-08T09:35:18.262963Z",
+  "close_reason": "Fixed in review round 2: Added ErrInvalidToken sentinel and use errors.Is instead of string matching",
+  "labels": [
+    "correctness",
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-ktej.2",
+      "depends_on_id": "ircd-ktej",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:28:32.864195Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

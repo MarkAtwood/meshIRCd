@@ -1,0 +1,30 @@
+{
+  "id": "ircd-lkez.1",
+  "title": "resolveDIDGitHub lacks rate limit handling unlike github.go",
+  "description": "**File:** identity.go:305-334\n\n**Issue:** resolveDIDGitHub() makes GitHub API requests without rate limit awareness:\n```go\nclient := \u0026http.Client{Timeout: DIDWebFetchTimeout}\nreq, err := http.NewRequest(\"GET\", url, nil)\n// ...\nresp, err := client.Do(req)\nif resp.StatusCode != http.StatusOK {\n    return nil, fmt.Errorf(\"github api error %d: %s\", resp.StatusCode, string(body))\n}\n```\n\nMeanwhile, github.go has proper rate limiting infrastructure:\n- DeviceFlow struct with retryAfter field (line 113)\n- Mutex-protected rate limit state\n- ErrRateLimited error type\n- Retry-After header parsing\n- 429 response handling\n\n**Failure scenario:** Under high load (many users with did:github identities), the server could exhaust GitHub API rate limits (60 unauthenticated requests/hour). All subsequent DID resolutions fail with generic errors, no backoff, no retry guidance.\n\n**Fix options:**\n1. Reuse github.go's HTTP client/rate limiting infrastructure\n2. Add 429 handling with Retry-After parsing\n3. At minimum, check for 429 and return typed error for caller to handle",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:47:02.418986Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:05:02.240632Z",
+  "started_at": "2026-08-08T09:04:55.163599Z",
+  "closed_at": "2026-08-08T09:05:02.240632Z",
+  "close_reason": "Closed",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-lkez.1",
+      "depends_on_id": "ircd-lkez",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:47:02.448783Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

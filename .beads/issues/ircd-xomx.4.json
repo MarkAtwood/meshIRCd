@@ -1,0 +1,28 @@
+{
+  "id": "ircd-xomx.4",
+  "title": "ExtractDIDFromTLSCert: redundant PKIX re-parse is dead code",
+  "description": "File: ircv3.go lines 245-254\n\nThe default case marshals the public key to PKIX then immediately parses it back:\n  if pkBytes, err := x509.MarshalPKIXPublicKey(cert.PublicKey); err == nil {\n    parsed, err := x509.ParsePKIXPublicKey(pkBytes)\n    if err == nil {\n      if edKey, ok := parsed.(ed25519.PublicKey); ok {\n\nIf cert.PublicKey wasn't ed25519.PublicKey in the type switch (line 239), re-parsing won't change that. The round-trip through PKIX encoding is a no-op.\n\nFix: Remove lines 244-253. The type switch on line 239 already handles the Ed25519 case.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:17:15.810478Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:34:05.824694Z",
+  "closed_at": "2026-08-08T21:34:05.824694Z",
+  "close_reason": "Fixed in convergence iteration 3: Removed dead code",
+  "labels": [
+    "elegance",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-xomx.4",
+      "depends_on_id": "ircd-xomx",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:17:15.860745Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

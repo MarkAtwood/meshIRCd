@@ -1,0 +1,27 @@
+{
+  "id": "ircd-tra6.3",
+  "title": "Channel safety patterns are well-designed",
+  "description": "The channel safety fixes reviewed are correctly implemented:\n\n1. Client.Send() (lines 291-304): Holds RLock during quit check and non-blocking channel send. This prevents race between quit check and channel close.\n\n2. trySendChanEvent/sendChanEventWithTimeout (lines 527-573): Use recover() to handle race between shutdown check and closed events channel. Checks ch.shutdown before sending.\n\n3. removeChannel() (lines 1365-1385): Asynchronous shutdown prevents deadlock when called from within a channel's own event handler (e.g., evPart, evQuit, evKick that empty the channel).\n\n4. Lock ordering: Consistent s.mu -\u003e c.mu ordering throughout. No nested lock acquisitions that would risk deadlock.\n\nThese patterns should be defended if someone suggests 'simplifying' them.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T17:44:30.264562Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T17:45:48.975621Z",
+  "closed_at": "2026-08-08T17:45:48.975621Z",
+  "close_reason": "Fixed in review round 1",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-tra6.3",
+      "depends_on_id": "ircd-tra6",
+      "type": "parent-child",
+      "created_at": "2026-08-08T17:44:30.301205Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

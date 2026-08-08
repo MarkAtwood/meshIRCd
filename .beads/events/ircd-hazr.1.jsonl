@@ -1,0 +1,5 @@
+{"id":"019fe318-66d5-71a5-94c5-294b1da9ef69","issue_id":"ircd-hazr.1","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T20:37:35.061109Z"}
+{"id":"019fe318-66dd-7497-af08-4113cf90660a","issue_id":"ircd-hazr.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: go-idiom","created_at":"2026-08-08T20:37:35.069301Z"}
+{"id":"019fe318-66e0-791f-85e9-5224c28fe501","issue_id":"ircd-hazr.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: errorlint","created_at":"2026-08-08T20:37:35.072598Z"}
+{"id":"019fe318-66e3-7e30-921b-cf20518258f1","issue_id":"ircd-hazr.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T20:37:35.07593Z"}
+{"id":"019fe327-240e-775a-846f-25d117d9cab9","issue_id":"ircd-hazr.1","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed: Changed error comparison to use errors.Is() in identity_test.go","created_at":"2026-08-08T20:53:41.006483Z"}

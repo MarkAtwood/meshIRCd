@@ -1,0 +1,19 @@
+{
+  "id": "ircd-ktej",
+  "title": "Review: ircv3.go 2026-08-08 (round 2)",
+  "description": "Review of ircv3.go (round 2 of 3), following fixes from round 1.\n\n## Previous Findings (round 1, ircd-uzak)\n- ircd-uzak.1: error comparison with == (P0) - FIXED\n- ircd-uzak.2: race on c.sasl (P1) - FIXED (duplicate)\n- ircd-uzak.3: race in cancelGitHubAuth nil check (P1) - APPEARS FIXED (lock now covers nil check at line 915)\n- ircd-uzak.4: BroadcastWithTags bypass (P2) - won't fix (dead code)\n\n## Round 2 Findings\n- P1: Timing side-channel in authPlain reveals account existence\n- P2: Fragile error string matching in authOAuthBearer\n\n## What's Good\n- Constant-time password comparison (sha256 + subtle.ConstantTimeCompare)\n- SASL buffer size limit checked BEFORE append (DoS prevention)\n- Context with timeout for HTTP calls in pollGitHubAuth\n- Cancellation check before completing GitHub auth (prevents race)\n- sync.Once for channel close prevents double-close panic\n- Tag escaping handles backslash sequences correctly\n\n## Confidence Calibration\nReview confidence: 10% chance of missed bug.\nLeast confident areas: Interactions with other files (Client type, github.go).\nWould raise confidence if: Full integration test suite for concurrent SASL flows.\n\n## Linter Status\ngolangci-lint with extended linters: 0 findings in ircv3.go",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:26:34.860149Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:45:49.588001Z",
+  "started_at": "2026-08-08T09:26:34.974718Z",
+  "closed_at": "2026-08-08T09:45:49.588001Z",
+  "close_reason": "Fixed in final cleanup round",
+  "labels": [
+    "review"
+  ]
+}

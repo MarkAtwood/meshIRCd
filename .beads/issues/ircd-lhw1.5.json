@@ -1,0 +1,27 @@
+{
+  "id": "ircd-lhw1.5",
+  "title": "GOOD: Replay protection marks challenges used AFTER verification",
+  "description": "**File:** identity.go\n**Lines:** 808-812\n\n**What is good:**\n```go\n// Replay protection: mark challenge as used only after successful verification.\n// This prevents DoS attacks where submitting garbage signatures exhausts valid challenges.\nif !tracker.MarkUsed(doc.Proof.Challenge) {\n    return errors.New(\"verify identity: challenge already used (replay attack)\")\n}\n```\n\nThe comment explicitly documents the design decision. Marking before verification would allow attackers to submit invalid signatures to burn valid challenges (DoS). The current order is correct.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:38:39.961184Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:45:14.086477Z",
+  "closed_at": "2026-08-08T09:45:14.086477Z",
+  "close_reason": "Positive finding - no fix needed, replay protection correctly marks challenges used AFTER verification",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-lhw1.5",
+      "depends_on_id": "ircd-lhw1",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:38:39.997455Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "ircd-y6sn.6",
+  "title": "Good: parseLimit and getHistory have proper bounds/auth checks",
+  "description": "Worth defending against simplification attempts:\n\n1. parseLimit (lines 511-520) bounds the limit to MaxHistoryRequestSize, preventing memory exhaustion from malicious clients requesting huge history dumps.\n\n2. getHistory (lines 408-429) properly checks channel membership before returning history, preventing unauthorized access to channel logs.\n\nThese defensive patterns should be preserved.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:55:36.892816Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:10:25.797353Z",
+  "closed_at": "2026-08-08T22:10:25.797353Z",
+  "close_reason": "Fixed in convergence iteration 5: Positive finding - bounds and auth checks are correct",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-y6sn.6",
+      "depends_on_id": "ircd-y6sn",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:55:36.943685Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

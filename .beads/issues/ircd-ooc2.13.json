@@ -1,0 +1,27 @@
+{
+  "id": "ircd-ooc2.13",
+  "title": "Good: Rate limit handling with exponential backoff",
+  "description": "Location: github.go:113-114, 170-174, 233-237, 250-256, 378-387, 389-410\n\nThe rate limit handling is well-designed:\n- Tracks retryAfter time per DeviceFlow instance\n- Checks Retry-After header (both seconds and HTTP date formats)\n- Falls back to X-RateLimit-Reset header\n- Default backoff of 60 seconds when no header present\n- Respects GitHub's slow_down error with interval increase\n- Thread-safe with mutex protection\n\nWorth defending against simplification - each of these pieces handles a real edge case in GitHub's rate limit responses.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:53:38.999818Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:10:39.427011Z",
+  "closed_at": "2026-08-08T07:10:39.427011Z",
+  "close_reason": "Positive finding: validates rate limit backoff, not actionable",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-ooc2.13",
+      "depends_on_id": "ircd-ooc2",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:53:39.029729Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

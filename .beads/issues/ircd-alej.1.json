@@ -1,0 +1,29 @@
+{
+  "id": "ircd-alej.1",
+  "title": "Challenge marked used before signature verified - DoS vector",
+  "description": "In VerifyIdentityProof (line 611), globalChallengeTracker.MarkUsed() is called BEFORE signature verification (line 665). An attacker can exhaust valid challenges by submitting garbage signatures. Each submission consumes the challenge even if the signature is invalid.\n\nLocation: identity.go:611\n\nFix: Move MarkUsed() call to after ed25519.Verify() succeeds, around line 666.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:35:31.586631Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:39:22.776717Z",
+  "closed_at": "2026-08-08T08:39:22.776717Z",
+  "close_reason": "Fixed in review-fix loop: moved MarkUsed after signature verification",
+  "labels": [
+    "correctness",
+    "crypto-security",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-alej.1",
+      "depends_on_id": "ircd-alej",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:35:31.621712Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

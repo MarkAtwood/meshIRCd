@@ -1,0 +1,27 @@
+{
+  "id": "ircd-l4b1.13",
+  "title": "Good: MaxConfigSize limit prevents memory DoS",
+  "description": "Lines 27, 240, 331: Consistent use of io.LimitReader with MaxConfigSize (1MB) when reading untrusted HTTP responses.\n\nThis prevents an attacker-controlled server from sending unbounded data and exhausting memory. Applied to both servers.json and motd.txt.\n\nWorth defending - the limit is explicit and documented.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:37:42.148539Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:51:08.75589Z",
+  "closed_at": "2026-08-08T21:51:08.75589Z",
+  "close_reason": "P3 positive finding: MaxConfigSize limit",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-l4b1.13",
+      "depends_on_id": "ircd-l4b1",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:37:42.196212Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

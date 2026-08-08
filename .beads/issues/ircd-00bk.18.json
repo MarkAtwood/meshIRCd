@@ -1,0 +1,28 @@
+{
+  "id": "ircd-00bk.18",
+  "title": "Inconsistent error handling: some handlers log, some return silently, some send error",
+  "description": "Location: federation.go (multiple handlers)\n\nThe handlers show three different patterns for error conditions:\n\n1. Log and return (e.g., handleJoin line 696-697):\n   ```go\n   log.Printf(\"federation: unknown user %s joining channel\", userURN)\n   return\n   ```\n\n2. Silent return (e.g., handlePart line 723-725):\n   ```go\n   if ru == nil {\n       return\n   }\n   ```\n\n3. Log and send error (e.g., handleUserOnline line 569-571):\n   ```go\n   log.Printf(\"federation: rejected UserOnline for %s from non-home server %s\", userURN, env.Origin)\n   fm.sendError(peer, ErrUnknownOrigin, \"cannot announce user on different server\", env.ID)\n   return\n   ```\n\nThe inconsistency makes the protocol behavior unpredictable and debugging difficult.\n\nRecommendation: Establish a consistent policy:\n- Security violations: log + send error + return\n- Malformed messages: log + send ErrMalformed + return\n- Missing state (channel/user not found): log only (may be timing issue)\n- Optional/nullable fields: silent handling is fine",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:54:02.804055Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:13:35.397789Z",
+  "closed_at": "2026-08-08T09:13:35.397789Z",
+  "close_reason": "Won't fix: Error handling policy is documented implicitly by context - security violations log+send, missing state log only, malformed log+send ErrMalformed",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-00bk.18",
+      "depends_on_id": "ircd-00bk",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:54:02.837524Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "ircd-xhat.5",
+  "title": "HTTP redirect following bypasses SSRF protection",
+  "description": "Location: identity.go:358-359\n\nIssue: The http.Client uses default settings which follow redirects automatically. A malicious did:web server could:\n1. Serve a 302 redirect from https://evil.com/.well-known/did.json\n2. Redirect to http://169.254.169.254/latest/meta-data/ or http://127.0.0.1:8080/admin\n\nThe SSRF IP check happens before the HTTP request, so redirects to internal IPs are not validated.\n\nWhat goes wrong: Attacker exfiltrates cloud credentials, accesses internal services, or probes internal network topology.\n\nFix: Disable redirects or validate redirect destinations by setting CheckRedirect on the http.Client to return http.ErrUseLastResponse, or validate each redirect URL resolved IP before following.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:07:10.973581Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:14:50.633629Z",
+  "closed_at": "2026-08-08T21:14:50.633629Z",
+  "close_reason": "Fixed in convergence iteration 2 - ssrfSafeClient blocks all redirects",
+  "labels": [
+    "correctness",
+    "crypto-security",
+    "ssrf",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-xhat.5",
+      "depends_on_id": "ircd-xhat",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:07:11.034347Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

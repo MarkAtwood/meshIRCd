@@ -1,0 +1,31 @@
+{
+  "id": "ircd-72ay.1",
+  "title": "Data race: flood control fields modified without mutex",
+  "description": "Lines 314-324 in readLoop() modify c.floodTokens and c.floodLastTime without holding c.mu. The lock is acquired later at line 326-327, but the flood control fields are accessed before that. Per the comment on line 199, c.mu protects lastActive - flood fields should be protected too.\n\nTrigger: concurrent readLoop execution (impossible since one goroutine per client) OR concurrent access from another path. Currently single-reader so unlikely, but the pattern is wrong and fragile.\n\nFix: move flood control inside the c.mu.Lock() block, or use atomics for these fields.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:24:57.191753Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:27:12.115991Z",
+  "started_at": "2026-08-08T07:14:50.561226Z",
+  "closed_at": "2026-08-08T07:27:12.115991Z",
+  "close_reason": "Closed",
+  "labels": [
+    "correctness",
+    "concurrency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-72ay.1",
+      "depends_on_id": "ircd-72ay",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:24:57.219662Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

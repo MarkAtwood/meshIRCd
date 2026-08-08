@@ -1,0 +1,28 @@
+{
+  "id": "ircd-6thm.1",
+  "title": "handleNICK does not notify MONITOR/WATCH watchers on nick change",
+  "description": "Location: main.go lines 1731-1792 (handleNICK function)\n\nWhen a user changes nick from 'foo' to 'bar':\n1. Anyone MONITORing 'foo' should receive RPL_MONOFFLINE for 'foo'\n2. Anyone MONITORing 'bar' should receive RPL_MONONLINE for 'bar'\n3. Anyone WATCHing 'foo' should receive RPL_LOGOFF for 'foo'\n4. Anyone WATCHing 'bar' should receive RPL_LOGON for 'bar'\n\nCurrently, handleNICK calls notifyWatchers() only for online/offline events via tryRegister/removeClient, not for nick changes.\n\nThe fix should add calls to:\n- notifyWatchers(c, false) BEFORE changing the nick (using old nick)\n- notifyWatchers(c, true) AFTER changing the nick (using new nick)\n\nThis breaks MONITOR/WATCH protocol compliance for clients tracking other users.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T19:57:10.98621Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T19:59:55.730242Z",
+  "closed_at": "2026-08-08T19:59:55.730242Z",
+  "close_reason": "Fixed in review round 3",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-6thm.1",
+      "depends_on_id": "ircd-6thm",
+      "type": "parent-child",
+      "created_at": "2026-08-08T19:57:11.038422Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

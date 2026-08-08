@@ -1,0 +1,28 @@
+{
+  "id": "ircd-00bk.9",
+  "title": "json.Marshal error ignored in handleSyncResponse event processing",
+  "description": "federation.go:959 - 'data, _ := json.Marshal(evMap)' ignores the error. Same issue as line 350 but in a different code path.\n\nTrigger: Sync response contains event with unmarshalable fields.\nFailure: Silent data corruption; events lost or malformed.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:43:06.579678Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:05:44.782865Z",
+  "closed_at": "2026-08-08T07:05:44.782865Z",
+  "close_reason": "Duplicate of ircd-00bk.4",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-00bk.9",
+      "depends_on_id": "ircd-00bk",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:43:06.608098Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

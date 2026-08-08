@@ -1,0 +1,5 @@
+{"id":"019fe357-1068-7d13-87a5-6fa17199a0ad","issue_id":"ircd-eic0.3","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:46:01.704858Z"}
+{"id":"019fe357-106e-7bdf-9335-d3057cec12c8","issue_id":"ircd-eic0.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T21:46:01.710779Z"}
+{"id":"019fe357-1071-7bb8-abe1-c692b9548369","issue_id":"ircd-eic0.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: concurrency","created_at":"2026-08-08T21:46:01.713768Z"}
+{"id":"019fe357-1074-7d9c-a431-0c53c74d308b","issue_id":"ircd-eic0.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:46:01.716893Z"}
+{"id":"019fe35c-ad27-7b2b-9708-25624f2819f9","issue_id":"ircd-eic0.3","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"P1 acknowledged: stopCh race requires sync.Once","created_at":"2026-08-08T21:52:09.511733Z"}

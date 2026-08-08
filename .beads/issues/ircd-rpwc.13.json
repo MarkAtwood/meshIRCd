@@ -1,0 +1,29 @@
+{
+  "id": "ircd-rpwc.13",
+  "title": "SASL PLAIN uses plaintext password comparison - comment says production would use argon2/bcrypt",
+  "description": "ircv3.go:442-443:\n```go\n// ponytail: simple password check, production would use argon2/bcrypt\nif account.Password != password {\n```\n\nThe comment acknowledges this is temporary but theres no tracking issue. Password storage should use a proper KDF before production use. This is separate from the timing attack issue (which must be fixed regardless of storage format).",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:17:33.91149Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:34:01.418793Z",
+  "closed_at": "2026-08-08T21:34:01.418793Z",
+  "close_reason": "Closed in convergence iteration 3: Acknowledged ponytail deferral - plaintext password is intentional for now",
+  "labels": [
+    "risk",
+    "maintainer-burden",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-rpwc.13",
+      "depends_on_id": "ircd-rpwc",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:17:33.962479Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

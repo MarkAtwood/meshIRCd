@@ -1,0 +1,28 @@
+{
+  "id": "ircd-wieh.3",
+  "title": "processFullSyncUsers creates RemoteUser without Seq/Origin fields, breaking nick collision detection",
+  "description": "Lines 1004-1016: When processing users from a full sync, the RemoteUser struct is created without setting Seq or Origin fields (they remain zero-valued). However, handleUserOnline at lines 600-614 correctly sets these fields.\n\nThe Seq and Origin fields are used by checkNickCollision at lines 1087-1092 to resolve nick conflicts using Compare(). Without these fields set, collision resolution will incorrectly favor full-sync users (zero Seq always loses to any real Seq).\n\nTrigger: Full sync followed by UserOnline for same nick from different server\nBad behavior: Nick collision resolution uses stale/zero Seq values, causing incorrect winner determination\n\nFix: Set Seq and Origin when creating RemoteUser in processFullSyncUsers:\n```go\nfm.remoteUsers[userURN] = \u0026RemoteUser{\n    // ...existing fields...\n    Seq:    extractSeqFromSyncData(uMap), // needs seq in sync payload\n    Origin: peerOriginURN,\n}\n```",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:16:00.416662Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:51.208347Z",
+  "closed_at": "2026-08-08T07:04:51.208347Z",
+  "close_reason": "Duplicate of ircd-00bk.13",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-wieh.3",
+      "depends_on_id": "ircd-wieh",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:16:00.439418Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

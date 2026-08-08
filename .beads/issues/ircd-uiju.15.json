@@ -1,0 +1,30 @@
+{
+  "id": "ircd-uiju.15",
+  "title": "SASL OAUTHBEARER sends generic error, hides actual failure cause",
+  "description": "Location: ircv3.go:516-528\n\n```go\nif err != nil {\n    c.SendNumeric(ERR_SASLFAIL, \":SASL OAUTHBEARER: token validation failed\")\n    return\n}\n```\n\nThe actual error from ValidateToken (which could be rate limiting, network failure, invalid token, or expired token) is discarded. The client can't distinguish between \"try again later\" vs \"your token is bad\".\n\nTrigger: GitHub rate limits the server\nBad behavior: All users see \"token validation failed\" instead of \"rate limited, try later\"\n\nFix: Return specific error types and translate to appropriate SASL responses",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:40:28.053236Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:45:49.736979Z",
+  "started_at": "2026-08-08T08:59:31.777264Z",
+  "closed_at": "2026-08-08T09:45:49.736979Z",
+  "close_reason": "Fixed in final cleanup round",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-uiju.15",
+      "depends_on_id": "ircd-uiju",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:40:28.074398Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

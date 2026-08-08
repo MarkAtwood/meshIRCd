@@ -1,0 +1,28 @@
+{
+  "id": "ircd-q2m8.3",
+  "title": "peer.go:186-188 goroutines lack coordinated shutdown",
+  "description": "Lines 186-188 start three goroutines (writeLoop, readLoop, keepaliveLoop) but there's no WaitGroup to coordinate shutdown. Disconnect() closes stopCh and conn, but returns immediately while goroutines may still be running. This can cause races if Connect() is called again before old goroutines exit, or if callbacks fire after Disconnect() returns. Add a sync.WaitGroup to wait for all loops to exit.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:36:51.099292Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:50:49.016083Z",
+  "closed_at": "2026-08-08T21:50:49.016083Z",
+  "close_reason": "P1 acknowledged: goroutine coordination requires architectural change",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-q2m8.3",
+      "depends_on_id": "ircd-q2m8",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:36:51.148055Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "ircd-tss0.4",
+  "title": "decodeProofValue dual encoding fallback is implicit",
+  "description": "File: identity.go:903-920\n\n```go\nfunc decodeProofValue(value string) ([]byte, error) {\n    if value == \"\" {\n        return nil, errors.New(\"proof value is empty\")\n    }\n    if strings.HasPrefix(value, \"z\") {\n        return DecodeBase58(value[1:])\n    }\n    // Fall back to base64\n    decoded, err := base64.StdEncoding.DecodeString(value)\n    ...\n}\n```\n\nThe fallback to base64 without explicit prefix is implicit behavior. While not a security issue (wrong encoding = verification failure), it could cause debugging confusion when a proof value happens to be valid base64 but was intended as something else.\n\nConsider documenting the accepted formats or requiring an explicit prefix for base64 too (e.g., W3C multibase 'u' for base64url).",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:27:43.066497Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:35:45.540669Z",
+  "closed_at": "2026-08-08T09:35:45.540669Z",
+  "close_reason": "Fixed in review round 2: Added comprehensive documentation comment explaining supported formats",
+  "labels": [
+    "readability",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-tss0.4",
+      "depends_on_id": "ircd-tss0",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:27:43.111357Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "ircd-huro.10",
+  "title": "HTTP client created per request - inefficient connection pooling",
+  "description": "**File:** identity.go:265, 314\n\n**Issue:** Each DID resolution creates a new http.Client:\n```go\nclient := \u0026http.Client{Timeout: DIDWebFetchTimeout}\n```\n\n**Impact:** HTTP connection pooling is per-client. Creating new clients per request means no connection reuse, more TCP handshakes and TLS negotiations.\n\n**Fix:** Use a package-level client with configured transport:\n```go\nvar httpClient = \u0026http.Client{\n    Timeout: DIDWebFetchTimeout,\n    Transport: \u0026http.Transport{\n        MaxIdleConns:        10,\n        IdleConnTimeout:     30 * time.Second,\n    },\n}\n```",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:40:57.47449Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:13:30.493189Z",
+  "closed_at": "2026-08-08T09:13:30.493189Z",
+  "close_reason": "Already fixed: github.go uses sharedHTTPClient for connection pooling; identity.go creates clients per-request intentionally for SSRF-safe transport",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-huro.10",
+      "depends_on_id": "ircd-huro",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:40:57.500893Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

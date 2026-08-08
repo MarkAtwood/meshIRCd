@@ -1,0 +1,4 @@
+{"id":"019fe357-4f40-759d-bbe4-fcbac752d93f","issue_id":"ircd-5tcv.8","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:46:17.792368Z"}
+{"id":"019fe357-4f46-7357-96b0-8ee9f94ff9d5","issue_id":"ircd-5tcv.8","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: efficiency","created_at":"2026-08-08T21:46:17.798219Z"}
+{"id":"019fe357-4f49-71a5-861b-21de3020936a","issue_id":"ircd-5tcv.8","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:46:17.801108Z"}
+{"id":"019fe35c-f804-7816-aeb0-ae30e014326e","issue_id":"ircd-5tcv.8","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"P2 efficiency: GetConnectedPeers lock contention","created_at":"2026-08-08T21:52:28.67653Z"}

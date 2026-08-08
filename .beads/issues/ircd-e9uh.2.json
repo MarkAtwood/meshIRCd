@@ -1,0 +1,29 @@
+{
+  "id": "ircd-e9uh.2",
+  "title": "tls.Dial without context prevents connection cancellation",
+  "description": "peer.go:170: Uses tls.Dial() instead of tls.DialContext(). This means Connect() cannot be cancelled by context, and TCP connect timeout is controlled only by OS defaults. Should use tls.Dialer{}.DialContext() to allow caller-controlled timeouts and cancellation. Linter: noctx.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:54:10.483057Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:10:10.158787Z",
+  "closed_at": "2026-08-08T22:10:10.158787Z",
+  "close_reason": "Fixed in convergence iteration 5: Changed to tls.Dialer.DialContext for proper context cancellation and timeout",
+  "labels": [
+    "correctness",
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-e9uh.2",
+      "depends_on_id": "ircd-e9uh",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:54:10.546552Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

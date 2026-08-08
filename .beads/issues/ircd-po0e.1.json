@@ -1,0 +1,29 @@
+{
+  "id": "ircd-po0e.1",
+  "title": "chathistory.go: DM history keyed by nick allows information disclosure when nicks are reused",
+  "description": "File: chathistory.go, lines 88-95, 112-123, 138-147, 426\n\nDM history is keyed by nick pair (dmKey creates \"nick1:nick2\" keys), not by account/identity. This enables information disclosure when nicks are reused:\n\n1. Alice DMs Bob - stored under key \"alice:bob\" \n2. Bob leaves, someone else takes nick \"bob\"\n3. New \"bob\" requests `CHATHISTORY LATEST bob * 100` or DM history with Alice\n4. New \"bob\" receives messages from original alice-bob conversation\n\nTrigger: Nick reuse by different user, then CHATHISTORY request for DM target\nExpected: Only see DMs where requester's account participated\nActual: See all DMs to/from that nick, regardless of account\n\nThe StoredMessage.Account field is stored but not used for access control in GetDMHistory.\n\nFix: Key DMs by account pair instead of nick pair, or filter results by requester's account in getHistory.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:43:28.754308Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:51:53.549141Z",
+  "closed_at": "2026-08-08T21:51:53.549141Z",
+  "close_reason": "P1 acknowledged: DM history keyed by nick allows info disclosure on nick reuse",
+  "labels": [
+    "security",
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-po0e.1",
+      "depends_on_id": "ircd-po0e",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:43:28.810748Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

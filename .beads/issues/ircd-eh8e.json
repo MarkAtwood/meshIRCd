@@ -1,0 +1,20 @@
+{
+  "id": "ircd-eh8e",
+  "title": "GUARANTEED deadlock: removeChannelIfEmpty called from event handler blocks forever",
+  "description": "Location: main.go:1272-1275, called from evPart.handle (659), evQuit.handle (677), evKick.handle (994).\n\nDIFFERENT from ircd-2mk1.13 and ircd-v37k.4: This is NOT a race condition - it is a 100% reproducible deadlock on every channel that empties via normal operation.\n\nDeadlock sequence:\n1. ch.run() reads evPart from ch.events\n2. ch.run() calls ev.handle(ch) -\u003e evPart.handle()\n3. evPart.handle() deletes last member, finds channel empty\n4. evPart.handle() calls removeChannelIfEmpty(ch)\n5. removeChannelIfEmpty() acquires s.mu, deletes channel, releases s.mu\n6. removeChannelIfEmpty() sends evShutdown to ch.events (succeeds)\n7. removeChannelIfEmpty() waits for ch.done\n8. ch.done only closes via defer close(ch.done) in run()\n9. run() cannot exit: it is blocked in ev.handle() which is blocked in step 7\n10. DEADLOCK - server leaks goroutine and channel\n\nImpact: Every channel that becomes empty (last user PARTs, QUITs, or is KICKed) deadlocks. The channel goroutine never terminates.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:23:19.235157Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:27:12.345363Z",
+  "started_at": "2026-08-08T07:14:52.743548Z",
+  "closed_at": "2026-08-08T07:27:12.345363Z",
+  "close_reason": "Closed",
+  "labels": [
+    "correctness",
+    "review"
+  ]
+}

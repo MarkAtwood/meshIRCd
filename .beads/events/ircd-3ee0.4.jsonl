@@ -1,0 +1,5 @@
+{"id":"019fe329-f53b-7309-8999-bcfb7b3c51da","issue_id":"ircd-3ee0.4","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T20:56:45.627199Z"}
+{"id":"019fe329-f542-78c6-8509-d60fe97fb793","issue_id":"ircd-3ee0.4","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T20:56:45.634576Z"}
+{"id":"019fe329-f546-7cb2-b8e8-d4db8a13df0b","issue_id":"ircd-3ee0.4","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: crypto-security","created_at":"2026-08-08T20:56:45.638832Z"}
+{"id":"019fe329-f54a-769f-af20-67a226fee3d2","issue_id":"ircd-3ee0.4","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T20:56:45.642434Z"}
+{"id":"019fe33a-2c6c-7753-80fb-7235ccd84f41","issue_id":"ircd-3ee0.4","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in convergence iteration 2 - ssrfSafeClient blocks all redirects","created_at":"2026-08-08T21:14:28.33248Z"}

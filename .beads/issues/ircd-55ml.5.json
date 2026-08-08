@@ -1,0 +1,28 @@
+{
+  "id": "ircd-55ml.5",
+  "title": "federation.go:2082-2097 - validateChannelURN rejects channel names containing colons",
+  "description": "validateChannelURN uses strings.Split on ':' and requires exactly 4 parts:\n\n```go\nparts := strings.Split(urn, \":\")\nif len(parts) != 4 {\n    return \"\", fmt.Errorf(\"invalid channel URN format (expected 4 parts): %s\", urn)\n}\n```\n\nBut channel names can legally contain colons in IRC. A channel '#my:channel' would produce URN 'urn:irc:channel:my:channel' which has 5 parts, causing validation to fail.\n\nNote: extractChannelName at line 2048 uses prefix-based extraction which handles colons correctly. The inconsistency between these two functions creates a code path where valid channel operations fail.\n\nFailure scenario: User creates channel '#test:room', federation attempts to broadcast a Join event with channelURN 'urn:irc:channel:test:room'. Receiving peer rejects the event at handleJoin line 973 with 'invalid channel URN format'.\n\nFix: Either escape colons in URNs (e.g., percent-encoding) or use Split with a limit like `strings.SplitN(urn, \":\", 4)` to capture everything after 'channel:' as the name.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:38:46.712282Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:44:51.642423Z",
+  "closed_at": "2026-08-08T09:44:51.642423Z",
+  "close_reason": "Fixed in review round 3: Changed validateChannelURN to use prefix extraction instead of Split, handling colons in channel names",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-55ml.5",
+      "depends_on_id": "ircd-55ml",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:38:46.758947Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

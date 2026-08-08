@@ -1,0 +1,29 @@
+{
+  "id": "ircd-juww.1",
+  "title": "peer.go:263 - tls.Dial without context prevents dial cancellation",
+  "description": "tls.Dial at line 263 does not accept a context. If the peer host is unreachable or DNS is slow, the dial can hang for the default TCP timeout (~2+ minutes) with no way to cancel.\n\nLocation: peer.go:263\n\nFix: Use tls.Dialer with DialContext to allow cancellation via context.\n\nWhat goes wrong: Connect() can block indefinitely on network issues, preventing graceful shutdown and tying up resources. The reconnect logic at line 605 spawns goroutines that could accumulate if dials hang.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:42:59.053707Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:47:31.704077Z",
+  "closed_at": "2026-08-08T08:47:31.704077Z",
+  "close_reason": "Fixed: Use tls.Dialer with DialContext for cancellation support",
+  "labels": [
+    "correctness",
+    "noctx",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-juww.1",
+      "depends_on_id": "ircd-juww",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:42:59.094752Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

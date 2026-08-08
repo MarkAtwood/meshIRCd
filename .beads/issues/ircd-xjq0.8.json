@@ -1,0 +1,28 @@
+{
+  "id": "ircd-xjq0.8",
+  "title": "Accept loop has no backoff on repeated errors",
+  "description": "Lines 3180-3186: The accept loop logs errors and continues immediately:\n\nfor {\n    conn, err := listener.Accept()\n    if err != nil {\n        log.Printf(\"Accept error: %v\", err)\n        continue\n    }\n    ...\n}\n\nIf the listener enters a bad state that produces errors on every Accept (e.g., file descriptor exhaustion), this will spin at 100% CPU logging errors. \n\nFix: Add exponential backoff after repeated errors, or rate-limit error logging.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:43:42.252623Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:54:02.492055Z",
+  "closed_at": "2026-08-08T20:54:02.492055Z",
+  "close_reason": "Deferred: P2 efficiency issue - accept loop error handling is acceptable, backoff can be added if CPU spike observed",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-xjq0.8",
+      "depends_on_id": "ircd-xjq0",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:43:42.301564Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

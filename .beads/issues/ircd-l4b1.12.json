@@ -1,0 +1,27 @@
+{
+  "id": "ircd-l4b1.12",
+  "title": "Good: Constant-time pubkey comparison",
+  "description": "Line 477: subtle.ConstantTimeCompare(peerPubkey, p.Pubkey) correctly uses constant-time comparison for cryptographic key equality. This prevents timing side-channel attacks where an attacker could determine key bytes by measuring comparison time.\n\nWorth defending if someone suggests 'simplifying' to bytes.Equal.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:37:39.535955Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:51:08.077095Z",
+  "closed_at": "2026-08-08T21:51:08.077095Z",
+  "close_reason": "P3 positive finding: constant-time pubkey comparison",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-l4b1.12",
+      "depends_on_id": "ircd-l4b1",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:37:39.582955Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

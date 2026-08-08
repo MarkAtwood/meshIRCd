@@ -1,0 +1,28 @@
+{
+  "id": "ircd-stq1.7",
+  "title": "handleNickChange deletes and reinserts under different key while holding lock",
+  "description": "**File:** federation.go:668-679 (handleNickChange)\n\n**Code:**\n```go\nfm.mu.Lock()\nif ru, ok := fm.remoteUsers[userURN]; ok {\n    ru.Nick = newNick\n    // Update URN\n    newURN := MakeUserURN(ru.Server, newNick)\n    delete(fm.remoteUsers, userURN)\n    ru.URN = newURN\n    fm.remoteUsers[newURN] = ru\n}\nfm.mu.Unlock()\n```\n\n**Observation:** This correctly holds the lock for the entire read-modify-write operation. However, the pattern of modifying `ru.URN` while `ru` is still in the map (at the new key) is slightly confusing.\n\nThe sequence is:\n1. Get ru from map\n2. Modify ru.Nick\n3. Delete old key\n4. Modify ru.URN\n5. Insert under new key\n\nThis is correct because the same pointer is used. Just a clarity note - not a bug.\n\n**Also:** The nick collision check at line 663-666 happens BEFORE acquiring fm.mu.Lock(), creating a potential race where two nick changes to the same nick could both pass the collision check.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:49:33.883695Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:06:18.305805Z",
+  "closed_at": "2026-08-08T07:06:18.305805Z",
+  "close_reason": "Duplicate of ircd-wieh.5",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-stq1.7",
+      "depends_on_id": "ircd-stq1",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:49:33.916504Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

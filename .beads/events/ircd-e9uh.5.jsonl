@@ -1,0 +1,5 @@
+{"id":"019fe35e-ac0e-7956-93b4-8a01d810b149","issue_id":"ircd-e9uh.5","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:54:20.302613Z"}
+{"id":"019fe35e-ac14-76a3-9021-bd94405ab129","issue_id":"ircd-e9uh.5","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: risk","created_at":"2026-08-08T21:54:20.308436Z"}
+{"id":"019fe35e-ac18-78c6-a4cb-a34360baf73a","issue_id":"ircd-e9uh.5","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: maintainer-burden","created_at":"2026-08-08T21:54:20.312575Z"}
+{"id":"019fe35e-ac1d-7111-ac06-57f41b7815b4","issue_id":"ircd-e9uh.5","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:54:20.31707Z"}
+{"id":"019fe36d-3613-7591-adf1-c95357fcee06","issue_id":"ircd-e9uh.5","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in convergence iteration 5: Added detailed comment explaining InsecureSkipVerify usage and Ed25519 pubkey verification","created_at":"2026-08-08T22:10:13.139365Z"}

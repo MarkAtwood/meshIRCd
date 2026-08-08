@@ -1,0 +1,28 @@
+{
+  "id": "ircd-5tcv.5",
+  "title": "DER parsing accepts any blob \u003e= 44 bytes as valid Ed25519 key (line 64-67)",
+  "description": "if len(data) \u003e= 44 {\n    // DER structure: SEQUENCE { SEQUENCE { OID, NULL }, BIT STRING { key } }\n    // For Ed25519, raw key starts at offset 12\n    return ed25519.PublicKey(data[len(data)-ed25519.PublicKeySize:]), nil\n}\n\nThe comment says offset 12 but the code takes the last 32 bytes. The code works for valid DER but accepts malformed input:\n- Any 44+ byte blob passes\n- The DER structure is not validated (OID not checked)\n- Could accept ECDSA DER blobs and extract wrong bytes as \"key\"\n\nFor a security-critical pubkey pinning system, this is fragile. If the config contains a misformatted key, it silently extracts garbage.\n\nSuggest: Validate the DER prefix bytes match Ed25519 OID (1.3.101.112), or use crypto/x509 to parse properly.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:46:01.918233Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:52:26.74949Z",
+  "closed_at": "2026-08-08T21:52:26.74949Z",
+  "close_reason": "P2 acknowledged: DER parsing (same as ircd-l4b1.4)",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-5tcv.5",
+      "depends_on_id": "ircd-5tcv",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:46:01.972586Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

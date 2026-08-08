@@ -1,0 +1,27 @@
+{
+  "id": "ircd-v37k.13",
+  "title": "Good: Constant-time password comparison throughout",
+  "description": "Location: main.go:1577, 2571\n\nBoth server password and oper password use subtle.ConstantTimeCompare:\n\n```go\n// Line 1577: server password\nif s.password != \"\" \u0026\u0026 subtle.ConstantTimeCompare([]byte(c.pass), []byte(s.password)) != 1 {\n\n// Line 2571: oper password\nif s.operPass == \"\" || subtle.ConstantTimeCompare([]byte(msg.Params[1]), []byte(s.operPass)) != 1 {\n```\n\nThis is correct side-channel hygiene. Worth defending if someone suggests simplifying to ==.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:17:04.48241Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:06:39.414998Z",
+  "closed_at": "2026-08-08T07:06:39.414998Z",
+  "close_reason": "Duplicate of ircd-5meb.11",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-v37k.13",
+      "depends_on_id": "ircd-v37k",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:17:04.497299Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

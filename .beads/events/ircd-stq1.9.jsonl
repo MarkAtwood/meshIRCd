@@ -1,0 +1,4 @@
+{"id":"019fe022-8335-7007-8687-4d83b7df0aaa","issue_id":"ircd-stq1.9","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T06:49:46.037002Z"}
+{"id":"019fe022-833a-7b0c-a44a-2274f2fbeac1","issue_id":"ircd-stq1.9","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: elegance","created_at":"2026-08-08T06:49:46.042725Z"}
+{"id":"019fe022-833d-7a0e-834b-9ab73291f446","issue_id":"ircd-stq1.9","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T06:49:46.045659Z"}
+{"id":"019fe0a6-36f3-7753-99d5-16523add53f7","issue_id":"ircd-stq1.9","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Deferred: Large refactor to typed payload structs; current approach works correctly and is readable","created_at":"2026-08-08T09:13:37.267481Z"}

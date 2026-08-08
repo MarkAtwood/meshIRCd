@@ -1,0 +1,28 @@
+{
+  "id": "ircd-s6ts.6",
+  "title": "discovery.go:265-267 fmt.Printf for warnings should use log package",
+  "description": "Lines 265-267, 567, 575 use fmt.Printf for warnings:\n\n```go\nfmt.Printf(\"warning: failed to save cache: %v\\n\", err)\nfmt.Printf(\"warning: failed to create peer %s: %v\\n\", hostname, err)\nfmt.Printf(\"warning: failed to connect to %s: %v\\n\", p.Hostname, err)\n```\n\n**What goes wrong:**\n1. Output goes to stdout, not stderr (warnings should be stderr)\n2. No timestamps or structured fields\n3. Cannot be suppressed or redirected via log configuration\n4. Inconsistent with any logging the rest of the codebase uses\n\n**Fix:** Use `log.Printf` at minimum, or if the codebase has slog/zerolog, use that.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:41:35.619458Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:51:45.564893Z",
+  "closed_at": "2026-08-08T21:51:45.564893Z",
+  "close_reason": "P2 style: fmt.Printf for warnings instead of log package",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-s6ts.6",
+      "depends_on_id": "ircd-s6ts",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:41:35.678617Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{"id":"019fe33c-79b2-78f8-bb9f-cbfe42141d7e","issue_id":"ircd-rpwc.5","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:16:59.186588Z"}
+{"id":"019fe33c-79b8-738e-b20a-195a8aed8820","issue_id":"ircd-rpwc.5","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: efficiency","created_at":"2026-08-08T21:16:59.192233Z"}
+{"id":"019fe33c-79ba-7c06-94bb-c11cbd930b35","issue_id":"ircd-rpwc.5","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: go-idiom","created_at":"2026-08-08T21:16:59.194788Z"}
+{"id":"019fe33c-79bd-77c4-ac8d-75dc3dca3549","issue_id":"ircd-rpwc.5","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:16:59.19751Z"}
+{"id":"019fe34b-ef56-71a1-9b8a-4490ee7d6de6","issue_id":"ircd-rpwc.5","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in convergence iteration 3: Pre-allocated slice with exact capacity","created_at":"2026-08-08T21:33:52.342107Z"}

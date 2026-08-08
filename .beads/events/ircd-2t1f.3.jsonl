@@ -1,0 +1,4 @@
+{"id":"019fe2ff-0a98-7c15-9d0d-22591d7d34c4","issue_id":"ircd-2t1f.3","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T20:09:53.048794Z"}
+{"id":"019fe2ff-0aa1-730d-a29f-a128c746326c","issue_id":"ircd-2t1f.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: elegance","created_at":"2026-08-08T20:09:53.0572Z"}
+{"id":"019fe2ff-0aa4-7b79-b90f-5384f5604c95","issue_id":"ircd-2t1f.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T20:09:53.060752Z"}
+{"id":"019fe301-cf4f-70c7-a6b7-33887946774c","issue_id":"ircd-2t1f.3","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed: aligned NewGitHubClient Transport config to match defaultHTTPClient (MaxIdleConns=100, MaxIdleConnsPerHost=10)","created_at":"2026-08-08T20:12:54.479051Z"}

@@ -1,0 +1,27 @@
+{
+  "id": "ircd-pxze.3",
+  "title": "Well-designed rate limit state isolation and concurrent access",
+  "description": "Locations: github.go:32-35, 159-162, 216-226, 300-308, 413-431\n\nThe rate limit handling pattern is well-designed:\n\n1. Each component (GitHubClient, DeviceFlow) maintains its own rate limit state with mutex protection\n2. Check-under-lock pattern at API boundaries:\n   ```go\n   gc.mu.Lock()\n   if time.Now().Before(gc.retryAfter) {\n       wait := time.Until(gc.retryAfter)\n       gc.mu.Unlock()\n       return \"\", fmt.Errorf(\"%w: retry after %v\", ErrRateLimited, wait)\n   }\n   gc.mu.Unlock()\n   ```\n\n3. RateLimitError type with Unwrap() enables errors.As() and errors.Is() for callers\n4. Shared http.Client enables connection pooling while keeping rate limit state separate\n\nWorth defending: A caller might suggest \"simplifying\" by removing the per-component rate limit tracking, but this design correctly handles the case where different components hit different GitHub API endpoints with different rate limits.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:46:38.097841Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:54:40.795834Z",
+  "closed_at": "2026-08-08T20:54:40.795834Z",
+  "close_reason": "Positive finding - no fix needed, good pattern acknowledged",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-pxze.3",
+      "depends_on_id": "ircd-pxze",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:46:38.144753Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

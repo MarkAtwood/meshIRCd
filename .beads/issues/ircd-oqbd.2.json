@@ -1,0 +1,28 @@
+{
+  "id": "ircd-oqbd.2",
+  "title": "fmt.Sscanf return value unchecked in channel mode +l parsing",
+  "description": "Line 879 in main.go parses channel limit with:\n```go\nfmt.Sscanf(params[paramIdx], \"%d\", \u0026limit)\n```\n\nThe return value (number of items scanned) is not checked. If the input is not a valid integer (e.g. 'abc'), Sscanf fails silently and limit remains 0.\n\nConsequences:\n- User sets MODE #chan +l abc\n- limit stays 0\n- The check 'if limit \u003e 0' fails, mode is not applied\n- User gets no feedback that the limit was invalid\n\nShould either check return value and send error, or at minimum validate limit \u003e 0 covers the case (it does, but silently).\n\nSame pattern at line 3008 for port parsing in runInit, though that's less critical (startup-time only).\n\nLocation: main.go:879, main.go:3008",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:21:39.843215Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:05:14.568256Z",
+  "closed_at": "2026-08-08T07:05:14.568256Z",
+  "close_reason": "Duplicate of ircd-5meb.1",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-oqbd.2",
+      "depends_on_id": "ircd-oqbd",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:21:39.866819Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

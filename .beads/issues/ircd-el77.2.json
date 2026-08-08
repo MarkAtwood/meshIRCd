@@ -1,0 +1,28 @@
+{
+  "id": "ircd-el77.2",
+  "title": "Inconsistent logging: handleQUIT drops events silently, removeClient logs",
+  "description": "At line 1700-1702 in handleQUIT, non-blocking send uses select/default with no logging when the event is dropped. In contrast, removeClient at lines 1291-1295 logs a warning when the same evQuit event is dropped. This inconsistency makes debugging harder - a client QUIT might silently fail to notify some channels with no trace. Either both should log, or neither (if the behavior is truly expected).",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:20:39.26836Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:34:32.412347Z",
+  "closed_at": "2026-08-08T21:34:32.412347Z",
+  "close_reason": "Fixed in convergence iteration 3: Added logging for dropped events in handleQUIT",
+  "labels": [
+    "readability",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-el77.2",
+      "depends_on_id": "ircd-el77",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:20:39.319722Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "ircd-f4tn.2",
+  "title": "removeUsersFromServer missing notifyRemoteQuit for channel cleanup",
+  "description": "handlePeerDisconnect calls removeUsersFromServer (line 384) which removes all users from the disconnected server from remoteUsers/remoteUsersByNick maps, but does NOT call notifyRemoteQuit for each removed user. This leaves ghost users in channel.remoteMembers maps. When a server disconnects, all its users will remain visible in NAMES/WHO replies indefinitely. The fix should iterate over toRemove (line 1624) and call notifyRemoteQuit for each user AFTER releasing fm.mu (to avoid deadlock with channel locks).",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T19:44:46.361639Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T19:47:20.001783Z",
+  "closed_at": "2026-08-08T19:47:20.001783Z",
+  "close_reason": "Fixed in review round 1: added notifyRemoteQuit loop in removeUsersFromServer for all removed users",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-f4tn.2",
+      "depends_on_id": "ircd-f4tn",
+      "type": "parent-child",
+      "created_at": "2026-08-08T19:44:46.412625Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

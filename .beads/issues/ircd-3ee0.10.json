@@ -1,0 +1,29 @@
+{
+  "id": "ircd-3ee0.10",
+  "title": "Challenge.IsValid accepts far-future timestamps, enabling indefinite replay",
+  "description": "**File:** identity.go:461-464\n\n**Issue:** IsValid() checks `time.Since(challengeTime) \u003c ChallengeValidity`. For timestamps in the future, time.Since returns a negative duration, which is always less than the 5-minute validity window. This means a challenge with a far-future timestamp (e.g., year 3000) passes validation indefinitely.\n\n**Attack scenario:**\n1. Client creates their own challenge: `irc:nick@server:99999999999999999999` (far future)\n2. Signs it with their private key\n3. Server parses challenge - nick/server match expected\n4. IsValid() returns true (negative duration \u003c 5 min)\n5. Signature verifies (client signed it)\n6. Auth succeeds\n\nThe signed proof can then be replayed indefinitely, defeating the 5-minute replay protection.\n\n**Root cause:** Server doesn't track issued challenges and doesn't reject client-fabricated challenges. The timestamp validity check only enforces a lower bound (not too old), not an upper bound (not too far in future).\n\n**Fix:** Add upper bound check:\n```go\nfunc (c *Challenge) IsValid() bool {\n    challengeTime := time.Unix(0, c.Timestamp)\n    age := time.Since(challengeTime)\n    // Reject if too old OR too far in future (clock skew tolerance: 30s)\n    return age \u003e= -30*time.Second \u0026\u0026 age \u003c ChallengeValidity\n}\n```\n\nOr better: server should track issued challenges (nonce-based) rather than relying solely on timestamp.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:03:46.442121Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:14:31.03365Z",
+  "closed_at": "2026-08-08T21:14:31.03365Z",
+  "close_reason": "Fixed in convergence iteration 2 - IsValid now rejects far-future timestamps",
+  "labels": [
+    "correctness",
+    "crypto-security",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-3ee0.10",
+      "depends_on_id": "ircd-3ee0",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:03:46.487117Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

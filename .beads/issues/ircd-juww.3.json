@@ -1,0 +1,29 @@
+{
+  "id": "ircd-juww.3",
+  "title": "peer.go:385-407 - writeLoop may process messages after stop signal",
+  "description": "The writeLoop select at lines 385-407 is non-deterministic when both stopCh and sendCh are ready:\n\n```go\nselect {\ncase \u003c-p.stopCh:\n    return\ncase data := \u003c-p.sendCh:\n    // ... write message\n}\n```\n\nWhen Disconnect() closes stopCh, the loop may still read from sendCh if both channels are ready, processing messages after shutdown was requested.\n\nLocation: peer.go:385-407\n\nWhat goes wrong: Messages may be sent after Disconnect() is called, causing log spam ('write to closed connection') or masking the actual disconnect reason. Not a data corruption issue but violates the principle that stop should be immediate.\n\nFix: Add a prioritized check for stopCh before reading sendCh, or drain sendCh with a non-blocking select after stopCh fires.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:43:10.758855Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:47:33.603247Z",
+  "closed_at": "2026-08-08T08:47:33.603247Z",
+  "close_reason": "Fixed: Added prioritized non-blocking stopCh check before blocking select",
+  "labels": [
+    "correctness",
+    "concurrency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-juww.3",
+      "depends_on_id": "ircd-juww",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:43:10.799471Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

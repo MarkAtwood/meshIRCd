@@ -1,0 +1,4 @@
+{"id":"019fe357-9d0e-718a-940b-659f386ee071","issue_id":"ircd-eic0.9","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:46:37.710101Z"}
+{"id":"019fe357-9d16-72a3-8fea-c0116d036999","issue_id":"ircd-eic0.9","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: go-idiom","created_at":"2026-08-08T21:46:37.718173Z"}
+{"id":"019fe357-9d19-74ab-a55a-c516836a6998","issue_id":"ircd-eic0.9","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:46:37.721307Z"}
+{"id":"019fe35c-beba-7f17-be13-cb1b5cc3b281","issue_id":"ircd-eic0.9","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"P2 documentation: mutex guards (same as ircd-q2m8.11)","created_at":"2026-08-08T21:52:14.01099Z"}

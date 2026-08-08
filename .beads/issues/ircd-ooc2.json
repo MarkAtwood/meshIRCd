@@ -1,0 +1,18 @@
+{
+  "id": "ircd-ooc2",
+  "title": "Review: github.go 2026-08-07",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:51:23.819048Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:23:19.516923Z",
+  "started_at": "2026-08-08T06:52:17.282494Z",
+  "closed_at": "2026-08-08T08:23:19.516923Z",
+  "close_reason": "Stale claim, resetting",
+  "labels": [
+    "review"
+  ]
+}

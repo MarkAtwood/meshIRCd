@@ -1,0 +1,28 @@
+{
+  "id": "ircd-z5fk.7",
+  "title": "handleSyncResponse can recurse infinitely on malformed events",
+  "description": "handleSyncResponse (line 932) processes events by calling handlePeerMessage:\n\n```go\nfor _, ev := range events {\n    if evMap, ok := ev.(map[string]interface{}); ok {\n        var evEnv Envelope\n        data, _ := json.Marshal(evMap)\n        if json.Unmarshal(data, \u0026evEnv) == nil {\n            if !fm.dedupe.IsDuplicate(evEnv.ID) {\n                fm.handlePeerMessage(peer, \u0026evEnv, evMap)\n            }\n        }\n    }\n}\n```\n\nIf a malicious or buggy peer sends a SyncResponse containing another SyncResponse event, handlePeerMessage will call handleSyncResponse again, which processes its events, potentially causing:\n1. Unbounded recursion leading to stack overflow\n2. DoS via CPU/memory exhaustion\n\nFix: skip TypeSyncResponse/TypeSyncRequest events when processing SyncResponse payload, or use an iterative approach with explicit depth limit.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:25:53.357283Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:50.556374Z",
+  "closed_at": "2026-08-08T07:04:50.556374Z",
+  "close_reason": "Duplicate of ircd-00bk.5",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-z5fk.7",
+      "depends_on_id": "ircd-z5fk",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:25:53.37705Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "ircd-mvmq.19",
+  "title": "Channel limit parsing accepts negative numbers",
+  "description": "Lines 917-930: Channel limit parsing with Sscanf:\n\n```go\nvar limit int\nn, _ := fmt.Sscanf(params[paramIdx], \"%d\", \u0026limit)\nparamIdx++\nif n != 1 || limit \u003c= 0 {\n    // Invalid limit value - not a positive integer\n    c.SendNumeric(ERR_NEEDMOREPARAMS, fmt.Sprintf(\"MODE +l :Invalid limit value\"))\n    continue\n}\nch.limit = limit\n```\n\nThe `limit \u003c= 0` check catches negative and zero values, so this is actually correct. But if the input is something like \"-5abc\", Sscanf will parse -5 and return n=1, then the \u003c= 0 check catches it.\n\nHowever, input like \"5abc\" will parse 5 successfully and accept it. This is probably fine but worth noting the parsing is lenient.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:26:52.430682Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:06:15.986186Z",
+  "closed_at": "2026-08-08T09:06:15.986186Z",
+  "close_reason": "Closed",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-mvmq.19",
+      "depends_on_id": "ircd-mvmq",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:26:52.45316Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

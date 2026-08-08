@@ -1,0 +1,4 @@
+{"id":"019fe357-2b4a-7144-a765-e3cd99143421","issue_id":"ircd-5tcv.6","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:46:08.586083Z"}
+{"id":"019fe357-2b50-74c2-83d0-39b782a8a844","issue_id":"ircd-5tcv.6","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T21:46:08.592312Z"}
+{"id":"019fe357-2b53-78fc-88d6-f14d2193a5ae","issue_id":"ircd-5tcv.6","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:46:08.595589Z"}
+{"id":"019fe35c-f2e8-76ce-843e-8e89c75b8c61","issue_id":"ircd-5tcv.6","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"P1 acknowledged: TLS cert type assertion (same as ircd-l4b1.5)","created_at":"2026-08-08T21:52:27.368447Z"}

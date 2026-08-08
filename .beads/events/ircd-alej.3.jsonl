@@ -1,0 +1,6 @@
+{"id":"019fe083-74a5-7c06-9c28-4da226b4753d","issue_id":"ircd-alej.3","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T08:35:39.301789Z"}
+{"id":"019fe083-74ac-7b46-a7ce-270eb4041c0d","issue_id":"ircd-alej.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T08:35:39.308739Z"}
+{"id":"019fe083-74af-7966-915b-a24c77663b7f","issue_id":"ircd-alej.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: crypto-security","created_at":"2026-08-08T08:35:39.311616Z"}
+{"id":"019fe083-74b2-73f7-8234-afc10d7d9462","issue_id":"ircd-alej.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: untrusted-input","created_at":"2026-08-08T08:35:39.31426Z"}
+{"id":"019fe083-74b4-7a7b-a48c-ea9d8e02912a","issue_id":"ircd-alej.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T08:35:39.316687Z"}
+{"id":"019fe086-e4ed-766c-99d6-ac77efbb0daa","issue_id":"ircd-alej.3","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in review-fix loop: added ssrfSafeDialContext to validate resolved IPs","created_at":"2026-08-08T08:39:24.653422Z"}

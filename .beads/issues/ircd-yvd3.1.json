@@ -1,0 +1,29 @@
+{
+  "id": "ircd-yvd3.1",
+  "title": "notifyWatchers holds target.mu.RLock while calling c.SendNumeric",
+  "description": "**Location:** main.go:1777-1784\n\n**Issue:** In notifyWatchers, the code holds target.mu.RLock while calling c.SendNumeric(), which internally acquires c.mu.RLock. This creates cross-client lock acquisition (target.mu -\u003e c.mu).\n\n```go\nif inWatch {\n    target.mu.RLock()  // \u003c-- hold target's lock\n    if online {\n        c.SendNumeric(RPL_LOGON, ...)  // \u003c-- acquires c.mu.RLock inside\n    }\n    target.mu.RUnlock()\n}\n```\n\n**Risk:** While currently safe (RLock doesn't block RLock), this pattern is inconsistent with the rest of the codebase which follows the safer 'copy-under-lock, release, then send' pattern. If any code path later introduces Lock (not RLock) with cross-client access, this becomes a deadlock risk.\n\n**Fix:** Copy fields under lock, release, then send:\n```go\ntarget.mu.RLock()\ntUser, tHost, tSignon := target.user, target.hostname, target.signon.Unix()\ntarget.mu.RUnlock()\nif online {\n    c.SendNumeric(RPL_LOGON, fmt.Sprintf(..., targetNick, tUser, tHost, tSignon))\n}\n```",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T17:48:53.140394Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T17:51:12.374807Z",
+  "closed_at": "2026-08-08T17:51:12.374807Z",
+  "close_reason": "Fixed in review round 2",
+  "labels": [
+    "correctness",
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-yvd3.1",
+      "depends_on_id": "ircd-yvd3",
+      "type": "parent-child",
+      "created_at": "2026-08-08T17:48:53.18039Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

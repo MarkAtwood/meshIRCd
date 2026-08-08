@@ -1,0 +1,27 @@
+{
+  "id": "ircd-juww.7",
+  "title": "peer.go: Good - Constant-time pubkey comparison using crypto/subtle",
+  "description": "Both VerifyPeerCertificate callback (line 254) and verifyPeerCert (line 311) use subtle.ConstantTimeCompare for Ed25519 public key comparison. This prevents timing side-channel attacks during peer authentication.\n\nLocations: peer.go:254, peer.go:311\n\nWorth defending: If someone suggests using bytes.Equal for simplicity, the constant-time comparison is correct for comparing cryptographic keys. The attacker model is a malicious peer probing different pubkeys to learn about valid keys via timing analysis.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:43:38.982048Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:47:37.89389Z",
+  "closed_at": "2026-08-08T08:47:37.89389Z",
+  "close_reason": "Acknowledged: Constant-time comparison is correct for cryptographic keys",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-juww.7",
+      "depends_on_id": "ircd-juww",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:43:39.015726Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

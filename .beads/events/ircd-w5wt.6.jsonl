@@ -1,0 +1,4 @@
+{"id":"019fe083-9520-73d0-9db2-36f437c4c894","issue_id":"ircd-w5wt.6","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T08:35:47.61625Z"}
+{"id":"019fe083-9525-77a5-b725-04e1a195a99b","issue_id":"ircd-w5wt.6","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: go-idiom","created_at":"2026-08-08T08:35:47.621501Z"}
+{"id":"019fe083-9527-7f2a-9ab3-97b1f90be693","issue_id":"ircd-w5wt.6","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T08:35:47.623994Z"}
+{"id":"019fe087-f113-7e77-acbf-1282663d36a9","issue_id":"ircd-w5wt.6","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in review-fix loop: added comments explaining why SetDeadline errors are safe to ignore","created_at":"2026-08-08T08:40:33.299948Z"}

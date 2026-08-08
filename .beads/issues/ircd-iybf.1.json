@@ -1,0 +1,28 @@
+{
+  "id": "ircd-iybf.1",
+  "title": "Nick collision eviction leaves ghost users in channel remoteMembers",
+  "description": "Location: federation.go:831-838 (handleUserOnline collision resolution)\n\nWhen a remote user loses a nick collision, they are deleted from fm.remoteUsers (line 837) but their RemoteUser pointer remains in channel remoteMembers maps.\n\nTrigger: User A with nick 'bob' joins #test. User B connects with same nick 'bob' but with lower (seq, origin) tuple. User A is evicted from remoteUsers. Later, User A's server sends UserOffline, but handleUserOffline finds no entry in remoteUsers (already deleted) so notifyRemoteQuit is never called. User A's ghost persists in channel remoteMembers forever.\n\nConsequence: Ghost users accumulate in channels, appearing in NAMES/WHO replies, never leaving. Memory leak and incorrect state.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:28:01.355208Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:35:25.766513Z",
+  "closed_at": "2026-08-08T09:35:25.766513Z",
+  "close_reason": "Fixed in review round 2: Added notifyRemoteQuit call for evicted user to clean up channel remoteMembers",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-iybf.1",
+      "depends_on_id": "ircd-iybf",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:28:01.398911Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

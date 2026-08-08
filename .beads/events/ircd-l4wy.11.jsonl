@@ -1,0 +1,4 @@
+{"id":"019fe088-f1f0-7a64-888b-e1f8e4a96f78","issue_id":"ircd-l4wy.11","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T08:41:39.056682Z"}
+{"id":"019fe088-f1f8-7be2-83e2-b807512f52d6","issue_id":"ircd-l4wy.11","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: efficiency","created_at":"2026-08-08T08:41:39.064779Z"}
+{"id":"019fe088-f1fc-727c-a86c-d80a0d28e486","issue_id":"ircd-l4wy.11","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T08:41:39.068163Z"}
+{"id":"019fe08b-7872-71e0-8bfe-049a64af4aca","issue_id":"ircd-l4wy.11","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed: Created cancellable context that's cancelled when the cancel channel closes","created_at":"2026-08-08T08:44:24.562124Z"}

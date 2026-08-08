@@ -1,0 +1,3 @@
+{"id":"019fe020-d81e-7182-86e6-27474a46be02","issue_id":"ircd-2mk1.20","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T06:47:56.7021Z"}
+{"id":"019fe020-d822-7163-8151-8fc47ec472c0","issue_id":"ircd-2mk1.20","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T06:47:56.706092Z"}
+{"id":"019fe035-60b6-7e40-8ffc-8aacdbe05447","issue_id":"ircd-2mk1.20","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Positive finding: validates good concurrency design, not actionable","created_at":"2026-08-08T07:10:22.390935Z"}

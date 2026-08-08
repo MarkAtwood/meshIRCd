@@ -1,0 +1,29 @@
+{
+  "id": "ircd-7de4.2",
+  "title": "Pending GitHub auth not cleaned up on client disconnect",
+  "description": "Location: main.go:1288-1334 (removeClient), github.go:511-528 (GitHubOAuthManager)\n\nWhen a client disconnects during IDENTITY CHALLENGE github flow, the pending auth entry in GitHubOAuthManager.pending map is not cleaned up. \n\nThe removeClient function calls cancelGitHubAuth but that only handles SASL GITHUB (via ircv3.cancelGitHubAuth), not the IDENTITY CHALLENGE github path.\n\nResult: Memory leak proportional to number of abandoned auth attempts. The CleanupExpired function exists but is never called automatically.\n\nFix options:\n1. Call githubOAuth.CancelAuth(c) in removeClient for both paths\n2. Add periodic cleanup via time.Ticker calling CleanupExpired",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:39:46.238691Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:46.074672Z",
+  "closed_at": "2026-08-08T07:04:46.074672Z",
+  "close_reason": "Duplicate of ircd-7de4.1",
+  "labels": [
+    "correctness",
+    "error-handling",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-7de4.2",
+      "depends_on_id": "ircd-7de4",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:39:46.267287Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

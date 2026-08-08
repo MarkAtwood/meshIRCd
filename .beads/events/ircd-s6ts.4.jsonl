@@ -1,0 +1,4 @@
+{"id":"019fe352-d69f-72ce-89b7-4c5399698457","issue_id":"ircd-s6ts.4","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:41:24.767185Z"}
+{"id":"019fe352-d6a6-7236-897e-c87400d18368","issue_id":"ircd-s6ts.4","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T21:41:24.774145Z"}
+{"id":"019fe352-d6b9-727c-b542-2e098998d5ba","issue_id":"ircd-s6ts.4","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:41:24.793164Z"}
+{"id":"019fe35c-497b-7b5e-8c98-9b9ce6e5fd25","issue_id":"ircd-s6ts.4","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"P2 acknowledged: MOTD URL derivation is fragile","created_at":"2026-08-08T21:51:43.995746Z"}

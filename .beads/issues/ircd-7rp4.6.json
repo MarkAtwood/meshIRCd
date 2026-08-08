@@ -1,0 +1,28 @@
+{
+  "id": "ircd-7rp4.6",
+  "title": "StoredMessage.IsNotice is redundant with Command field",
+  "description": "StoredMessage (lines 19-30) has both:\n- Command string (PRIVMSG or NOTICE)\n- IsNotice bool\n\nThese can get out of sync. The Command field alone is sufficient to determine notice vs privmsg. Remove IsNotice and derive from Command when needed.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:59:31.097936Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:10:37.652945Z",
+  "closed_at": "2026-08-08T22:10:37.652945Z",
+  "close_reason": "Fixed in convergence iteration 5: Removed redundant IsNotice field, Command field is sufficient",
+  "labels": [
+    "elegance",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-7rp4.6",
+      "depends_on_id": "ircd-7rp4",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:59:31.151256Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

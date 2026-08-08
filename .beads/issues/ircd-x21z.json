@@ -1,0 +1,14 @@
+{
+  "id": "ircd-x21z",
+  "title": "GitHub Identity: OAUTHBEARER + SASL GITHUB + did:github",
+  "description": "Enable MeshIRCd users to authenticate with GitHub identity via three complementary mechanisms:\n\n1. **SASL OAUTHBEARER** (RFC 7628) - Standard mechanism for users who already have a GitHub OAuth token\n2. **SASL GITHUB** - Custom mechanism with inline device flow, zero setup for users  \n3. **did:github** - DID method extending IDENTITY system, post-registration verification\n\nAll three share: GitHub OAuth app, API client, username→nick mapping. Identity propagates across federation.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "feature",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:14:52.773952Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T06:58:24.743219Z",
+  "closed_at": "2026-08-08T06:58:24.743219Z",
+  "close_reason": "Closed"
+}

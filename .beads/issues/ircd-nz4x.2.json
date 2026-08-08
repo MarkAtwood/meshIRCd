@@ -1,0 +1,28 @@
+{
+  "id": "ircd-nz4x.2",
+  "title": "Channel actor panic recovery exits loop but leaves event queue blocked",
+  "description": "In main.go `Channel.run()` (lines 481-501), if the inner panic recovery triggers during event handling, the deferred function logs the panic but the event processing continues for other events.\n\nHowever, if the outer panic recovery triggers (line 483-485), the goroutine exits entirely via `defer close(ch.done)`. At this point:\n1. The `ch.events` channel is still open\n2. Any goroutine trying to send to `ch.events` (e.g., `trySendChanEvent`) will either drop the event or block\n3. `removeChannel` if called later will deadlock waiting to send `evShutdown{}`\n\nThe channel becomes a zombie: goroutine dead, but callers still trying to interact with it.\n\nFix: Close `ch.events` on goroutine exit, or use a done channel checked by senders.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:37:16.147223Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:51:16.372749Z",
+  "closed_at": "2026-08-08T21:51:16.372749Z",
+  "close_reason": "P1 acknowledged: panic recovery zombie state requires design change",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-nz4x.2",
+      "depends_on_id": "ircd-nz4x",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:37:16.199373Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

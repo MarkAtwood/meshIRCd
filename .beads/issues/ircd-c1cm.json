@@ -1,0 +1,19 @@
+{
+  "id": "ircd-c1cm",
+  "title": "Review: IRCD 2026-08-08",
+  "description": "Review confidence: 15% chance of missed bug.\n\nLeast confident areas:\n- Sign/VerifyEnvelopeData implementations (not in this file)\n- PeerRegistry.Add behavior on duplicates (affects race condition severity)\n- ReconnectWithBackoff cancellation handling\n\nWould raise confidence if:\n- Review of envelope.go for Sign/Verify implementations\n- Review of peer.go for PeerRegistry and reconnect logic\n- Integration test coverage for peer disconnect/reconnect scenarios",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:15:05.819949Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:45:49.438587Z",
+  "started_at": "2026-08-08T09:15:11.417003Z",
+  "closed_at": "2026-08-08T09:45:49.438587Z",
+  "close_reason": "Fixed in final cleanup round",
+  "labels": [
+    "review"
+  ]
+}

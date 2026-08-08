@@ -1,0 +1,28 @@
+{
+  "id": "ircd-uiju.17",
+  "title": "LastPoll updated after PollForToken regardless of outcome",
+  "description": "Location: github.go:487-488\n\n```go\ntoken, err := m.deviceFlow.PollForToken(pending.DeviceCode)\npending.LastPoll = time.Now()\n```\n\nLastPoll is updated even if PollForToken returns an error. This is intentional for rate limiting, but combined with the race on pending (RLock only), another goroutine could see a partially-updated pending struct.\n\nTrigger: Concurrent access to pending struct\nBad behavior: Inconsistent LastPoll + Interval state\n\nFix: Either make pending fields atomic or use write lock when updating",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:40:43.558455Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:07:12.173587Z",
+  "closed_at": "2026-08-08T09:07:12.173587Z",
+  "close_reason": "Closed",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-uiju.17",
+      "depends_on_id": "ircd-uiju",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:40:43.583597Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

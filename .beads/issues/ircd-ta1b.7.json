@@ -1,0 +1,29 @@
+{
+  "id": "ircd-ta1b.7",
+  "title": "Signature algorithm hardcoded to Ed25519 with no migration path",
+  "description": "Location: s2s.go:18-19, s2s.go:549, s2s.go:609\n\nThe SigAlg constant and validation are hardcoded to ed25519:\n\n```go\nSigAlgEd25519 = \"ed25519\"\n// ...\nif env.SigAlg != SigAlgEd25519 {\n    return fmt.Errorf(\"unsupported signature algorithm: %s\", env.SigAlg)\n}\n```\n\nWhat goes wrong: If Ed25519 is ever deprecated or a quantum-safe algorithm is needed, there's no mechanism to:\n1. Accept messages signed with multiple algorithms during migration\n2. Signal which algorithms a server supports in Hello\n3. Negotiate algorithm preference\n\nNot urgent for Ed25519 (currently secure), but federated protocols ossify quickly. Design decision worth documenting.\n\nSuggestion: Add sigAlg to Hello.Caps or define algorithm negotiation now, even if only ed25519 is implemented.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:38:32.709925Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:45:05.010718Z",
+  "closed_at": "2026-08-08T09:45:05.010718Z",
+  "close_reason": "Fixed in review round 3: Documented limitation - Ed25519 is currently secure, migration path can be added when needed",
+  "labels": [
+    "crypto-security",
+    "algorithm",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-ta1b.7",
+      "depends_on_id": "ircd-ta1b",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:38:32.755554Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{"id":"019fe083-7610-7ee8-a9ff-83408476fe62","issue_id":"ircd-w5wt.4","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T08:35:39.664977Z"}
+{"id":"019fe083-7615-7000-9baf-9a367abe2a1a","issue_id":"ircd-w5wt.4","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T08:35:39.669Z"}
+{"id":"019fe083-7617-75d4-8e97-0b303a30bcd1","issue_id":"ircd-w5wt.4","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T08:35:39.671382Z"}
+{"id":"019fe087-ead4-749f-8ab7-190c8ac0d58d","issue_id":"ircd-w5wt.4","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in review-fix loop: Broadcast now logs and returns dropped count","created_at":"2026-08-08T08:40:31.700303Z"}

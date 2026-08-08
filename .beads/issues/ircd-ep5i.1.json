@@ -1,0 +1,29 @@
+{
+  "id": "ircd-ep5i.1",
+  "title": "verifyPeerCert: use subtle.ConstantTimeCompare instead of hand-rolled loop",
+  "description": "peer.go:215-219 implements a manual constant-time byte comparison for Ed25519 public key verification:\n\n```go\nmatch := true\nfor i := range peerPubkey {\n    if peerPubkey[i] != p.Pubkey[i] {\n        match = false\n    }\n}\n```\n\nWhile this IS constant-time (never early-exits), it should use `subtle.ConstantTimeCompare()` from `crypto/subtle` instead. Benefits:\n- Makes constant-time intent explicit to reviewers\n- Uses audited stdlib implementation\n- Shorter and clearer\n\nFix: Replace lines 215-219 with:\n```go\nif subtle.ConstantTimeCompare(peerPubkey, p.Pubkey) != 1 {\n    return errors.New(\"pubkey mismatch\")\n}\n```\n\nAnd add `crypto/subtle` to imports.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T07:24:50.735918Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:24:00.919107Z",
+  "closed_at": "2026-08-08T08:24:00.919107Z",
+  "close_reason": "Duplicate of ircd-jz2k.9 (verifyPeerCert constant-time)",
+  "labels": [
+    "crypto-security",
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-ep5i.1",
+      "depends_on_id": "ircd-ep5i",
+      "type": "parent-child",
+      "created_at": "2026-08-08T07:24:50.774048Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

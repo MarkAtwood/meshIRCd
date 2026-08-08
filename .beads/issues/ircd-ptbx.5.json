@@ -1,0 +1,30 @@
+{
+  "id": "ircd-ptbx.5",
+  "title": "VerifyEnvelopeData does not validate signature length",
+  "description": "File: s2s.go:580-582\n\nSame issue as Verify but in the map-based verification path:\n```go\nsig, err := base64.StdEncoding.DecodeString(sigStr)\nif err != nil {\n    return fmt.Errorf(\"decode signature: %w\", err)\n}\n// No length validation before ed25519.Verify\n```\n\n**Fix:** Add signature length check after base64 decode, same as for Verify.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:16:18.712736Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:24:50.51546Z",
+  "closed_at": "2026-08-08T09:24:50.51546Z",
+  "close_reason": "Fixed in review round 1",
+  "labels": [
+    "correctness",
+    "crypto-security",
+    "untrusted-input",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-ptbx.5",
+      "depends_on_id": "ircd-ptbx",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:16:18.757969Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

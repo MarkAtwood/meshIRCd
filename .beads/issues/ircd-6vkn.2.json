@@ -1,0 +1,28 @@
+{
+  "id": "ircd-6vkn.2",
+  "title": "Non-blocking channel event sends can silently drop QUIT/NICK notifications",
+  "description": "**File:** main.go:1264-1269, 1499-1504\n\n**Issue:** When a client quits or changes nick, channel notifications use non-blocking select:\n```go\nselect {\ncase ch.events \u003c- evQuit{...}:\ndefault:\n}\n```\n\nIf the channel's event queue (256 buffer) is full, these events are silently dropped. Users in the channel won't see the quit/nick change.\n\n**Trigger:** A busy channel with sustained high message volume fills the event queue, then a user quits.\n\n**Fix:** Either increase buffer size, use sendChanEventWithTimeout for critical events, or log when events are dropped for observability.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:55:57.900543Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:14:14.267669Z",
+  "closed_at": "2026-08-08T21:14:14.267669Z",
+  "close_reason": "Fixed in convergence iteration 2 - added logging for dropped QUIT/NICK events",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-6vkn.2",
+      "depends_on_id": "ircd-6vkn",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:55:57.95503Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

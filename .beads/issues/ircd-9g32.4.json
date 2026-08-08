@@ -1,0 +1,29 @@
+{
+  "id": "ircd-9g32.4",
+  "title": "FormatTags has non-deterministic output order",
+  "description": "**Location:** ircv3.go:228-242\n\n**Issue:** FormatTags iterates over a map (line 234) and appends to parts slice. Map iteration order in Go is randomized, so the output tag order varies between calls.\n\n**What goes wrong:**\n- Tests comparing serialized tag strings will be flaky\n- Debugging is harder when output varies each run\n- Wire captures show different tag orderings for identical logical tags\n\n**Impact:** Low - IRC spec does not mandate tag ordering. This is a polish issue, not a bug.\n\n**Fix:**\nSort the keys before iterating, or use a sorted map implementation if stable output is desired.\n```go\nkeys := make([]string, 0, len(tags))\nfor k := range tags {\n    keys = append(keys, k)\n}\nsort.Strings(keys)\nfor _, k := range keys {\n    // ...\n}\n```",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:59:58.933792Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:10:43.318239Z",
+  "closed_at": "2026-08-08T22:10:43.318239Z",
+  "close_reason": "Fixed in convergence iteration 5: FormatTags now sorts keys for deterministic output",
+  "labels": [
+    "go-idiom",
+    "readability",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-9g32.4",
+      "depends_on_id": "ircd-9g32",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:59:58.996042Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

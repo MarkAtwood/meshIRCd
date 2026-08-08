@@ -1,0 +1,29 @@
+{
+  "id": "ircd-l4b1.10",
+  "title": "Token stored in memory without zeroization",
+  "description": "Line 129: GitHub API token stored as plain string field. When Discovery is garbage collected, the token remains in memory until overwritten.\n\nFor authentication tokens with elevated privileges (private repo access), consider:\n- Using secrecy pattern (even in Go, can use []byte with explicit zeroize on cleanup)\n- Fetching token only when needed and clearing after use\n\nP2 because this is an API token, not a cryptographic key - lower sensitivity than signing keys.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:37:28.510849Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:51:06.836899Z",
+  "closed_at": "2026-08-08T21:51:06.836899Z",
+  "close_reason": "P2 acknowledged: token not zeroized",
+  "labels": [
+    "crypto-security",
+    "key-lifecycle",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-l4b1.10",
+      "depends_on_id": "ircd-l4b1",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:37:28.568604Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

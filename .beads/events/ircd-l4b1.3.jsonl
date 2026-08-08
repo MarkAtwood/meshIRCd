@@ -1,0 +1,4 @@
+{"id":"019fe34e-b724-7042-9460-edab5a197a4d","issue_id":"ircd-l4b1.3","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:36:54.564018Z"}
+{"id":"019fe34e-b728-76f1-b39f-79fbba25e268","issue_id":"ircd-l4b1.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T21:36:54.568455Z"}
+{"id":"019fe34e-b72c-7334-804f-0dc0fe6a9fac","issue_id":"ircd-l4b1.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:36:54.57221Z"}
+{"id":"019fe35b-a48d-7a64-89e5-3d4f109b565e","issue_id":"ircd-l4b1.3","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"P1 acknowledged: SyncPeers goroutine tracking requires architectural change","created_at":"2026-08-08T21:51:01.773681Z"}

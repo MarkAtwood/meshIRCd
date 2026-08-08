@@ -1,0 +1,28 @@
+{
+  "id": "ircd-jz2k.5",
+  "title": "handleIdentityUpdate holds lock while logging - potential slowdown",
+  "description": "Location: federation.go lines 1430-1495\n\nhandleIdentityUpdate holds fm.mu.Lock while doing log.Printf operations:\n\n```go\nfm.mu.Lock()\nru, ok := fm.remoteUsers[userURN]\nif !ok {\n    fm.mu.Unlock()\n    log.Printf(\"federation: identity update for unknown user %s\", userURN)\n    return\n}\n\n// ... modify ru fields ...\n\nnick := ru.Nick\ndid := ru.DID\nidentityCount := len(ru.Identities)\nfm.mu.Unlock()\nlog.Printf(\"federation: remote user %s set identity DID=%s (identities=%d)\", nick, did, identityCount)\n```\n\nThe code does extract values before logging in the \"identity set\" path (good), but in the \"identity cleared\" path (line 1449), it logs while still holding the lock:\n\n```go\nnick := ru.Nick\nfm.mu.Unlock()\nlog.Printf(\"federation: remote user %s cleared identity\", nick)\n```\n\nThis is actually correct - the unlock happens before log.Printf.\n\nOn review, this is fine. Let me check for actual issues.\n\nActually, wait - looking more carefully at lines 1431-1437:\n- fm.mu.Lock() at line 1431\n- If user not found, fm.mu.Unlock() at 1433, then log.Printf at 1434\n\nAnd lines 1441-1448:\n- Still holding lock from line 1431\n- Set ru.Identity, ru.DID, ru.Identities\n- Get nick at 1448\n- fm.mu.Unlock() at 1449\n- log.Printf at 1450\n\nThis looks correct - logging happens after unlock. False alarm, will not file this.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:46:09.727656Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T06:46:32.526297Z",
+  "closed_at": "2026-08-08T06:46:32.526297Z",
+  "close_reason": "Closed",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-jz2k.5",
+      "depends_on_id": "ircd-jz2k",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:46:09.756584Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

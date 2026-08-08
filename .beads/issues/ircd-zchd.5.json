@@ -1,0 +1,27 @@
+{
+  "id": "ircd-zchd.5",
+  "title": "Good: Comprehensive SSRF protection in did:web resolution",
+  "description": "File: identity.go, Lines 317-406\n\nWorth defending: The did:web resolution implements defense-in-depth SSRF protection:\n1. isValidDIDWebHost rejects localhost, IP addresses, single-label hosts (lines 317-349)\n2. isPrivateIP checks for loopback, link-local, RFC1918, unspecified (lines 353-378)\n3. ssrfSafeDialContext validates resolved IPs BEFORE connecting to prevent DNS rebinding (lines 383-406)\n4. Response size limits prevent memory exhaustion (line 460)\n\nThis layered approach catches both direct attacks (IP in URL) and DNS rebinding attacks (domain resolves to private IP).",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:42:51.818865Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:45:09.065367Z",
+  "closed_at": "2026-08-08T08:45:09.065367Z",
+  "close_reason": "Positive finding - no fix needed, code correctly implements SSRF protection",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-zchd.5",
+      "depends_on_id": "ircd-zchd",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:42:51.861407Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

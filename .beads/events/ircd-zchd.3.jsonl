@@ -1,0 +1,5 @@
+{"id":"019fe089-ccd6-7e77-9160-65aa24c499c9","issue_id":"ircd-zchd.3","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T08:42:35.094949Z"}
+{"id":"019fe089-ccdc-7845-8b9f-1a311b7f9a6d","issue_id":"ircd-zchd.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T08:42:35.100543Z"}
+{"id":"019fe089-ccdf-7bdb-aa40-db68b11f0738","issue_id":"ircd-zchd.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: crypto-security","created_at":"2026-08-08T08:42:35.103777Z"}
+{"id":"019fe089-cce2-7c35-9048-30f0e9634231","issue_id":"ircd-zchd.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T08:42:35.1068Z"}
+{"id":"019fe08c-1ec4-788b-8732-8cbc8f501c54","issue_id":"ircd-zchd.3","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed: resolveVerificationMethod now requires multicodec prefix, consistent with DeriveEd25519FromDIDKey","created_at":"2026-08-08T08:45:07.14056Z"}

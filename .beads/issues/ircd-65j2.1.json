@@ -1,0 +1,29 @@
+{
+  "id": "ircd-65j2.1",
+  "title": "identity_test.go:77: use errors.Is instead of != for error comparison",
+  "description": "Line 77 compares `err != ErrJSONTooDeep` directly. This works for sentinel errors but breaks if the error is ever wrapped. Use `!errors.Is(err, ErrJSONTooDeep)` for future-proofing.\n\ngolangci-lint errorlint: comparing with != will fail on wrapped errors.\n\nFix:\n```go\nif tt.wantErr \u0026\u0026 !errors.Is(err, ErrJSONTooDeep) {\n```\n\nThis requires adding `\"errors\"` to imports.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:46:33.831494Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:54:28.08358Z",
+  "closed_at": "2026-08-08T20:54:28.08358Z",
+  "close_reason": "Fixed: Changed error comparison to use errors.Is() in identity_test.go",
+  "labels": [
+    "go-idiom",
+    "errorlint",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-65j2.1",
+      "depends_on_id": "ircd-65j2",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:46:33.88203Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

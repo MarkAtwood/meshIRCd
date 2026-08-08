@@ -1,0 +1,27 @@
+{
+  "id": "ircd-huro.14",
+  "title": "Good: Constant-time Base58 alphabet lookup with map",
+  "description": "**File:** identity.go:134-137\n\n**What's good:** DecodeBase58 builds an index map for character lookup:\n```go\nindex := make(map[rune]int64)\nfor i, c := range Base58Alphabet {\n    index[c] = int64(i)\n}\n```\n\nWhile not cryptographically constant-time (Go maps have variable lookup time), this is appropriate here since the Base58 input is public key data, not secret. The clear error on invalid characters is also good.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:41:14.022167Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:10:31.515589Z",
+  "closed_at": "2026-08-08T07:10:31.515589Z",
+  "close_reason": "Positive finding: validates constant-time lookup, not actionable",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-huro.14",
+      "depends_on_id": "ircd-huro",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:41:14.044705Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

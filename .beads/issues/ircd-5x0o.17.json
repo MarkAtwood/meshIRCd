@@ -1,0 +1,28 @@
+{
+  "id": "ircd-5x0o.17",
+  "title": "Error messages have inconsistent casing",
+  "description": "File: identity.go (multiple locations)\n\nGo convention: error messages should be lowercase and not end with punctuation.\n\n**Violations:**\n- Line 127: `\"invalid DID: must start with 'did:'\"` - OK\n- Line 140: `\"invalid DID: must have format 'did:method:identifier'\"` - OK\n- Line 360: `\"challenge must start with 'irc:'\"` - OK\n\nActually most are OK. But some wrapping patterns add capitalized context:\n- Line 306: `fmt.Errorf(\"fetch did:web document: %w\", err)` - lowercase, good\n- Line 327: `fmt.Errorf(\"did:web document: %w\", err)` - lowercase, good\n\nNo violations found on closer inspection. Retracting this finding.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:47:35.145397Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:47:44.034984Z",
+  "closed_at": "2026-08-08T20:47:44.034984Z",
+  "close_reason": "Retracted - no actual violations found on review",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-5x0o.17",
+      "depends_on_id": "ircd-5x0o",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:47:35.192009Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "ircd-huro.3",
+  "title": "GitHub API errors expose response body in error messages",
+  "description": "**File:** identity.go:333-334\n\n**Issue:** Error response body from GitHub API is included verbatim in error message:\n```go\nbody, _ := io.ReadAll(resp.Body)\nreturn nil, fmt.Errorf(\"github api error %d: %s\", resp.StatusCode, string(body))\n```\n\n**Failure scenario:** GitHub error responses may contain sensitive information (rate limit details, internal error IDs, debugging info). If this error is logged, it leaks to log aggregation systems.\n\n**Fix:** Log only status code in error message. If body inspection needed for debugging, truncate and sanitize.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:40:08.953561Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:05:55.578888Z",
+  "closed_at": "2026-08-08T07:05:55.578888Z",
+  "close_reason": "Duplicate of ircd-77au.3",
+  "labels": [
+    "crypto-security",
+    "logging",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-huro.3",
+      "depends_on_id": "ircd-huro",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:40:08.983794Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

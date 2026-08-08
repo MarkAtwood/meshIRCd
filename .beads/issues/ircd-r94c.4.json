@@ -1,0 +1,28 @@
+{
+  "id": "ircd-r94c.4",
+  "title": "conn.Close error ignored after verifyPeerCert failure",
+  "description": "discovery.go:442 — After verifyPeerCert fails, conn.Close() is called without checking return value. While this is cleanup code, the pattern diverges from best-effort cleanup convention (should use '_ = conn.Close()').",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:19:18.279987Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:34:52.416139Z",
+  "closed_at": "2026-08-08T21:34:52.416139Z",
+  "close_reason": "Fixed in convergence iteration 3: Added best-effort cleanup comment",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-r94c.4",
+      "depends_on_id": "ircd-r94c",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:19:18.325334Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

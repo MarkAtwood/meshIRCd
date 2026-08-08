@@ -1,0 +1,28 @@
+{
+  "id": "ircd-3ee0.3",
+  "title": "Inconsistent multicodec prefix handling in resolveVerificationMethod",
+  "description": "**Location:** identity.go:570-578\n\n**Bug:** When decoding publicKeyMultibase from a did:web document, the code conditionally strips the multicodec prefix (0xed 0x01) if present, but accepts raw 32-byte keys without the prefix. This creates ambiguity: the same logical key could be represented two different ways, and there is no canonical form enforced.\n\n**Impact:** Low - primarily a canonicalization issue. Could theoretically allow key confusion if the same bytes are interpreted differently in different contexts, but Ed25519 public keys are self-describing by length.\n\n**Fix:** Either always require the multicodec prefix (reject keys without it) or document that both forms are accepted and ensure consistent comparison elsewhere.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:56:40.699879Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:14:11.652746Z",
+  "closed_at": "2026-08-08T21:14:11.652746Z",
+  "close_reason": "Fixed in convergence iteration 2 - now requires multicodec prefix, rejects keys without it",
+  "labels": [
+    "crypto-security",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-3ee0.3",
+      "depends_on_id": "ircd-3ee0",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:56:40.745644Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

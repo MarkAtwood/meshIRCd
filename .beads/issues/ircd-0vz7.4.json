@@ -1,0 +1,30 @@
+{
+  "id": "ircd-0vz7.4",
+  "title": "Double-close panic in cancelGitHubAuth (race condition)",
+  "description": "ircv3.go:811-817 - cancelGitHubAuth can panic on double-close of GitHubCancel channel. Race: two goroutines both check 'if c.sasl.GitHubCancel != nil', both pass, one closes and nils it, second tries close on closed channel -\u003e panic. Fix: use sync.Once or atomic operation to ensure close happens exactly once.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:52:59.608501Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:27:11.958323Z",
+  "started_at": "2026-08-08T07:13:19.241545Z",
+  "closed_at": "2026-08-08T07:27:11.958323Z",
+  "close_reason": "Closed",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-0vz7.4",
+      "depends_on_id": "ircd-0vz7",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:52:59.636818Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

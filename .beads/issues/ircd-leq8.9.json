@@ -1,0 +1,29 @@
+{
+  "id": "ircd-leq8.9",
+  "title": "Unbounded io.ReadAll on network input - memory DoS vector",
+  "description": "discovery.go:238,328 - Both Fetch() and FetchMOTD() call io.ReadAll on untrusted HTTP response bodies with no size limit.\n\nFetch() line 238:\n```go\nbody, err := io.ReadAll(resp.Body)\n```\n\nFetchMOTD() line 328:\n```go\nbody, err := io.ReadAll(resp.Body)\n```\n\nA malicious or compromised discovery server could return a multi-gigabyte response, exhausting server memory.\n\nFix: Use io.LimitReader to cap response size:\n```go\nconst MaxConfigSize = 1 \u003c\u003c 20 // 1MB reasonable limit\nbody, err := io.ReadAll(io.LimitReader(resp.Body, MaxConfigSize))\n```\n\nSeverity: P1 - DoS vector, but requires compromising the discovery server (GitHub raw content or self-hosted).",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:24:31.717144Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:34:28.309924Z",
+  "closed_at": "2026-08-08T21:34:28.309924Z",
+  "close_reason": "Fixed in convergence iteration 3: Added MaxConfigSize limit to io.ReadAll",
+  "labels": [
+    "crypto-security",
+    "untrusted-input",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-leq8.9",
+      "depends_on_id": "ircd-leq8",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:24:31.7773Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

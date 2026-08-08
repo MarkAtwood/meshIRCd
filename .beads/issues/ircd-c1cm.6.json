@@ -1,0 +1,27 @@
+{
+  "id": "ircd-c1cm.6",
+  "title": "Good: Atomic nick collision handling prevents TOCTOU",
+  "description": "Lines 796-830 (handleUserOnline) and 880-913 (handleNickChange) correctly handle nick collisions atomically:\n\n1. Acquire fm.mu.Lock()\n2. Check for collision with all existing remote users\n3. Apply Compare() to determine winner\n4. Either reject new user or remove loser and add new user\n5. Release lock\n\nThis prevents TOCTOU race where two goroutines could both pass collision check. The local user check is done outside the lock (lines 789-792, 873-878) which is correct because local users always win and the TOCTOU window only affects which collision wins, not correctness.\n\nWell-designed concurrent collision resolution.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:17:05.899619Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:24:27.429368Z",
+  "closed_at": "2026-08-08T09:24:27.429368Z",
+  "close_reason": "Positive finding - no fix needed",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-c1cm.6",
+      "depends_on_id": "ircd-c1cm",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:17:05.940584Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "ircd-wieh.12",
+  "title": "Good: Origin ownership verification for user claims prevents cross-server impersonation",
+  "description": "Lines 1429-1449: isUserOwnedByOrigin correctly validates that a server can only make claims about users homed on that server. This is called in:\n\n- handleUserOnline (line 565-570): Prevents server A from announcing users on server B\n- processFullSyncUsers (line 979-982): Same validation for sync\n- handleIdentityUpdate (line 1328-1332): Prevents identity spoofing\n\nThis defense-in-depth approach is the right security model for a federated system. The origin server is the authority for its users, and this code properly enforces that boundary.\n\nWorth defending if someone suggests 'simplifying' by trusting the peer connection identity alone.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:17:00.802603Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:06:40.487947Z",
+  "closed_at": "2026-08-08T07:06:40.487947Z",
+  "close_reason": "Duplicate of ircd-bgo5.11",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-wieh.12",
+      "depends_on_id": "ircd-wieh",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:17:00.819547Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

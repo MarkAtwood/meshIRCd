@@ -1,0 +1,19 @@
+{
+  "id": "ircd-e6qt",
+  "title": "Review: IRCD 2026-08-08 main.go",
+  "description": "Single-pass review of main.go focusing on map-based indexes.\n\n**Review scope:** Map initialization, add/remove path consistency, locking, nil map safety\n\n**Findings by priority:**\n- P0: 0\n- P1: 0  \n- P2: 1 (watchIndex race condition)\n- P3: 0\n\n**Review confidence:** 15% chance of missed bug in map handling.\n\n**Least confident areas:**\n- Interaction between channel actor model and server-level maps\n- Federation-related map operations (code in other files)\n\n**Would raise confidence if:**\n- Ran stress tests with concurrent MONITOR/WATCH operations\n- Reviewed ircv3.go and federation.go for related map handling\n\n**Map-based index analysis summary:**\n1. All maps properly initialized in constructors\n2. All add/remove paths update indexes consistently\n3. Locking mostly correct (one race window found)\n4. No nil map panics possible",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T19:43:07.04723Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:11:27.519306Z",
+  "started_at": "2026-08-08T19:43:07.172034Z",
+  "closed_at": "2026-08-08T22:11:27.519306Z",
+  "close_reason": "Review epic complete",
+  "labels": [
+    "review"
+  ]
+}

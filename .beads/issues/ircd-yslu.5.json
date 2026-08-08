@@ -1,0 +1,27 @@
+{
+  "id": "ircd-yslu.5",
+  "title": "SSRF protections are thorough and well-layered",
+  "description": "Location: identity.go lines 326-422\n\nWhat is good:\n\n1. Host validation (isValidDIDWebHost): Rejects localhost, IP addresses, and hostnames without dots. Correctly handles IPv6 in brackets.\n\n2. DNS rebinding protection (ssrfSafeDialContext): Validates resolved IPs before connecting, blocking private ranges per RFC 1918/4193, loopback, link-local, and unspecified addresses.\n\n3. Defense in depth: Both layers must pass - even if host validation has gaps, IP validation catches private targets.\n\n4. Response size limits: DIDWebMaxSize (64KB) prevents memory exhaustion.\n\n5. Context propagation: Requests use context for cancellation.\n\nWorth defending if someone suggests simplifying by removing one layer.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:17:23.666912Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:24:30.607203Z",
+  "closed_at": "2026-08-08T09:24:30.607203Z",
+  "close_reason": "Positive finding - no fix needed",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-yslu.5",
+      "depends_on_id": "ircd-yslu",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:17:23.70439Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

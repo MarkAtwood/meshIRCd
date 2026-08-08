@@ -1,0 +1,30 @@
+{
+  "id": "ircd-bgo5.10",
+  "title": "sendError discards signing error silently",
+  "description": "In sendError (line 1096-1109):\n- Line 1106: if err := Sign(env, fm.privKey); err != nil { return }\n- No logging of the signing failure\n\nAll other sendX methods log signing failures. sendError is inconsistent.\n\n**Fix**: Add log.Printf for signing failure consistency.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:40:50.909534Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:12:43.082977Z",
+  "started_at": "2026-08-08T09:12:33.270841Z",
+  "closed_at": "2026-08-08T09:12:43.082977Z",
+  "close_reason": "Fixed: Added log.Printf for signing failure in sendError for consistency",
+  "labels": [
+    "elegance",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-bgo5.10",
+      "depends_on_id": "ircd-bgo5",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:40:50.934087Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "ircd-r94c.8",
+  "title": "GetMOTD returns shared slice without copy",
+  "description": "discovery.go:342-347 — GetMOTD returns the internal d.motd slice directly. If the caller modifies the returned slice, it corrupts the Discovery's internal state. Should return a copy: result := make([]string, len(d.motd)); copy(result, d.motd); return result.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:19:33.389667Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:34:55.487833Z",
+  "closed_at": "2026-08-08T21:34:55.487833Z",
+  "close_reason": "Fixed in convergence iteration 3: Added slice copy in GetMOTD",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-r94c.8",
+      "depends_on_id": "ircd-r94c",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:19:33.438224Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

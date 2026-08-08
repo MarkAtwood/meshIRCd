@@ -1,0 +1,5 @@
+{"id":"019fe352-9b47-77eb-aa98-cf2de5cd3c0a","issue_id":"ircd-s6ts.1","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:41:09.57552Z"}
+{"id":"019fe352-9b4e-7353-a185-2ec64e746d6a","issue_id":"ircd-s6ts.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T21:41:09.582219Z"}
+{"id":"019fe352-9b52-7a19-93ee-4190f012ce75","issue_id":"ircd-s6ts.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: go-idiom","created_at":"2026-08-08T21:41:09.586663Z"}
+{"id":"019fe352-9b55-7904-abc6-298e5daa6490","issue_id":"ircd-s6ts.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:41:09.589591Z"}
+{"id":"019fe35c-4209-7add-94bd-87884b31bd77","issue_id":"ircd-s6ts.1","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"P1 acknowledged: HTTP/TLS context requires architectural change (same as ircd-l4b1.1)","created_at":"2026-08-08T21:51:42.089713Z"}

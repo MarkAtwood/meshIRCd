@@ -1,0 +1,27 @@
+{
+  "id": "ircd-rpwc.9",
+  "title": "Token bucket flood control is well-implemented",
+  "description": "main.go:322-333 implements proper token bucket for flood control (5 msg/sec, burst 10). Single-goroutine access from readLoop avoids races. Correct approach.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:17:18.301137Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:33:54.953542Z",
+  "closed_at": "2026-08-08T21:33:54.953542Z",
+  "close_reason": "Closed in convergence iteration 3: Positive finding - no action needed",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-rpwc.9",
+      "depends_on_id": "ircd-rpwc",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:17:18.344322Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "ircd-c1cm.7",
+  "title": "Good: Defense-in-depth URN validation at every handler",
+  "description": "Each message handler validates URN formats independently (handleJoin at 924-932, handlePart at 970-976, handleKick at 1007-1019, etc.) rather than relying on central validation.\n\nThis defense-in-depth approach means:\n1. Malformed URNs from any path are caught\n2. Each handler has self-contained security invariants\n3. Future code paths automatically inherit validation\n\nCombined with validateUserURN/validateChannelURN returning typed errors, this makes the attack surface clear and auditable.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:17:09.757857Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:24:28.073173Z",
+  "closed_at": "2026-08-08T09:24:28.073173Z",
+  "close_reason": "Positive finding - no fix needed",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-c1cm.7",
+      "depends_on_id": "ircd-c1cm",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:17:09.802324Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

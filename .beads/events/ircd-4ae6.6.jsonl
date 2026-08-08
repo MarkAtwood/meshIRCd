@@ -1,0 +1,4 @@
+{"id":"019fe32e-8c32-7138-8b12-fdf4af2a9f22","issue_id":"ircd-4ae6.6","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:01:46.41808Z"}
+{"id":"019fe32e-8c3a-717e-8fbc-ddabeddcdf0f","issue_id":"ircd-4ae6.6","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T21:01:46.426099Z"}
+{"id":"019fe32e-8c3e-735b-8816-35fcec4b4a11","issue_id":"ircd-4ae6.6","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:01:46.43022Z"}
+{"id":"019fe33a-5a11-7445-9461-a2a46498bb19","issue_id":"ircd-4ae6.6","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in convergence iteration 2 - added select with timeout for reply channels","created_at":"2026-08-08T21:14:40.017281Z"}

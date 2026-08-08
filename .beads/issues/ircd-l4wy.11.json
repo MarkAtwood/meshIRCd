@@ -1,0 +1,28 @@
+{
+  "id": "ircd-l4wy.11",
+  "title": "ircv3.go: context.Background() in polling loop prevents cancellation of in-flight HTTP requests",
+  "description": "Lines 798 and 835 in pollGitHubAuth use context.Background() for GitHub API calls:\n```go\ntoken, err := h.githubOAuth.PollAuth(context.Background(), c)\n// ...\nusername, err := ValidateToken(context.Background(), token)\n```\n\nWhen the cancel channel is closed, the polling goroutine will exit on the next select iteration, but any in-flight HTTP request will complete regardless. This holds resources (connections, goroutines) briefly.\n\nFix: Create a context derived from a parent that's cancelled when the cancel channel closes:\n```go\nctx, ctxCancel := context.WithCancel(context.Background())\ngo func() {\n    \u003c-cancel\n    ctxCancel()\n}()\n// Use ctx instead of context.Background()\n```\n\nOr pass the cancel channel into PollAuth and have it create an appropriate context.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:41:39.050824Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:44:24.554427Z",
+  "closed_at": "2026-08-08T08:44:24.554427Z",
+  "close_reason": "Fixed: Created cancellable context that's cancelled when the cancel channel closes",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-l4wy.11",
+      "depends_on_id": "ircd-l4wy",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:41:39.08783Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

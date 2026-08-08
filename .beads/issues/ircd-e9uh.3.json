@@ -1,0 +1,28 @@
+{
+  "id": "ircd-e9uh.3",
+  "title": "conn.Close() error not checked (2 locations)",
+  "description": "peer.go:241 (Disconnect) and peer.go:434 (handleDisconnect): p.conn.Close() return value not captured. While discarding Close() errors is acceptable for cleanup, the Go idiom is to explicitly discard with '_ = p.conn.Close()' and a comment explaining best-effort cleanup. Linter: errcheck.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:54:12.220955Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:10:10.533797Z",
+  "closed_at": "2026-08-08T22:10:10.533797Z",
+  "close_reason": "Fixed in convergence iteration 5: Added explicit error discard with comments for conn.Close calls",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-e9uh.3",
+      "depends_on_id": "ircd-e9uh",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:54:12.276936Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

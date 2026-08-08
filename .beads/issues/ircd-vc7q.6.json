@@ -1,0 +1,29 @@
+{
+  "id": "ircd-vc7q.6",
+  "title": "decodeProofValue fallback to base64 is silent and may accept invalid input",
+  "description": "File: identity.go:562-570\n\n```go\nfunc decodeProofValue(value string) ([]byte, error) {\n    if strings.HasPrefix(value, \"z\") {\n        return DecodeBase58(value[1:])\n    }\n    return base64.StdEncoding.DecodeString(value)\n}\n```\n\nThe function tries base58btc if value starts with 'z', otherwise falls back to base64. Issues:\n\n1. No validation that the value matches expected proof value encodings per the Ed25519Signature2020 spec\n2. An invalid multibase prefix (e.g., 'u' for base64url) would be passed to base64.StdEncoding which may fail or produce garbage\n3. A malformed base58 value that happens to start with 'z' gets a different error than one that doesn't\n\nConsider: explicit prefix handling for known multibase prefixes (z=base58btc, u=base64url, M=base64) and reject unknown prefixes with a clear error.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:38:03.335942Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:53:11.972756Z",
+  "closed_at": "2026-08-08T20:53:11.972756Z",
+  "close_reason": "Fixed: Added documentation comments to decodeProofValue explaining multibase prefix handling",
+  "labels": [
+    "correctness",
+    "maintainer-burden",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-vc7q.6",
+      "depends_on_id": "ircd-vc7q",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:38:03.380073Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

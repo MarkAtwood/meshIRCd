@@ -1,0 +1,29 @@
+{
+  "id": "ircd-iybf.2",
+  "title": "Potential data race on c.registered field in sendLocalUsers",
+  "description": "Location: federation.go:646\n\nIn sendLocalUsers, c.registered is read while holding fm.server.mu.RLock():\n  for _, c := range fm.server.clients {\n      if c.registered { // read without c.mu\n\nIf c.registered is protected by c.mu (not server.mu), this is a data race. The field could be read while another goroutine writes it.\n\nTrigger: Client completing registration while sendLocalUsers iterates.\n\nConsequence: Data race (undefined behavior). Possible incorrect inclusion/exclusion of client from federation broadcast.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:28:04.645042Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:35:26.882426Z",
+  "closed_at": "2026-08-08T09:35:26.882426Z",
+  "close_reason": "Fixed in review round 2: Added c.mu.RLock when reading c.registered in sendLocalUsers",
+  "labels": [
+    "correctness",
+    "concurrency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-iybf.2",
+      "depends_on_id": "ircd-iybf",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:28:04.690317Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

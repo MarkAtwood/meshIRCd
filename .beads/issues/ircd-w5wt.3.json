@@ -1,0 +1,29 @@
+{
+  "id": "ircd-w5wt.3",
+  "title": "peer.go: goroutines not awaited on Disconnect",
+  "description": "Lines 235-237 start writeLoop, readLoop, keepaliveLoop. Disconnect (line 268) closes stopCh and conn, but doesn't wait for goroutines to exit. If Connect is called again quickly after Disconnect returns, old goroutines may still be running.\n\nFix: add a sync.WaitGroup incremented before each go statement, defer wg.Done() in each loop, and wg.Wait() in Disconnect after closing stopCh.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:35:32.577637Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:40:31.069094Z",
+  "closed_at": "2026-08-08T08:40:31.069094Z",
+  "close_reason": "Fixed in review-fix loop: added sync.WaitGroup for goroutines",
+  "labels": [
+    "correctness",
+    "concurrency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-w5wt.3",
+      "depends_on_id": "ircd-w5wt",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:35:32.614063Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

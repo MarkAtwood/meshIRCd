@@ -1,0 +1,30 @@
+{
+  "id": "ircd-uzak.3",
+  "title": "ircv3.go: race in cancelGitHubAuth nil check",
+  "description": "Line 836 in cancelGitHubAuth reads c.sasl.GitHubCancel without holding c.mu lock:\n\n    if c.sasl.GitHubCancel != nil {\n        c.sasl.GitHubCancelOnce.Do(func() {\n            close(c.sasl.GitHubCancel)\n        })\n    }\n\nThe sync.Once correctly prevents double-close, but the initial nil check races with pollGitHubAuth resetting c.sasl to SASLSession{} (lines 783, 791, 799, 809).\n\nTrigger: cancelGitHubAuth called concurrently with pollGitHubAuth completing/failing.\n\nFix: Hold c.mu.Lock() around the entire operation, or restructure to avoid accessing c.sasl from cancelGitHubAuth.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T07:24:51.016965Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:45:49.80582Z",
+  "started_at": "2026-08-08T08:59:53.637549Z",
+  "closed_at": "2026-08-08T09:45:49.80582Z",
+  "close_reason": "Fixed in final cleanup round",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-uzak.3",
+      "depends_on_id": "ircd-uzak",
+      "type": "parent-child",
+      "created_at": "2026-08-08T07:24:51.051027Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

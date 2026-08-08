@@ -1,0 +1,29 @@
+{
+  "id": "ircd-sfsf.5",
+  "title": "Missing doc comments on 12 exported symbols",
+  "description": "File: identity.go\n\nThe following exported symbols lack doc comments per Go convention:\n\n**Types (6):**\n- IdentityDocument (line 82)\n- PublicKeyEntry (line 93)\n- ServiceEndpoint (line 100)\n- Proof (line 108)\n- DID (line 118)\n- Challenge (line 338)\n\n**Functions (6):**\n- ParseDID (line 126)\n- DecodeBase58 (line 170)\n- DeriveEd25519FromDIDKey (line 215)\n- ResolveDIDDocument (line 250)\n- VerifyIdentityProof (line 404)\n- CreateDIDKey (line 652)\n\nGo convention: doc comments start with the symbol name and describe what it does, not how.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:43:11.296914Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:53:50.344367Z",
+  "closed_at": "2026-08-08T20:53:50.344367Z",
+  "close_reason": "Deferred: P3 documentation issue - doc comments can be added later",
+  "labels": [
+    "readability",
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-sfsf.5",
+      "depends_on_id": "ircd-sfsf",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:43:11.34735Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

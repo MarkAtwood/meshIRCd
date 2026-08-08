@@ -1,0 +1,28 @@
+{
+  "id": "ircd-oqbd.5",
+  "title": "MONITOR + stops processing remaining nicks when limit reached",
+  "description": "Lines 2394-2412 in handleMONITOR process nick additions:\n```go\nc.mu.Lock()\nfor _, nick := range nicks {\n    // ...\n    if len(c.monitor) \u003e= monitorLimit {\n        c.mu.Unlock()\n        c.SendNumeric(ERR_MONLISTFULL, fmt.Sprintf(\"%d %s :Monitor list is full\", monitorLimit, nick))\n        return  // \u003c-- exits immediately\n    }\n    c.monitor[strings.ToLower(nick)] = true\n    // ...\n}\nc.mu.Unlock()\n```\n\nWhen the monitor list hits the limit (100), the function:\n1. Adds nicks until limit is reached\n2. Returns immediately when limit hit\n3. Does NOT send online/offline status for nicks already added\n4. Does NOT continue checking remaining nicks for status (even if not adding them)\n\nExpected behavior per IRC conventions:\n- Add as many nicks as possible\n- Report which ones couldn't be added\n- Still report online/offline status for successfully added nicks\n\nMinor issue - clients may expect status for partial additions.\n\nLocation: main.go:2400-2403",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:22:05.650441Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:12:50.146542Z",
+  "closed_at": "2026-08-08T09:12:50.146542Z",
+  "close_reason": "Fixed: MONITOR + now continues processing remaining nicks for status even when limit is reached",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-oqbd.5",
+      "depends_on_id": "ircd-oqbd",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:22:05.66956Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

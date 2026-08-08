@@ -1,0 +1,28 @@
+{
+  "id": "ircd-oxtq.5",
+  "title": "Good: Constant-time password comparison in handleOPER and handleUSER",
+  "description": "Location: main.go lines 1567 and 2608\n\nBoth password checks use constant-time comparison via crypto/subtle:\n\n```go\n// Line 1567 - server password\nif s.password != \"\" \u0026\u0026 subtle.ConstantTimeCompare([]byte(c.pass), []byte(s.password)) != 1 {\n\n// Line 2608 - operator password  \nif s.operPass == \"\" || subtle.ConstantTimeCompare([]byte(msg.Params[1]), []byte(s.operPass)) != 1 {\n```\n\nThis prevents timing attacks that could extract password information by measuring response times.\n\nThe short-circuit on empty password is acceptable since an empty password means the feature is disabled (not a secret value).",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T22:00:31.007338Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:10:53.703533Z",
+  "closed_at": "2026-08-08T22:10:53.703533Z",
+  "close_reason": "Fixed in convergence iteration 5: Positive finding - constant-time password comparison is correct",
+  "labels": [
+    "review",
+    "crypto-security"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-oxtq.5",
+      "depends_on_id": "ircd-oxtq",
+      "type": "parent-child",
+      "created_at": "2026-08-08T22:00:31.067063Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

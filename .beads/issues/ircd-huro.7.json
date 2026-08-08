@@ -1,0 +1,31 @@
+{
+  "id": "ircd-huro.7",
+  "title": "did:github username not validated - path traversal possible",
+  "description": "**File:** identity.go:307-311\n\n**Issue:** The GitHub username from DID identifier is used directly in URL path without validation:\n```go\nusername := did.Identifier\n// ...\nurl := \"https://api.github.com/users/\" + username\n```\n\n**Failure scenario:** A DID like `did:github:../repos/owner/repo` would construct URL `https://api.github.com/users/../repos/owner/repo`, hitting a different API endpoint. While GitHub would likely reject malformed usernames, this relies on external validation.\n\n**Fix:** Validate username matches GitHub username regex (alphanumeric + hyphen, no path separators).",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:40:34.564442Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:51:28.616477Z",
+  "started_at": "2026-08-08T08:33:36.708005Z",
+  "closed_at": "2026-08-08T08:51:28.616477Z",
+  "close_reason": "Fixed in cleanup workflow",
+  "labels": [
+    "correctness",
+    "crypto-security",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-huro.7",
+      "depends_on_id": "ircd-huro",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:40:34.594051Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

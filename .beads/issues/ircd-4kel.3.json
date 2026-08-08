@@ -1,0 +1,28 @@
+{
+  "id": "ircd-4kel.3",
+  "title": "github.go: Stop() panics on double-close",
+  "description": "GitHubOAuthManager.Stop() at line 512 does `close(m.done)` without protection against being called twice. Double-close of a channel causes a panic. Should use sync.Once or check if already closed.\n\nTrigger: Any code path that calls Stop() more than once (e.g., error recovery that calls Stop() before normal shutdown also calls Stop()).",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:43:00.073642Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:44:28.579952Z",
+  "closed_at": "2026-08-08T08:44:28.579952Z",
+  "close_reason": "Fixed in review-fix loop: added sync.Once to Stop() to prevent double-close panic",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-4kel.3",
+      "depends_on_id": "ircd-4kel",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:43:00.109638Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

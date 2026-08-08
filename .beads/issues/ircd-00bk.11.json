@@ -1,0 +1,27 @@
+{
+  "id": "ircd-00bk.11",
+  "title": "Good: Identity origin validation prevents cross-server identity spoofing",
+  "description": "federation.go:549-570, 980-1003, 1414-1429 - The code consistently validates that identity claims come from the user's home server via isUserOwnedByOrigin(). This prevents server A from claiming identities for users homed on server B.\n\nThis is well-designed security logic that should be defended if someone suggests simplifying it.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:43:29.403918Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:10:20.372719Z",
+  "closed_at": "2026-08-08T07:10:20.372719Z",
+  "close_reason": "Positive finding: validates good security practice, not actionable",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-00bk.11",
+      "depends_on_id": "ircd-00bk",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:43:29.4287Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

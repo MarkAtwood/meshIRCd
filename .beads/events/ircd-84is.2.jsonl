@@ -1,0 +1,4 @@
+{"id":"019fe01e-520a-7a6b-ad0e-cdf1877fb7ed","issue_id":"ircd-84is.2","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T06:45:11.306684Z"}
+{"id":"019fe01e-5211-79cb-9b1e-cab1470618be","issue_id":"ircd-84is.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T06:45:11.313642Z"}
+{"id":"019fe01e-5215-78a2-aeb5-252f3a004a74","issue_id":"ircd-84is.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T06:45:11.317566Z"}
+{"id":"019fe030-395a-77f7-b8ee-b12535f2ddfe","issue_id":"ircd-84is.2","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Duplicate of ircd-huro.2","created_at":"2026-08-08T07:04:44.634522Z"}

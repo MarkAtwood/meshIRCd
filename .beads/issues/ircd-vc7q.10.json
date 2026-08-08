@@ -1,0 +1,27 @@
+{
+  "id": "ircd-vc7q.10",
+  "title": "Good: W3C Data Integrity signing input computation",
+  "description": "File: identity.go:519-559\n\nThe dataIntegritySigningInput function correctly implements the W3C Data Integrity spec for Ed25519Signature2020:\n- Computes hash of proof options (without proofValue)\n- Computes hash of document (without proof)\n- Concatenates hashes as signing input\n\nThis follows the spec and ensures the signature binds both the document content and the proof metadata (created time, verification method, challenge, purpose).",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:38:54.298639Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:53:18.365693Z",
+  "closed_at": "2026-08-08T20:53:18.365693Z",
+  "close_reason": "Positive finding - no fix needed, good pattern acknowledged",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-vc7q.10",
+      "depends_on_id": "ircd-vc7q",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:38:54.341536Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

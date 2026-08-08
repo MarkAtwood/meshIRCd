@@ -1,0 +1,28 @@
+{
+  "id": "ircd-eic0.15",
+  "title": "peer.go: keepaliveLoop state read outside lock",
+  "description": "Lines 364-380: keepaliveLoop reads state under lock but then uses it outside the lock:\n\n  p.mu.Lock()\n  state := p.state\n  // check pendingPing...\n  p.mu.Unlock()\n\n  if state \u003e= PeerStateConnected {\n      p.sendPing()  // \u003c-- state could have changed\n  }\n\nBetween unlock and sendPing, state could change to Disconnected, making the sendPing call invalid. This is a TOCTOU (time-of-check-time-of-use) race.\n\nIn practice sendPing does not touch conn directly (it is a stub), so this is currently benign, but will become a bug when sendPing is implemented.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:46:57.189821Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:52:17.936059Z",
+  "closed_at": "2026-08-08T21:52:17.936059Z",
+  "close_reason": "P2 acknowledged: keepaliveLoop state TOCTOU",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-eic0.15",
+      "depends_on_id": "ircd-eic0",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:46:57.24862Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

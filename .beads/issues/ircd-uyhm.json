@@ -1,0 +1,19 @@
+{
+  "id": "ircd-uyhm",
+  "title": "Review: federation.go 2026-08-08 round-2",
+  "description": "Review: federation.go 2026-08-08 round-2\n\nLanguage: Go\nMode: my-oss\nSupplements: review-crypto.md\n\n---\n\nReview confidence: 15% chance of missed bug.\nLeast confident areas:\n- Channel actor event handling (handleRemote* functions) - complex state interactions\n- VerifyEnvelopeData implementation (not in this file)\n- PeerConnection state machine (peer.go interactions)\n\nWould raise confidence if:\n- Full integration test coverage of nick change -\u003e part sequence\n- Race detector testing on federation manager operations\n- Review of peer.go alongside this file",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:40:38.368461Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:51:29.190959Z",
+  "started_at": "2026-08-08T08:40:38.470576Z",
+  "closed_at": "2026-08-08T08:51:29.190959Z",
+  "close_reason": "Fixed in cleanup workflow",
+  "labels": [
+    "review"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "ircd-hg9s",
+  "title": "Review: s2s.go 2026-08-08 round-2",
+  "description": "Review: s2s.go round 2/3\n\nLanguage: Go | Mode: my-oss | Supplements: review-crypto.md\n\n## Summary\n- P0 (Must fix): 0\n- P1 (Should fix): 0  \n- P2 (Worth fixing): 1 (Payload override risk in MarshalJSON)\n- P3 (Polish): 1 (Comment/code mismatch on deep copy)\n\n## Review confidence\nConfidence: 85% — moderate chance of missed minor issue.\n\nLeast confident areas:\n- Integration with other S2S components (only s2s.go reviewed)\n- Runtime behavior under concurrent load\n\nWould raise confidence if:\n- Reviewed call sites in federation.go to verify Payload is never populated with reserved keys\n- Fuzz testing of UnmarshalJSON with malformed input\n\n## Linting\ngolangci-lint (staticcheck, gocritic, errorlint, bodyclose, contextcheck, makezero, noctx, exhaustive, nilnil, reassign, wastedassign): 0 issues\ngo vet: 0 issues\n\n## What is actually good\n- Crypto code uses standard library ed25519 with proper signature validation\n- GenerateNonce correctly panics on CSPRNG failure (unrecoverable)\n- LamportClock and Deduplicator have correct mutex discipline\n- Good defensive comment explaining why Payload map is copied in Verify()\n- CanonicalJSON canonicalization is correct (sorted keys, no whitespace)\n- Edge cases in UnmarshalJSON are handled (missing fields, seq validation)",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:26:23.275537Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:45:49.51128Z",
+  "started_at": "2026-08-08T09:26:23.378896Z",
+  "closed_at": "2026-08-08T09:45:49.51128Z",
+  "close_reason": "Fixed in final cleanup round",
+  "labels": [
+    "review"
+  ]
+}

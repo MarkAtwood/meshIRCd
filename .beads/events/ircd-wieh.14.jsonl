@@ -1,0 +1,4 @@
+{"id":"019fe004-b5cf-789f-9770-51b47b1a3716","issue_id":"ircd-wieh.14","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T06:17:12.911566Z"}
+{"id":"019fe004-b5d5-772f-84a9-d6c5ca1fb4fa","issue_id":"ircd-wieh.14","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: readability","created_at":"2026-08-08T06:17:12.917472Z"}
+{"id":"019fe004-b5d7-7c38-a08b-43d9d4417564","issue_id":"ircd-wieh.14","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T06:17:12.919801Z"}
+{"id":"019fe0a5-8383-7455-94eb-05c3458e88a3","issue_id":"ircd-wieh.14","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed: Added mutex guard comments documenting that fm.mu protects remoteUsers and caps","created_at":"2026-08-08T09:12:51.331284Z"}

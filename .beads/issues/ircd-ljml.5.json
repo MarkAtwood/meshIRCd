@@ -1,0 +1,29 @@
+{
+  "id": "ircd-ljml.5",
+  "title": "Client.Send uses recover() to mask race condition",
+  "description": "File: main.go lines 282-297\n\n```go\nfunc (c *Client) Send(line string) {\n    c.mu.RLock()\n    quit := c.quit\n    c.mu.RUnlock()\n    if quit {\n        return\n    }\n    defer func() {\n        recover() // ignore send on closed channel (race between quit check and close)\n    }()\n    select {\n    case c.send \u003c- line:\n    default:\n        // buffer full, drop\n    }\n}\n```\n\nThe recover() comment acknowledges a race condition: after checking `c.quit` is false, another goroutine can set `c.quit = true` and close the channel before the send.\n\nWhile the code is \"safe\" (doesn't crash), using recover() to mask races is a code smell. It indicates the synchronization design is imperfect.\n\nBetter approach: Use a sync.Once or atomic flag for the close operation, or use a separate done channel for coordination.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:26:35.054068Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:08:42.599209Z",
+  "closed_at": "2026-08-08T09:08:42.599209Z",
+  "close_reason": "Closed",
+  "labels": [
+    "correctness",
+    "code-smell",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-ljml.5",
+      "depends_on_id": "ircd-ljml",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:26:35.078638Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

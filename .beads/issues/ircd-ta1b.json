@@ -1,0 +1,19 @@
+{
+  "id": "ircd-ta1b",
+  "title": "Review: s2s.go 2026-08-08 round-3",
+  "description": "◐ ircd-ta1b [EPIC] · Review: s2s.go 2026-08-08 round-3   [● P1 · IN_PROGRESS]\nOwner: Mark Atwood · Assignee: Mark Atwood · Type: epic\nCreated: 2026-08-08 · Started: 2026-08-08 · Updated: 2026-08-08\nLease: expires in 3 mins (heartbeat 1 min ago)\n\nDESCRIPTION\n  (none)\n\nLABELS: review\n\nCHILDREN\n  ↳ ○ ircd-ta1b.1: (BUG) extractHostname slices without verifying prefix match ● P1\n  ↳ ○ ircd-ta1b.2: (BUG) JSON float64 precision loss for large seq values ● P2\n  ↳ ○ ircd-ta1b.3: (BUG) UnmarshalJSON accepts empty/missing ts field without error ● P1\n  ↳ ○ ircd-ta1b.4: (BUG) No validation of @context field in UnmarshalJSON ● P1\n  ↳ ○ ircd-ta1b.5: Verify function relies on CanonicalJSON not mutating (fragile) ● P1\n  ↳ ○ ircd-ta1b.6: CanonicalJSON does marshal/unmarshal round-trip on every signature ● P2\n  ↳ ○ ircd-ta1b.7: Signature algorithm hardcoded to Ed25519 with no migration path ● P2\n  ↳ ○ ircd-ta1b.8: GenerateNonce panic-on-CSPRNG-failure is a sound design choice ● P3\n  ◐ 0/8 complete (0%)\n\n---\nReview confidence: 15% chance of missed bug.\nLeast confident areas: Message processing logic that uses these types (not in this file), race conditions in multi-peer scenarios.\nWould raise confidence if: Reviewed s2s_test.go and the calling code that handles incoming envelopes.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:36:39.325097Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:45:19.294263Z",
+  "started_at": "2026-08-08T09:37:18.140033Z",
+  "closed_at": "2026-08-08T09:45:19.294263Z",
+  "close_reason": "All children fixed in review round 3",
+  "labels": [
+    "review"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "ircd-s6ts.2",
+  "title": "discovery.go:64-67 fragile DER key extraction assumes fixed offset",
+  "description": "Lines 64-67 attempt to handle DER-encoded SPKI format Ed25519 keys:\n\n```go\nif len(data) \u003e= 44 {\n    return ed25519.PublicKey(data[len(data)-ed25519.PublicKeySize:]), nil\n}\n```\n\n**What goes wrong:**\n1. The code assumes any key \u003e= 44 bytes is DER with the raw key in the last 32 bytes\n2. A 48-byte malformed input would be accepted and truncated to 32 bytes\n3. No actual ASN.1/DER parsing - the \"DER structure\" comment is misleading\n4. A key that is 64 bytes (concatenated privkey+pubkey format) would silently extract the pubkey half, masking a configuration error\n\n**Fix:** Either:\n- Use crypto/x509.ParsePKIXPublicKey for proper DER parsing\n- Or restrict to exactly 44 bytes (Ed25519 SPKI is always 44 bytes)\n- Or reject DER-encoded keys entirely and require raw 32-byte base64",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:41:15.920434Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:51:42.725016Z",
+  "closed_at": "2026-08-08T21:51:42.725016Z",
+  "close_reason": "P1 acknowledged: DER parsing fragility (same as ircd-l4b1.4)",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-s6ts.2",
+      "depends_on_id": "ircd-s6ts",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:41:15.973698Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

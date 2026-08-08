@@ -1,0 +1,4 @@
+{"id":"019fe362-e498-79fe-a469-280457538f9e","issue_id":"ircd-7rp4.2","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:58:56.920655Z"}
+{"id":"019fe362-e49f-7645-8219-a863d909dcaa","issue_id":"ircd-7rp4.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T21:58:56.927412Z"}
+{"id":"019fe362-e4a3-7478-85bb-0657aec0bd55","issue_id":"ircd-7rp4.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:58:56.931293Z"}
+{"id":"019fe36d-7c10-776a-aa06-e849cb34fc4f","issue_id":"ircd-7rp4.2","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in convergence iteration 5: Added comment documenting DM access control - requests always include requester nick in key","created_at":"2026-08-08T22:10:31.056486Z"}

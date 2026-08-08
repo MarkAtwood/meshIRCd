@@ -1,0 +1,4 @@
+{"id":"019fe0bc-0ef0-7995-9d2c-8f514ce462e8","issue_id":"ircd-ta1b.1","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T09:37:28.816629Z"}
+{"id":"019fe0bc-0efa-719e-ae4b-3201339c9336","issue_id":"ircd-ta1b.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T09:37:28.826106Z"}
+{"id":"019fe0bc-0f00-7b71-b2ac-bd2656b49d95","issue_id":"ircd-ta1b.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T09:37:28.83275Z"}
+{"id":"019fe0c2-ddec-7af4-bee0-e940b20d5ad0","issue_id":"ircd-ta1b.1","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in review round 3: Added strings.HasPrefix check before slicing in extractHostname","created_at":"2026-08-08T09:44:55.020719Z"}

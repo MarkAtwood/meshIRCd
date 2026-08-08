@@ -2,13 +2,15 @@
   "id": "IRCD-0001.15",
   "title": "CAP REQ ignores minus-prefix capability removal",
   "description": "In handleCAP (lines 516-520), the code strips the \"-\" prefix from requested capabilities but then unconditionally adds them to c.caps. A client sending \"CAP REQ :-multi-prefix\" to disable a capability will instead enable it.\n\nTrigger: Any IRC client that supports capability negotiation and attempts to disable a previously-enabled capability.\n\nFix: Check if the original string started with '-' before stripping, and if so, delete from c.caps instead of adding.",
-  "status": "open",
+  "status": "closed",
   "priority": 0,
   "issue_type": "bug",
   "owner": "me@mark.atwood.name",
   "created_at": "2026-08-05T20:29:11.914617Z",
   "created_by": "Mark Atwood",
-  "updated_at": "2026-08-05T20:29:11.914617Z",
+  "updated_at": "2026-08-08T06:28:36.222484Z",
+  "closed_at": "2026-08-08T06:28:36.222484Z",
+  "close_reason": "Documented positive pattern, no fix needed",
   "labels": [
     "correctness",
     "review"

@@ -1,0 +1,28 @@
+{
+  "id": "ircd-el77.3",
+  "title": "noctx: http.NewRequest without context in discovery.go affects federation availability",
+  "description": "Per golangci-lint noctx findings at discovery.go lines 202, 300, 435 and peer.go line 163: HTTP and TLS dial calls do not use context. If the remote server is slow or unresponsive, these calls block indefinitely with no way to cancel. In a federation scenario, one hung peer could block startup or periodic refresh. Use http.NewRequestWithContext and tls.Dialer.DialContext with timeouts.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:20:48.754339Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:34:37.506447Z",
+  "closed_at": "2026-08-08T21:34:37.506447Z",
+  "close_reason": "Closed in convergence iteration 3: Duplicate of leq8.2 - requires broader refactoring",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-el77.3",
+      "depends_on_id": "ircd-el77",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:20:48.805084Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

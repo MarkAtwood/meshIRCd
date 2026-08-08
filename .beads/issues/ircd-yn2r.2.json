@@ -1,0 +1,29 @@
+{
+  "id": "ircd-yn2r.2",
+  "title": "Data race in pollGitHubAuth goroutine accessing c.sasl",
+  "description": "Lines 740-806: The polling goroutine reads and writes `c.sasl` (lines 765, 767, 774, 777, 784, 785) without holding `c.mu`, while the main goroutine can also modify `c.sasl` via HandleAUTHENTICATE.\n\n**Trigger:** User sends AUTHENTICATE * to abort while the poll goroutine is mid-update. Concurrent read/write on `c.sasl` struct fields.\n\n**Evidence:** \n- Line 765: `c.sasl = SASLSession{}` (write)\n- Line 369: `switch c.sasl.State` (read, different goroutine)\n- Go maps and structs are not concurrent-safe\n\n**Fix:** Protect all `c.sasl` access with `c.mu`, or redesign to communicate results via channel rather than shared state.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:41:56.147986Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:31.099635Z",
+  "closed_at": "2026-08-08T07:04:31.099635Z",
+  "close_reason": "Duplicate of ircd-3gr0.1",
+  "labels": [
+    "correctness",
+    "concurrency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-yn2r.2",
+      "depends_on_id": "ircd-yn2r",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:41:56.185069Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

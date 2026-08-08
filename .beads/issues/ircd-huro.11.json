@@ -1,0 +1,28 @@
+{
+  "id": "ircd-huro.11",
+  "title": "Challenge timestamp leaks nanosecond precision timing",
+  "description": "**File:** identity.go:387\n\n**Issue:** Challenge uses UnixNano timestamp:\n```go\nts := time.Now().UnixNano()\n```\n\n**Impact:** Nanosecond precision can leak timing information about server state. Combined with network timing, could enable timing correlation attacks.\n\n**Recommendation:** Use Unix seconds or add random jitter. Lower priority as practical exploit is unlikely.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:41:00.142054Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:12:47.616891Z",
+  "closed_at": "2026-08-08T09:12:47.616891Z",
+  "close_reason": "Fixed: Changed Challenge timestamp from UnixNano to Unix seconds to reduce timing information leakage",
+  "labels": [
+    "crypto-security",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-huro.11",
+      "depends_on_id": "ircd-huro",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:41:00.170675Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

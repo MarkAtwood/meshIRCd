@@ -1,0 +1,28 @@
+{
+  "id": "ircd-l4b1.7",
+  "title": "mu sync.Mutex comment missing - guards which fields?",
+  "description": "Lines 130-135 (Discovery) and 416-417 (Peer) and 518-520 (PeerManager) all have sync.RWMutex fields without comments documenting which fields they guard.\n\nPer Go conventions: 'A mutex protects data, not code. Document which fields it guards.'\n\nExample fix:\n  mu sync.RWMutex // guards config, motd",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:37:16.571673Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:51:04.936479Z",
+  "closed_at": "2026-08-08T21:51:04.936479Z",
+  "close_reason": "P3 documentation: mutex guard comment",
+  "labels": [
+    "readability",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-l4b1.7",
+      "depends_on_id": "ircd-l4b1",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:37:16.624888Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

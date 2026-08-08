@@ -1,0 +1,27 @@
+{
+  "id": "ircd-5x0o.15",
+  "title": "Challenge format is well-designed for IRC context",
+  "description": "File: identity.go:346-354, 358-390\n\n```go\n// Format: irc:\u003cnick\u003e@\u003cserver\u003e:\u003ctimestamp\u003e\nRaw: fmt.Sprintf(\"irc:%s@%s:%d\", nick, server, ts)\n```\n\nGood design choices:\n- Namespace prefix (irc:) prevents cross-protocol replay\n- Includes server name to prevent cross-server replay  \n- Nanosecond timestamp provides uniqueness and expiry\n- Format is simple to parse and debug\n- No crypto primitives in challenge itself (those are in the signature)\n\nWorth keeping this format.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:47:18.065728Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:54:22.559271Z",
+  "closed_at": "2026-08-08T20:54:22.559271Z",
+  "close_reason": "Positive finding - no fix needed, good pattern acknowledged",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-5x0o.15",
+      "depends_on_id": "ircd-5x0o",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:47:18.105198Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

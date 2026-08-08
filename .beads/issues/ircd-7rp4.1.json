@@ -1,0 +1,28 @@
+{
+  "id": "ircd-7rp4.1",
+  "title": "AROUND returns limit+1 messages instead of limit",
+  "description": "In handleAround (lines 345-358), the math returns one more message than requested:\n\nhalfBefore := limit / 2\nhalfAfter := limit - halfBefore\nend := idx + halfAfter + 1\n\nFor limit=10, idx=100: start=95, end=106, giving 11 messages (indices 95-105).\n\nThe +1 in end calculation causes AROUND to exceed the requested limit. Other subcommands (LATEST, BEFORE, AFTER) correctly respect the limit parameter.\n\nFix: Either remove the +1 and adjust halfAfter calculation, or use halfBefore = (limit-1)/2 and halfAfter = limit - 1 - halfBefore to account for including the reference message.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:58:52.87608Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:10:30.197468Z",
+  "closed_at": "2026-08-08T22:10:30.197468Z",
+  "close_reason": "Fixed in convergence iteration 5: Fixed handleAround off-by-one by distributing limit-1 around reference message",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-7rp4.1",
+      "depends_on_id": "ircd-7rp4",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:58:52.926535Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

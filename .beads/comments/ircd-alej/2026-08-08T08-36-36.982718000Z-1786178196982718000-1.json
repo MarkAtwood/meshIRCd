@@ -1,0 +1,7 @@
+{
+  "id": "1786178196982718000-1",
+  "issue_id": "ircd-alej",
+  "author": "Mark Atwood",
+  "text": "Review confidence: 15% chance of missed bug.\n\nLeast confident areas:\n- W3C Data Integrity spec compliance in dataIntegritySigningInput - did not verify canonical JSON implementation matches spec\n- ed25519 multicodec handling - verified 0xed01 prefix but didn't trace full spec\n- Challenge timestamp parsing edge cases with negative values\n\nWould raise confidence if:\n- Had W3C Data Integrity test vectors to verify against\n- Integration tests with real DID documents from other implementations\n- Fuzz testing on ParseChallenge and DecodeBase58",
+  "created_at": "2026-08-08T08:36:36.982718Z"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "ircd-pxze.2",
+  "title": "Confusing ValidateToken naming with three layers",
+  "description": "Location: github.go:405-451\n\nThree functions with similar names at different visibility levels:\n\n1. ValidateToken (line 405) - public, deprecated, package-level\n2. validateTokenWithClient (line 442) - private, wrapper\n3. ValidateTokenWithClient (line 455) - public, actual implementation\n4. GitHubClient.ValidateToken (line 413) - method, calls ValidateTokenWithClient\n\nThe naming progression ValidateToken -\u003e validateTokenWithClient -\u003e ValidateTokenWithClient is confusing. The private wrapper exists only to convert GitHubUser to string username.\n\nSuggestion: Keep only two entry points:\n- ValidateTokenWithClient (exported, returns *GitHubUser) - for callers needing full user info\n- GitHubClient.ValidateToken (method, returns username string) - primary API\n\nThe deprecated ValidateToken and private validateTokenWithClient add maintenance burden without clear value. Mark validateTokenWithClient as deprecated too or inline it.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:46:32.216949Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:54:35.74457Z",
+  "closed_at": "2026-08-08T20:54:35.74457Z",
+  "close_reason": "Deferred: P3 - naming is acceptable, refactor can be done later",
+  "labels": [
+    "elegance",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-pxze.2",
+      "depends_on_id": "ircd-pxze",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:46:32.262176Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

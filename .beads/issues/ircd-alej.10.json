@@ -1,0 +1,27 @@
+{
+  "id": "ircd-alej.10",
+  "title": "Good: SSRF hostname validation is thoughtful",
+  "description": "isValidDIDWebHost (line 304) demonstrates good security thinking:\n- Rejects localhost variants including .localhost TLD\n- Rejects IP addresses (both IPv4 and IPv6)\n- Requires at least one dot (proper domain)\n- Handles port extraction correctly\n\nWhile DNS rebinding is still a risk (filed separately), the string-level validation catches the most common SSRF attempts.\n\nLocation: identity.go:304-336",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:36:16.528862Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:39:30.369054Z",
+  "closed_at": "2026-08-08T08:39:30.369054Z",
+  "close_reason": "Positive finding acknowledged",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-alej.10",
+      "depends_on_id": "ircd-alej",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:36:16.560042Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

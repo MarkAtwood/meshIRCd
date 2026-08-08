@@ -1,0 +1,31 @@
+{
+  "id": "ircd-7de4.1",
+  "title": "pollGitHubDeviceFlow goroutine lacks cancel mechanism",
+  "description": "Location: main.go:2728-2793\n\nThe pollGitHubDeviceFlow function starts a goroutine to poll GitHub but has no cancel channel or context. Compare with pollGitHubAuth in ircv3.go which correctly uses a cancel channel.\n\nWhen the client disconnects, removeClient calls cancelGitHubAuth, but pollGitHubDeviceFlow is not covered because:\n1. It has no cancel channel parameter\n2. The only exit conditions are success, expiry, or error from GitHub\n\nRace scenario:\n1. Client runs IDENTITY CHALLENGE github\n2. pollGitHubDeviceFlow goroutine starts\n3. Client disconnects\n4. Goroutine keeps running, accessing c.SendFrom() on a disconnected client\n5. Goroutine may attempt to write to c.identities map after client cleanup\n\nThe fix: pass a cancel channel (or context) and add a select case in the polling loop.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:39:41.615059Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:27:12.19565Z",
+  "started_at": "2026-08-08T07:14:51.60391Z",
+  "closed_at": "2026-08-08T07:27:12.19565Z",
+  "close_reason": "Closed",
+  "labels": [
+    "correctness",
+    "race-condition",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-7de4.1",
+      "depends_on_id": "ircd-7de4",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:39:41.640639Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

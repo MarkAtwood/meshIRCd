@@ -1,0 +1,28 @@
+{
+  "id": "ircd-xomx.3",
+  "title": "HandleAUTHENTICATE: buffer size check after append allows overshoot",
+  "description": "File: ircv3.go lines 365-369\n\nBuffer accumulation appends before checking size:\n  c.sasl.Buffer = append(c.sasl.Buffer, []byte(param)...)\n  if len(c.sasl.Buffer) \u003e 8192 {\n\nEach chunk is 400 bytes, so buffer can reach 8592 bytes before rejection. Check should be before append, or account for incoming chunk size.\n\nTrigger: Client sends 21 consecutive 400-byte AUTHENTICATE chunks.\nEffect: Buffer exceeds stated 8192 limit.\n\nFix: Check len(c.sasl.Buffer) + len(param) \u003e 8192 before appending.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:17:11.665291Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:34:05.179855Z",
+  "closed_at": "2026-08-08T21:34:05.179855Z",
+  "close_reason": "Fixed in convergence iteration 3: Check size before append",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-xomx.3",
+      "depends_on_id": "ircd-xomx",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:17:11.709891Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

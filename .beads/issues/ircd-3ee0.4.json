@@ -1,0 +1,29 @@
+{
+  "id": "ircd-3ee0.4",
+  "title": "HTTP redirects bypass SSRF protection in resolveDIDWeb",
+  "description": "Location: identity.go:358-365\n\nBug: The http.Client{} created at line 359 uses default settings, which follow HTTP redirects. A malicious did:web server can return a 302 redirect to an internal URL (e.g., http://169.254.169.254/latest/meta-data/), bypassing the SSRF check performed on the original hostname.\n\nTrigger: Attacker did:web server returns 302 to http://169.254.169.254/...\n\nImpact: SSRF to internal services via redirect.\n\nFix: Set CheckRedirect on the http.Client to either disallow redirects entirely (return http.ErrUseLastResponse) or validate each redirect URL against the SSRF rules before following.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:56:45.622253Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:14:28.326239Z",
+  "closed_at": "2026-08-08T21:14:28.326239Z",
+  "close_reason": "Fixed in convergence iteration 2 - ssrfSafeClient blocks all redirects",
+  "labels": [
+    "correctness",
+    "crypto-security",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-3ee0.4",
+      "depends_on_id": "ircd-3ee0",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:56:45.673035Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

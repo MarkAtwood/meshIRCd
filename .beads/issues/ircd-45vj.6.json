@@ -1,0 +1,27 @@
+{
+  "id": "ircd-45vj.6",
+  "title": "Good: Origin verification prevents cross-server identity spoofing",
+  "description": "Lines 599-605, 1085-1089, 1521-1526: The code properly verifies that message origins own the users they're making claims about via isUserOwnedByOrigin(). This prevents server A from announcing identities for users homed on server B. The security model is clearly documented in comments. Worth defending against 'simplification' that might remove these checks.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T07:24:43.639005Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:23:55.085855Z",
+  "closed_at": "2026-08-08T08:23:55.085855Z",
+  "close_reason": "Won't fix: positive finding, not a bug",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-45vj.6",
+      "depends_on_id": "ircd-45vj",
+      "type": "parent-child",
+      "created_at": "2026-08-08T07:24:43.669399Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

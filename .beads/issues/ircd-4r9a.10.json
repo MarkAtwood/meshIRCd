@@ -1,0 +1,28 @@
+{
+  "id": "ircd-4r9a.10",
+  "title": "Missing doc comments on exported types and functions",
+  "description": "File: identity.go\n\nMultiple exported symbols lack doc comments:\n- Line 86: IdentityDocument struct - has comment but not in Go doc format\n- Line 97: PublicKeyEntry struct - no doc comment\n- Line 105: ServiceEndpoint struct - no doc comment  \n- Line 112: Proof struct - no doc comment\n- Line 122: DID struct - has comment\n\nPer Go standards: Doc comment on every exported symbol. Start with the symbol name.\n\nFix: Add proper doc comments:\n  // IdentityDocument represents a user's self-sovereign identity document\n  // following the W3C DID specification.\n  type IdentityDocument struct {\n\n  // PublicKeyEntry represents a public key in a DID document.\n  type PublicKeyEntry struct {\n\n  etc.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:17:51.424208Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:33:44.439112Z",
+  "closed_at": "2026-08-08T21:33:44.439112Z",
+  "close_reason": "Fixed in convergence iteration 3: Added doc comments to exported types",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-4r9a.10",
+      "depends_on_id": "ircd-4r9a",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:17:51.470904Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

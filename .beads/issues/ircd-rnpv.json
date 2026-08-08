@@ -1,0 +1,17 @@
+{
+  "id": "ircd-rnpv",
+  "title": "Review: IRCD federation.go 2026-08-08 round-3",
+  "description": "## Review Focus\nMap-based indexes in federation.go (round 3/3):\n- Map initialization in constructors\n- Add/remove path index updates\n- Locking for concurrent access\n- Nil map panic prevention\n\n## Analysis Complete\n\n### FederationManager Maps (remoteUsers, remoteUsersByNick)\n- **Initialization**: Both maps initialized in NewFederationManager() at lines 216-217\n- **Add paths**: handleUserOnline, handleNickChange, processFullSyncUsers - all update both maps\n- **Remove paths**: handleUserOnline (collision), handleUserOffline, handleNickChange (collision + rename), removeUsersFromServer - all update both maps\n- **Locking**: Correct - fm.mu.Lock() for writes, fm.mu.RLock() for reads\n\n### EventStore Maps (byID, byOrigin)\n- **Initialization**: Both maps initialized in NewEventStore() at lines 82-84\n- **Add paths**: Store() at lines 112, 115-118 - adds to both maps\n- **Remove paths**: prune() at lines 148, 152-159 - removes from both maps\n- **Locking**: Correct - s.mu.Lock() for writes, s.mu.RLock() for reads\n\n### Channel.remoteMembers\n- Initialized in main.go:511 as make(map[string]*RemoteUser)\n- Protected by actor model (single goroutine per channel)\n- handleRemoteNickChange modifies map during iteration but breaks immediately after - safe\n\n## Verification\n- go vet: clean\n- go build -race: clean\n\n## Review Confidence\n5% chance of missed bug related to map indexes specifically.\nLeast confident: Complex interaction between FederationManager locks and channel actor events.\nWould raise confidence if: Concurrent stress tests exercising nick collisions during heavy sync traffic.\n\n## Findings\nNone - map-based index handling is correct.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T19:55:28.093343Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T19:56:52.396472Z",
+  "closed_at": "2026-08-08T19:56:52.396472Z",
+  "close_reason": "No findings - map-based index handling is correct. All maps initialized in constructors, all add/remove paths update indexes, locking is correct.",
+  "labels": [
+    "review"
+  ]
+}

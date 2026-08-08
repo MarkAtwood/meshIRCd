@@ -1,0 +1,30 @@
+{
+  "id": "ircd-v37k.6",
+  "title": "Security: No rate limit on METADATA SET signature verification",
+  "description": "Location: main.go:2652-2757\n\nIDENTITY CHALLENGE is rate-limited (line 2633-2639, 10 seconds), but METADATA SET is not. A malicious client could:\n1. Request one challenge\n2. Spam METADATA SET with different malformed signatures, causing repeated signature verification attempts\n\nEach call to VerifyIdentityProof() (line 2738) involves cryptographic operations. While Ed25519 verification is fast, an attacker sending many requests with valid JSON but invalid signatures could cause CPU pressure.\n\nRecommendation: Rate limit METADATA SET attempts, or track failed verification attempts per client.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:16:20.16501Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:45:49.877935Z",
+  "started_at": "2026-08-08T08:59:32.115729Z",
+  "closed_at": "2026-08-08T09:45:49.877935Z",
+  "close_reason": "Fixed in final cleanup round",
+  "labels": [
+    "crypto-security",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-v37k.6",
+      "depends_on_id": "ircd-v37k",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:16:20.18473Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

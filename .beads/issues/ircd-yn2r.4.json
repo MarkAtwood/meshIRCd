@@ -1,0 +1,28 @@
+{
+  "id": "ircd-yn2r.4",
+  "title": "SASL buffer accumulation fails on exact 400-char boundary",
+  "description": "Lines 426-432: When accumulating multi-line SASL data, the code checks `if len(param) == 400` to detect continuation. If the total base64-encoded data is exactly a multiple of 400 characters, the final chunk is 400 chars, and the code waits forever for more data.\n\n**Trigger:** SASL OAUTHBEARER with a token that base64-encodes to exactly 400, 800, 1200, etc. characters.\n\n**Fix:** The protocol uses `+` to signal continuation. The server should track whether it sent a continuation request, not infer from chunk length. Or: after 400-char chunk, send AUTHENTICATE + to request more, then check if client sends + (empty) or more data.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:42:05.18345Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:52.445398Z",
+  "closed_at": "2026-08-08T07:04:52.445398Z",
+  "close_reason": "Duplicate of ircd-00bk.25",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-yn2r.4",
+      "depends_on_id": "ircd-yn2r",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:42:05.212092Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

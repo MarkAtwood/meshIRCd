@@ -1,0 +1,28 @@
+{
+  "id": "ircd-nz4x.3",
+  "title": "notifyWatchers iterates all clients - O(n) per notification",
+  "description": "In main.go `notifyWatchers()` (lines 1602-1641), every time a user comes online/offline, the function:\n1. Copies all clients to a slice (line 1609-1612)\n2. Iterates all clients checking if they monitor/watch the target\n\nThis is O(n) where n is total connected clients. With 1000 clients and frequent sign-on/off, this adds up.\n\nA reverse index (target nick -\u003e list of watchers) would make this O(m) where m is watchers of that specific nick.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:37:20.097426Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:51:17.003868Z",
+  "closed_at": "2026-08-08T21:51:17.003868Z",
+  "close_reason": "P2 efficiency: O(n) notifyWatchers",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-nz4x.3",
+      "depends_on_id": "ircd-nz4x",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:37:20.145311Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

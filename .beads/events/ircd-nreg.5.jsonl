@@ -1,0 +1,4 @@
+{"id":"019fe320-01c6-7a54-ba67-4132225c3e49","issue_id":"ircd-nreg.5","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T20:45:53.478678Z"}
+{"id":"019fe320-01cd-740b-b060-97c7964951c3","issue_id":"ircd-nreg.5","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T20:45:53.485265Z"}
+{"id":"019fe320-01d0-7b1f-b487-c0f2769d8ca3","issue_id":"ircd-nreg.5","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T20:45:53.488729Z"}
+{"id":"019fe327-f00c-7a44-afa0-82cb80943f5e","issue_id":"ircd-nreg.5","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Deferred: P2 - read timeout can be added if idle connection exhaustion observed","created_at":"2026-08-08T20:54:33.228673Z"}

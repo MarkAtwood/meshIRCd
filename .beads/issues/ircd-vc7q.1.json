@@ -1,0 +1,30 @@
+{
+  "id": "ircd-vc7q.1",
+  "title": "SSRF risk: resolveDIDWeb allows requests to internal hosts",
+  "description": "File: identity.go:285-335\n\nresolveDIDWeb() constructs a URL from the DID identifier and makes an HTTP GET request. The host comes directly from untrusted input (did.Identifier) without validation.\n\nAn attacker could provide did:web:localhost:8080 or did:web:169.254.169.254 to make the server request internal services, cloud metadata endpoints, or localhost services. This is a Server-Side Request Forgery (SSRF) vulnerability.\n\nTrigger: User provides did:web:169.254.169.254:latest:meta-data as identity DID\nResult: Server makes request to AWS metadata service, potentially leaking IAM credentials\n\nFix: Validate host against blocklist (localhost, link-local, private RFC1918 ranges, cloud metadata IPs) before making the request, or resolve DNS and check the IP address.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:37:30.669226Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:53:07.203608Z",
+  "closed_at": "2026-08-08T20:53:07.203608Z",
+  "close_reason": "Fixed: Added SSRF protection with isPrivateIP check and DNS resolution validation in resolveDIDWeb",
+  "labels": [
+    "correctness",
+    "crypto-security",
+    "ssrf",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-vc7q.1",
+      "depends_on_id": "ircd-vc7q",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:37:30.725018Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

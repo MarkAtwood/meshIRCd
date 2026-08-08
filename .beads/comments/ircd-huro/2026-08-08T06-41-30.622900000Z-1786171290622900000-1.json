@@ -1,0 +1,7 @@
+{
+  "id": "1786171290622900000-1",
+  "issue_id": "ircd-huro",
+  "author": "Mark Atwood",
+  "text": "## Review Confidence\n\n**Confidence:** 75% chance of missed bug.\n\n**Least confident areas:**\n- Base58 encode/decode edge cases (leading zeros, empty input)\n- CanonicalJSON implementation in s2s.go (not reviewed)\n- Integration with SASL/IRC protocol handlers (out of scope)\n\n**Would raise confidence if:**\n- Unit tests for Base58 with known test vectors reviewed\n- Full package build and test run\n- SASL integration code reviewed alongside identity.go",
+  "created_at": "2026-08-08T06:41:30.6229Z"
+}

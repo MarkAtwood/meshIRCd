@@ -1,0 +1,28 @@
+{
+  "id": "ircd-l4b1.9",
+  "title": "GetConfig returns pointer to internal state - caller can mutate",
+  "description": "Lines 358-366: GetConfig() returns d.config.Config directly. Caller can mutate the Servers map, breaking Discovery's invariants.\n\nGetMOTD() (lines 345-355) correctly returns a copy. GetConfig should do the same, or document that the returned pointer must not be modified.\n\nCompare to UpdateVector() (line 504) which deep-copies the input map.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:37:24.827039Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:51:06.214266Z",
+  "closed_at": "2026-08-08T21:51:06.214266Z",
+  "close_reason": "P2 acknowledged: GetConfig returns pointer to internal state",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-l4b1.9",
+      "depends_on_id": "ircd-l4b1",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:37:24.882421Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

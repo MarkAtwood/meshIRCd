@@ -1,0 +1,27 @@
+{
+  "id": "ircd-9vk7.8",
+  "title": "JSON depth validation prevents stack exhaustion",
+  "description": "identity.go lines 53-87: validateJSONDepth is a simple but effective defense against deeply nested JSON that could exhaust the stack during parsing. The implementation correctly:\n1. Tracks bracket depth without recursion\n2. Handles escape sequences in strings  \n3. Returns typed error (ErrJSONTooDeep)\n\nThis is defense-in-depth that Go's json.Unmarshal doesn't provide natively.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:38:39.87111Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:50:34.136586Z",
+  "closed_at": "2026-08-08T21:50:34.136586Z",
+  "close_reason": "P3 positive finding: JSON depth validation",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-9vk7.8",
+      "depends_on_id": "ircd-9vk7",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:38:39.918403Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

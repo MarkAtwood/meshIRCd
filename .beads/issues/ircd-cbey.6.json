@@ -1,0 +1,29 @@
+{
+  "id": "ircd-cbey.6",
+  "title": "resolveVerificationMethod: did:key authorization check may be bypassable",
+  "description": "The did:key authorization check for did:web documents only checks if the key appears in publicKey array by ID or Controller.\n\nLocation: identity.go:624-639\n\nThe check is:\n```go\nif pk.ID == method || pk.Controller == vmDID.Base {\n    found = true\n    break\n}\n```\n\nIssue: An attacker hosting a did:web document could include an entry like:\n```json\n{\"controller\": \"did:key:z..attacker-key...\", \"id\": \"#victim-key-id\"}\n```\n\nThe attacker's key would be 'authorized' because Controller matches vmDID.Base, even though the publicKeyMultibase doesn't match.\n\nThe actual key derivation happens via DeriveEd25519FromDIDKey on line 640, which derives directly from the DID method identifier, ignoring the document's publicKey entries. So the attack doesn't work - but the 'authorization check' provides false assurance.\n\nRecommendation: Remove the misleading authorization check entirely, or validate that the publicKey entry's multibase actually matches the derived key.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:54:53.084507Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:10:00.555796Z",
+  "closed_at": "2026-08-08T22:10:00.555796Z",
+  "close_reason": "Fixed in convergence iteration 5: Added clarifying comment explaining the authorization check is a policy gate, not source of key material",
+  "labels": [
+    "risk",
+    "maintainer-burden",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-cbey.6",
+      "depends_on_id": "ircd-cbey",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:54:53.143701Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

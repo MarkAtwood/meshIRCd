@@ -1,0 +1,28 @@
+{
+  "id": "ircd-77au.8",
+  "title": "Good: Federation uses canonical JSON for deterministic signatures",
+  "description": "**File:** s2s.go:401-491\n\n**What's good:** The CanonicalJSON implementation correctly:\n1. Sorts keys lexicographically for deterministic order\n2. Removes sig/sigAlg before canonicalizing (prevents signature over itself)\n3. Recurses into nested maps and arrays\n4. Uses minimal whitespace encoding\n\nThis ensures signatures can be verified by any peer regardless of JSON serialization differences.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:54:39.828416Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:10:27.482013Z",
+  "closed_at": "2026-08-08T07:10:27.482013Z",
+  "close_reason": "Positive finding: validates canonical JSON for signatures, not actionable",
+  "labels": [
+    "review",
+    "federation"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-77au.8",
+      "depends_on_id": "ircd-77au",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:54:39.863757Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

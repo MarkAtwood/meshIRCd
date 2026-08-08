@@ -1,0 +1,29 @@
+{
+  "id": "ircd-xomx.6",
+  "title": "Exported functions missing doc comments",
+  "description": "File: ircv3.go\n\nMultiple exported functions lack documentation:\n- FormatTags (line 204)\n- ServerTime (line 221) \n- ParseSASLPlain (line 260)\n\nGo convention requires doc comments on exported symbols. These functions have non-obvious semantics (tag escaping format, time format, PLAIN wire format).\n\nFix: Add doc comments starting with function name, explaining format/protocol details.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:17:24.169227Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:34:10.449068Z",
+  "closed_at": "2026-08-08T21:34:10.449068Z",
+  "close_reason": "Fixed in convergence iteration 3: Added doc comments",
+  "labels": [
+    "go-idiom",
+    "readability",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-xomx.6",
+      "depends_on_id": "ircd-xomx",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:17:24.220808Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

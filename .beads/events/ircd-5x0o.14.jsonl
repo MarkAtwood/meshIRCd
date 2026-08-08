@@ -1,0 +1,5 @@
+{"id":"019fe321-3d33-7845-8cb8-62855817f868","issue_id":"ircd-5x0o.14","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T20:47:14.227542Z"}
+{"id":"019fe321-3d3b-711d-af08-e1d27528a5bc","issue_id":"ircd-5x0o.14","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: risk","created_at":"2026-08-08T20:47:14.235073Z"}
+{"id":"019fe321-3d40-71d4-8f46-cc6a180c0803","issue_id":"ircd-5x0o.14","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: maintainer-burden","created_at":"2026-08-08T20:47:14.24012Z"}
+{"id":"019fe321-3d43-7a31-8e55-481612109c39","issue_id":"ircd-5x0o.14","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T20:47:14.243668Z"}
+{"id":"019fe327-c4e2-73f7-babe-e398bbfefb43","issue_id":"ircd-5x0o.14","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Deferred: P2 - asymmetric DID method handling is intentional, VerificationMethod check can be added if needed","created_at":"2026-08-08T20:54:22.178261Z"}

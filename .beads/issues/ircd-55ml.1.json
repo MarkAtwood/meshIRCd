@@ -1,0 +1,29 @@
+{
+  "id": "ircd-55ml.1",
+  "title": "federation.go:2004 - broadcastEnvelope ignores Store error",
+  "description": "At line 2004, `fm.eventStore.Store(env.ID, env.Seq, env.Origin, data)` error is not checked. The comment claims 'at-least-once delivery semantics' but if Store fails, the event won't be delivered via delta sync, breaking the claimed semantics.\n\nFailure scenario: Store returns error (e.g., MaxEventSize exceeded for a legitimate large event), caller continues without storing, peer disconnects before broadcast completes, event is lost forever with no indication.\n\nFound by golangci-lint errcheck.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:37:49.818319Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:44:42.589363Z",
+  "closed_at": "2026-08-08T09:44:42.589363Z",
+  "close_reason": "Fixed in review round 3: Added error checking for eventStore.Store in broadcastEnvelope",
+  "labels": [
+    "correctness",
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-55ml.1",
+      "depends_on_id": "ircd-55ml",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:37:49.865079Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

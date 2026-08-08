@@ -1,0 +1,27 @@
+{
+  "id": "ircd-77au.10",
+  "title": "Good: Flood control uses token bucket algorithm",
+  "description": "**File:** main.go:318-327\n\n**What's good:** Token bucket flood control is implemented correctly:\n```go\nnow := time.Now()\nc.floodTokens += now.Sub(c.floodLastTime).Seconds() * 5.0  // 5 tokens/sec\nif c.floodTokens \u003e 10 {\n    c.floodTokens = 10  // max burst of 10\n}\nc.floodLastTime = now\nif c.floodTokens \u003c 1 {\n    continue // drop message\n}\nc.floodTokens--\n```\n\nThis allows burst traffic while preventing sustained flood attacks. The single-goroutine-per-client design means no lock is needed for these fields.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:54:52.267907Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:06:29.954993Z",
+  "closed_at": "2026-08-08T07:06:29.954993Z",
+  "close_reason": "Duplicate of ircd-2mk1.21",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-77au.10",
+      "depends_on_id": "ircd-77au",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:54:52.298601Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

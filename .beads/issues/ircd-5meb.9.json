@@ -1,0 +1,31 @@
+{
+  "id": "ircd-5meb.9",
+  "title": "main.go:158-160: parseMessage allows out-of-bounds access on single-character prefix",
+  "description": "In parseMessage(), when parsing a prefix line starting with ':', the code does:\n\nif line[0] == ':' {\n    idx := strings.Index(line, \" \")\n    if idx == -1 {\n        return nil\n    }\n    msg.Prefix = line[1:idx]  // Safe: idx \u003e 0 since we found space\n    line = line[idx+1:]\n}\n\nHowever, if the line is just ':' followed by a space, like \": PRIVMSG\", then:\n- idx = 1\n- msg.Prefix = line[1:1] = \"\" (empty string)\n- line = line[2:] = \"PRIVMSG\"\n\nThis produces a message with an empty prefix, which is valid. But the IRC protocol requires a prefix to be non-empty when present. A client sending \":  PRIVMSG\" (colon-space-space) would result in:\n- idx = 1  \n- msg.Prefix = \"\" (empty)\n- line = \" PRIVMSG\" (leading space)\n\nThe leading space then corrupts command parsing. Consider rejecting empty prefixes.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:52:53.404115Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:51:22.996288Z",
+  "started_at": "2026-08-08T08:30:29.201001Z",
+  "closed_at": "2026-08-08T08:51:22.996288Z",
+  "close_reason": "Fixed in cleanup workflow",
+  "labels": [
+    "correctness",
+    "edge-case",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-5meb.9",
+      "depends_on_id": "ircd-5meb",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:52:53.440511Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

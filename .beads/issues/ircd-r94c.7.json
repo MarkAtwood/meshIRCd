@@ -1,0 +1,28 @@
+{
+  "id": "ircd-r94c.7",
+  "title": "Broadcast writes to peer.Conn without holding lock",
+  "description": "discovery.go:605-610 — Broadcast calls GetConnectedPeers() which releases the lock, then writes to peer.Conn. Between the lock release and write, another goroutine could call Disconnect() setting Conn=nil. The nil check on line 608 is a TOCTOU race. Additionally, concurrent Write calls to the same conn from multiple Broadcast invocations are not serialized.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:19:27.747424Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:34:54.967428Z",
+  "closed_at": "2026-08-08T21:34:54.967428Z",
+  "close_reason": "Closed in convergence iteration 3: Existing pattern is acceptable with mutex",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-r94c.7",
+      "depends_on_id": "ircd-r94c",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:19:27.795268Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

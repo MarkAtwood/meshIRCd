@@ -1,0 +1,28 @@
+{
+  "id": "ircd-lhw1.2",
+  "title": "IsValid accepts future-dated challenges",
+  "description": "**File:** identity.go\n**Lines:** 720-723\n\n**Issue:** Challenge.IsValid() accepts timestamps in the future:\n```go\nfunc (c *Challenge) IsValid() bool {\n    challengeTime := time.Unix(c.Timestamp, 0)\n    return time.Since(challengeTime) \u003c ChallengeValidity\n}\n```\n\ntime.Since(futureTime) returns a negative duration, which is always \u003c ChallengeValidity (positive).\n\n**What goes wrong:** While not directly exploitable (server generates challenges with current timestamp, replay protection works), this is a defense-in-depth gap. If any code path allows user-influenced timestamps, challenges could be valid far longer than intended.\n\n**Suggested fix:** Explicitly reject future timestamps:\n```go\nfunc (c *Challenge) IsValid() bool {\n    challengeTime := time.Unix(c.Timestamp, 0)\n    elapsed := time.Since(challengeTime)\n    return elapsed \u003e= 0 \u0026\u0026 elapsed \u003c ChallengeValidity\n}\n```",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:38:27.455738Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:45:11.758691Z",
+  "closed_at": "2026-08-08T09:45:11.758691Z",
+  "close_reason": "Fixed in review round 3: Added explicit rejection of future timestamps in Challenge.IsValid",
+  "labels": [
+    "elegance",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-lhw1.2",
+      "depends_on_id": "ircd-lhw1",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:38:27.500713Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

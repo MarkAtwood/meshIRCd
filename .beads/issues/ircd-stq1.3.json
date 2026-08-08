@@ -1,0 +1,28 @@
+{
+  "id": "ircd-stq1.3",
+  "title": "EventStore.prune does not clean byOrigin map (memory leak)",
+  "description": "**File:** federation.go:107-133\n\n**Problem:** The `prune()` method removes old events from `events` slice and `byID` map, but explicitly does NOT clean up `byOrigin` map (line 129 comment: \"Note: byOrigin would need cleanup too in production\").\n\n**Impact:** Memory leak. As events are pruned, `byOrigin` retains references to all StoredEvent pointers ever added. Over time, this map grows unbounded.\n\n**Trigger:** Long-running server with continuous message flow. The `byOrigin` map entries accumulate stale pointers, and the map itself can grow very large if many origins are seen.\n\n**Fix:** After removing from `byID`, also remove from `byOrigin`. Since events are sorted by time in `s.events` but stored per-origin in `byOrigin`, either:\n1. Rebuild `byOrigin` after pruning, or\n2. Remove individual entries from `byOrigin[origin]` slice by filtering out pruned events",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:48:58.637668Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:26.106472Z",
+  "closed_at": "2026-08-08T07:04:26.106472Z",
+  "close_reason": "Duplicate of ircd-00bk.1",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-stq1.3",
+      "depends_on_id": "ircd-stq1",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:48:58.669902Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

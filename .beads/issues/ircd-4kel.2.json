@@ -1,0 +1,28 @@
+{
+  "id": "ircd-4kel.2",
+  "title": "github.go: %v should be %w in error wrapping (3 locations)",
+  "description": "Lines 183, 350, 402 use `%v` when wrapping errors in fmt.Errorf, but should use `%w` so callers can use errors.Is/errors.As. Locations:\n- Line 183: unexpected status with body unavailable\n- Line 350: unexpected status with body unavailable  \n- Line 402: unexpected status with body unavailable\n\nThese all follow the same pattern for surfacing read errors from response body.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:42:58.126447Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:44:27.963779Z",
+  "closed_at": "2026-08-08T08:44:27.963779Z",
+  "close_reason": "Fixed in review-fix loop: changed %v to %w in error wrapping at 3 locations",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-4kel.2",
+      "depends_on_id": "ircd-4kel",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:42:58.16398Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

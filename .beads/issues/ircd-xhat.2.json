@@ -1,0 +1,28 @@
+{
+  "id": "ircd-xhat.2",
+  "title": "Dead code in isPrivateIP: hostname comparison against IP string",
+  "description": "**Location:** identity.go:310-313\n\n**Issue:**\n```go\nmetadataIPs := []string{\"169.254.169.254\", \"metadata.google.internal\"}\nfor _, meta := range metadataIPs {\n    if ip.String() == meta {\n        return true\n    }\n}\n```\n\nThe variable is named `metadataIPs` but contains `\"metadata.google.internal\"` which is a hostname. Since `ip.String()` returns the string representation of a net.IP (e.g., \"169.254.169.254\"), it will never equal a hostname.\n\n**What goes wrong:** The intended protection for Google Cloud metadata endpoint via hostname is ineffective. However, the actual Google metadata IP (169.254.169.254) is already in the list and caught by the private range checks above, so practical impact is low.\n\n**Fix:** Remove the hostname from the list (dead code), or resolve the hostname and add its IPs:\n```go\nmetadataIPs := []string{\"169.254.169.254\"}\n```",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:06:51.46235Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:14:47.701269Z",
+  "closed_at": "2026-08-08T21:14:47.701269Z",
+  "close_reason": "Fixed in convergence iteration 2 - removed dead hostname from isPrivateIP",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-xhat.2",
+      "depends_on_id": "ircd-xhat",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:06:51.512267Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

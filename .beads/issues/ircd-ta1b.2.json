@@ -1,0 +1,28 @@
+{
+  "id": "ircd-ta1b.2",
+  "title": "JSON float64 precision loss for large seq values",
+  "description": "Location: s2s.go:124-125, s2s.go:444-451\n\nThe UnmarshalJSON and CanonicalJSON functions use json.Unmarshal to a map[string]interface{}, which converts all numbers to float64. For seq (int64), this loses precision for values \u003e 2^53:\n\n```go\nif seq, ok := m[\"seq\"].(float64); ok {\n    e.Seq = int64(seq)\n}\n```\n\nWhat goes wrong: If a federated server sends seq \u003e 9007199254740992, the value will be rounded, potentially causing sequence regression false positives or event ordering bugs.\n\nPractical impact is low (would require ~285 million years at 1000 events/sec), but violates correctness invariant. Document the limitation or use json.Number.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:37:33.364345Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:44:59.871919Z",
+  "closed_at": "2026-08-08T09:44:59.871919Z",
+  "close_reason": "Fixed in review round 3: Documented limitation - practical impact is low (285M years at 1000 events/sec)",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-ta1b.2",
+      "depends_on_id": "ircd-ta1b",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:37:33.407693Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

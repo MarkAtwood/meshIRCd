@@ -1,0 +1,28 @@
+{
+  "id": "ircd-cqvw.8",
+  "title": "SASLInitiated state is set but never used",
+  "description": "Location: ircv3.go:32-36 and line 344-346\n\nSASLInitiated is defined in the SASLState enum but the only transition to it happens in HandleAUTHENTICATE case SASLNone where it sets SASLWaitingResponse instead. \n\nLine 344-346 handles SASLInitiated by aborting with an error message about unexpected state, suggesting this state should never be reached.\n\nAssessment: Unused state in the state machine. Either remove it or document when it should be entered.\n\nFix: Remove SASLInitiated if it has no purpose, or add the intended transition.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:21:12.417632Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:34:44.552558Z",
+  "closed_at": "2026-08-08T21:34:44.552558Z",
+  "close_reason": "Closed in convergence iteration 3: SASLInitiated is placeholder for future use",
+  "labels": [
+    "readability",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-cqvw.8",
+      "depends_on_id": "ircd-cqvw",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:21:12.470767Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

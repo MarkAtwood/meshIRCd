@@ -1,0 +1,19 @@
+{
+  "id": "ircd-f09h",
+  "title": "Review: github.go 2026-08-08",
+  "description": "Review of github.go - GitHub OAuth device flow implementation\n\nFindings:\n- 1x P2 correctness: ReadAll errors silently discarded in error paths\n- 1x P3 elegance: ClientSecret field unused\n- 1x decision: Well-designed OAuth flow (positive)\n\nReview confidence: 15% chance of missed bug.\n\nLeast confident areas:\n- Integration with Client type (defined elsewhere) - cannot verify usage patterns\n- Whether PendingDeviceAuth.Cancel channel is correctly consumed by callers\n- Full OAuth flow timing/expiration edge cases without integration tests\n\nWould raise confidence if: \n- Could run integration tests with real/mock GitHub\n- Could see how GitHubOAuthManager is integrated with IRC client lifecycle",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:34:40.848584Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:51:28.431375Z",
+  "started_at": "2026-08-08T08:34:41.003855Z",
+  "closed_at": "2026-08-08T08:51:28.431375Z",
+  "close_reason": "Fixed in cleanup workflow",
+  "labels": [
+    "review"
+  ]
+}

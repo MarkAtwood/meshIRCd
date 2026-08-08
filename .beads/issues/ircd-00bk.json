@@ -1,0 +1,19 @@
+{
+  "id": "ircd-00bk",
+  "title": "Review: IRCD 2026-08-07",
+  "description": "\n\n---\n## Confidence Calibration (federation.go final pass)\n\nReview confidence: 15% chance of missed bug in federation.go.\n\nLeast confident areas:\n- Interaction between federation and channel actor event handling (handleRemote* functions)\n- Edge cases in partition healing / state merge logic\n- Behavior when multiple peers reconnect simultaneously\n\nWould raise confidence if:\n- Integration tests exercising federation reconnection scenarios\n- Fuzzing of incoming message handlers with malformed JSON/URNs\n- Race detector testing of concurrent peer connections",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:41:17.408903Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:23:17.166653Z",
+  "started_at": "2026-08-08T06:41:40.087304Z",
+  "closed_at": "2026-08-08T08:23:17.166653Z",
+  "close_reason": "Stale claim, resetting",
+  "labels": [
+    "review"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "ircd-huro.13",
+  "title": "Good: W3C Data Integrity signing input construction",
+  "description": "**File:** identity.go:559-599\n\n**What's good:** The dataIntegritySigningInput function correctly implements W3C Data Integrity spec:\n1. Separates proof options from proof value\n2. Creates document copy without proof\n3. Hashes both with SHA-256\n4. Concatenates hashes for signing input\n\nThis follows the spec correctly and prevents signature malleability. The explicit copy of proof options (rather than modifying in place) is defensive.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:41:11.052836Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:06:37.311645Z",
+  "closed_at": "2026-08-08T07:06:37.311645Z",
+  "close_reason": "Duplicate W3C Data Integrity Good findings",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-huro.13",
+      "depends_on_id": "ircd-huro",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:41:11.074678Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

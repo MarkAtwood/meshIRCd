@@ -1,0 +1,5 @@
+{"id":"019fe083-d8e1-7ec9-8379-ab36aae5b8fc","issue_id":"ircd-l4wy.3","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T08:36:04.961969Z"}
+{"id":"019fe083-d8e6-79bc-8973-152acfc9cce9","issue_id":"ircd-l4wy.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T08:36:04.966638Z"}
+{"id":"019fe083-d8e9-745d-8f48-5e968d3794fb","issue_id":"ircd-l4wy.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: go-idiom","created_at":"2026-08-08T08:36:04.969286Z"}
+{"id":"019fe083-d8ec-7182-b377-0fb6ad73b739","issue_id":"ircd-l4wy.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T08:36:04.972099Z"}
+{"id":"019fe086-1463-79cf-8bf8-954752a067ee","issue_id":"ircd-l4wy.3","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in review-fix loop: Hold RLock during send to prevent race instead of using recover()","created_at":"2026-08-08T08:38:31.267643Z"}

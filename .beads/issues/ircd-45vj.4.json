@@ -1,0 +1,31 @@
+{
+  "id": "ircd-45vj.4",
+  "title": "Potential lock ordering issue: fm.mu held while calling server.getClient",
+  "description": "Line 650-656: handleUserOnline calls fm.server.getClient(nick) while holding fm.mu.Lock(). If getClient() acquires server.mu internally, and other code paths acquire these locks in the opposite order, this could deadlock. Verify lock ordering is consistent throughout the codebase, or release fm.mu before calling getClient and re-check under lock.",
+  "notes": "Verified lock ordering is correct. The code already follows the safe pattern: getClient() is called BEFORE acquiring fm.mu, not while holding it. Comments at lines 835, 931, and 1515 explicitly document this design decision. No code changes needed.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T07:24:33.419602Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T17:40:40.877763Z",
+  "started_at": "2026-08-08T17:40:36.494255Z",
+  "closed_at": "2026-08-08T17:40:40.877763Z",
+  "close_reason": "Closed",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-45vj.4",
+      "depends_on_id": "ircd-45vj",
+      "type": "parent-child",
+      "created_at": "2026-08-08T07:24:33.453179Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

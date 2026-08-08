@@ -1,0 +1,30 @@
+{
+  "id": "ircd-juww.10",
+  "title": "peer.go:684-693 - Broadcast holds no lock while iterating connected peers",
+  "description": "Broadcast() and BroadcastExcept() iterate over GetConnected() result without holding the registry lock during iteration:\n\n```go\nfunc (r *PeerRegistry) Broadcast(data []byte) int {\n    var dropped int\n    for _, p := range r.GetConnected() {  // snapshot returned\n        if err := p.Send(data); err != nil { ... }\n    }\n    return dropped\n}\n```\n\nLocation: peer.go:684-693, peer.go:697-707\n\nWhat goes wrong: GetConnected() returns a snapshot slice (good), but if a peer disconnects between snapshot and Send(), the Send() will fail gracefully. This is handled correctly - the error is logged and counted as dropped.\n\nActually this is NOT a bug - the snapshot pattern is intentional. Consider adding a comment explaining this is a deliberate snapshot to avoid holding registry lock during slow Send operations.\n\nReclassifying as P3 readability.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:44:03.185328Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:47:39.344752Z",
+  "closed_at": "2026-08-08T08:47:39.344752Z",
+  "close_reason": "Fixed: Added comment explaining snapshot iteration pattern",
+  "labels": [
+    "correctness",
+    "concurrency",
+    "review",
+    "readability"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-juww.10",
+      "depends_on_id": "ircd-juww",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:44:03.217871Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

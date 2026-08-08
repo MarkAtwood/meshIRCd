@@ -1,0 +1,29 @@
+{
+  "id": "ircd-z5fk.12",
+  "title": "No rate limiting on federation message processing",
+  "description": "handlePeerMessage processes all incoming messages without rate limiting. A malicious or compromised peer can:\n\n1. Flood with UserOnline/UserOffline to exhaust remoteUsers map memory\n2. Send rapid NickChange events to CPU-exhaust collision checking\n3. Spam ChannelMessage to fill EventStore (bounded at 100k but still costly)\n4. Overwhelm local channels with evRemote* events\n\nThe deduplicator only prevents processing the same message ID twice, not rate limiting.\n\nMitigation options:\n1. Per-peer rate limits (messages per second, total bytes)\n2. Backpressure via connection-level flow control\n3. Per-origin event counts with quotas\n4. Priority queue for control messages (Hello/Ping/Pong) vs data messages",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:26:29.473812Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:05:29.600572Z",
+  "closed_at": "2026-08-08T07:05:29.600572Z",
+  "close_reason": "Duplicate of ircd-jz2k.3",
+  "labels": [
+    "risk",
+    "security",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-z5fk.12",
+      "depends_on_id": "ircd-z5fk",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:26:29.500085Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

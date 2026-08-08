@@ -1,0 +1,28 @@
+{
+  "id": "ircd-iybf.3",
+  "title": "Sequential channel notifications with per-channel timeouts can block federation",
+  "description": "Location: federation.go:1568-1584 (notifyRemoteQuit, notifyRemoteNickChange)\n\nEach channel send has a 5-second timeout, but sends are sequential:\n  for _, ch := range chans {\n      if !ch.sendChanEventWithTimeout(evRemoteQuit{...}, 5*time.Second) {\n          log.Printf(...)\n      }\n  }\n\nWith many slow/stuck channels, the federation thread blocks for 5s * N channels.\n\nTrigger: Server with 100+ channels, some with slow/blocked event loops.\n\nConsequence: Federation message processing stalls while waiting on channels. A stuck channel actor can cascade to block all federation traffic.\n\nFix: Send to channels concurrently with a bounded worker pool.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:28:09.685698Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:35:27.54093Z",
+  "closed_at": "2026-08-08T09:35:27.54093Z",
+  "close_reason": "Fixed in review round 2: Converted sequential channel notifications to concurrent with bounded worker pool",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-iybf.3",
+      "depends_on_id": "ircd-iybf",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:28:09.72567Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

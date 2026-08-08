@@ -1,0 +1,4 @@
+{"id":"019fe083-a303-76c2-a2ff-2d092e90e249","issue_id":"ircd-alej.5","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T08:35:51.171444Z"}
+{"id":"019fe083-a30b-7324-9418-19cf0a4c418c","issue_id":"ircd-alej.5","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T08:35:51.179206Z"}
+{"id":"019fe083-a30f-7407-9fd0-24c461a45fbc","issue_id":"ircd-alej.5","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T08:35:51.183264Z"}
+{"id":"019fe086-ec71-7c9a-a98e-9788e43cddf9","issue_id":"ircd-alej.5","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in review-fix loop: use LastIndex for @ to handle nicks with @ chars","created_at":"2026-08-08T08:39:26.577826Z"}

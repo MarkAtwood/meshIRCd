@@ -1,0 +1,5 @@
+{"id":"019fe08a-582d-7d00-8813-64f165239262","issue_id":"ircd-juww.3","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T08:43:10.765853Z"}
+{"id":"019fe08a-5832-7d4e-8f47-07d6a0ab4ac5","issue_id":"ircd-juww.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T08:43:10.770873Z"}
+{"id":"019fe08a-5836-7f0b-acb3-94ff3c5dbe12","issue_id":"ircd-juww.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: concurrency","created_at":"2026-08-08T08:43:10.774986Z"}
+{"id":"019fe08a-583b-7186-b7bd-403341e8b554","issue_id":"ircd-juww.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T08:43:10.7791Z"}
+{"id":"019fe08e-5ae9-7e82-a35a-9b3484696174","issue_id":"ircd-juww.3","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed: Added prioritized non-blocking stopCh check before blocking select","created_at":"2026-08-08T08:47:33.609951Z"}

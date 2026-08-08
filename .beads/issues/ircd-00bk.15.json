@@ -1,0 +1,28 @@
+{
+  "id": "ircd-00bk.15",
+  "title": "Silent failures on malformed federation messages - no error sent to peer",
+  "description": "Location: Multiple handlers in federation.go\n\nSeveral message handlers silently return without sending an error to the peer when receiving malformed data:\n\n1. handleUserOnline (line 555-558): If raw['user'] is not a map, silently returns\n2. handleJoin (line 693-697): If user is unknown, logs but no error to peer\n3. handlePart/handleKick/handleMode/handleTopic (lines 720-730, 746-756, 774-779, 798-802): If channel not found, silently returns\n4. handleChannelMessage (line 823-825): If from user unknown, silently returns\n5. handlePrivateMessage (line 857-860): If toURN malformed, silently returns\n6. handleNotice (line 912-915): If toURN malformed in private notice path, silently returns\n\nFailure scenario: Network partition causes message ordering issues. Server A sends Join for user X, then UserOnline for user X. Server B receives Join first, sees unknown user, drops Join. When UserOnline arrives, user appears to never have joined the channel.\n\nImpact: State desynchronization between federated servers with no error trail for debugging.\n\nRecommendation: Send ErrMalformed error for invalid messages. Log at minimum for debugging.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:53:39.3667Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:07:53.635224Z",
+  "closed_at": "2026-08-08T09:07:53.635224Z",
+  "close_reason": "Closed",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-00bk.15",
+      "depends_on_id": "ircd-00bk",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:53:39.393296Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

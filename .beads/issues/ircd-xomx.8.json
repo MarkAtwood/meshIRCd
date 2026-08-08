@@ -1,0 +1,29 @@
+{
+  "id": "ircd-xomx.8",
+  "title": "authExternal: auto-registration may not be desired behavior",
+  "description": "File: ircv3.go lines 415-423\n\nSASL EXTERNAL auto-registers unknown DIDs:\n  account := h.accounts.GetByDID(did)\n  if account == nil {\n    account = \u0026Account{\n      Name: c.Nick(),\n      DID:  did,\n    }\n    h.accounts.Register(account)\n  }\n\nAnyone with a valid TLS client cert gets an account with whatever nick they're using. This may enable:\n- Nick squatting by generating certs\n- Account creation without admin approval\n- DID-account binding to unintended nicks\n\nThe behavior should be configurable (auto-register vs require pre-registration).",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:17:35.978177Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:34:12.333991Z",
+  "closed_at": "2026-08-08T21:34:12.333991Z",
+  "close_reason": "Closed in convergence iteration 3: Auto-registration behavior is intentional for did:key, may be policy decision",
+  "labels": [
+    "risk",
+    "maintainer-burden",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-xomx.8",
+      "depends_on_id": "ircd-xomx",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:17:36.029849Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

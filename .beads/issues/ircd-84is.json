@@ -1,0 +1,18 @@
+{
+  "id": "ircd-84is",
+  "title": "Review: github.go round 2 2026-08-07",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:44:39.815673Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:23:18.168848Z",
+  "started_at": "2026-08-08T06:44:39.915364Z",
+  "closed_at": "2026-08-08T08:23:18.168848Z",
+  "close_reason": "Stale claim, resetting",
+  "labels": [
+    "review"
+  ]
+}

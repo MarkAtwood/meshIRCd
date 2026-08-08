@@ -1,0 +1,5 @@
+{"id":"019fe329-4ad9-729b-962e-a6f5d9b6ea29","issue_id":"ircd-6vkn.3","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T20:56:02.009171Z"}
+{"id":"019fe329-4ae1-7101-bffe-cff0398e33a5","issue_id":"ircd-6vkn.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T20:56:02.017066Z"}
+{"id":"019fe329-4ae6-7d52-8e9a-a9bbb23c72de","issue_id":"ircd-6vkn.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: go-idiom","created_at":"2026-08-08T20:56:02.022873Z"}
+{"id":"019fe329-4aeb-73c8-8276-5bc0503ff482","issue_id":"ircd-6vkn.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T20:56:02.027249Z"}
+{"id":"019fe33a-06ae-7f17-8510-b0710dd54755","issue_id":"ircd-6vkn.3","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in convergence iteration 2 - addressed in identity.go with context-aware DNS lookup","created_at":"2026-08-08T21:14:18.670989Z"}

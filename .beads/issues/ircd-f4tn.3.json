@@ -1,0 +1,27 @@
+{
+  "id": "ircd-f4tn.3",
+  "title": "Good: Atomic nick collision handling prevents TOCTOU races",
+  "description": "The collision handling in handleUserOnline (lines 847-885) and handleNickChange (lines 947-978) correctly uses an atomic check-and-update pattern: acquire lock, check for collision, evict if needed, add new user, release lock. The comments at lines 845-846 and 944-946 correctly document the TOCTOU prevention rationale. This pattern should be preserved if refactoring.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T19:45:22.217285Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T19:47:20.17987Z",
+  "closed_at": "2026-08-08T19:47:20.17987Z",
+  "close_reason": "Fixed in review round 1: positive finding acknowledged, pattern preserved",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-f4tn.3",
+      "depends_on_id": "ircd-f4tn",
+      "type": "parent-child",
+      "created_at": "2026-08-08T19:45:22.252016Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

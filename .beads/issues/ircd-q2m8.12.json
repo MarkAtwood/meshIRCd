@@ -1,0 +1,27 @@
+{
+  "id": "ircd-q2m8.12",
+  "title": "peer.go:211 correct use of constant-time comparison",
+  "description": "Line 211 correctly uses `subtle.ConstantTimeCompare(peerPubkey, p.Pubkey)` for public key comparison, preventing timing side-channel attacks. Worth preserving if someone suggests 'simplifying' to bytes.Equal().",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:37:25.657245Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:50:54.890601Z",
+  "closed_at": "2026-08-08T21:50:54.890601Z",
+  "close_reason": "P3 positive finding: constant-time comparison",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-q2m8.12",
+      "depends_on_id": "ircd-q2m8",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:37:25.724131Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

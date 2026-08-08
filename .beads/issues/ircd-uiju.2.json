@@ -1,0 +1,28 @@
+{
+  "id": "ircd-uiju.2",
+  "title": "Race condition: double-close panic on GitHubCancel channel",
+  "description": "Location: ircv3.go:810-818\ncancelGitHubAuth closes c.sasl.GitHubCancel, but:\n1. If the polling goroutine returns first (auth success/fail), it doesn't close the channel\n2. If cancelGitHubAuth is called twice (e.g., client quit + explicit AUTHENTICATE *), it panics\n\nTrigger: Client sends AUTHENTICATE * while GitHub flow completes simultaneously, or client disconnects during flow\nBad behavior: panic: close of closed channel\n\nFix: Use sync.Once or check-and-set pattern with mutex",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:39:23.155991Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:34.272431Z",
+  "closed_at": "2026-08-08T07:04:34.272431Z",
+  "close_reason": "Duplicate of ircd-0vz7.4",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-uiju.2",
+      "depends_on_id": "ircd-uiju",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:39:23.180781Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

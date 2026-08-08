@@ -1,0 +1,5 @@
+{"id":"019fe029-e3d8-7c9a-9562-aa21bb224358","issue_id":"ircd-00bk.30","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T06:57:49.528826Z"}
+{"id":"019fe029-e3de-788b-9cef-3db167c510f4","issue_id":"ircd-00bk.30","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: crypto-security","created_at":"2026-08-08T06:57:49.534561Z"}
+{"id":"019fe029-e3e2-793f-908c-0bca60f922e1","issue_id":"ircd-00bk.30","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: opinion","created_at":"2026-08-08T06:57:49.538606Z"}
+{"id":"019fe029-e3e6-745d-84ca-51b94ca8c67b","issue_id":"ircd-00bk.30","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T06:57:49.542286Z"}
+{"id":"019fe0a5-b343-75f3-b5c0-f81831702293","issue_id":"ircd-00bk.30","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Already fixed: Password comparison uses subtle.ConstantTimeCompare for constant-time comparison","created_at":"2026-08-08T09:13:03.55539Z"}

@@ -1,0 +1,28 @@
+{
+  "id": "ircd-l4wy.4",
+  "title": "HTTP requests without context prevent cancellation",
+  "description": "Location: discovery.go lines 202, 300 (affects federation used by main.go)\n\ngolangci-lint noctx finding:\n```\ndiscovery.go:202:29: net/http.NewRequest must not be called. use net/http.NewRequestWithContext (noctx)\ndiscovery.go:300:29: net/http.NewRequest must not be called. use net/http.NewRequestWithContext (noctx)\n```\n\nUsing http.NewRequest instead of http.NewRequestWithContext means these HTTP requests cannot be cancelled via context. During shutdown or timeout scenarios, these requests will hang until the server responds or the TCP connection times out.\n\nFix: Pass context.Context through the call chain and use http.NewRequestWithContext.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:36:09.096245Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:38:32.847072Z",
+  "closed_at": "2026-08-08T08:38:32.847072Z",
+  "close_reason": "Issue is in discovery.go, not main.go - skipped per task scope",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-l4wy.4",
+      "depends_on_id": "ircd-l4wy",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:36:09.134101Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

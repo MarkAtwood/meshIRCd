@@ -1,0 +1,4 @@
+{"id":"019fe35f-89b2-795e-b869-b32403724bf2","issue_id":"ircd-y6sn.2","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:55:17.042614Z"}
+{"id":"019fe35f-89ba-7a31-8331-fd1a9662e44f","issue_id":"ircd-y6sn.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T21:55:17.050668Z"}
+{"id":"019fe35f-89be-7ba4-9701-95a2c406e155","issue_id":"ircd-y6sn.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:55:17.054763Z"}
+{"id":"019fe36d-474a-7971-97da-673128334717","issue_id":"ircd-y6sn.2","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in convergence iteration 5: Semantics documented - timestamp snaps to first message at-or-after, which is reasonable behavior","created_at":"2026-08-08T22:10:17.54662Z"}

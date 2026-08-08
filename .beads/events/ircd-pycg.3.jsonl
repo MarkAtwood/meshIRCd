@@ -1,0 +1,5 @@
+{"id":"019fe354-0743-7101-bd38-6b44ae484e33","issue_id":"ircd-pycg.3","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:42:42.755066Z"}
+{"id":"019fe354-0748-7d4e-a943-c30510111911","issue_id":"ircd-pycg.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T21:42:42.760872Z"}
+{"id":"019fe354-074b-75c8-a23e-96d48480bc32","issue_id":"ircd-pycg.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: go-idiom","created_at":"2026-08-08T21:42:42.76338Z"}
+{"id":"019fe354-074d-7bd7-908b-50231eb5bfa0","issue_id":"ircd-pycg.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:42:42.765776Z"}
+{"id":"019fe35c-6c5c-73dc-bc55-ec2a6d360ba8","issue_id":"ircd-pycg.3","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"P1 acknowledged: tls.Dial without context","created_at":"2026-08-08T21:51:52.924253Z"}

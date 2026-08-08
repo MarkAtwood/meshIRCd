@@ -1,0 +1,28 @@
+{
+  "id": "ircd-3gr0.2",
+  "title": "Incorrect IRCv3 tag unescape order causes data corruption",
+  "description": "ircv3.go:186-193 — unescapeTagValue processes \\\\\\\\ last instead of first. When input contains \\\\\\\\: (escaped backslash followed by colon), the \\\\: replacement fires first, corrupting the result.\n\nExample: Input `\\\\\\\\:` (escaped: backslash + colon) → should decode to `\\\\:` but decodes to `\\\\;`.\n\nThe correct order is to unescape \\\\\\\\ first, then other escapes. Compare with escapeTagValue (lines 197-203) which correctly processes \\\\ first.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:40:07.280016Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:34.934957Z",
+  "closed_at": "2026-08-08T07:04:34.934957Z",
+  "close_reason": "Duplicate of ircd-00bk.26",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-3gr0.2",
+      "depends_on_id": "ircd-3gr0",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:40:07.301629Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

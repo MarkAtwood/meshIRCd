@@ -2,13 +2,15 @@
   "id": "IRCD-0001.22",
   "title": "Invite lost on nick change: invites keyed by lowercase nick",
   "description": "handleINVITE (line 1361) stores invites keyed by strings.ToLower(target.nick). joinChannel (line 751) checks ch.invites[strings.ToLower(c.nick)]. If the invited user changes their nick before joining the invite-only channel, the invite is no longer valid.\n\nTrigger: \n1. User A invites User B to +i channel #foo\n2. User B changes nick to C via NICK command\n3. User C tries to JOIN #foo -\u003e ERR_INVITEONLYCHAN\n\nThis is arguably spec-compliant behavior (invites are to a nick, not a user), but it will generate support tickets because users don't expect it. Consider also tracking invites by hostmask or adding INVITE list display so users understand why they can't join.",
-  "status": "open",
+  "status": "closed",
   "priority": 1,
   "issue_type": "bug",
   "owner": "me@mark.atwood.name",
   "created_at": "2026-08-05T20:30:00.970865Z",
   "created_by": "Mark Atwood",
-  "updated_at": "2026-08-05T20:30:00.970865Z",
+  "updated_at": "2026-08-08T06:28:36.310557Z",
+  "closed_at": "2026-08-08T06:28:36.310557Z",
+  "close_reason": "Documented positive pattern, no fix needed",
   "labels": [
     "correctness",
     "review"

@@ -1,0 +1,27 @@
+{
+  "id": "ircd-9mab.8",
+  "title": "Good: Atomic nick collision checking prevents TOCTOU",
+  "description": "federation.go:729-772\n\nThe code correctly acquires fm.mu.Lock() BEFORE checking nick collisions against both local and remote users, then adds the new user while still holding the lock. This prevents a TOCTOU race where two goroutines could both pass collision checks and then both add conflicting users.\n\nThe comment at line 729-731 explicitly documents this:\n```go\n// Atomically check for nick collision and add user if no collision\n// This prevents TOCTOU race where two goroutines could both pass the\n// collision check and then both add users with the same nick\n```\n\nThe same pattern is correctly applied in handleNickChange (line 816-819) and processFullSyncUsers (line 1305-1307).\n\nThis is a well-designed fix worth defending if someone suggests \"simplifying\" the locking.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:35:47.684818Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:39:16.414311Z",
+  "closed_at": "2026-08-08T08:39:16.414311Z",
+  "close_reason": "Positive finding - no code change needed",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-9mab.8",
+      "depends_on_id": "ircd-9mab",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:35:47.713087Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

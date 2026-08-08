@@ -1,0 +1,29 @@
+{
+  "id": "ircd-rpwc.5",
+  "title": "slice append in MODE handler may modify backing array",
+  "description": "main.go:927:\n```go\nallParams := append([]string{ch.name, modeChange}, changeParams...)\n```\n\nIf the anonymous slice `[]string{ch.name, modeChange}` has excess capacity (unlikely but unspecified), append may use that capacity and share the backing array with changeParams.\n\n**Impact:** Low risk in current code since changeParams is not reused, but this is a defensive coding concern.\n\n**Fix:** Pre-allocate with exact capacity:\n```go\nallParams := make([]string, 0, 2+len(changeParams))\nallParams = append(allParams, ch.name, modeChange)\nallParams = append(allParams, changeParams...)\n```",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:16:59.180485Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:33:52.335087Z",
+  "closed_at": "2026-08-08T21:33:52.335087Z",
+  "close_reason": "Fixed in convergence iteration 3: Pre-allocated slice with exact capacity",
+  "labels": [
+    "efficiency",
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-rpwc.5",
+      "depends_on_id": "ircd-rpwc",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:16:59.228432Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "ircd-ujln.2",
+  "title": "BroadcastWithTags method is dead code",
+  "description": "ircv3.go:617-629 -- The BroadcastWithTags method is defined but has no callers anywhere in the codebase (verified via grep). This is unused code that should either be:\n1. Removed if it's obsolete\n2. Actually integrated into channel broadcast paths if it was intended to add IRCv3 tags to messages\n\nNote: If this code were used, it would also have a correctness issue -- it iterates ch.members without holding the channel lock. The channel uses an event-loop pattern, so this method would need to be called from within the channel's run() goroutine, not directly.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:46:50.878394Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:05:12.516216Z",
+  "closed_at": "2026-08-08T07:05:12.516216Z",
+  "close_reason": "Duplicate of ircd-3gr0.16",
+  "labels": [
+    "dead-code",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-ujln.2",
+      "depends_on_id": "ircd-ujln",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:46:50.906998Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

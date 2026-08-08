@@ -1,0 +1,28 @@
+{
+  "id": "ircd-tkt5.2",
+  "title": "handleIdentityUpdate: stale identities when identitiesMap is nil",
+  "description": "In handleIdentityUpdate (lines 2008-2016), when identity is set but identitiesMap is nil, old ru.Identities values persist:\n\n```go\nif identity == nil {\n    ru.Identity = \"\"\n    ru.DID = \"\"\n    ru.Identities = nil  // Cleared\n} else {\n    ru.Identity = identityJSON\n    ru.DID = identityDID\n    if identitiesMap != nil {\n        ru.Identities = identitiesMap\n    }\n    // If identitiesMap is nil, old Identities persist!\n}\n```\n\nInconsistent behavior: clearing identity clears everything, but setting identity without identities array keeps stale identity claims.\n\nFix: Add `else { ru.Identities = nil }` or `ru.Identities = identitiesMap` unconditionally (nil assignment is safe).",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T19:50:42.411716Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T19:54:22.609939Z",
+  "closed_at": "2026-08-08T19:54:22.609939Z",
+  "close_reason": "Fixed in review round 2",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-tkt5.2",
+      "depends_on_id": "ircd-tkt5",
+      "type": "parent-child",
+      "created_at": "2026-08-08T19:50:42.453123Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

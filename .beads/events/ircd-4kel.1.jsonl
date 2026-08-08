@@ -1,0 +1,4 @@
+{"id":"019fe08a-1995-7dd3-ac41-72714a83f102","issue_id":"ircd-4kel.1","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T08:42:54.741907Z"}
+{"id":"019fe08a-199d-7737-b9f4-fd2b3966eb75","issue_id":"ircd-4kel.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: go-idiom","created_at":"2026-08-08T08:42:54.749473Z"}
+{"id":"019fe08a-19a1-7962-bd33-2ca7a1144ef6","issue_id":"ircd-4kel.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T08:42:54.753615Z"}
+{"id":"019fe08b-8109-7db7-bcb5-9d86c132a10c","issue_id":"ircd-4kel.1","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in review-fix loop: made resp.Body.Close() error handling consistent with line 172","created_at":"2026-08-08T08:44:26.761899Z"}

@@ -1,0 +1,29 @@
+{
+  "id": "ircd-mvmq.3",
+  "title": "Flood control variables accessed without synchronization",
+  "description": "Lines 351-366 in readLoop: `c.floodTokens` and `c.floodLastTime` are read and modified without mutex protection. These fields are not listed as protected by `c.mu` in the Client struct doc comment (lines 186-191), but they should be since readLoop and any code calling Client methods could race.\n\nWhile there's only one readLoop per client, the doc comment for Client explicitly lists which fields are protected by `c.mu` and flood control fields are missing. Either add them to `c.mu` protection or document they're single-writer safe.\n\n```go\n// In readLoop - no lock held:\nnow := time.Now()\nc.floodTokens += now.Sub(c.floodLastTime).Seconds() * 5.0\nif c.floodTokens \u003e 10 {\n    c.floodTokens = 10\n}\nc.floodLastTime = now\nif c.floodTokens \u003c 1 {\n    continue // drop message\n}\nc.floodTokens--\n```",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:25:34.329325Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:30.547156Z",
+  "closed_at": "2026-08-08T07:04:30.547156Z",
+  "close_reason": "Duplicate of ircd-72ay.1",
+  "labels": [
+    "correctness",
+    "concurrency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-mvmq.3",
+      "depends_on_id": "ircd-mvmq",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:25:34.350918Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

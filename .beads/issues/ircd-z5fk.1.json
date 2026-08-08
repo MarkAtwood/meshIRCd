@@ -1,0 +1,29 @@
+{
+  "id": "ircd-z5fk.1",
+  "title": "Signature verification uses peer hostname instead of envelope origin",
+  "description": "At line 319, handlePeerMessage verifies the signature using the peer.Hostname's public key:\n\n```go\nserverConfig := fm.discovery.GetServer(peer.Hostname)\n// ...\npubkey, err := serverConfig.ParsedPubkey()\n// ...\nif err := VerifyEnvelopeData(raw, pubkey); err != nil {\n```\n\nHowever, when messages are forwarded (flood routing), peer A may forward a message originally from server B. The envelope's Origin field contains B, but verification uses A's key. This means:\n1. Messages forwarded from other servers will fail verification (false reject)\n2. A malicious peer could potentially craft messages claiming origin from another server\n\nThe fix: verify against env.Origin's key, not peer.Hostname's key. Then validate that the connection is authorized to relay that origin.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:25:16.144138Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:46.451395Z",
+  "closed_at": "2026-08-08T07:04:46.451395Z",
+  "close_reason": "Duplicate of ircd-bgo5.1",
+  "labels": [
+    "correctness",
+    "security",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-z5fk.1",
+      "depends_on_id": "ircd-z5fk",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:25:16.175689Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

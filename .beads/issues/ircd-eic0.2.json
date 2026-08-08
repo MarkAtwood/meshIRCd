@@ -1,0 +1,29 @@
+{
+  "id": "ircd-eic0.2",
+  "title": "peer.go: race between IsConnected/GetVector and updateVector/setState",
+  "description": "Lines 100-104 and 107-115: GetVector() copies the map under RLock, but UpdateVector() at lines 118-122 replaces the entire map. If UpdateVector is called between the RUnlock in GetVector's iteration and the return, the returned copy could be stale or inconsistent (partial view of old map if iteration is interleaved with replacement).\n\nMore critically: UpdateVector replaces p.vector, but GetVector iterates over p.vector. If the map is replaced mid-iteration, Go's range semantics mean the iteration continues over the old map (safe), but callers may be surprised that they got a snapshot from a moment that never existed (old entries but not new entries).\n\nTrigger: Concurrent calls to UpdateVector and GetVector.\nResult: Inconsistent vector clock view - may cause sync logic to skip or duplicate messages.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:45:56.05572Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:52:08.926128Z",
+  "closed_at": "2026-08-08T21:52:08.926128Z",
+  "close_reason": "Fixed in convergence iteration 4: UpdateVector copies map (same as ircd-q2m8.2)",
+  "labels": [
+    "correctness",
+    "concurrency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-eic0.2",
+      "depends_on_id": "ircd-eic0",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:45:56.113672Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

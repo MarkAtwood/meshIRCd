@@ -1,0 +1,29 @@
+{
+  "id": "ircd-xomx.1",
+  "title": "unescapeTagValue: ReplaceAll order breaks escaped backslash handling",
+  "description": "File: ircv3.go lines 184-190\n\nunescapeTagValue uses ReplaceAll in wrong order. Input '\\\\s' (escaped backslash + literal s) should become '\\s', but:\n- Line 186 matches '\\s' as containing '\\s' escape\n- Result: '\\ ' (backslash + space) instead of '\\s'\n\nTrigger: Any tag value containing escaped backslash followed by s, n, r, or colon.\nEffect: Tag values silently corrupted.\n\nFix: Use character-by-character parser, or replace '\\\\' with placeholder first.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:17:03.650413Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:34:03.929163Z",
+  "closed_at": "2026-08-08T21:34:03.929163Z",
+  "close_reason": "Fixed in convergence iteration 3: Fixed unescape order with placeholder pattern",
+  "labels": [
+    "correctness",
+    "crypto-security",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-xomx.1",
+      "depends_on_id": "ircd-xomx",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:17:03.70019Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

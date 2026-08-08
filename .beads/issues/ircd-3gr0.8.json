@@ -1,0 +1,28 @@
+{
+  "id": "ircd-3gr0.8",
+  "title": "GitHub poll goroutine not stopped on client disconnect",
+  "description": "ircv3.go:740-807 — pollGitHubAuth runs in a goroutine with 5-second ticker, but the cancel channel is only closed on explicit AUTHENTICATE * abort.\n\nIf client disconnects (TCP close) during GitHub auth, the poll goroutine continues running until:\n1. Device code expires (~15 minutes)\n2. Auth succeeds\n3. Error occurs\n\nThe goroutine then tries to write to a closed connection.\n\nFix: Wire up client disconnect to close the cancel channel (in client cleanup handler).",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:40:35.150829Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:45.966706Z",
+  "closed_at": "2026-08-08T07:04:45.966706Z",
+  "close_reason": "Duplicate of ircd-7de4.1",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-3gr0.8",
+      "depends_on_id": "ircd-3gr0",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:40:35.175987Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

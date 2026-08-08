@@ -1,0 +1,28 @@
+{
+  "id": "ircd-9mab.7",
+  "title": "handleRemoteNickChange sends malformed NICK prefix",
+  "description": "federation.go:2175-2179\n\n```go\nfunc handleRemoteNickChange(ch *Channel, ev evRemoteNickChange) {\n    msg := fmt.Sprintf(\":%s!unknown@unknown NICK %s\", ev.oldNick, ev.newNick)\n    for member := range ch.members {\n        member.Send(msg)\n    }\n}\n```\n\nThe prefix uses hardcoded `unknown@unknown` for ident/host. Compare to `handleRemotePart` (line 2049) which uses `ev.user.Prefix()` to get the real prefix.\n\nWhat goes wrong: IRC clients receive inconsistent prefix information for the same user. The NICK message shows `unknown@unknown` while JOIN/PART show the real ident@host.\n\nRecommend: The `evRemoteNickChange` struct should include the RemoteUser (or at least ident/host), or the channel should look up the remote member by nick.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:35:42.550915Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:39:12.296634Z",
+  "closed_at": "2026-08-08T08:39:12.296634Z",
+  "close_reason": "Fixed in review-fix loop",
+  "labels": [
+    "readability",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-9mab.7",
+      "depends_on_id": "ircd-9mab",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:35:42.585521Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

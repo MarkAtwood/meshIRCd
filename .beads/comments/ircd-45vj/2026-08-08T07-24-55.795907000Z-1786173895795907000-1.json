@@ -1,0 +1,7 @@
+{
+  "id": "1786173895795907000-1",
+  "issue_id": "ircd-45vj",
+  "author": "Mark Atwood",
+  "text": "Review confidence: 85% chance of missed bug. Least confident areas: lock ordering across server.mu and fm.mu (would need to trace all callers), event replay attack vectors during sync. Would raise confidence if: ran race detector tests, reviewed peer.go and server.go lock acquisition patterns.",
+  "created_at": "2026-08-08T07:24:55.795907Z"
+}

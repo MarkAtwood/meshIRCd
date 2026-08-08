@@ -1,0 +1,28 @@
+{
+  "id": "ircd-6vkn.5",
+  "title": "SASL buffer append does not actually extend buffer",
+  "description": "**File:** ircv3.go:369\n\n**Issue:** The code reads:\n```go\ndata := append(c.sasl.Buffer, []byte(param)...)\n```\n\nThis creates a new slice `data` but never assigns it back to `c.sasl.Buffer`. If SASL authentication spans multiple AUTHENTICATE messages (chunked), only the last chunk is processed.\n\n**Trigger:** SASL PLAIN authentication with credentials \u003e 400 bytes (the IRC line limit forces chunking).\n\n**Fix:** `c.sasl.Buffer = append(c.sasl.Buffer, []byte(param)...)` or use `data` consistently.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:56:07.687643Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:14:20.521945Z",
+  "closed_at": "2026-08-08T21:14:20.521945Z",
+  "close_reason": "Fixed in convergence iteration 2 - SASL buffer now properly stores append result",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-6vkn.5",
+      "depends_on_id": "ircd-6vkn",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:56:07.740158Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

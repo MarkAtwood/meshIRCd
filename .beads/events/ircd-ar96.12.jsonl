@@ -1,0 +1,3 @@
+{"id":"019fe026-300a-7728-a434-3595f90c1d01","issue_id":"ircd-ar96.12","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T06:53:46.890469Z"}
+{"id":"019fe026-300e-7b08-b909-6faff0da06d1","issue_id":"ircd-ar96.12","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T06:53:46.894723Z"}
+{"id":"019fe031-f1ae-703a-bdf9-1dab4c34c1c1","issue_id":"ircd-ar96.12","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Duplicate W3C Data Integrity Good findings","created_at":"2026-08-08T07:06:37.358015Z"}

@@ -1,0 +1,29 @@
+{
+  "id": "ircd-9mab.3",
+  "title": "handleUserOnline holds fm.mu while calling server.getClient",
+  "description": "federation.go:736-738\n\nThe code acquires `fm.mu.Lock()` then calls `fm.server.getClient(nick)`. If `getClient` acquires `fm.server.mu` internally and another goroutine holds `server.mu` while waiting for `fm.mu`, this is a lock-ordering violation that can deadlock.\n\nWhat goes wrong: Deadlock under concurrent UserOnline events and local client registration.\n\nRecommend: Either document and enforce a consistent lock ordering (server.mu before fm.mu), or restructure to avoid holding both locks. The same pattern appears in:\n- Line 820-825: handleNickChange\n- Line 1309-1312: processFullSyncUsers",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:35:22.339506Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:37:57.068695Z",
+  "closed_at": "2026-08-08T08:37:57.068695Z",
+  "close_reason": "Fixed in review-fix loop",
+  "labels": [
+    "correctness",
+    "concurrency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-9mab.3",
+      "depends_on_id": "ircd-9mab",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:35:22.376602Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

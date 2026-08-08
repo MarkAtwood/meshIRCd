@@ -1,0 +1,28 @@
+{
+  "id": "ircd-5tcv.13",
+  "title": "InsecureSkipVerify comment should explain security model (line 441)",
+  "description": "InsecureSkipVerify: true, // We verify pubkey manually - The comment is correct but terse. A reader unfamiliar with TOFU/pinned-key TLS might see InsecureSkipVerify and worry. Consider expanding: 'We skip X.509 CA chain validation because we verify the exact Ed25519 pubkey from servers.json instead (pinned key model).'",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:46:36.376789Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:52:31.611071Z",
+  "closed_at": "2026-08-08T21:52:31.611071Z",
+  "close_reason": "P3 documentation: InsecureSkipVerify",
+  "labels": [
+    "readability",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-5tcv.13",
+      "depends_on_id": "ircd-5tcv",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:46:36.436322Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

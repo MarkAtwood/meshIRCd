@@ -1,0 +1,30 @@
+{
+  "id": "ircd-z5fk.9",
+  "title": "GetEventsSince returns events in storage order, not sequence order",
+  "description": "GetEventsSince (line 135) returns events where ev.Seq \u003e afterSeq:\n\n```go\nfunc (s *EventStore) GetEventsSince(origin string, afterSeq int64) [][]byte {\n    s.mu.RLock()\n    defer s.mu.RUnlock()\n\n    events := s.byOrigin[origin]\n    var result [][]byte\n    for _, ev := range events {\n        if ev.Seq \u003e afterSeq {\n            result = append(result, ev.Data)\n        }\n    }\n    return result\n}\n```\n\nEvents are returned in the order they appear in byOrigin, which is insertion order. If events arrive out-of-order (network reordering, clock drift), the returned slice won't be sorted by sequence number.\n\nFor delta sync correctness, peers may need events in causal order to properly merge state.\n\nFix: sort result by Seq before returning, or document that callers must handle out-of-order events.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:26:10.209748Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:27:13.057319Z",
+  "started_at": "2026-08-08T07:22:19.669426Z",
+  "closed_at": "2026-08-08T07:27:13.057319Z",
+  "close_reason": "Closed",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-z5fk.9",
+      "depends_on_id": "ircd-z5fk",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:26:10.233754Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "ircd-6f1l.2",
+  "title": "Verification method bypass: external did:key not validated against document",
+  "description": "File: identity.go\nLines: 575-580\n\nresolveVerificationMethod() accepts external did:key references without checking authorization. When a did:web document's proof.verificationMethod points to an external did:key (e.g., 'did:key:z6Mk...'), the code derives that key directly (line 578-580) without verifying it's listed in or authorized by the document.\n\nRisk: A did:web document could reference any did:key as its verification method. While the attacker must control the did:web domain to serve the document, this violates the principle that verification methods should be explicitly declared in the DID document.\n\nPer W3C DID spec, verification methods referenced from a document should either:\n1. Be embedded in the document's verificationMethod/publicKey array\n2. Be controlled by the DID subject (controller field check)\n\nFix: When verificationMethod is external (different DID base), either:\n- Reject it (strict mode)\n- Verify the referenced key's controller matches doc.ID\n- Require the did:key to be listed in doc.PublicKey with matching controller",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:25:14.950493Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:35:05.681771Z",
+  "closed_at": "2026-08-08T21:35:05.681771Z",
+  "close_reason": "Fixed in convergence iteration 3: Added validation that verification method belongs to document",
+  "labels": [
+    "correctness",
+    "crypto-security",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-6f1l.2",
+      "depends_on_id": "ircd-6f1l",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:25:15.010658Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

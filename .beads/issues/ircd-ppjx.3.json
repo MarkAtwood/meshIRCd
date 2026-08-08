@@ -1,0 +1,28 @@
+{
+  "id": "ircd-ppjx.3",
+  "title": "File paths use string concatenation instead of filepath.Join",
+  "description": "File: github.go, lines 46 and 548\n\nPath construction uses string concatenation with \"/\":\n```go\n// Line 46\nconfigPath := dataDir + \"/github-oauth.json\"\n\n// Line 548  \nconfigPath := dataDir + \"/github-oauth.json\"\n```\n\nShould use filepath.Join for cross-platform correctness:\n```go\nconfigPath := filepath.Join(dataDir, \"github-oauth.json\")\n```\n\nOn Windows, if dataDir is \"C:\\data\", the current code produces \"C:\\data/github-oauth.json\" with mixed separators.\n\nImpact: Low for this project (likely Linux-only IRC server), but violates Go idiom.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T07:24:26.763461Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:07:11.90274Z",
+  "closed_at": "2026-08-08T09:07:11.90274Z",
+  "close_reason": "Closed",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-ppjx.3",
+      "depends_on_id": "ircd-ppjx",
+      "type": "parent-child",
+      "created_at": "2026-08-08T07:24:26.793093Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

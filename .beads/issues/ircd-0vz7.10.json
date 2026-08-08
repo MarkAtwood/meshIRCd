@@ -1,0 +1,28 @@
+{
+  "id": "ircd-0vz7.10",
+  "title": "FormatTags iteration order non-deterministic",
+  "description": "ircv3.go:206-220 - FormatTags iterates over a map, producing non-deterministic tag order. While IRC doesn't require specific order, this makes debugging/logging harder and tests non-reproducible. Consider sorting keys for consistent output, especially since this is protocol-facing output.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:53:28.285803Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:13:04.738673Z",
+  "closed_at": "2026-08-08T09:13:04.738673Z",
+  "close_reason": "Already fixed: FormatTags sorts keys for deterministic output",
+  "labels": [
+    "readability",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-0vz7.10",
+      "depends_on_id": "ircd-0vz7",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:53:28.317951Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

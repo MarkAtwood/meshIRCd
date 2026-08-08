@@ -1,0 +1,27 @@
+{
+  "id": "ircd-f09h.8",
+  "title": "Well-designed OAuth device flow with proper rate limiting",
+  "description": "Worth defending: Rate limit handling with Retry-After and X-RateLimit-Reset support, clock skew handling, context propagation throughout, GetPending returns copy to prevent races while sharing Cancel channel, and defensive validation of GitHub response fields.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:40:19.392497Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:41:31.907486Z",
+  "closed_at": "2026-08-08T08:41:31.907486Z",
+  "close_reason": "Fixed in review-fix loop",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-f09h.8",
+      "depends_on_id": "ircd-f09h",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:40:19.425993Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

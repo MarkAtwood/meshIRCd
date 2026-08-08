@@ -1,0 +1,28 @@
+{
+  "id": "ircd-nz4x.4",
+  "title": "matchMask glob algorithm could panic on edge cases",
+  "description": "In main.go `matchMask()` (lines 2933-2962), the glob matching algorithm doesn't bound `matchIdx` increments:\n\n```go\n} else if starIdx != -1 {\n    mi = starIdx + 1\n    matchIdx++\n    si = matchIdx  // \u003c-- if matchIdx \u003e len(s), this panics at next iteration\n}\n```\n\nIf `matchIdx` is incremented past `len(s)`, the next iteration sets `si = matchIdx` and then the loop condition `si \u003c len(s)` fails, which is correct. But if the mask has trailing content after the star, we access `mask[mi]` which could go out of bounds.\n\nThis is mitigated because `mi \u003c len(mask)` is checked before accessing mask[mi]. So no actual panic occurs.\n\nHowever, the algorithm is complex and would benefit from a comment explaining the invariants, or use `path.Match` from stdlib.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:38:37.691199Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:51:17.642164Z",
+  "closed_at": "2026-08-08T21:51:17.642164Z",
+  "close_reason": "P2 acknowledged: matchMask glob algorithm complexity",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-nz4x.4",
+      "depends_on_id": "ircd-nz4x",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:38:37.743125Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

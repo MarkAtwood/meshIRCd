@@ -1,0 +1,29 @@
+{
+  "id": "ircd-huro.5",
+  "title": "Error discarded when reading body for error response",
+  "description": "**File:** identity.go:333\n\n**Issue:** Error from io.ReadAll is discarded with blank identifier:\n```go\nbody, _ := io.ReadAll(resp.Body)\n```\n\n**Failure scenario:** If ReadAll fails (connection reset, timeout), body is empty/partial. The error message shows empty string, hiding the real failure cause. Debugging becomes harder.\n\n**Fix:** Check error and include in message:\n```go\nbody, readErr := io.ReadAll(resp.Body)\nif readErr != nil {\n    return nil, fmt.Errorf(\"github api error %d (body read failed: %v)\", resp.StatusCode, readErr)\n}\n```",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:40:21.952581Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:07:37.275367Z",
+  "closed_at": "2026-08-08T07:07:37.275367Z",
+  "close_reason": "Duplicate of ircd-ar96.8",
+  "labels": [
+    "correctness",
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-huro.5",
+      "depends_on_id": "ircd-huro",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:40:21.976441Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

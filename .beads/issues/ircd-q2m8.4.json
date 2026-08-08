@@ -1,0 +1,28 @@
+{
+  "id": "ircd-q2m8.4",
+  "title": "peer.go:189-193 callback race: onConnect read without lock",
+  "description": "Lines 189-193: `if p.onConnect != nil { p.onConnect(p) }` reads onConnect after dropping the lock (line 182). If another goroutine modifies onConnect concurrently (e.g., `p.onConnect = fn`), this is a data race. Either read the callback under the lock and call after, or document that callbacks must be set before Connect() is called.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:36:53.495942Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:50:49.636189Z",
+  "closed_at": "2026-08-08T21:50:49.636189Z",
+  "close_reason": "P1 acknowledged: callback race requires design decision on thread-safety",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-q2m8.4",
+      "depends_on_id": "ircd-q2m8",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:36:53.550994Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

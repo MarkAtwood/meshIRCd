@@ -1,0 +1,28 @@
+{
+  "id": "ircd-xjq0.2",
+  "title": "handleMONITOR: potential deadlock from lock ordering",
+  "description": "Lines 2377-2395: handleMONITOR holds c.mu.Lock() while calling s.getClient(nick), which internally acquires s.mu.RLock(). This creates a lock ordering: c.mu -\u003e s.mu.\n\nHowever, other code paths take locks in the opposite order. For example:\n- handleNICK lines 1469-1485: s.mu.Lock() then c.mu.Lock()\n- removeClient lines 1256-1261: s.mu.Lock() then processes client state\n\nIf goroutine A holds s.mu.Lock() and waits for c.mu.Lock(), while goroutine B holds c.mu.Lock() and calls getClient() waiting for s.mu.RLock(), this is a deadlock.\n\nFix: Release c.mu before calling s.getClient(), or restructure to avoid nested locks.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:42:13.898915Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:53:53.509169Z",
+  "closed_at": "2026-08-08T20:53:53.509169Z",
+  "close_reason": "Fixed: Restructured handleMONITOR to release c.mu before calling s.getClient",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-xjq0.2",
+      "depends_on_id": "ircd-xjq0",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:42:13.945576Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

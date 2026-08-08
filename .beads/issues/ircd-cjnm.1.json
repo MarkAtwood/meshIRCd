@@ -1,0 +1,28 @@
+{
+  "id": "ircd-cjnm.1",
+  "title": "did:web port parsing fails DNS lookup after percent-decoding",
+  "description": "**File:** identity.go\n**Lines:** 336-354\n\n**Bug:** When a did:web identifier contains a percent-encoded port (e.g., `did:web:example.com%3A8443`), the code URL-decodes the host string AFTER splitting on `:` for path components. This means:\n\n1. Input: `did:web:example.com%3A8443`\n2. After split on `:` (no colons found in encoded string): `host = \"example.com%3A8443\"`\n3. After `url.PathUnescape`: `host = \"example.com:8443\"`\n4. DNS lookup on `\"example.com:8443\"` fails - this is not a valid hostname\n\n**Expected behavior:** The code should either:\n1. Parse out the port from the decoded host string before DNS lookup using `net.SplitHostPort`\n2. Or URL-decode before the path split, then re-split properly\n\n**Impact:** DID resolution for did:web identifiers with non-standard ports fails with a confusing DNS error.\n\n**Fix sketch:**\n```go\nhost, err = url.PathUnescape(host)\nif err != nil {\n    return nil, fmt.Errorf(\"invalid did:web host encoding: %w\", err)\n}\n// Handle port if present\nhostOnly, port, err := net.SplitHostPort(host)\nif err == nil {\n    host = hostOnly\n    // Use port in URL construction later\n}\n```",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:20:11.989663Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:34:31.640957Z",
+  "closed_at": "2026-08-08T21:34:31.640957Z",
+  "close_reason": "Fixed in convergence iteration 3: Added port handling after URL-decode",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-cjnm.1",
+      "depends_on_id": "ircd-cjnm",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:20:12.038267Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

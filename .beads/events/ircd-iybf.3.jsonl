@@ -1,0 +1,4 @@
+{"id":"019fe0b3-86dc-78dd-8337-0da72230a3e9","issue_id":"ircd-iybf.3","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T09:28:09.692581Z"}
+{"id":"019fe0b3-86e1-7a8f-bb56-5eaec4979f4b","issue_id":"ircd-iybf.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: efficiency","created_at":"2026-08-08T09:28:09.697692Z"}
+{"id":"019fe0b3-86e4-7e38-b1ec-fbdbf7e78fd6","issue_id":"ircd-iybf.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T09:28:09.700932Z"}
+{"id":"019fe0ba-353b-7f2e-9cbc-071959fadc69","issue_id":"ircd-iybf.3","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in review round 2: Converted sequential channel notifications to concurrent with bounded worker pool","created_at":"2026-08-08T09:35:27.547996Z"}

@@ -1,0 +1,28 @@
+{
+  "id": "ircd-77au.9",
+  "title": "Good: Identity documents have size limit to prevent memory exhaustion",
+  "description": "**File:** main.go:36, main.go:2852-2855\n\n**What's good:** Identity document size is bounded before JSON parsing:\n```go\nconst maxIdentitySize = 16384 // 16KB limit\n\nif len(value) \u003e maxIdentitySize {\n    c.Send(fmt.Sprintf(\"...:Identity document too large (max %d bytes)\", maxIdentitySize))\n    return\n}\n```\n\nSimilarly, did:web and GitHub API responses are bounded by DIDWebMaxSize (64KB) with LimitReader.\n\nThis prevents memory exhaustion attacks from oversized payloads.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:54:48.622566Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:06:29.327904Z",
+  "closed_at": "2026-08-08T07:06:29.327904Z",
+  "close_reason": "Duplicate positive finding with ircd-ar96.11",
+  "labels": [
+    "review",
+    "security"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-77au.9",
+      "depends_on_id": "ircd-77au",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:54:48.691986Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

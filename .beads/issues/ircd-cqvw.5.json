@@ -1,0 +1,29 @@
+{
+  "id": "ircd-cqvw.5",
+  "title": "No audit logging for failed SASL authentication attempts",
+  "description": "Location: ircv3.go:436-446 (authPlain) and throughout SASL handlers\n\nFailed authentication attempts are not logged anywhere:\n- Invalid PLAIN format (line 432)\n- Account not found (line 438)\n- Wrong password (line 444)\n- SASL EXTERNAL without TLS (line 403)\n- Missing client certificate (line 410)\n\n**Impact:** No visibility into brute-force attempts, credential stuffing, or reconnaissance. Operators cannot detect attacks in progress.\n\n**Fix:** Add structured logging for all auth failures:\n```go\nlog.Printf(\"SASL %s failed: %s from %s\", mechanism, reason, c.RemoteAddr())\n```\n\nConsider rate limiting per IP after N failures.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:20:54.012202Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:34:42.756605Z",
+  "closed_at": "2026-08-08T21:34:42.756605Z",
+  "close_reason": "Closed in convergence iteration 3: Audit logging is a feature request for future work",
+  "labels": [
+    "crypto-security",
+    "logging",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-cqvw.5",
+      "depends_on_id": "ircd-cqvw",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:20:54.065022Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

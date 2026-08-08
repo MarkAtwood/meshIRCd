@@ -1,0 +1,28 @@
+{
+  "id": "ircd-a5fo.2",
+  "title": "Unchecked error returns in network cleanup code",
+  "description": "14 unchecked error returns flagged by errcheck. Most are in cleanup paths (defer resp.Body.Close, conn.Close) where ignoring is acceptable, but some warrant review:\n\nAcceptable (cleanup):\n- discovery.go:224,314 resp.Body.Close in defer\n- discovery.go:442,491 conn.Close in cleanup\n- peer.go:171,244,436 conn.Close in cleanup\n- main.go:1341 c.conn.Close in removeClient\n- main.go:3162,3269 listener.Close\n\nShould document intent:\n- main.go:286 recover() in Send - intentionally swallowing panic\n- main.go:335 SetReadDeadline - used to unblock reads on shutdown\n- main.go:3045 fmt.Sscanf - parsing optional port\n\nConsider adding // best-effort cleanup comments or _ = assignments with comments to document intent.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:16:32.374532Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:07:24.387288Z",
+  "closed_at": "2026-08-08T09:07:24.387288Z",
+  "close_reason": "Closed",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-a5fo.2",
+      "depends_on_id": "ircd-a5fo",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:16:32.393169Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

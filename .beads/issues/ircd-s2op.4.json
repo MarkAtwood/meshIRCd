@@ -1,0 +1,28 @@
+{
+  "id": "ircd-s2op.4",
+  "title": "fmt.Sscanf return value not checked for port parsing in runInit",
+  "description": "Line 2990: fmt.Sscanf(portStr, \"%d\", \u0026port) discards return value. Malformed port string leaves port at default 6697 silently. Should verify parse succeeded or log a warning.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:37:15.326257Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:53:29.185444Z",
+  "closed_at": "2026-08-08T20:53:29.185444Z",
+  "close_reason": "Fixed: Replaced fmt.Sscanf with strconv.Atoi for port parsing in runInit",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-s2op.4",
+      "depends_on_id": "ircd-s2op",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:37:15.373392Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

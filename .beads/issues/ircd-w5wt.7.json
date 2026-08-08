@@ -1,0 +1,28 @@
+{
+  "id": "ircd-w5wt.7",
+  "title": "peer.go: HasCap uses O(n) linear search",
+  "description": "Lines 173-179: HasCap iterates through caps slice for each lookup. If capabilities are checked frequently or the list grows, this becomes inefficient.\n\nFix: store caps as map[string]struct{} for O(1) lookup. Alternatively, keep the slice and add a separate capSet map if iteration order matters.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:35:52.982483Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:40:37.139784Z",
+  "closed_at": "2026-08-08T08:40:37.139784Z",
+  "close_reason": "Fixed in review-fix loop: caps changed to map[string]struct{} for O(1) lookup",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-w5wt.7",
+      "depends_on_id": "ircd-w5wt",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:35:53.020896Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

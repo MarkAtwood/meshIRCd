@@ -1,0 +1,28 @@
+{
+  "id": "ircd-2mk1.24",
+  "title": "No context.Context: server lacks graceful shutdown",
+  "description": "Location: main.go lines 3445-3455 (main accept loop)\n\nmain.go has zero uses of context.Context. Consequences:\n\n1. No graceful shutdown: The accept loop runs forever. SIGTERM/SIGINT kill the process without cleanup. Connected clients get abrupt disconnection. defer fm.Stop() and defer listener.Close() never execute in normal operation.\n\n2. Goroutines cannot be cancelled: pollGitHubDeviceFlow, channel run() goroutines, and client read/write loops have no external cancellation mechanism. They rely on channel closures or error conditions.\n\n3. HTTP requests block indefinitely: noctx linter flagged uses of http.NewRequest without context in other files (discovery.go, github.go).\n\nFix: Add a root context in main(), wire it through goroutines, install signal handler to cancel on SIGTERM/SIGINT. For IRC server, also need to send QUIT messages to clients before closing connections.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:49:05.116008Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:05:18.510555Z",
+  "closed_at": "2026-08-08T07:05:18.510555Z",
+  "close_reason": "Duplicate of ircd-2mk1.18",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-2mk1.24",
+      "depends_on_id": "ircd-2mk1",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:49:05.148064Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

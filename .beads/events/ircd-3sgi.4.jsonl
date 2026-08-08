@@ -1,0 +1,4 @@
+{"id":"019fe357-0edb-7c87-9119-d9eec9a683ed","issue_id":"ircd-3sgi.4","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:46:01.307822Z"}
+{"id":"019fe357-0ee1-7937-83cc-719ba4ff0398","issue_id":"ircd-3sgi.4","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: elegance","created_at":"2026-08-08T21:46:01.313605Z"}
+{"id":"019fe357-0ee5-7ba0-aaed-fa86b122da96","issue_id":"ircd-3sgi.4","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:46:01.317763Z"}
+{"id":"019fe35d-2101-73f7-8e2f-47e1994a0d6f","issue_id":"ircd-3sgi.4","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"P3 dead code: IsNotice unused (same as ircd-jwsy.5)","created_at":"2026-08-08T21:52:39.169261Z"}

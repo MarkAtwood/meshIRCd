@@ -1,0 +1,27 @@
+{
+  "id": "ircd-y8br.2",
+  "title": "Test structure well-designed for validateJSONDepth",
+  "description": "File: identity_test.go\n\nWhat's good and worth defending:\n\n1. Table-driven tests with named subtests - standard Go idiom, enables clear failure output\n2. Uses errors.Is for sentinel error checking (line 78) - correct error comparison for wrapped errors\n3. Security edge cases covered: deeply nested attack (50 levels), brackets in strings, escaped quotes\n4. Test names describe what's being tested, not implementation details\n\nIf someone suggests \"simplifying\" by removing the error type check at line 78-79, defend it - callers need to distinguish ErrJSONTooDeep from other errors.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:58:19.18929Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:14:04.269051Z",
+  "closed_at": "2026-08-08T21:14:04.269051Z",
+  "close_reason": "Fixed in convergence iteration 2 - positive finding, no change needed",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-y8br.2",
+      "depends_on_id": "ircd-y8br",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:58:19.231127Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

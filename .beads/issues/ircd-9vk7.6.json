@@ -1,0 +1,27 @@
+{
+  "id": "ircd-9vk7.6",
+  "title": "Well-designed SSRF protection with DNS rebinding defense",
+  "description": "identity.go lines 368-386: The SSRF protection correctly:\n1. Resolves DNS before connecting\n2. Checks ALL resolved IPs (not just first) against private ranges\n3. Uses the validated IP directly in the URL to prevent DNS rebinding (TOCTOU attack)\n4. Blocks redirects that could lead to internal IPs\n\nThis is a textbook implementation of SSRF protection. Worth defending if someone suggests 'simplifying' by just checking the hostname.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:38:29.122356Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:50:33.389446Z",
+  "closed_at": "2026-08-08T21:50:33.389446Z",
+  "close_reason": "P3 positive finding: well-designed SSRF protection",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-9vk7.6",
+      "depends_on_id": "ircd-9vk7",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:38:29.169063Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

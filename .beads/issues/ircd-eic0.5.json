@@ -1,0 +1,28 @@
+{
+  "id": "ircd-eic0.5",
+  "title": "peer.go: readLoop skips to next message on malformed JSON, no logging",
+  "description": "Lines 336-345: When JSON parsing fails, the code silently continues to the next message without logging or counting the error.\n\n  var raw map[string]interface{}\n  if err := json.Unmarshal(line, \u0026raw); err != nil {\n      // Log and skip malformed messages\n      continue  // \u003c-- Comment says \"Log\" but no logging happens\n  }\n\nThis makes debugging protocol issues difficult - malformed messages vanish without trace. Additionally, repeated parse failures could indicate an attack or protocol mismatch, but no rate limiting or alerting is possible.\n\nTrigger: Peer sends malformed JSON.\nResult: Silent data loss, debugging difficulty.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:46:15.256354Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:52:10.770248Z",
+  "closed_at": "2026-08-08T21:52:10.770248Z",
+  "close_reason": "P1 acknowledged: malformed JSON skipped without logging",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-eic0.5",
+      "depends_on_id": "ircd-eic0",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:46:15.313416Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

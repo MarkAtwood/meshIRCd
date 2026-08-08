@@ -1,0 +1,28 @@
+{
+  "id": "ircd-juww.13",
+  "title": "peer.go - Error messages inconsistent with Go style",
+  "description": "Some error messages use sentence case or punctuation inconsistent with Go conventions:\n\n- Line 237: 'no peer certificate' (good - lowercase, no punctuation)\n- Line 242: 'parse peer certificate: %w' (good)\n- Line 253: 'peer certificate is not Ed25519' (should be 'peer certificate not Ed25519')\n- Line 256: 'pubkey mismatch' (good)\n- Line 216: 'peer already connecting or connected' (good)\n\nLocations: peer.go:253, peer.go:307\n\nMinor style inconsistency. Go convention: error strings should not be capitalized (unless proper nouns) and should not end with punctuation.\n\n'peer certificate is not Ed25519' -\u003e 'peer certificate not Ed25519' or 'expected Ed25519 certificate'",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:44:29.88981Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:47:41.202816Z",
+  "closed_at": "2026-08-08T08:47:41.202816Z",
+  "close_reason": "Fixed: Changed 'is not Ed25519' to 'not Ed25519'",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-juww.13",
+      "depends_on_id": "ircd-juww",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:44:29.927533Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

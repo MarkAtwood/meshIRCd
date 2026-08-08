@@ -1,0 +1,28 @@
+{
+  "id": "ircd-dntp.7",
+  "title": "handleRemoteNickChange uses placeholder prefix instead of real user ident/host",
+  "description": "Line 1679: NICK message uses 'oldNick!unknown@unknown' as prefix. The remote user is tracked in fm.remoteUsers and has real ident/host values available. Either notifyRemoteNickChange should pass the full RemoteUser, or evRemoteNickChange should include ident/host fields. IRC clients may log or display incorrect user info.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:21:32.236283Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:24:22.296648Z",
+  "closed_at": "2026-08-08T08:24:22.296648Z",
+  "close_reason": "Duplicate of ircd-45vj.5 (handleRemoteNickChange placeholder prefix)",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-dntp.7",
+      "depends_on_id": "ircd-dntp",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:21:32.258848Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

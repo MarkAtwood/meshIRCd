@@ -1,0 +1,28 @@
+{
+  "id": "ircd-5x0o.11",
+  "title": "resolveVerificationMethod accepts keys without multicodec prefix",
+  "description": "File: identity.go:502-509\n\n```go\n// Check for multicodec prefix\nif len(decoded) \u003e= 2 \u0026\u0026 decoded[0] == 0xed \u0026\u0026 decoded[1] == 0x01 {\n    decoded = decoded[2:]\n}\n\nif len(decoded) != ed25519.PublicKeySize {\n    return nil, fmt.Errorf(\"invalid key length: %d\", len(decoded))\n}\n```\n\n**Issue:** If the multicodec prefix is missing, the code still accepts the raw key bytes. This is inconsistent with DeriveEd25519FromDIDKey (line 246) which requires the multicodec prefix.\n\n**Trigger:** A publicKeyMultibase containing raw 32-byte key without 0xed01 prefix will be accepted here but would fail in DeriveEd25519FromDIDKey.\n\n**Risk:** Inconsistent parsing could allow keys to be accepted in some contexts but rejected in others, or vice versa.\n\n**Fix:** Either:\n1. Always require multicodec prefix (strict)\n2. Document that legacy format is accepted here (lenient)\n3. Make both functions consistent",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:46:47.834062Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:54:18.503022Z",
+  "closed_at": "2026-08-08T20:54:18.503022Z",
+  "close_reason": "Deferred: P2 - current lenient behavior is acceptable",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-5x0o.11",
+      "depends_on_id": "ircd-5x0o",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:46:47.880228Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "ircd-pxze.5",
+  "title": "GetPending returns copy with shared Cancel channel",
+  "description": "Location: github.go:727-743\n\nGetPending correctly returns a struct copy to prevent data races on mutable fields (LastPoll, Interval), while intentionally sharing the Cancel channel reference:\n\n```go\nfunc (m *GitHubOAuthManager) GetPending(c *Client) *PendingDeviceAuth {\n    m.mu.RLock()\n    defer m.mu.RUnlock()\n    p := m.pending[c]\n    if p == nil {\n        return nil\n    }\n    return \u0026PendingDeviceAuth{\n        // ... copy all fields ...\n        Cancel: p.Cancel, // shared channel is intentional for cancellation\n    }\n}\n```\n\nWorth defending: The comment \"shared channel is intentional\" documents a non-obvious design decision. Copying the channel would break cancellation signaling between the caller and the auth manager.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:46:46.205103Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:54:41.333966Z",
+  "closed_at": "2026-08-08T20:54:41.333966Z",
+  "close_reason": "Positive finding - no fix needed, good pattern acknowledged",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-pxze.5",
+      "depends_on_id": "ircd-pxze",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:46:46.247149Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

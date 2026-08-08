@@ -1,0 +1,5 @@
+{"id":"019fe320-4185-73fb-986d-ea0187e849af","issue_id":"ircd-5x0o.5","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T20:46:09.797261Z"}
+{"id":"019fe320-4194-752c-a402-f71dd90e3d91","issue_id":"ircd-5x0o.5","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: risk","created_at":"2026-08-08T20:46:09.81234Z"}
+{"id":"019fe320-419e-79e7-9cc0-6e5ae5d5a945","issue_id":"ircd-5x0o.5","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: maintainer-burden","created_at":"2026-08-08T20:46:09.82265Z"}
+{"id":"019fe320-41a9-7ebd-9830-c542632ee8cc","issue_id":"ircd-5x0o.5","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T20:46:09.833967Z"}
+{"id":"019fe327-93b0-7353-a99d-007a0085749a","issue_id":"ircd-5x0o.5","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed: Added context parameter to resolveDIDWeb and ResolveDIDDocument","created_at":"2026-08-08T20:54:09.584218Z"}

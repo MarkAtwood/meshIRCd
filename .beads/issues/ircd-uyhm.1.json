@@ -1,0 +1,29 @@
+{
+  "id": "ircd-uyhm.1",
+  "title": "federation.go:1118 - if-else chain should be switch statement",
+  "description": "golangci-lint gocritic flagged the if-else chain in handleNotice (lines 1118-1163). The tri-state check (channelURN vs toURN vs neither) could be expressed as a switch for cleaner control flow.\n\nWhat goes wrong: Nothing functionally, but the pattern is slightly harder to read and extend.\n\nLocation: federation.go:1118",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:41:36.955028Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:46:35.860051Z",
+  "closed_at": "2026-08-08T08:46:35.860051Z",
+  "close_reason": "Fixed in review-fix loop",
+  "labels": [
+    "go-idiom",
+    "lint",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-uyhm.1",
+      "depends_on_id": "ircd-uyhm",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:41:36.998338Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

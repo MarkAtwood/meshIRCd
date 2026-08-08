@@ -1,0 +1,19 @@
+{
+  "id": "ircd-r8os",
+  "title": "Review: IRCD 2026-08-08 main.go",
+  "description": "Review of main.go (iteration 3, round 3/3)\n\nLanguage: Go\nMode: my-oss\nSupplements: review-crypto.md (crypto/ecdsa, crypto/ed25519, crypto/tls, crypto/subtle used)\n\nFindings: 2 new issues\n- P1: 1 (MODE handler bug)\n- P2: 1 (timer efficiency)\n- P0: 0\n- P3: 0\n\nReview confidence: 15% chance of missed bug.\nLeast confident areas: Federation message handling, SASL state machine (those are in other files).\nWould raise confidence if: Focused review of identity.go and peer.go separately.\n\nNote: This file (main.go) is 3262 lines. Many issues from previous review rounds already filed. This round found 2 new issues specific to main.go.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:24:34.812041Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:11:28.447264Z",
+  "started_at": "2026-08-08T21:24:34.938967Z",
+  "closed_at": "2026-08-08T22:11:28.447264Z",
+  "close_reason": "Review epic complete",
+  "labels": [
+    "review"
+  ]
+}

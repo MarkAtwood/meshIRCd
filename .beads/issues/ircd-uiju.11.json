@@ -1,0 +1,30 @@
+{
+  "id": "ircd-uiju.11",
+  "title": "PollAuth returns error but leaves auth pending",
+  "description": "Location: github.go:487-500\n\nOn ErrSlowDown, PollAuth returns the error but doesn't call CancelAuth. The auth remains in the pending map even though the caller might give up.\n\nSimilarly for ErrAuthorizationPending - if the caller decides to stop polling, the pending entry is orphaned.\n\nTrigger: Polling loop exits on slow_down without calling CancelAuth\nBad behavior: Orphaned pending auth entry\n\nFix: Document that caller must call CancelAuth on any terminal state, or have PollAuth clean up on terminal errors",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:40:07.161055Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:05:02.794503Z",
+  "started_at": "2026-08-08T09:04:55.759497Z",
+  "closed_at": "2026-08-08T09:05:02.794503Z",
+  "close_reason": "Closed",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-uiju.11",
+      "depends_on_id": "ircd-uiju",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:40:07.183228Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

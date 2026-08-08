@@ -1,0 +1,4 @@
+{"id":"019fe32a-1346-73bd-bf5c-180589cf301e","issue_id":"ircd-3ee0.5","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T20:56:53.318246Z"}
+{"id":"019fe32a-134b-7e29-9627-c7b0932b6331","issue_id":"ircd-3ee0.5","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: efficiency","created_at":"2026-08-08T20:56:53.32393Z"}
+{"id":"019fe32a-134e-7a02-b83b-19c488e4fbd9","issue_id":"ircd-3ee0.5","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T20:56:53.326657Z"}
+{"id":"019fe33a-315f-7956-973e-d5ac22a83e09","issue_id":"ircd-3ee0.5","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in convergence iteration 2 - using shared ssrfSafeClient","created_at":"2026-08-08T21:14:29.599613Z"}

@@ -1,0 +1,29 @@
+{
+  "id": "ircd-alej.2",
+  "title": "Partial URL decoding in resolveDIDWeb - only %3A decoded",
+  "description": "In resolveDIDWeb (line 352), URL decoding only handles %3A (colon):\n```go\nhost = strings.ReplaceAll(host, \"%3A\", \":\")\n```\n\nOther percent-encoded characters are not decoded. A did:web identifier with %2F (/) or %40 (@) would be parsed incorrectly.\n\nLocation: identity.go:352\n\nFix: Use url.PathUnescape() from net/url package for proper decoding.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:35:34.808423Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:39:23.388361Z",
+  "closed_at": "2026-08-08T08:39:23.388361Z",
+  "close_reason": "Fixed in review-fix loop: use url.PathUnescape for proper URL decoding",
+  "labels": [
+    "correctness",
+    "untrusted-input",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-alej.2",
+      "depends_on_id": "ircd-alej",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:35:34.844605Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

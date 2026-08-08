@@ -1,0 +1,28 @@
+{
+  "id": "ircd-kb6u.3",
+  "title": "FormatTags produces non-deterministic output due to map iteration order",
+  "description": "File: ircv3.go, lines 228-241\n\nFormatTags iterates over a map[string]string to build tag output. Go map iteration order is intentionally randomized, so identical tag sets produce different wire output across calls.\n\nImpact:\n- Test flakiness when comparing expected vs actual output\n- Debugging difficulty when logs show different orderings\n- Potential issues with strict protocol implementations that do byte comparison\n\nNote: IRCv3 spec does not mandate tag ordering, so this is protocol-compliant but operationally inconvenient.\n\nFix: Sort tag keys before building output string, or use a slice of pairs instead of map.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:37:57.454747Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:50:42.882598Z",
+  "closed_at": "2026-08-08T21:50:42.882598Z",
+  "close_reason": "P2 non-deterministic output: map iteration order, protocol-compliant",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-kb6u.3",
+      "depends_on_id": "ircd-kb6u",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:37:57.515483Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

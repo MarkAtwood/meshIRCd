@@ -1,0 +1,27 @@
+{
+  "id": "ircd-ar96.12",
+  "title": "Good: W3C Data Integrity signing input correctly implemented",
+  "description": "identity.go:558-599 - The dataIntegritySigningInput function correctly implements the W3C Data Integrity spec:\n\n1. Creates proof options (proof without proofValue)\n2. Creates document copy without proof\n3. Canonicalizes both separately\n4. Hashes each with SHA-256\n5. Concatenates the hashes\n\nThis matches the Ed25519Signature2020 cryptosuite specification. The separation of proof options from document prevents signature malleability attacks.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:53:46.885979Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:06:37.352412Z",
+  "closed_at": "2026-08-08T07:06:37.352412Z",
+  "close_reason": "Duplicate W3C Data Integrity Good findings",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-ar96.12",
+      "depends_on_id": "ircd-ar96",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:53:46.91181Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

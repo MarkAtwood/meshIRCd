@@ -1,0 +1,4 @@
+{"id":"019fe083-c4a2-7bc3-a89d-73ea51d10b30","issue_id":"ircd-l4wy.2","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T08:35:59.778771Z"}
+{"id":"019fe083-c4a7-7822-ad2b-af4819583711","issue_id":"ircd-l4wy.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T08:35:59.783533Z"}
+{"id":"019fe083-c4aa-73d4-b19d-bed287557ec5","issue_id":"ircd-l4wy.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T08:35:59.786251Z"}
+{"id":"019fe086-11e1-716b-a10b-3d19e0b4af86","issue_id":"ircd-l4wy.2","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in review-fix loop: Close events channel on timeout to prevent goroutine leak","created_at":"2026-08-08T08:38:30.625093Z"}

@@ -1,0 +1,28 @@
+{
+  "id": "ircd-rpwc.12",
+  "title": "matchMask could use switch for clarity",
+  "description": "main.go:2936-2956 uses if-else chain for glob matching. staticcheck QF1001 suggests De Morgans law simplification. The logic is correct but readability could improve with a small refactor.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:17:31.781745Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:34:00.154041Z",
+  "closed_at": "2026-08-08T21:34:00.154041Z",
+  "close_reason": "Closed in convergence iteration 3: Minor readability, not actionable",
+  "labels": [
+    "readability",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-rpwc.12",
+      "depends_on_id": "ircd-rpwc",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:17:31.833366Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

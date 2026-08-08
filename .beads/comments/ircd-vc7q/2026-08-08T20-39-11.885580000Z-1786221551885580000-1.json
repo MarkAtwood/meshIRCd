@@ -1,0 +1,7 @@
+{
+  "id": "1786221551885580000-1",
+  "issue_id": "ircd-vc7q",
+  "author": "Mark Atwood",
+  "text": "Review confidence: 15% chance of missed bug.\n\nLeast confident areas:\n- Integration with other files (CanonicalJSON is in s2s.go)\n- Runtime behavior under concurrent use\n- Edge cases in base58 encoding/decoding for unusual key lengths\n\nWould raise confidence if:\n- Integration test coverage for the full identity verification flow\n- Fuzz testing for ParseChallenge and DecodeBase58\n- Manual test of SSRF scenarios with internal network access",
+  "created_at": "2026-08-08T20:39:11.88558Z"
+}

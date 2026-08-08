@@ -1,0 +1,29 @@
+{
+  "id": "ircd-9mab.1",
+  "title": "Dead code: checkNickCollision unused",
+  "description": "federation.go:1396-1418\n\nThe function `checkNickCollision` is defined but never called. The comment at line 729-731 explains that collision checking was moved inline to `handleUserOnline`, `handleNickChange`, and `processFullSyncUsers` to prevent TOCTOU races.\n\nWhat goes wrong: Dead code confuses maintainers and adds cognitive load. The function also has a different locking pattern (RLock after checking local users) which would be incorrect if it were called.\n\nRecommend: Delete the unused function.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:35:13.49981Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:36:56.68492Z",
+  "closed_at": "2026-08-08T08:36:56.68492Z",
+  "close_reason": "Fixed in review-fix loop",
+  "labels": [
+    "correctness",
+    "dead-code",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-9mab.1",
+      "depends_on_id": "ircd-9mab",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:35:13.540905Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

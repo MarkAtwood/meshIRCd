@@ -1,0 +1,29 @@
+{
+  "id": "ircd-f09h.6",
+  "title": "ReadAll errors silently discarded in error paths",
+  "description": "Lines 179, 343, 393 use `body, _ := io.ReadAll(resp.Body)` in error handling paths.\n\nIf ReadAll fails (connection reset, timeout during read), body will be nil/empty, and the error message returned to caller will have empty body content:\n\n```go\nreturn nil, fmt.Errorf(\"unexpected status %d: %s\", resp.StatusCode, string(body))\n```\n\nThis masks GitHub's actual error response. The user sees \"unexpected status 429: \" with no body, losing diagnostic info.\n\nPer go-review.md: \"`_ = err` only when intentionally discarding (Close in defer, fmt.Fprintf to stderr)\" - these are not intentional discards, they're overlooked errors.\n\nFix: capture and report the ReadAll error, or at minimum include \"body unavailable\" in the message if read fails.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:39:55.123928Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:41:30.972275Z",
+  "closed_at": "2026-08-08T08:41:30.972275Z",
+  "close_reason": "Fixed in review-fix loop",
+  "labels": [
+    "correctness",
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-f09h.6",
+      "depends_on_id": "ircd-f09h",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:39:55.161904Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

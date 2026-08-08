@@ -1,0 +1,4 @@
+{"id":"019fe363-e4ec-7b81-8654-b5dc9c72e503","issue_id":"ircd-oxtq.1","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T22:00:02.540755Z"}
+{"id":"019fe363-e4f1-72fd-ae43-8f256b96e538","issue_id":"ircd-oxtq.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T22:00:02.545196Z"}
+{"id":"019fe363-e4f4-7ba0-9a50-b184c5a36197","issue_id":"ircd-oxtq.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T22:00:02.548762Z"}
+{"id":"019fe36d-c83b-7ba8-bda4-ee5bc3d222ae","issue_id":"ircd-oxtq.1","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in convergence iteration 5: MODE +l now sends error on missing/invalid limit parameter","created_at":"2026-08-08T22:10:50.555765Z"}

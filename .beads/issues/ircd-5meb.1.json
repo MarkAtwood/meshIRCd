@@ -1,0 +1,31 @@
+{
+  "id": "ircd-5meb.1",
+  "title": "main.go:865: fmt.Sscanf error not checked for MODE +l limit",
+  "description": "Line 865: fmt.Sscanf(params[paramIdx], \"%d\", \u0026limit) does not check the error return. If the user provides a non-numeric limit like '+l garbage', the scan fails silently and limit remains 0 (which is then skipped due to limit \u003e 0 check). However, a malformed but parseable value like '+l -5' would set a negative limit that becomes 0-equivalent. The lack of error handling could also mask other issues.\n\nFix: Check the return value and send an error to the user if limit parsing fails.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:52:15.828286Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:51:22.84756Z",
+  "started_at": "2026-08-08T08:29:16.930445Z",
+  "closed_at": "2026-08-08T08:51:22.84756Z",
+  "close_reason": "Fixed in cleanup workflow",
+  "labels": [
+    "correctness",
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-5meb.1",
+      "depends_on_id": "ircd-5meb",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:52:15.853643Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

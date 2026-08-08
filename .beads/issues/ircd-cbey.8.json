@@ -1,0 +1,29 @@
+{
+  "id": "ircd-cbey.8",
+  "title": "Ed25519 signature verification should document nonce strategy",
+  "description": "Per W3C Data Integrity spec, Ed25519Signature2020 uses deterministic signatures (RFC 8032). The signing input is hash(proof_options) || hash(document).\n\nLocation: identity.go:679-719, 759-766\n\nWhile the implementation is correct (Ed25519 is inherently deterministic), the crypto review supplement requests explicit documentation of nonce/IV strategy.\n\nRecommendation: Add comment at CreateIdentityProof:\n`// Ed25519 uses deterministic nonces per RFC 8032 - no external RNG needed for signing`",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:54:59.693545Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:10:02.431293Z",
+  "closed_at": "2026-08-08T22:10:02.431293Z",
+  "close_reason": "Fixed in convergence iteration 5: Added comment documenting Ed25519 deterministic nonce strategy per RFC 8032",
+  "labels": [
+    "crypto-security",
+    "algorithm",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-cbey.8",
+      "depends_on_id": "ircd-cbey",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:54:59.754273Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

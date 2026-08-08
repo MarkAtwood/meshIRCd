@@ -1,0 +1,28 @@
+{
+  "id": "ircd-5tcv.2",
+  "title": "Unused ownPrivKey parameter in Peer.Connect (line 435)",
+  "description": "func (p *Peer) Connect(ownPrivKey ed25519.PrivateKey) error\n\nThe ownPrivKey parameter is accepted but never used in the function body. This suggests either:\n1. Incomplete implementation - mutual TLS auth was planned but not finished\n2. Dead parameter that should be removed\n\nEither way, callers are providing a private key that goes nowhere, which is confusing and wastes the key derivation effort.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:45:41.801505Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:52:24.857048Z",
+  "closed_at": "2026-08-08T21:52:24.857048Z",
+  "close_reason": "P1 acknowledged: unused ownPrivKey parameter",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-5tcv.2",
+      "depends_on_id": "ircd-5tcv",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:45:41.856624Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

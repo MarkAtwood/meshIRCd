@@ -1,0 +1,29 @@
+{
+  "id": "ircd-5meb.14",
+  "title": "main.go: Challenge cleared before proof verification completes",
+  "description": "At lines 2879-2882, the server clears the challenge immediately upon receiving a METADATA SET identity request:\n\n// Clear the challenge immediately to enforce one-shot semantics\n// (prevents replay attacks if verification fails)\ns.challenges.Clear(c)\n\n// Verify the proof\nif err := VerifyIdentityProof(\u0026doc, c.Nick(), s.name); err != nil {\n    ...\n}\n\nThe comment explains the intent (prevent replay), but the implementation has an issue: if VerifyIdentityProof fails for any reason other than a bad signature (e.g., network timeout fetching a did:web document), the challenge is gone and the user must request a new one.\n\nThis is probably acceptable for security, but consider whether transient failures (network issues) should allow retry with the same challenge. The current behavior is conservative and correct for security.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:53:21.609628Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:05:15.18679Z",
+  "closed_at": "2026-08-08T07:05:15.18679Z",
+  "close_reason": "Duplicate of ircd-77au.1",
+  "labels": [
+    "correctness",
+    "crypto-security",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-5meb.14",
+      "depends_on_id": "ircd-5meb",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:53:21.648335Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

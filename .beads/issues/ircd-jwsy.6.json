@@ -1,0 +1,27 @@
+{
+  "id": "ircd-jwsy.6",
+  "title": "chathistory.go: ring buffer and mutex design are correct",
+  "description": "File: chathistory.go\n\nWorth defending if someone suggests 'simplifying':\n\n1. Ring buffer (lines 33-71): Fixed allocation, O(1) add, correct wraparound logic with head pointer. No memory churn.\n\n2. RWMutex usage (lines 74-170): Read operations use RLock, write operations use Lock. GetAll() returns a copy so callers don't hold the lock while iterating.\n\n3. dmKey canonical ordering (lines 88-95): Sorted nick pair ensures DM history is accessible from either participant without double-storage.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:37:42.035255Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:51:28.633888Z",
+  "closed_at": "2026-08-08T21:51:28.633888Z",
+  "close_reason": "P3 positive finding: ring buffer and mutex design",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-jwsy.6",
+      "depends_on_id": "ircd-jwsy",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:37:42.081622Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

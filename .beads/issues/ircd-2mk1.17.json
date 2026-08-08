@@ -1,0 +1,28 @@
+{
+  "id": "ircd-2mk1.17",
+  "title": "Race: pollGitHubDeviceFlow updates client state after disconnect",
+  "description": "Location: main.go:2730-2795 (pollGitHubDeviceFlow)\n\nProblem: The background goroutine that polls GitHub device flow does not check if the client has disconnected before updating client state. After a successful OAuth flow, the code at lines 2781-2784 modifies client state and then sends messages to the client.\n\nIf the client disconnected during the OAuth flow, c.quit is true, c.send channel is closed, and the identities update is wasted. The goroutine should check c.quit before updating state.\n\nWhat goes wrong: While not a crash (Send has recover), this is wasteful and the goroutine continues running when it should exit early.\n\nFix: Add quit check before updating state.\n\nSeverity: P1 - correctness issue in goroutine lifecycle.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:47:25.93916Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:46.002914Z",
+  "closed_at": "2026-08-08T07:04:46.002914Z",
+  "close_reason": "Duplicate of ircd-7de4.1",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-2mk1.17",
+      "depends_on_id": "ircd-2mk1",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:47:25.971167Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

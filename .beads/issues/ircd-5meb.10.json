@@ -1,0 +1,28 @@
+{
+  "id": "ircd-5meb.10",
+  "title": "main.go:3047-3067: matchMask glob algorithm could be simplified",
+  "description": "The matchMask function implements a glob matcher with *, ?, and character matching. The implementation is correct but uses an imperative style with mutable index variables that requires careful reading:\n\nmi, si := 0, 0\nstarIdx, matchIdx := -1, -1\n\nfor si \u003c len(s) {\n    if mi \u003c len(mask) \u0026\u0026 (mask[mi] == '?' || mask[mi] == s[si]) {\n        mi++\n        si++\n    } else if mi \u003c len(mask) \u0026\u0026 mask[mi] == '*' {\n        starIdx = mi\n        matchIdx = si\n        mi++\n    } else if starIdx != -1 {\n        mi = starIdx + 1\n        matchIdx++\n        si = matchIdx\n    } else {\n        return false\n    }\n}\n\nConsider using path.Match or filepath.Match from stdlib, or add a comment explaining the backtracking algorithm.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:52:57.767372Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:13:21.341294Z",
+  "closed_at": "2026-08-08T09:13:21.341294Z",
+  "close_reason": "Already documented: matchMask has ponytail comment explaining the algorithm; stdlib path.Match doesn't support IRC wildcards",
+  "labels": [
+    "elegance",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-5meb.10",
+      "depends_on_id": "ircd-5meb",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:52:57.798349Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

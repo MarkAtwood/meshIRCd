@@ -1,0 +1,28 @@
+{
+  "id": "ircd-jz2k.8",
+  "title": "handleHello state check races with setState - peer may miss Hello response",
+  "description": "Location: federation.go lines 427-466\n\nIn handleHello:\n1. Line 451: peer.setState(PeerStateSyncing)\n2. Line 454: if peer.State() == PeerStateSyncing - this will ALWAYS be true since we just set it\n\nThe check at line 454 is meant to detect if this is first contact and send Hello in response. But because setState and State() are not atomic together, and we just called setState(PeerStateSyncing), the check always passes.\n\nLooking at the existing finding ircd-00bk.3 which says \"handleHello always sends duplicate Hello due to wrong state check\" - this is the same issue. Skip.\n\nActually this was already found. Let me look for other issues.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:46:37.898549Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T06:46:42.097542Z",
+  "closed_at": "2026-08-08T06:46:42.097542Z",
+  "close_reason": "Closed",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-jz2k.8",
+      "depends_on_id": "ircd-jz2k",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:46:37.930455Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

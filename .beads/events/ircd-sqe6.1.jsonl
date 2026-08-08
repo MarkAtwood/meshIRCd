@@ -1,0 +1,4 @@
+{"id":"019fe353-fe3e-7c50-b68e-13bd0945c052","issue_id":"ircd-sqe6.1","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:42:40.446808Z"}
+{"id":"019fe353-fe48-7320-816d-c7d21651fba6","issue_id":"ircd-sqe6.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T21:42:40.456205Z"}
+{"id":"019fe353-fe4c-7338-b42b-4c52afac9c45","issue_id":"ircd-sqe6.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:42:40.460211Z"}
+{"id":"019fe35c-2f24-7670-ba47-1dc4ec0b34b4","issue_id":"ircd-sqe6.1","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in convergence iteration 4: backoff cnt capped to prevent overflow","created_at":"2026-08-08T21:51:37.252423Z"}

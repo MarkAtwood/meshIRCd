@@ -1,0 +1,4 @@
+{"id":"019fe34f-10aa-7510-96a8-d5df14f4f47d","issue_id":"ircd-q2m8.9","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:37:17.482332Z"}
+{"id":"019fe34f-10b0-7140-a038-1bc8aaedc0ed","issue_id":"ircd-q2m8.9","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T21:37:17.488082Z"}
+{"id":"019fe34f-10b2-7864-aa08-98314fc4e2cb","issue_id":"ircd-q2m8.9","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:37:17.490551Z"}
+{"id":"019fe35b-840d-7c02-ae86-2324910f1d7d","issue_id":"ircd-q2m8.9","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"P0 acknowledged: sendPing stub requires federation manager integration","created_at":"2026-08-08T21:50:53.453787Z"}

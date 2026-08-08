@@ -1,0 +1,4 @@
+{"id":"019fe007-c295-7bf6-8867-3221b57b37e4","issue_id":"ircd-dntp.5","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T06:20:32.789785Z"}
+{"id":"019fe007-c29b-780a-890c-0e5857611098","issue_id":"ircd-dntp.5","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T06:20:32.795528Z"}
+{"id":"019fe007-c29f-7470-a0c9-ff24880ff6af","issue_id":"ircd-dntp.5","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T06:20:32.799292Z"}
+{"id":"019fe079-3156-7140-a545-a5b4b1378675","issue_id":"ircd-dntp.5","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Duplicate of ircd-jz2k.4 (processFullSyncUsers per-user lock)","created_at":"2026-08-08T08:24:26.710083Z"}

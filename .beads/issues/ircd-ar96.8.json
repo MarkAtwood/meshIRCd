@@ -1,0 +1,30 @@
+{
+  "id": "ircd-ar96.8",
+  "title": "resolveDIDGitHub reads body twice on error path",
+  "description": "identity.go:333-337 - On non-200/non-404 status, the body is read for the error message, then read again with LimitReader:\n\n```go\nif resp.StatusCode != http.StatusOK {\n    body, _ := io.ReadAll(resp.Body)  // First read\n    return nil, fmt.Errorf(\"github api error %d: %s\", resp.StatusCode, string(body))\n}\n\nbody, err := io.ReadAll(io.LimitReader(resp.Body, DIDWebMaxSize+1))  // Second read (never reached after error)\n```\n\nThis is actually fine because the error return prevents the second read. However, the error path should also limit read size to prevent memory exhaustion on large error responses.\n\n**Fix:**\n```go\nif resp.StatusCode != http.StatusOK {\n    body, _ := io.ReadAll(io.LimitReader(resp.Body, 4096))  // Limit error body size\n    return nil, fmt.Errorf(\"github api error %d: %s\", resp.StatusCode, string(body))\n}\n```",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:53:27.694748Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:27:12.763267Z",
+  "started_at": "2026-08-08T07:22:09.579649Z",
+  "closed_at": "2026-08-08T07:27:12.763267Z",
+  "close_reason": "Closed",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-ar96.8",
+      "depends_on_id": "ircd-ar96",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:53:27.729296Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

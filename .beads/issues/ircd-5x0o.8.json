@@ -1,0 +1,29 @@
+{
+  "id": "ircd-5x0o.8",
+  "title": "ParseChallenge lacks bounds validation on nick/server",
+  "description": "File: identity.go:358-390\n\nParseChallenge splits on '@' and ':' but doesn't validate the resulting components:\n\n```go\nreturn \u0026Challenge{\n    Nick:      nickServer[:atIdx],\n    Server:    nickServer[atIdx+1:],\n    // ...\n}\n```\n\n**Issue:** If the input is `irc:@server:123`, Nick becomes empty string. If `irc:nick@:123`, Server becomes empty. These are likely invalid but silently accepted.\n\n**Impact:** Empty nick/server could cause issues downstream, or confuse matching logic.\n\n**Fix:** Add validation:\n```go\nnick := nickServer[:atIdx]\nserver := nickServer[atIdx+1:]\nif nick == \"\" {\n    return nil, errors.New(\"invalid challenge format: empty nick\")\n}\nif server == \"\" {\n    return nil, errors.New(\"invalid challenge format: empty server\")\n}\n```",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:46:29.569315Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:54:16.50113Z",
+  "closed_at": "2026-08-08T20:54:16.50113Z",
+  "close_reason": "Fixed: Added validation to reject empty nick/server in ParseChallenge",
+  "labels": [
+    "go-idiom",
+    "readability",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-5x0o.8",
+      "depends_on_id": "ircd-5x0o",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:46:29.6189Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{"id":"019fe083-8646-729f-ae43-7f54b7679d67","issue_id":"ircd-w5wt.5","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T08:35:43.814173Z"}
+{"id":"019fe083-864c-764d-918f-e6bed6b0cc50","issue_id":"ircd-w5wt.5","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: crypto-security","created_at":"2026-08-08T08:35:43.820414Z"}
+{"id":"019fe083-864f-759d-aa93-9c57cf6740f1","issue_id":"ircd-w5wt.5","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T08:35:43.823368Z"}
+{"id":"019fe087-f004-7217-bd9e-91b8b77b9930","issue_id":"ircd-w5wt.5","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in review-fix loop: added VerifyPeerCertificate callback with expiry checking","created_at":"2026-08-08T08:40:33.028138Z"}

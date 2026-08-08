@@ -1,0 +1,28 @@
+{
+  "id": "ircd-xjq0.3",
+  "title": "handleWATCH: same lock ordering issue as handleMONITOR",
+  "description": "Lines 2505-2521: handleWATCH has the same lock ordering issue as handleMONITOR. It holds c.mu.Lock() while calling s.getClient(nick), creating lock order c.mu -\u003e s.mu which conflicts with s.mu -\u003e c.mu used elsewhere.\n\nSee related issue about handleMONITOR for full analysis.\n\nFix: Same as handleMONITOR - release c.mu before calling s.getClient().",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:42:16.422736Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:53:54.154177Z",
+  "closed_at": "2026-08-08T20:53:54.154177Z",
+  "close_reason": "Fixed: Restructured handleWATCH to release c.mu before calling s.getClient",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-xjq0.3",
+      "depends_on_id": "ircd-xjq0",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:42:16.470723Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

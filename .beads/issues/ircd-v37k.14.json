@@ -1,0 +1,27 @@
+{
+  "id": "ircd-v37k.14",
+  "title": "Good: Channel actor model isolates concurrency",
+  "description": "Location: main.go:427-466, 468-476\n\nThe Channel struct uses an actor model with event-driven goroutine:\n- Each channel has its own goroutine (ch.run)\n- All mutations go through ch.events channel\n- Event handlers run sequentially in the channel's goroutine\n\nThis design eliminates most lock contention within channel operations and simplifies reasoning about channel state consistency.\n\nThe trySendChanEvent/sendChanEventWithTimeout helpers provide non-blocking and timeout-aware send patterns.\n\nWorth defending against refactoring to direct method calls with locks.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:17:08.516402Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:06:39.660228Z",
+  "closed_at": "2026-08-08T07:06:39.660228Z",
+  "close_reason": "Duplicate of ircd-2mk1.20",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-v37k.14",
+      "depends_on_id": "ircd-v37k",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:17:08.534661Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

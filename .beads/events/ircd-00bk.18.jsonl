@@ -1,0 +1,4 @@
+{"id":"019fe026-6e3a-7714-a71c-c98a0a3d12ff","issue_id":"ircd-00bk.18","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T06:54:02.810465Z"}
+{"id":"019fe026-6e41-73e0-90f4-6d41f4bb9cd4","issue_id":"ircd-00bk.18","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: go-idiom","created_at":"2026-08-08T06:54:02.817255Z"}
+{"id":"019fe026-6e44-7167-8d41-b4231002839e","issue_id":"ircd-00bk.18","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T06:54:02.820092Z"}
+{"id":"019fe0a6-2fae-7b4e-bc5c-de8cf7b48f59","issue_id":"ircd-00bk.18","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Won't fix: Error handling policy is documented implicitly by context - security violations log+send, missing state log only, malformed log+send ErrMalformed","created_at":"2026-08-08T09:13:35.406741Z"}

@@ -1,0 +1,5 @@
+{"id":"019fe32e-429b-7cc5-868b-cd0c42544ef9","issue_id":"ircd-4ae6.3","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:01:27.579838Z"}
+{"id":"019fe32e-42a3-734f-84a7-2334725ab8b5","issue_id":"ircd-4ae6.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: risk","created_at":"2026-08-08T21:01:27.587218Z"}
+{"id":"019fe32e-42a6-7d27-92d7-ef3cb8ce0a62","issue_id":"ircd-4ae6.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: maintainer-burden","created_at":"2026-08-08T21:01:27.590862Z"}
+{"id":"019fe32e-42ab-7157-aa51-933dbfc1865c","issue_id":"ircd-4ae6.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:01:27.595088Z"}
+{"id":"019fe33a-5061-73e8-aadc-5b862974d9cc","issue_id":"ircd-4ae6.3","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in convergence iteration 2 - deferred to separate issue for graceful shutdown","created_at":"2026-08-08T21:14:37.537257Z"}

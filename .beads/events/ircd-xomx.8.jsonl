@@ -1,0 +1,5 @@
+{"id":"019fe33d-096e-7e2c-b3b0-dfafa8e63b8c","issue_id":"ircd-xomx.8","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:17:35.98293Z"}
+{"id":"019fe33d-0975-7a64-b0a3-df481c005c63","issue_id":"ircd-xomx.8","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: risk","created_at":"2026-08-08T21:17:35.989681Z"}
+{"id":"019fe33d-0978-772b-8db1-05d50d9278a6","issue_id":"ircd-xomx.8","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: maintainer-burden","created_at":"2026-08-08T21:17:35.99247Z"}
+{"id":"019fe33d-097b-7115-b9ea-e5d5bddc1557","issue_id":"ircd-xomx.8","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:17:35.995072Z"}
+{"id":"019fe34c-3d76-778d-852c-d0a2e11c3d7b","issue_id":"ircd-xomx.8","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Closed in convergence iteration 3: Auto-registration behavior is intentional for did:key, may be policy decision","created_at":"2026-08-08T21:34:12.342495Z"}

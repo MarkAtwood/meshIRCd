@@ -1,0 +1,30 @@
+{
+  "id": "ircd-r94c.1",
+  "title": "Non-constant-time pubkey comparison in verifyPeerCert",
+  "description": "discovery.go:467-479 — The pubkey comparison uses a loop with 'match = false' pattern that is NOT constant-time. While it avoids early return, compilers can optimize this pattern. Go's 'subtle.ConstantTimeCompare' should be used for cryptographic key comparison. This is a side-channel vulnerability when comparing secret-adjacent material (public keys used for authentication).",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:19:11.958696Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:34:50.509092Z",
+  "closed_at": "2026-08-08T21:34:50.509092Z",
+  "close_reason": "Fixed in convergence iteration 3: Changed to subtle.ConstantTimeCompare",
+  "labels": [
+    "correctness",
+    "crypto-security",
+    "side-channel",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-r94c.1",
+      "depends_on_id": "ircd-r94c",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:19:12.018046Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

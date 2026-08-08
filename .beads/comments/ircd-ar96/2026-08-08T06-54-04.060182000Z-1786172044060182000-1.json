@@ -1,0 +1,7 @@
+{
+  "id": "1786172044060182000-1",
+  "issue_id": "ircd-ar96",
+  "author": "Mark Atwood",
+  "text": "## Review Confidence\n\nReview confidence: 15% chance of missed bug in core verification logic, 30% in HTTP handling edge cases.\n\n**Least confident areas:**\n- Base58 encode/decode correctness (no test vectors reviewed)\n- CanonicalJSON behavior with nested JSON-LD contexts (depends on s2s.go implementation)\n- Federation message format compatibility (would need integration testing)\n\n**Would raise confidence if:**\n- Base58 roundtrip tests with test vectors from did-key spec\n- Fuzzing of ParseDID, DecodeBase58, ParseChallenge with malformed inputs\n- Integration test of identity verification over federation link\n\n## Summary\n- P0: 0 (no critical security bugs)\n- P1: 1 (SSRF - should fix before production)\n- P2: 8 (various input validation and edge cases)\n- P3: 3 (1 opinion, 2 positive decisions)\n\nNo bikeshedding. All findings have engineering basis.",
+  "created_at": "2026-08-08T06:54:04.060182Z"
+}

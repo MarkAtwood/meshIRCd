@@ -1,0 +1,28 @@
+{
+  "id": "ircd-s2op.5",
+  "title": "Unused function memberCount in Channel type",
+  "description": "Line 524: func (ch *Channel) memberCount() int is defined but never called anywhere. Either use it in handleLIST instead of accessing len(ch.members) directly, or delete it. golangci-lint flags this as unused.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:37:17.842096Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:53:29.853504Z",
+  "closed_at": "2026-08-08T20:53:29.853504Z",
+  "close_reason": "Fixed: Removed unused memberCount function",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-s2op.5",
+      "depends_on_id": "ircd-s2op",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:37:17.893797Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

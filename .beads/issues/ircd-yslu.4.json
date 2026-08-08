@@ -1,0 +1,29 @@
+{
+  "id": "ircd-yslu.4",
+  "title": "resolveDIDWeb path construction allows encoded path traversal sequences",
+  "description": "Location: identity.go lines 428-436\n\nIssue: When constructing the DID web URL path from colon-separated components, URL-encoded sequences like %2F (/) or %2E (.) are preserved in the path. While most web servers decode these before path resolution, some configurations may pass them through, potentially enabling path traversal.\n\nExample: did:web:example.com:..%2F..%2Fetc becomes URL https://example.com/../etc/did.json\n\nImpact: Could allow fetching DID documents from unintended paths on target servers. Limited by SSRF protections (no localhost/private IPs), but could still access other paths on public servers.\n\nMitigation: Validate that decoded path components do not contain .., /, or other traversal sequences before constructing the URL.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:17:22.19321Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:25:01.211533Z",
+  "closed_at": "2026-08-08T09:25:01.211533Z",
+  "close_reason": "Fixed in review round 1",
+  "labels": [
+    "crypto-security",
+    "untrusted-input",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-yslu.4",
+      "depends_on_id": "ircd-yslu",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:17:22.236552Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

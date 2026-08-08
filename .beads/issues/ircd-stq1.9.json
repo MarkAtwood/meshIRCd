@@ -1,0 +1,28 @@
+{
+  "id": "ircd-stq1.9",
+  "title": "Repeated JSON extraction pattern could be factored out",
+  "description": "**File:** federation.go (multiple locations)\n\n**Pattern repeated at:**\n- Line 429-447 (handleHello extracting caps/vector)\n- Line 555-635 (handleUserOnline extracting user fields)\n- Line 883-935 (handleNotice extracting fields)\n- Line 986-1054 (processFullSyncUsers)\n\n**Example:**\n```go\nuserMap, ok := raw[\"user\"].(map[string]interface{})\nif !ok {\n    return\n}\nnick, _ := userMap[\"nick\"].(string)\nident, _ := userMap[\"ident\"].(string)\n// ... etc\n```\n\n**Recommendation:** Define typed payload structs and unmarshal once:\n```go\ntype UserOnlinePayload struct {\n    User struct {\n        ID       string `json:\"@id\"`\n        Nick     string `json:\"nick\"`\n        Ident    string `json:\"ident\"`\n        ...\n    } `json:\"user\"`\n}\n```\n\nThen unmarshal into the struct, avoiding the repeated type assertions and making the expected schema explicit.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:49:46.032632Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:13:37.259763Z",
+  "closed_at": "2026-08-08T09:13:37.259763Z",
+  "close_reason": "Deferred: Large refactor to typed payload structs; current approach works correctly and is readable",
+  "labels": [
+    "elegance",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-stq1.9",
+      "depends_on_id": "ircd-stq1",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:49:46.059343Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

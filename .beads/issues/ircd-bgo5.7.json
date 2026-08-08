@@ -1,0 +1,31 @@
+{
+  "id": "ircd-bgo5.7",
+  "title": "handleRemoteNickChange broadcasts to all channels without membership check",
+  "description": "In handleRemoteNickChange (line 1806-1812):\n- Sends nick change to ALL local channel members\n- Does not check if the remote user is actually in each channel\n- User sees nick changes for users not in their channels\n\nThis leaks presence information - local users learn about remote users in channels they're not in.\n\n**Fix**: Only broadcast to channels where the remote user is a member (check ch.remoteMembers).",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:40:38.117319Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:05:01.422724Z",
+  "started_at": "2026-08-08T09:04:53.771091Z",
+  "closed_at": "2026-08-08T09:05:01.422724Z",
+  "close_reason": "Closed",
+  "labels": [
+    "risk",
+    "maintainer-burden",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-bgo5.7",
+      "depends_on_id": "ircd-bgo5",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:40:38.146264Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

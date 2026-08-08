@@ -1,0 +1,27 @@
+{
+  "id": "ircd-6f1l.5",
+  "title": "SSRF protection is thorough and well-implemented",
+  "description": "File: identity.go\nLines: 293-326, 349-383\n\nThe did:web resolution includes comprehensive SSRF protection:\n1. DNS resolution with context for cancellation\n2. ALL resolved IPs checked against private ranges (not just first)\n3. Uses validated IP directly in URL to prevent DNS rebinding (TOCTOU)\n4. Host header set for TLS SNI while connecting to IP\n5. Redirects blocked entirely (attacker could redirect to internal)\n6. Response size limited to 64KB\n7. JSON depth validated to prevent stack exhaustion\n\nThe isPrivateIP check covers loopback, link-local, RFC1918/RFC4193 private, and cloud metadata IP. This is defense-in-depth done right.\n\nWorth defending if someone suggests 'simplifying' by removing any of these checks.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:25:56.619311Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:35:08.194179Z",
+  "closed_at": "2026-08-08T21:35:08.194179Z",
+  "close_reason": "Closed in convergence iteration 3: Positive finding - no action needed",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-6f1l.5",
+      "depends_on_id": "ircd-6f1l",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:25:56.668746Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

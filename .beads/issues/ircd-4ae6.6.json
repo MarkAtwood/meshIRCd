@@ -1,0 +1,28 @@
+{
+  "id": "ircd-4ae6.6",
+  "title": "evListInfo/evMemberModes reply channels can block sender forever",
+  "description": "Location: main.go lines 1063-1069, 2043-2048, 2209-2213\n\nevListInfo and evMemberModes use synchronous reply channels. If the channel goroutine crashes or is shut down while processing, the sender blocks forever on \u003c-reply.\n\nTrigger:\n1. handleLIST iterates channels, sends evListInfo to each\n2. Channel A receives event, starts processing\n3. Channel A panics (or is shut down by another thread)\n4. handleLIST blocks forever on \u003c-reply for channel A\n\nFix: Either use select with timeout when reading reply, or restructure to avoid synchronous reply channels.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:01:46.409832Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:14:40.011845Z",
+  "closed_at": "2026-08-08T21:14:40.011845Z",
+  "close_reason": "Fixed in convergence iteration 2 - added select with timeout for reply channels",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-4ae6.6",
+      "depends_on_id": "ircd-4ae6",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:01:46.462562Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

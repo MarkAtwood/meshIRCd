@@ -1,0 +1,29 @@
+{
+  "id": "ircd-4r9a.5",
+  "title": "DecodeBase58 panic on empty string after leading-1 check",
+  "description": "File: identity.go:183-217\n\nIssue: DecodeBase58 returns error on empty string (line 184-186), but if the input is all 1s (e.g. \"111\"), s[leadingZeros:] becomes empty string, bi.Bytes() returns empty slice, result is all zeros. This is correct behavior.\n\nHowever, line 200 iterates s[leadingZeros:] which is safe even when empty (zero iterations). The function handles this edge case correctly.\n\nOn second analysis: NOT A BUG. The function correctly handles:\n- Empty input: error\n- All 1s: returns zeros\n- Mixed: correct decode\n\nClosing as not-a-bug.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:17:16.240956Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:17:32.81318Z",
+  "closed_at": "2026-08-08T21:17:32.81318Z",
+  "close_reason": "Not a bug upon further analysis - edge cases handled correctly",
+  "labels": [
+    "correctness",
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-4r9a.5",
+      "depends_on_id": "ircd-4r9a",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:17:16.293202Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

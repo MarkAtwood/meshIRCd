@@ -1,0 +1,27 @@
+{
+  "id": "ircd-jz2k.10",
+  "title": "Good: Peer sendCh is buffered, preventing blocking on slow peers",
+  "description": "Location: peer.go line 79\n\nThe send channel is properly buffered:\n```go\nsendCh: make(chan []byte, 256),\n```\n\nThis prevents the message sender from blocking when a peer is slow to consume. When the buffer fills, Send() returns an error rather than blocking (line 269).\n\nThis is a good design decision worth defending if someone suggests making it unbuffered.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:47:32.995184Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:10:31.962927Z",
+  "closed_at": "2026-08-08T07:10:31.962927Z",
+  "close_reason": "Positive finding: validates buffered channel design, not actionable",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-jz2k.10",
+      "depends_on_id": "ircd-jz2k",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:47:33.015895Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

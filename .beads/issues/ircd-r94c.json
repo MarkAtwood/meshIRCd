@@ -1,0 +1,19 @@
+{
+  "id": "ircd-r94c",
+  "title": "Review: IRCD discovery.go 2026-08-08",
+  "description": "Review confidence: 15% chance of missed bug.\nLeast confident areas: concurrent access patterns in PeerManager, crypto verification completeness.\nWould raise confidence if: full concurrency analysis with race detector tests, review of how Connect() result is used by callers.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:18:50.57515Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:11:28.500495Z",
+  "started_at": "2026-08-08T21:18:50.69816Z",
+  "closed_at": "2026-08-08T22:11:28.500495Z",
+  "close_reason": "Review epic complete",
+  "labels": [
+    "review"
+  ]
+}

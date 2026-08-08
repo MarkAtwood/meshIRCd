@@ -1,0 +1,30 @@
+{
+  "id": "ircd-rpwc.2",
+  "title": "Peer pubkey comparison not truly constant-time",
+  "description": "peer.go:214-219 attempts constant-time comparison but is not:\n```go\nmatch := true\nfor i := range peerPubkey {\n    if peerPubkey[i] != p.Pubkey[i] {\n        match = false\n    }\n}\n```\n\nGo compiler can optimize this to exit early. The loop sets match=false but continues, which may be optimized out.\n\n**Failure scenario:** Attacker connecting to federation could leak server pubkey bytes via timing.\n\n**Fix:** Use `subtle.ConstantTimeCompare(peerPubkey, p.Pubkey) != 1`",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:16:45.872842Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:33:49.750041Z",
+  "closed_at": "2026-08-08T21:33:49.750041Z",
+  "close_reason": "Fixed in convergence iteration 3: Changed to subtle.ConstantTimeCompare in peer.go",
+  "labels": [
+    "correctness",
+    "crypto-security",
+    "side-channel",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-rpwc.2",
+      "depends_on_id": "ircd-rpwc",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:16:45.926581Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

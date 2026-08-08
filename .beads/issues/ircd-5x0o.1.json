@@ -1,0 +1,29 @@
+{
+  "id": "ircd-5x0o.1",
+  "title": "resolveDIDWeb uses client.Get without context",
+  "description": "File: identity.go:305\n\n```go\nresp, err := client.Get(url)\n```\n\n**Issue:** Uses `client.Get(url)` instead of `client.Do(http.NewRequestWithContext(...))`. While the client has a Timeout, the request cannot be cancelled via context. If a caller passes context for cancellation (e.g., server shutdown), the DID fetch continues until timeout.\n\n**Fix:** Use `http.NewRequestWithContext` with the client's timeout context, or accept a context parameter:\n```go\nreq, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)\nif err != nil {\n    return nil, fmt.Errorf(\"create did:web request: %w\", err)\n}\nresp, err := client.Do(req)\n```",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:45:48.941929Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:54:07.79011Z",
+  "closed_at": "2026-08-08T20:54:07.79011Z",
+  "close_reason": "Fixed: Added context parameter to resolveDIDWeb and use http.NewRequestWithContext",
+  "labels": [
+    "correctness",
+    "noctx",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-5x0o.1",
+      "depends_on_id": "ircd-5x0o",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:45:48.992519Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "ircd-c1cm.3",
+  "title": "Ed25519 private key not zeroized on shutdown",
+  "description": "Line 41 stores `privKey ed25519.PrivateKey` as a plain slice with no zeroization. When FederationManager.Stop() is called, the key material remains in memory until garbage collected.\n\nImpact: If process dumps core or memory is inspected, signing key may be exposed.\n\nFix: Add zeroization in Stop() method:\n```go\nfor i := range fm.privKey {\n    fm.privKey[i] = 0\n}\n```\n\nOr wrap in a type that implements zeroization on drop.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:16:53.770272Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:24:44.051439Z",
+  "closed_at": "2026-08-08T09:24:44.051439Z",
+  "close_reason": "Fixed in review round 1",
+  "labels": [
+    "crypto-security",
+    "key-lifecycle",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-c1cm.3",
+      "depends_on_id": "ircd-c1cm",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:16:53.836026Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

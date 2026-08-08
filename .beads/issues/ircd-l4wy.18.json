@@ -1,0 +1,27 @@
+{
+  "id": "ircd-l4wy.18",
+  "title": "ircv3.go:547 - Good: constant-time password comparison",
+  "description": "Line 547 correctly uses subtle.ConstantTimeCompare for password checking:\n```go\nif subtle.ConstantTimeCompare([]byte(account.Password), []byte(password)) != 1 {\n```\n\nThis prevents timing side-channel attacks. Worth defending if someone suggests 'simplifying' to string equality.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:42:41.127319Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:44:26.508414Z",
+  "closed_at": "2026-08-08T08:44:26.508414Z",
+  "close_reason": "Positive finding - no fix needed, documents good pattern (constant-time password comparison)",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-l4wy.18",
+      "depends_on_id": "ircd-l4wy",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:42:41.164279Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

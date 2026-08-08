@@ -1,0 +1,28 @@
+{
+  "id": "ircd-4r9a.7",
+  "title": "isPrivateIP redundant check for metadata IP",
+  "description": "File: identity.go:309-315\n\nThe comment says 169.254.169.254 is also caught by IsLinkLocalUnicast above, so the explicit check is redundant for correctness. However, the code explains this is for \"clarity and defense-in-depth\".\n\nThis is a P3 readability issue - the comment is good but the pattern of explaining redundant code suggests the redundancy could be removed. Either:\n1. Remove the explicit check (rely on IsLinkLocalUnicast)\n2. Keep it but simplify the comment\n\nVery minor - not actionable if other priorities exist.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:17:29.082363Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:33:41.244574Z",
+  "closed_at": "2026-08-08T21:33:41.244574Z",
+  "close_reason": "Closed in convergence iteration 3: Kept for defense-in-depth as documented",
+  "labels": [
+    "readability",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-4r9a.7",
+      "depends_on_id": "ircd-4r9a",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:17:29.128547Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

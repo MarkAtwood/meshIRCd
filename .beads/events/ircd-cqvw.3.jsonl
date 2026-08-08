@@ -1,0 +1,4 @@
+{"id":"019fe33f-c210-7d4e-85d5-dbf457aba828","issue_id":"ircd-cqvw.3","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:20:34.320873Z"}
+{"id":"019fe33f-c218-77ac-bb3b-c1cae8000790","issue_id":"ircd-cqvw.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T21:20:34.328504Z"}
+{"id":"019fe33f-c21d-77fa-838d-aedf8ea5ab34","issue_id":"ircd-cqvw.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:20:34.333525Z"}
+{"id":"019fe34c-b2da-79e7-8210-6b272b6cf5af","issue_id":"ircd-cqvw.3","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in convergence iteration 3: Added RegisterOrGet for atomic account registration","created_at":"2026-08-08T21:34:42.39465Z"}

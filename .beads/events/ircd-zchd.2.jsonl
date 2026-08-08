@@ -1,0 +1,4 @@
+{"id":"019fe089-ae41-717e-ab5d-b1e2e727df8b","issue_id":"ircd-zchd.2","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T08:42:27.265098Z"}
+{"id":"019fe089-ae48-78b6-8ac6-48dfad62d1b6","issue_id":"ircd-zchd.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: go-idiom","created_at":"2026-08-08T08:42:27.272571Z"}
+{"id":"019fe089-ae4c-7d59-a38d-47a7f888aae0","issue_id":"ircd-zchd.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T08:42:27.276876Z"}
+{"id":"019fe08c-19c6-79a0-acc0-2bcbfc4744e6","issue_id":"ircd-zchd.2","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed: wrapped DecodeBase58 error with context","created_at":"2026-08-08T08:45:05.862631Z"}

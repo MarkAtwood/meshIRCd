@@ -1,0 +1,29 @@
+{
+  "id": "ircd-sfsf.1",
+  "title": "resolveDIDWeb: Incomplete URL percent-decoding only handles %3A",
+  "description": "File: identity.go:299\n\n```go\n// URL-decode the host (% encoding)\nhost = strings.ReplaceAll(host, \"%3A\", \":\")\n```\n\n**Issue:** The DID web spec requires full percent-decoding of the domain component. This code only decodes `%3A` (colon), missing all other percent-encoded characters like `%2F` (slash), `%40` (@), `%2E` (dot), etc.\n\n**Failure scenario:** A DID like `did:web:example%2Ecom` (with percent-encoded dot) would resolve to `https://example%2Ecom/.well-known/did.json` instead of `https://example.com/.well-known/did.json`, causing resolution failure or misdirection.\n\n**Fix:** Use `url.PathUnescape(host)` from `net/url` for proper percent-decoding.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:42:46.253685Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:53:43.517475Z",
+  "closed_at": "2026-08-08T20:53:43.517475Z",
+  "close_reason": "Fixed: Replaced %3A replacement with url.PathUnescape in resolveDIDWeb",
+  "labels": [
+    "correctness",
+    "crypto-security",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-sfsf.1",
+      "depends_on_id": "ircd-sfsf",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:42:46.305519Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

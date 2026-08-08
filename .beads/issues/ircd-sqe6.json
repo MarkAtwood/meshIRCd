@@ -1,0 +1,18 @@
+{
+  "id": "ircd-sqe6",
+  "title": "Review: peer.go iteration 4 round 2",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:42:20.909364Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:11:28.702243Z",
+  "started_at": "2026-08-08T21:42:24.833201Z",
+  "closed_at": "2026-08-08T22:11:28.702243Z",
+  "close_reason": "Review epic complete",
+  "labels": [
+    "review"
+  ]
+}

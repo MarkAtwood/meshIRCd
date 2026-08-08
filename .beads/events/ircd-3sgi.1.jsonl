@@ -1,0 +1,5 @@
+{"id":"019fe356-e7cf-7683-b759-653ca3bf7f14","issue_id":"ircd-3sgi.1","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:45:51.311428Z"}
+{"id":"019fe356-e7d6-75c8-a76f-8f538c2ab03d","issue_id":"ircd-3sgi.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T21:45:51.318379Z"}
+{"id":"019fe356-e7da-7269-b2f5-bbbdf4450740","issue_id":"ircd-3sgi.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: go-idiom","created_at":"2026-08-08T21:45:51.322158Z"}
+{"id":"019fe356-e7dd-7a44-9377-c64e757cb3af","issue_id":"ircd-3sgi.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:45:51.325674Z"}
+{"id":"019fe35d-172d-7288-80f1-1dec1c4b49e0","issue_id":"ircd-3sgi.1","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in convergence iteration 4: time converted to UTC (same as ircd-jwsy.2)","created_at":"2026-08-08T21:52:36.653166Z"}

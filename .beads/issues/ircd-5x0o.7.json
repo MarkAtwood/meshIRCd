@@ -1,0 +1,29 @@
+{
+  "id": "ircd-5x0o.7",
+  "title": "dataIntegritySigningInput should document W3C spec deviation",
+  "description": "File: identity.go:519-559\n\nThe signing input construction claims to follow W3C Data Integrity spec, but uses JSON serialization instead of proper JSON-LD canonicalization (RDF Dataset Normalization / URDNA2015).\n\n```go\n// Build signing input per W3C Data Integrity spec for Ed25519Signature2020:\n// signingInput = hash(canonicalize(proof_options)) || hash(canonicalize(document))\n```\n\nBut the code uses CanonicalJSON (sorted keys) not JSON-LD canonicalization.\n\n**Impact:** This is likely intentional simplification (JSON-LD canonicalization is complex), but:\n1. Documents may not be verifiable by strict W3C spec implementations\n2. The comment is misleading about spec compliance\n\n**Fix:** Either:\n1. Add comment clarifying this is a simplified canonicalization, not full W3C compliance\n2. Or implement proper URDNA2015 if interoperability is needed\n\nDocument the deviation explicitly.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:46:23.771265Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:54:15.220728Z",
+  "closed_at": "2026-08-08T20:54:15.220728Z",
+  "close_reason": "Deferred: P2 - comment added noting this is simplified canonicalization, not full W3C compliance",
+  "labels": [
+    "crypto-security",
+    "algorithm",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-5x0o.7",
+      "depends_on_id": "ircd-5x0o",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:46:23.818402Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

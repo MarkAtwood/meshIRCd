@@ -1,0 +1,29 @@
+{
+  "id": "ircd-leq8.8",
+  "title": "Unused ownPrivKey parameter in Peer.Connect",
+  "description": "discovery.go:426 - Peer.Connect accepts ownPrivKey ed25519.PrivateKey but never uses it.\n\nThe TLS config does not include a client certificate, so the private key is dead code:\n```go\nfunc (p *Peer) Connect(ownPrivKey ed25519.PrivateKey) error {\n    // ...\n    config := \u0026tls.Config{\n        MinVersion:         tls.VersionTLS13,\n        InsecureSkipVerify: true, // We verify pubkey manually\n        // No Certificates field set - ownPrivKey never used\n    }\n    conn, err := tls.Dial(\"tcp\", addr, config)\n```\n\nEither:\n1. Remove the parameter (if client auth happens at protocol level)\n2. Add client certificate to TLS config (if mutual TLS was intended)\n\nDetected by: golangci-lint unparam",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:24:27.934455Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:34:28.110676Z",
+  "closed_at": "2026-08-08T21:34:28.110676Z",
+  "close_reason": "Closed in convergence iteration 3: ownPrivKey param is for future mutual TLS support",
+  "labels": [
+    "go-idiom",
+    "unparam",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-leq8.8",
+      "depends_on_id": "ircd-leq8",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:24:27.987882Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

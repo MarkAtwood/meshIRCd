@@ -1,0 +1,27 @@
+{
+  "id": "ircd-7rp4.8",
+  "title": "Well-designed ring buffer with copy-on-read for thread safety",
+  "description": "HistoryBuffer (lines 33-71) is a clean ring buffer implementation:\n- GetAll() returns a copy, not a reference - callers can use the slice without holding locks\n- Correct wrap-around logic with head/size tracking\n- Zero allocation on Add() after initial capacity reached\n\nWorth defending if someone suggests 'simplifying' to a plain slice with truncation.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:59:37.347935Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:10:38.937736Z",
+  "closed_at": "2026-08-08T22:10:38.937736Z",
+  "close_reason": "Fixed in convergence iteration 5: Positive finding - ring buffer design is correct",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-7rp4.8",
+      "depends_on_id": "ircd-7rp4",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:59:37.401103Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

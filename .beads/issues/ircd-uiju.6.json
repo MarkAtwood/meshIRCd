@@ -1,0 +1,30 @@
+{
+  "id": "ircd-uiju.6",
+  "title": "HTTP client timeout insufficient for device flow polling",
+  "description": "Location: github.go:130-133\n\nDeviceFlow uses a 30-second HTTP timeout, but device flow polling can legitimately take minutes (user navigating to URL, logging in, authorizing). The timeout applies per-request which is fine, but there's no overall deadline for the flow.\n\nMore critically: ValidateToken (line 283) creates a fresh http.Client per call with no connection pooling, which is inefficient but also means each token validation blocks for up to 30s.\n\nTrigger: GitHub API slow response during high load\nBad behavior: Goroutines accumulate waiting on slow HTTP; potential goroutine leak\n\nFix: Use shared http.Client with connection pooling; add context.Context for cancellation",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:39:45.891591Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:20:03.553648Z",
+  "started_at": "2026-08-08T20:08:13.715713Z",
+  "closed_at": "2026-08-08T20:20:03.553648Z",
+  "close_reason": "Added shared http.Client with connection pooling and context support",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-uiju.6",
+      "depends_on_id": "ircd-uiju",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:39:45.919619Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

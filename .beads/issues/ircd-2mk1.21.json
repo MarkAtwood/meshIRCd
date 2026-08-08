@@ -1,0 +1,27 @@
+{
+  "id": "ircd-2mk1.21",
+  "title": "Good: IDENTITY CHALLENGE has proper rate limiting",
+  "description": "Location: main.go:2665-2673\n\nThe IDENTITY CHALLENGE command has proper rate limiting:\n- Rate limit constant: 10 seconds between challenges\n- Mutex held during check and update of lastChallengeTime\n- Clear error message returned when rate limited\n\nThis prevents abuse of the identity challenge system while being simple and correct.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:47:59.35112Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:10:23.317096Z",
+  "closed_at": "2026-08-08T07:10:23.317096Z",
+  "close_reason": "Positive finding: validates rate limiting implementation, not actionable",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-2mk1.21",
+      "depends_on_id": "ircd-2mk1",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:47:59.377501Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

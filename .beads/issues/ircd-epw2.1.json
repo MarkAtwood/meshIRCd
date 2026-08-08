@@ -1,0 +1,28 @@
+{
+  "id": "ircd-epw2.1",
+  "title": "ircv3.go:497 data race reading c.sasl.Mechanism without lock",
+  "description": "In finishSASL(), c.sasl.Mechanism is read at line 497 without holding c.mu, while other goroutines (pollGitHubAuth, HandleAUTHENTICATE) modify c.sasl under lock. This is a data race.\n\nLocation: ircv3.go:497\nTrigger: SASL auth in progress + concurrent GitHub polling goroutine\n\nFix: Read c.sasl.Mechanism under lock before the switch statement:\n\n    c.mu.RLock()\n    mechanism := c.sasl.Mechanism\n    c.mu.RUnlock()\n    switch mechanism {",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:36:05.619209Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:38:40.767359Z",
+  "closed_at": "2026-08-08T08:38:40.767359Z",
+  "close_reason": "Fixed: read c.sasl.Mechanism under lock before switch statement",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-epw2.1",
+      "depends_on_id": "ircd-epw2",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:36:05.659025Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

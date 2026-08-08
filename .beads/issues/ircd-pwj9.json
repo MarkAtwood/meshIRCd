@@ -1,0 +1,19 @@
+{
+  "id": "ircd-pwj9",
+  "title": "Review: ircv3.go 2026-08-08 round-3",
+  "description": "Review confidence: 15% chance of missed bug.\nLeast confident areas: github.go internals (not visible in this review), interaction between SASL state machine and client disconnect handling.\nWould raise confidence if: full review of github.go, integration test coverage of concurrent auth scenarios.\n\nNote: Existing issue ircd-uzak.3 (race in cancelGitHubAuth) appears FIXED - lines 924-940 now correctly hold c.mu.Lock() before reading GitHubCancel.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:36:41.160192Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:45:18.521849Z",
+  "started_at": "2026-08-08T09:36:41.268609Z",
+  "closed_at": "2026-08-08T09:45:18.521849Z",
+  "close_reason": "All children fixed in review round 3",
+  "labels": [
+    "review"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "ircd-xhat",
+  "title": "Review: identity.go 2026-08-08 iter2-r3",
+  "description": "Review confidence: 25% chance of missed bug.\nLeast confident areas: The Data Integrity signing input construction (dataIntegritySigningInput) - would benefit from cross-validation against a reference implementation.\nWould raise confidence if: Test vectors from W3C DID spec or interop with another did:key implementation.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:05:16.111643Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:11:28.985848Z",
+  "started_at": "2026-08-08T21:05:16.235235Z",
+  "closed_at": "2026-08-08T22:11:28.985848Z",
+  "close_reason": "Review epic complete",
+  "labels": [
+    "review"
+  ]
+}

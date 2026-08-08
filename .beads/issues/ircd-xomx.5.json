@@ -1,0 +1,28 @@
+{
+  "id": "ircd-xomx.5",
+  "title": "fmt.Errorf calls missing %w wrapping for error chain",
+  "description": "File: ircv3.go lines 229, 231, 254, 263\n\nMultiple fmt.Errorf calls don't use %w:\n- Line 229: fmt.Errorf(\"no TLS connection state\")\n- Line 231: fmt.Errorf(\"no client certificate presented\")\n- Line 254: fmt.Errorf(\"certificate does not contain Ed25519 key\")\n- Line 263: fmt.Errorf(\"invalid base64: %%w\", err) -- this one IS correct\n\nWait, line 263 does use %w. The others don't wrap errors because there's no underlying error. These are fine as sentinel errors.\n\nActually this is not a real issue - only line 263 wraps because it has an underlying error. The others are root errors.\n\nCanceling this finding.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:17:20.760279Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:34:06.53717Z",
+  "closed_at": "2026-08-08T21:34:06.53717Z",
+  "close_reason": "Closed in convergence iteration 3: Not a bug - errors without underlying errors dont need wrapping",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-xomx.5",
+      "depends_on_id": "ircd-xomx",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:17:20.805838Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

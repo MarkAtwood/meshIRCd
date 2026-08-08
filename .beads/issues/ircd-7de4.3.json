@@ -1,0 +1,29 @@
+{
+  "id": "ircd-7de4.3",
+  "title": "SASL PLAIN password comparison not constant-time",
+  "description": "Location: ircv3.go:507\n\nPassword comparison uses direct equality:\n```go\nif account.Password != password {\n```\n\nThis allows timing side-channel attacks to brute-force passwords character by character.\n\nThe code has a comment acknowledging this: 'ponytail: simple password check, production would use argon2/bcrypt'\n\nHowever, even with a placeholder implementation, the comparison should use:\n```go\nif subtle.ConstantTimeCompare([]byte(account.Password), []byte(password)) != 1 {\n```\n\nNote: The server password and oper password checks in main.go already use subtle.ConstantTimeCompare correctly (lines 1590, 2601).",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:39:50.815461Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:33.256311Z",
+  "closed_at": "2026-08-08T07:04:33.256311Z",
+  "close_reason": "Duplicate of ircd-0vz7.2",
+  "labels": [
+    "crypto-security",
+    "side-channel",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-7de4.3",
+      "depends_on_id": "ircd-7de4",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:39:50.839366Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

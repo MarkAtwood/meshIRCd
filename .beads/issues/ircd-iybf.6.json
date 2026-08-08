@@ -1,0 +1,29 @@
+{
+  "id": "ircd-iybf.6",
+  "title": "Private key zeroization in Stop() may not cover all copies",
+  "description": "Location: federation.go:268-272\n\nfor i := range fm.privKey {\n    fm.privKey[i] = 0\n}\n\nThe zeroization loop clears the original slice backing array. However, if any code path copied the slice header or underlying bytes (e.g., passed to crypto functions that make copies), those copies remain in memory.\n\nGo's ed25519 package may create internal copies during signing.\n\nTrigger: Memory dump or inspection after server shutdown.\n\nConsequence: P2 because key exposure window is reduced but not eliminated. Full protection requires using a secret-boxed type that tracks all copies.\n\nNote: Current code is better than no zeroization. Document the limitation.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:28:30.538642Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:35:33.930951Z",
+  "closed_at": "2026-08-08T09:35:33.930951Z",
+  "close_reason": "Fixed in review round 2: Updated zeroization comment to document the limitation of Go ed25519 internal copies",
+  "labels": [
+    "crypto-security",
+    "key-lifecycle",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-iybf.6",
+      "depends_on_id": "ircd-iybf",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:28:30.5867Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

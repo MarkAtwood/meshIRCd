@@ -1,0 +1,28 @@
+{
+  "id": "ircd-cbey.1",
+  "title": "validateJSONDepth: unbalanced open brackets not detected",
+  "description": "The validateJSONDepth function returns nil when JSON has unbalanced open brackets at end of input.\n\nLocation: identity.go:53-87\n\nIf input is `[[[`, depth=3 at end but no error is returned. The function only errors on close bracket when depth=0 (line 81) or exceeding maxDepth on open bracket. Incomplete JSON passes validation.\n\nImpact: Low. json.Unmarshal will reject malformed JSON anyway, so this is defense-in-depth only. The depth check's purpose (prevent stack exhaustion) is still met since shallow incomplete JSON is benign.\n\nFix: Add check after loop: `if depth != 0 { return errors.New(\"unclosed JSON brackets\") }`",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:54:28.922775Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:09:56.531268Z",
+  "closed_at": "2026-08-08T22:09:56.531268Z",
+  "close_reason": "Fixed in convergence iteration 5: Added check for unclosed JSON brackets in validateJSONDepth",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-cbey.1",
+      "depends_on_id": "ircd-cbey",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:54:28.977918Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

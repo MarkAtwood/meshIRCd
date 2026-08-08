@@ -1,0 +1,27 @@
+{
+  "id": "ircd-ppjx.4",
+  "title": "PollAuth re-fetches under write lock instead of updating stale pointer",
+  "description": "File: github.go, lines 490-498\n\nThe code correctly re-fetches the pending entry under write lock:\n```go\nm.mu.Lock()\nif p := m.pending[c]; p != nil {  // Re-fetch, don't use stale 'pending'\n    p.LastPoll = time.Now()\n    if err == ErrSlowDown {\n        p.Interval += 5 * time.Second\n    }\n}\nm.mu.Unlock()\n```\n\nThis avoids updating a struct that may have been removed by CancelAuth() between the RLock and Lock. Worth defending if someone suggests \"just use the pending variable we already have.\"",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T07:25:06.940516Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:13:23.519891Z",
+  "closed_at": "2026-08-08T09:13:23.519891Z",
+  "close_reason": "Not a bug: This is a code review note documenting that PollAuth correctly re-fetches under write lock",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-ppjx.4",
+      "depends_on_id": "ircd-ppjx",
+      "type": "parent-child",
+      "created_at": "2026-08-08T07:25:06.970133Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

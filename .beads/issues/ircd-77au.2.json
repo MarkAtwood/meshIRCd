@@ -1,0 +1,29 @@
+{
+  "id": "ircd-77au.2",
+  "title": "evKick handler uses wrong mutex for target.channels",
+  "description": "**File:** main.go:972-975\n\n**Bug:** In evKick.handle(), the code uses ch.server.mu to protect deletion from ev.target.channels:\n```go\nch.server.mu.Lock()\ndelete(ev.target.channels, strings.ToLower(ch.name))\nch.server.mu.Unlock()\n```\n\nBut Client.channels is documented as protected by c.mu (line 199), not server.mu. This is a data race.\n\n**Impact:** Concurrent access to target.channels (e.g., JOIN/PART/QUIT) could cause map corruption or panic.\n\n**Fix:** Use the correct mutex:\n```go\nev.target.mu.Lock()\ndelete(ev.target.channels, strings.ToLower(ch.name))\nev.target.mu.Unlock()\n```",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:53:42.712537Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:23.869776Z",
+  "closed_at": "2026-08-08T07:04:23.869776Z",
+  "close_reason": "Duplicate of ircd-2mk1.1",
+  "labels": [
+    "correctness",
+    "concurrency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-77au.2",
+      "depends_on_id": "ircd-77au",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:53:42.752119Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

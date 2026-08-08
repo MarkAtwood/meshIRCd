@@ -1,0 +1,7 @@
+{
+  "id": "1786171273628282000-1",
+  "issue_id": "ircd-bgo5",
+  "author": "Mark Atwood",
+  "text": "## Review Summary\n\n**Scope**: federation.go (S2S federation layer)\n**Note**: User requested OAuth/SASL focus but this file contains federation protocol, not auth. OAuth/SASL likely in sasl.go.\n\n**Findings by Priority**:\n- P0 (Must fix): 1\n- P1 (Should fix): 2  \n- P2 (Worth fixing): 6\n- P3 (Polish): 1\n- Positive: 2\n\n**Total**: 12 findings (10 issues, 2 positive)\n\n---\n\n## Confidence Calibration\n\nReview confidence: 75% chance of missed bug.\n\nLeast confident areas:\n- Signature verification in VerifyEnvelopeData (external function, not reviewed)\n- PeerConnection state machine (separate file)\n- Discovery/config validation (separate file)\n- Concurrency in peer.go read/write loops\n\nWould raise confidence if:\n- Full project review including peer.go, discovery.go, envelope.go\n- Integration tests for federation scenarios reviewed\n- Security review of the envelope signing/verification code",
+  "created_at": "2026-08-08T06:41:13.628282Z"
+}

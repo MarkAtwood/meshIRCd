@@ -1,0 +1,29 @@
+{
+  "id": "ircd-s6ts.5",
+  "title": "discovery.go:440-441 InsecureSkipVerify underdocumented",
+  "description": "Line 440-441 sets InsecureSkipVerify with a brief comment:\n\n```go\nconfig := \u0026tls.Config{\n    MinVersion:         tls.VersionTLS13,\n    InsecureSkipVerify: true, // We verify pubkey manually\n}\n```\n\n**Risk:** A well-intentioned contributor might:\n1. Copy this pattern without the manual verification\n2. Not understand why CA verification is skipped\n3. Remove the \"insecure\" flag thinking it's a bug\n\n**What goes wrong:** The manual verification in verifyPeerCert only checks pubkey equality. It does not check:\n- Certificate validity period\n- Certificate revocation\n- Hostname matching\n\nThis is intentional (TOFU-style with out-of-band pubkey distribution), but the comment doesn't explain the security model.\n\n**Fix:** Add a block comment explaining the security model: pubkeys are trusted from servers.json, TLS is for transport encryption only, no CA PKI is used.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:41:30.567037Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:51:44.617771Z",
+  "closed_at": "2026-08-08T21:51:44.617771Z",
+  "close_reason": "P2 documentation: InsecureSkipVerify explanation",
+  "labels": [
+    "risk",
+    "maintainer-burden",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-s6ts.5",
+      "depends_on_id": "ircd-s6ts",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:41:30.626614Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

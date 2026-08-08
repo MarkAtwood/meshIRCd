@@ -1,0 +1,27 @@
+{
+  "id": "ircd-bgo5.11",
+  "title": "Good: Origin verification for identity claims is well-designed",
+  "description": "The isUserOwnedByOrigin function (line 1562-1578) and its use in handleUserOnline, handleIdentityUpdate, and processFullSyncUsers provides a proper defense against server A claiming identities for users homed on server B.\n\nThe security comments explaining the trust model are also valuable (lines 549-553, 979-982, 1414-1419).\n\nThis is a genuinely good pattern worth defending - identity claims are only accepted from the home server.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:40:55.310562Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:10:30.977389Z",
+  "closed_at": "2026-08-08T07:10:30.977389Z",
+  "close_reason": "Positive finding: validates origin verification design, not actionable",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-bgo5.11",
+      "depends_on_id": "ircd-bgo5",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:40:55.332838Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

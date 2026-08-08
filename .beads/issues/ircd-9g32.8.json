@@ -1,0 +1,27 @@
+{
+  "id": "ircd-9g32.8",
+  "title": "Well-done: SASL buffer size limits prevent DoS",
+  "description": "**Location:** ircv3.go:376-394\n\nBoth 400-byte continuation chunks and final chunks are checked against the 8192-byte limit before accumulation. This prevents memory exhaustion from malicious clients sending unbounded AUTHENTICATE payloads.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T22:00:12.690927Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:10:49.288382Z",
+  "closed_at": "2026-08-08T22:10:49.288382Z",
+  "close_reason": "Fixed in convergence iteration 5: Positive finding - SASL buffer size limits are correct",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-9g32.8",
+      "depends_on_id": "ircd-9g32",
+      "type": "parent-child",
+      "created_at": "2026-08-08T22:00:12.747324Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

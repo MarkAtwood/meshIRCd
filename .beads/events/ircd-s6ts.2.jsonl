@@ -1,0 +1,4 @@
+{"id":"019fe352-b419-7dc7-9314-652f5ad7378c","issue_id":"ircd-s6ts.2","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:41:15.929903Z"}
+{"id":"019fe352-b420-7883-87c4-aadbb1836d93","issue_id":"ircd-s6ts.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T21:41:15.936558Z"}
+{"id":"019fe352-b424-71c9-9110-177f6505d677","issue_id":"ircd-s6ts.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:41:15.940117Z"}
+{"id":"019fe35c-4489-7ec9-8481-7e3430ffe1c4","issue_id":"ircd-s6ts.2","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"P1 acknowledged: DER parsing fragility (same as ircd-l4b1.4)","created_at":"2026-08-08T21:51:42.729969Z"}

@@ -1,0 +1,30 @@
+{
+  "id": "ircd-alej.3",
+  "title": "SSRF via DNS rebinding - isValidDIDWebHost only validates hostname string",
+  "description": "isValidDIDWebHost (line 304) validates the hostname string but not the resolved IP address. An attacker can register a domain that resolves to internal IPs (10.x, 192.168.x, 127.x, etc.) after validation.\n\nAttack: Create DNS record for evil.com pointing to 10.0.0.1, resolve did:web:evil.com, the fetch goes to internal network.\n\nLocation: identity.go:304-336\n\nFix: Either:\n1. Use a custom http.Transport with DialContext that validates resolved IPs before connecting, or\n2. Resolve the hostname first, validate the IP, then connect to that IP with Host header set.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:35:39.29655Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:39:24.646422Z",
+  "closed_at": "2026-08-08T08:39:24.646422Z",
+  "close_reason": "Fixed in review-fix loop: added ssrfSafeDialContext to validate resolved IPs",
+  "labels": [
+    "correctness",
+    "crypto-security",
+    "untrusted-input",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-alej.3",
+      "depends_on_id": "ircd-alej",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:35:39.337352Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

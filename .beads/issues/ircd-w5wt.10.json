@@ -1,0 +1,28 @@
+{
+  "id": "ircd-w5wt.10",
+  "title": "peer.go: rate limiter not checked in readLoop",
+  "description": "Lines 353-400: readLoop processes incoming messages but never calls CheckRateLimit(). The rate limiter (PeerRateLimiter) exists and CheckRateLimit() is defined (line 185), but it's never invoked.\n\nWithout rate limiting, a malicious peer can flood the server with messages, causing DoS via CPU exhaustion or memory pressure from unbounded message processing.\n\nFix: call CheckRateLimit() before processing each message:\n  if !p.CheckRateLimit() {\n      // log or increment metric\n      continue // drop rate-limited message\n  }",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:36:09.061949Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:40:40.146118Z",
+  "closed_at": "2026-08-08T08:40:40.146118Z",
+  "close_reason": "Fixed in review-fix loop: added CheckRateLimit() call in readLoop",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-w5wt.10",
+      "depends_on_id": "ircd-w5wt",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:36:09.095036Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

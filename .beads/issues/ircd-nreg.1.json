@@ -1,0 +1,29 @@
+{
+  "id": "ircd-nreg.1",
+  "title": "evKick uses wrong mutex for channels access",
+  "description": "Location: main.go:970-972\n\nIn evKick.handle(), the code accesses ev.target.channels using server.mu:\n\n```go\nch.server.mu.Lock()\ndelete(ev.target.channels, strings.ToLower(ch.name))\nch.server.mu.Unlock()\n```\n\nBut Client.channels is protected by Client.mu (per comment on line 199), not Server.mu. This is a data race - other goroutines reading/writing c.channels use c.mu.\n\nCompare to evPart.handle() (line 634-636) which correctly uses c.mu.Lock().\n\nTrigger: KICK command while target is simultaneously joining/parting channels.\nFailure: Data race on map, potential map corruption or panic.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:45:37.635184Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:54:28.751559Z",
+  "closed_at": "2026-08-08T20:54:28.751559Z",
+  "close_reason": "Fixed: Changed ch.server.mu to ev.target.mu in evKick handler",
+  "labels": [
+    "correctness",
+    "concurrency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-nreg.1",
+      "depends_on_id": "ircd-nreg",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:45:37.674569Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

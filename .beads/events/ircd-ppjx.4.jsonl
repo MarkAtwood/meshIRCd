@@ -1,0 +1,3 @@
+{"id":"019fe042-e001-7e01-a90c-9cb5a9319d6d","issue_id":"ircd-ppjx.4","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T07:25:06.945919Z"}
+{"id":"019fe042-e007-7956-a166-bb10058a48fd","issue_id":"ircd-ppjx.4","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T07:25:06.951613Z"}
+{"id":"019fe0a6-0146-7b0c-9c56-2eff27db7f41","issue_id":"ircd-ppjx.4","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Not a bug: This is a code review note documenting that PollAuth correctly re-fetches under write lock","created_at":"2026-08-08T09:13:23.526725Z"}

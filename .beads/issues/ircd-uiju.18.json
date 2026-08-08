@@ -1,0 +1,28 @@
+{
+  "id": "ircd-uiju.18",
+  "title": "SASL GITHUB mechanism not in RFC spec - document as extension",
+  "description": "Location: ircv3.go:700-705\n\nThe SASL GITHUB mechanism is a custom extension not in any RFC or IRCv3 spec. The mechanism name should follow SASL naming conventions for vendor extensions (should use a different name or be documented).\n\nAdditionally, the challenge format (base64 of \"URL CODE\") is custom and undocumented.\n\nTrigger: Interoperability with other clients/servers\nBad behavior: Clients won't know how to handle GITHUB mechanism\n\nFix: Document the mechanism format or use OAUTHBEARER with device flow instead",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:40:47.070999Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:06:16.259215Z",
+  "closed_at": "2026-08-08T09:06:16.259215Z",
+  "close_reason": "Closed",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-uiju.18",
+      "depends_on_id": "ircd-uiju",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:40:47.093369Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "ircd-5tcv.4",
+  "title": "Broadcast silently ignores write errors (line 610)",
+  "description": "_, _ = peer.Conn.Write(append(data, '\\n'))\n\nWrite errors to peer connections are discarded. In a federation protocol, this masks:\n- Connection failures (peer disconnected but Connected flag not updated)\n- Backpressure (peer buffer full)\n- Network errors\n\nThe caller has no way to know if broadcast succeeded to any peers.\n\nSuggest: Return error count or failed peer list, or at minimum update peer.Connected = false on write error.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:45:56.208978Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:52:26.139536Z",
+  "closed_at": "2026-08-08T21:52:26.139536Z",
+  "close_reason": "P2 acknowledged: Broadcast ignores errors (same as ircd-l4b1.6)",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-5tcv.4",
+      "depends_on_id": "ircd-5tcv",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:45:56.260505Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

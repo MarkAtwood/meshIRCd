@@ -1,0 +1,29 @@
+{
+  "id": "ircd-ta1b.5",
+  "title": "Verify function relies on CanonicalJSON not mutating (fragile)",
+  "description": "Location: s2s.go:566-574\n\nThe Verify function creates a shallow copy of Payload before calling CanonicalJSON:\n\n```go\nif env.Payload != nil {\n    envCopy.Payload = make(map[string]interface{}, len(env.Payload))\n    for k, v := range env.Payload {\n        envCopy.Payload[k] = v // shallow: nested structures shared\n    }\n}\n```\n\nThe comment admits: \"nested structures share references with the original, but CanonicalJSON currently does not mutate values.\"\n\nWhat goes wrong: If CanonicalJSON is ever optimized to avoid the marshal/unmarshal round-trip (as line 439-441 suggests might happen), this assumption breaks. The original envelope could be mutated during verification, causing subtle correctness bugs or data corruption.\n\nThis is a maintenance trap for contributors who don't read the comment carefully.\n\nFix: Deep copy Payload, or add a compile-time/test-time assertion that CanonicalJSON doesn't mutate.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:38:08.064038Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:45:03.099353Z",
+  "closed_at": "2026-08-08T09:45:03.099353Z",
+  "close_reason": "Fixed in review round 3: Changed to deep copy Payload via JSON round-trip in Verify function",
+  "labels": [
+    "risk",
+    "maintainer-burden",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-ta1b.5",
+      "depends_on_id": "ircd-ta1b",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:38:08.113172Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

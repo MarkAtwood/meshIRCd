@@ -1,0 +1,19 @@
+{
+  "id": "ircd-5meb",
+  "title": "Review: IRCD 2026-08-07",
+  "description": "Review confidence: 15% chance of missed bug.\n\nLeast confident areas:\n- Federation message handling edge cases (complex async interactions)\n- Race conditions in channel actor model (concurrent event handling)\n- SASL state machine completeness (GitHub device flow paths)\n\nWould raise confidence if:\n- Fuzz testing on IRC message parsing\n- Concurrent test coverage for channel operations\n- Integration tests for federation message round-trips",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:51:26.441973Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:23:17.71891Z",
+  "started_at": "2026-08-08T06:51:26.599322Z",
+  "closed_at": "2026-08-08T08:23:17.71891Z",
+  "close_reason": "Stale claim, resetting",
+  "labels": [
+    "review"
+  ]
+}

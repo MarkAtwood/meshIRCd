@@ -1,0 +1,29 @@
+{
+  "id": "ircd-yn2r.3",
+  "title": "Double-close panic on GitHubCancel channel",
+  "description": "Lines 810-816: `cancelGitHubAuth` closes `c.sasl.GitHubCancel` if non-nil but doesn't guard against double-close. If called twice (e.g., client disconnect handler + explicit abort), this panics.\n\n**Trigger:** \n1. Client starts GITHUB auth\n2. Client disconnects (triggers cleanup)  \n3. Cleanup path calls `cancelGitHubAuth`\n4. Meanwhile, pollGitHubAuth times out and also tries to cancel\n\n**Fix:** Use `sync.Once` to ensure single close, or use a mutex-protected bool to track closed state:\n```go\ntype SASLSession struct {\n    cancelOnce sync.Once\n    // ...\n}\n```",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:42:00.17469Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:34.312407Z",
+  "closed_at": "2026-08-08T07:04:34.312407Z",
+  "close_reason": "Duplicate of ircd-0vz7.4",
+  "labels": [
+    "correctness",
+    "concurrency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-yn2r.3",
+      "depends_on_id": "ircd-yn2r",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:42:00.206064Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

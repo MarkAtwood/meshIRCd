@@ -1,0 +1,27 @@
+{
+  "id": "ircd-hrqv.6",
+  "title": "Good: Flood control uses token bucket with clean implementation",
+  "description": "Location: main.go:351-359\n\nThe flood control implementation uses a proper token bucket algorithm:\n- 5 messages per second refill rate\n- Burst capacity of 10 messages\n- Clean integration at the message processing point\n\nThis is a well-designed rate limiter that prevents flood attacks while allowing legitimate burst traffic.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:21:36.745981Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:06:29.916417Z",
+  "closed_at": "2026-08-08T07:06:29.916417Z",
+  "close_reason": "Duplicate of ircd-2mk1.21",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-hrqv.6",
+      "depends_on_id": "ircd-hrqv",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:21:36.763341Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

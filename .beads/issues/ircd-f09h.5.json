@@ -1,0 +1,28 @@
+{
+  "id": "ircd-f09h.5",
+  "title": "github.go: opaque error message for unexpected API response field",
+  "description": "Lines 294-297 detect an unexpected 'err' field but discard its contents:\n\nif _, hasErr := raw[\"err\"]; hasErr {\n    return \"\", errors.New(\"unexpected error field format in response\")\n}\n\nIf GitHub changes their error format, the actual error content is lost. Should include raw[\"err\"] in the error message to aid debugging.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:35:35.100199Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:37:17.550132Z",
+  "closed_at": "2026-08-08T08:37:17.550132Z",
+  "close_reason": "Fixed in review-fix loop",
+  "labels": [
+    "readability",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-f09h.5",
+      "depends_on_id": "ircd-f09h",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:35:35.136262Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

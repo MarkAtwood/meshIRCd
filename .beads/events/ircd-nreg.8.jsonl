@@ -1,0 +1,4 @@
+{"id":"019fe320-cb7f-701b-96c0-3ef45d334853","issue_id":"ircd-nreg.8","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T20:46:45.119008Z"}
+{"id":"019fe320-cb86-7af0-979e-09ae39a7ae29","issue_id":"ircd-nreg.8","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: go-idiom","created_at":"2026-08-08T20:46:45.126717Z"}
+{"id":"019fe320-cb8a-7484-87ce-3352016681ed","issue_id":"ircd-nreg.8","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T20:46:45.130296Z"}
+{"id":"019fe327-f265-73f7-a02b-8ae4e1ac1207","issue_id":"ircd-nreg.8","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed: Added context parameter to resolveDIDWeb and ResolveDIDDocument","created_at":"2026-08-08T20:54:33.82926Z"}

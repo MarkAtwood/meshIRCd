@@ -1,0 +1,31 @@
+{
+  "id": "ircd-00bk.1",
+  "title": "byOrigin map never cleaned up in EventStore.prune()",
+  "description": "federation.go:129 - Comment says 'Note: byOrigin would need cleanup too in production' but it is never cleaned. As events are pruned from the main events slice, the byOrigin map retains stale references.\n\nTrigger: Long-running server with many events from diverse origins.\nFailure: Memory grows unbounded; byOrigin map accumulates entries for all origins ever seen, with stale/duplicate event pointers.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:42:29.492047Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:27:11.725134Z",
+  "started_at": "2026-08-08T07:13:00.684677Z",
+  "closed_at": "2026-08-08T07:27:11.725134Z",
+  "close_reason": "Closed",
+  "labels": [
+    "correctness",
+    "memory-leak",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-00bk.1",
+      "depends_on_id": "ircd-00bk",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:42:29.523678Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

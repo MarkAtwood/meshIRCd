@@ -1,0 +1,5 @@
+{"id":"019fe363-d6dc-729b-b99e-67ac292528c5","issue_id":"ircd-9g32.4","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:59:58.940171Z"}
+{"id":"019fe363-d6e4-72e2-825b-aa4a91e63015","issue_id":"ircd-9g32.4","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: go-idiom","created_at":"2026-08-08T21:59:58.948189Z"}
+{"id":"019fe363-d6e7-78d5-aca6-c36c4c85e08a","issue_id":"ircd-9g32.4","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: readability","created_at":"2026-08-08T21:59:58.951579Z"}
+{"id":"019fe363-d6ea-791c-99e9-e06670e98470","issue_id":"ircd-9g32.4","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:59:58.954598Z"}
+{"id":"019fe36d-abfe-7b94-8615-1f82b672630d","issue_id":"ircd-9g32.4","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in convergence iteration 5: FormatTags now sorts keys for deterministic output","created_at":"2026-08-08T22:10:43.326759Z"}

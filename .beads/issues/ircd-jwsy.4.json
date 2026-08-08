@@ -1,0 +1,28 @@
+{
+  "id": "ircd-jwsy.4",
+  "title": "chathistory.go: if-else chain should be switch statement",
+  "description": "File: chathistory.go, lines 409-428\n\ngocritic: ifElseChain finding. The target type check uses if-else:\n```go\nif isValidChannel(target) {\n    // channel logic\n} else if target == \"*\" {\n    // all DMs\n} else {\n    // specific DM\n}\n```\n\nRewrite as switch for clarity:\n```go\nswitch {\ncase isValidChannel(target):\n    // channel logic\ncase target == \"*\":\n    // all DMs\ndefault:\n    // specific DM\n}\n```",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:37:27.620701Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:51:27.712696Z",
+  "closed_at": "2026-08-08T21:51:27.712696Z",
+  "close_reason": "P3 style: if-else chain to switch",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-jwsy.4",
+      "depends_on_id": "ircd-jwsy",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:37:27.676307Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

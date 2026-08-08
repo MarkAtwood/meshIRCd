@@ -1,0 +1,27 @@
+{
+  "id": "ircd-sfsf.6",
+  "title": "JSON depth validation and size limits are well-implemented",
+  "description": "File: identity.go:42-79, 315-327\n\n**What's good:**\n\n1. `validateJSONDepth` (lines 49-79) correctly prevents stack exhaustion from deeply nested JSON by scanning for bracket depth without actually parsing. This is a defense-in-depth measure against DoS.\n\n2. `DIDWebMaxSize` limit (line 35) with `io.LimitReader` (lines 316-322) prevents memory exhaustion from oversized responses.\n\n3. The depth check runs BEFORE json.Unmarshal, preventing the attack vector.\n\n**Worth defending:** If someone suggests \"just let json.Unmarshal handle it\" - the stdlib parser can stack-overflow on deep nesting before returning an error. The manual depth check is necessary.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:43:17.095348Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:53:50.989036Z",
+  "closed_at": "2026-08-08T20:53:50.989036Z",
+  "close_reason": "Positive finding - no fix needed, good pattern acknowledged",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-sfsf.6",
+      "depends_on_id": "ircd-sfsf",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:43:17.139743Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

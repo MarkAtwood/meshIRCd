@@ -1,0 +1,27 @@
+{
+  "id": "ircd-uiju.19",
+  "title": "Good: Rate limiting with exponential backoff for GitHub API",
+  "description": "Locations: github.go:142-149, 204-209, 251-257, 378-387\n\nThe code correctly:\n1. Tracks rate limit state with retryAfter field\n2. Parses both Retry-After and X-RateLimit-Reset headers\n3. Increases polling interval on slow_down error\n4. Handles both 429 and 403 (GitHub uses both for rate limits)\n\nThis is well-implemented defense against GitHub API rate limiting.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:40:51.019721Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:07:14.272783Z",
+  "closed_at": "2026-08-08T07:07:14.272783Z",
+  "close_reason": "Duplicate of ircd-ooc2.13",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-uiju.19",
+      "depends_on_id": "ircd-uiju",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:40:51.04429Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

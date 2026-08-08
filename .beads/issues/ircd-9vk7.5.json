@@ -1,0 +1,28 @@
+{
+  "id": "ircd-9vk7.5",
+  "title": "Duplicate IP checking code pattern",
+  "description": "identity.go line 377-381 and the isPrivateIP function: The pattern of resolving DNS, iterating all IPs, and checking each is correct but could be extracted into a reusable ssrfSafeResolve function that returns validated IPs or error.\n\nThis would centralize the SSRF protection logic and make it easier to add additional checks (e.g., IPv6 unique-local addresses, future cloud metadata endpoints).\n\nCurrent code:\n```go\nfor _, ipAddr := range ipAddrs {\n    if isPrivateIP(ipAddr.IP) {\n        return nil, fmt.Errorf(...)\n    }\n}\n```\n\nSuggested:\n```go\nvalidatedIP, err := ssrfSafeResolve(ctx, host)\nif err != nil {\n    return nil, err\n}\n```",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:38:26.272732Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:50:28.80079Z",
+  "closed_at": "2026-08-08T21:50:28.80079Z",
+  "close_reason": "Acknowledged in convergence iteration 4: P3 elegance suggestion",
+  "labels": [
+    "elegance",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-9vk7.5",
+      "depends_on_id": "ircd-9vk7",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:38:26.323807Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

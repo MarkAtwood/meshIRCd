@@ -1,0 +1,29 @@
+{
+  "id": "ircd-ujln.4",
+  "title": "ValidateToken lacks context.Context parameter",
+  "description": "ircv3.go:525,783 -- Both calls to ValidateToken pass no context. The function (github.go:282) creates its own HTTP client with a 30-second timeout, which is reasonable.\n\nHowever:\n1. If the client disconnects during the 30s window, the goroutine continues the HTTP request unnecessarily\n2. Lines 753-768 compare returned errors with == instead of errors.Is (already filed as separate issue)\n\nFix: Add context.Context as first parameter to ValidateToken, use http.NewRequestWithContext, and propagate cancellation from the client's lifecycle or SASL abort.\n\nPriority P2 because the 30s timeout prevents indefinite blocking, but this is still non-idiomatic Go.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:46:57.62095Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:25:02.828661Z",
+  "closed_at": "2026-08-08T08:25:02.828661Z",
+  "close_reason": "Duplicate of ircd-ppjx.5 (API functions lack context.Context)",
+  "labels": [
+    "go-idiom",
+    "contextcheck",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-ujln.4",
+      "depends_on_id": "ircd-ujln",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:46:57.653372Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "ircd-sfsf.3",
+  "title": "resolveVerificationMethod: Silently accepts keys without multicodec prefix",
+  "description": "File: identity.go:502-504\n\n```go\n// Check for multicodec prefix\nif len(decoded) \u003e= 2 \u0026\u0026 decoded[0] == 0xed \u0026\u0026 decoded[1] == 0x01 {\n    decoded = decoded[2:]\n}\n```\n\n**Issue:** The code optionally strips the Ed25519 multicodec prefix (`0xed 0x01`) if present, but silently accepts raw 32-byte keys without the prefix. This inconsistency could mask malformed key material or allow non-standard key formats.\n\n**Failure scenario:** A document with `publicKeyMultibase` containing a raw 32-byte key (without multicodec prefix) would be accepted, even though the W3C spec requires the multicodec prefix for `Ed25519VerificationKey2020`.\n\n**Fix:** Either:\n1. Require the multicodec prefix and error if absent (strict mode)\n2. Or explicitly document that raw keys are accepted (lenient mode) and validate the decoded length is exactly 32 or 34 bytes",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:42:57.956282Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:53:45.499001Z",
+  "closed_at": "2026-08-08T20:53:45.499001Z",
+  "close_reason": "Deferred: P2 - current lenient behavior is acceptable, can tighten when interop requirements clarify",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-sfsf.3",
+      "depends_on_id": "ircd-sfsf",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:42:57.999663Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

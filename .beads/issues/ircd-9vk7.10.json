@@ -1,0 +1,28 @@
+{
+  "id": "ircd-9vk7.10",
+  "title": "Error wrapping inconsistent: some use %w, some use %v or bare",
+  "description": "identity.go error handling is mostly good but inconsistent:\n\nUses %w correctly:\n- Line 245: fmt.Errorf(\"decode base58: %w\", err)\n- Line 355: fmt.Errorf(\"invalid did:web host encoding: %w\", err)\n\nMissing %w (should wrap for errors.Is/errors.As):\n- Line 369: fmt.Errorf(\"resolve did:web host: %w\", err) - correct\n- Line 539: fmt.Errorf(\"invalid challenge: %w\", err) - correct\n\nAll wrapping looks correct on review. No issue here - canceling this finding.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:38:48.132271Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:38:51.990809Z",
+  "closed_at": "2026-08-08T21:38:51.990809Z",
+  "close_reason": "False positive - error wrapping is actually consistent throughout the file",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-9vk7.10",
+      "depends_on_id": "ircd-9vk7",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:38:48.18482Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

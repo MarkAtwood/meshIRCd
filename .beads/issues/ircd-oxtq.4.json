@@ -1,0 +1,27 @@
+{
+  "id": "ircd-oxtq.4",
+  "title": "Good: Actor model for Channel prevents race conditions",
+  "description": "Location: main.go lines 356-528\n\nThe Channel type uses an actor model pattern where each channel has its own goroutine processing events from a buffered channel:\n\n```go\ntype Channel struct {\n    // ...\n    events    chan chanEvent\n    done      chan struct{}\n    // ...\n}\n\nfunc (ch *Channel) run() {\n    defer close(ch.done)\n    for ev := range ch.events {\n        ev.handle(ch)\n        if _, ok := ev.(evShutdown); ok {\n            return\n        }\n    }\n}\n```\n\nBenefits:\n1. No locks needed within event handlers - all access is serialized\n2. Clear ownership model - channel state belongs to its goroutine\n3. Non-blocking event submission via trySendChanEvent\n4. Clean shutdown via evShutdown event\n\nWorth defending if someone suggests replacing with mutex-based approach - the actor model is simpler and safer here.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T22:00:26.369285Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:10:53.087421Z",
+  "closed_at": "2026-08-08T22:10:53.087421Z",
+  "close_reason": "Fixed in convergence iteration 5: Positive finding - actor model for Channel is correct",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-oxtq.4",
+      "depends_on_id": "ircd-oxtq",
+      "type": "parent-child",
+      "created_at": "2026-08-08T22:00:26.422312Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

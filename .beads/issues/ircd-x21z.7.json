@@ -1,0 +1,26 @@
+{
+  "id": "ircd-x21z.7",
+  "title": "GitHub OAuth app registration",
+  "description": "Document and automate GitHub OAuth app setup.\n\n**Required scopes:**\n- read:user (for username lookup)\n- No other scopes needed\n\n**App settings:**\n- Device flow must be enabled\n- Callback URL not needed (device flow)\n\n**--init integration:**\nAdd GitHub OAuth setup to meshircd --init:\n- Prompt for client ID/secret\n- Store in /data/github-oauth.json\n- Test API connectivity",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:15:38.126436Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T06:37:13.854289Z",
+  "started_at": "2026-08-08T06:36:12.142658Z",
+  "closed_at": "2026-08-08T06:37:13.854289Z",
+  "close_reason": "Implemented GitHub OAuth app registration documentation and --init integration:\n\n1. Added comprehensive GitHub OAuth Setup section to README.md:\n   - Step-by-step OAuth App creation instructions\n   - Required settings (device flow, read:user scope)\n   - All configuration methods (init wizard, env vars, flags, config file)\n\n2. Updated meshircd --init to prompt for GitHub OAuth:\n   - Optional interactive prompt for credentials\n   - Validates credentials via test device flow request\n   - Saves to /data/github-oauth.json",
+  "dependencies": [
+    {
+      "issue_id": "ircd-x21z.7",
+      "depends_on_id": "ircd-x21z",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:15:38.139602Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

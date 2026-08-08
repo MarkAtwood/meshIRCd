@@ -1,0 +1,28 @@
+{
+  "id": "ircd-ptbx.6",
+  "title": "CanonicalJSON does unnecessary marshal/unmarshal round-trip",
+  "description": "File: s2s.go:417-434\n\n```go\nfunc CanonicalJSON(v interface{}) ([]byte, error) {\n    // Marshal to map first to handle field removal and sorting\n    data, err := json.Marshal(v)\n    if err != nil {\n        return nil, err\n    }\n\n    var m map[string]interface{}\n    if err := json.Unmarshal(data, \u0026m); err != nil {\n        return nil, err\n    }\n    // ...\n}\n```\n\n**Issue:** Every signature operation does a full JSON marshal/unmarshal cycle just to get a map representation. This allocates twice and parses twice.\n\n**Impact:** Low - signing/verification is not a hot path. But if federation traffic grows, this adds up.\n\n**Fix:** For Envelope types, use reflection or a dedicated method to extract the map directly:\n```go\nfunc (e *Envelope) ToMap() map[string]interface{} {\n    m := map[string]interface{}{\n        \"@context\": e.Context,\n        \"@type\":    e.Type,\n        // ...\n    }\n    for k, v := range e.Payload {\n        m[k] = v\n    }\n    return m\n}\n```",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:16:24.209164Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:24:50.988956Z",
+  "closed_at": "2026-08-08T09:24:50.988956Z",
+  "close_reason": "Fixed in review round 1",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-ptbx.6",
+      "depends_on_id": "ircd-ptbx",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:16:24.248782Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

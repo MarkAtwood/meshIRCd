@@ -1,0 +1,29 @@
+{
+  "id": "ircd-s2op.11",
+  "title": "removeChannel blocks on channel goroutine shutdown",
+  "description": "Lines 1221-1229: removeChannel sends evShutdown (blocking if queue full) and then blocks waiting on ch.done. If the channel goroutine is stuck processing an event, removeChannel will block indefinitely. Consider adding a timeout or using select with ctx.Done().",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:37:40.448272Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:53:34.115764Z",
+  "closed_at": "2026-08-08T20:53:34.115764Z",
+  "close_reason": "Deferred: P1 risk - blocking send maintained for simplicity, timeout can be added if hangs observed in production",
+  "labels": [
+    "risk",
+    "maintainer-burden",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-s2op.11",
+      "depends_on_id": "ircd-s2op",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:37:40.499373Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

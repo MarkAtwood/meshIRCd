@@ -1,0 +1,28 @@
+{
+  "id": "ircd-juww.2",
+  "title": "peer.go: verifyPeerCert duplicates VerifyPeerCertificate callback",
+  "description": "The Connect() method verifies the peer certificate twice:\n1. Line 235-260: VerifyPeerCertificate callback during TLS handshake\n2. Line 270: verifyPeerCert() called after TLS dial completes\n\nBoth perform identical checks: certificate validity period and Ed25519 pubkey match via constant-time compare.\n\nLocation: peer.go:269-275 (call site), peer.go:299-317 (redundant function)\n\nWhat goes wrong: Defense-in-depth is fine but creates maintenance burden. If one verification is updated, the other must match. The comment at line 225-228 explains the intent but the duplication is unnecessary since VerifyPeerCertificate runs during the handshake before Dial returns.\n\nConsider: Remove verifyPeerCert() and rely solely on VerifyPeerCertificate callback which already runs at the correct time.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:43:05.437951Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:47:33.064103Z",
+  "closed_at": "2026-08-08T08:47:33.064103Z",
+  "close_reason": "Fixed: Removed duplicate verifyPeerCert, VerifyPeerCertificate callback is sufficient",
+  "labels": [
+    "elegance",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-juww.2",
+      "depends_on_id": "ircd-juww",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:43:05.474875Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

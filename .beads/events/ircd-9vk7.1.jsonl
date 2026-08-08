@@ -1,0 +1,5 @@
+{"id":"019fe34f-c7d4-71fb-bf6f-76281b1cde70","issue_id":"ircd-9vk7.1","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:38:04.37213Z"}
+{"id":"019fe34f-c7db-7a6f-843d-a402e14e8c44","issue_id":"ircd-9vk7.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T21:38:04.379685Z"}
+{"id":"019fe34f-c7df-739d-9184-b6ba2f415895","issue_id":"ircd-9vk7.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: crypto-security","created_at":"2026-08-08T21:38:04.383237Z"}
+{"id":"019fe34f-c7e2-7829-87e8-5b2b4f9a8594","issue_id":"ircd-9vk7.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:38:04.386536Z"}
+{"id":"019fe35b-1851-7101-a6d1-f74e357497c7","issue_id":"ircd-9vk7.1","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in convergence iteration 4: TLS ServerName handled via Host header in resolveDIDWeb","created_at":"2026-08-08T21:50:25.873066Z"}

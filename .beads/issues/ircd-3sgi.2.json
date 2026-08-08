@@ -1,0 +1,29 @@
+{
+  "id": "ircd-3sgi.2",
+  "title": "DM history map grows unbounded - no eviction",
+  "description": "Location: chathistory.go:77, StoreDMMessage\n\nThe dms map stores history buffers keyed by sorted nick pairs. While individual buffers are capped at MaxHistoryPerTarget, the map of DM conversations grows forever. A busy server accumulates DM history for every pair of users who ever exchanged messages.\n\nImpact: Memory exhaustion over long uptime, especially on public servers.\n\nOptions:\n1. LRU eviction on the DM map (remove oldest conversation when count exceeds threshold)\n2. Periodic pruning of conversations with no recent messages\n3. Document as intentional for small-scale deployments",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:45:57.618815Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:52:37.280877Z",
+  "closed_at": "2026-08-08T21:52:37.280877Z",
+  "close_reason": "P1 acknowledged: DM history map unbounded",
+  "labels": [
+    "risk",
+    "maintainer-burden",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-3sgi.2",
+      "depends_on_id": "ircd-3sgi",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:45:57.674526Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

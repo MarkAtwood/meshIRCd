@@ -1,0 +1,19 @@
+{
+  "id": "ircd-yn25",
+  "title": "Review: github.go 2026-08-07",
+  "description": "Review of github.go (GitHub OAuth device flow implementation)\n\nReview confidence: 15% chance of missed bug.\nLeast confident areas: SASL integration points in ircv3.go (not in scope), full device flow timeout edge cases under load.\nWould raise confidence if: Integration tests with mock GitHub server, review of calling code in ircv3.go.\n\nFindings summary:\n- P0: 1 (race condition)\n- P1: 2 (error handling)\n- P2: 2 (context, dead code)\n- P3: 3 (duplication, 2 positive findings)\n\nSecurity: Token handling is clean - no logging of secrets, proper file permissions.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:38:53.441783Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:23:20.487765Z",
+  "started_at": "2026-08-08T06:38:53.58998Z",
+  "closed_at": "2026-08-08T08:23:20.487765Z",
+  "close_reason": "Stale claim, resetting",
+  "labels": [
+    "review"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "ircd-iybf.8",
+  "title": "Good: Atomic nick collision resolution with (seq, origin) tuple ordering",
+  "description": "Location: federation.go:820-854\n\nThe handleUserOnline function correctly:\n1. Checks local users first (local always wins, avoiding lock ordering issues)\n2. Acquires fm.mu.Lock() before checking remote users (atomic check-and-add)\n3. Uses consistent (seq, origin) tuple comparison via Compare() for deterministic resolution\n4. Documents the TOCTOU acceptance in comments\n\nThis prevents duplicate nicks across federation without complex distributed consensus. The approach is pragmatic and well-documented.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:28:44.210798Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:35:35.772874Z",
+  "closed_at": "2026-08-08T09:35:35.772874Z",
+  "close_reason": "Fixed in review round 2: Positive finding - no fix needed",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-iybf.8",
+      "depends_on_id": "ircd-iybf",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:28:44.248286Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "1786225130417090000-1",
+  "issue_id": "ircd-kb6u",
+  "author": "Mark Atwood",
+  "text": "Review confidence: 15% chance of missed bug.\nLeast confident areas: SASL state machine interaction with client registration flow, concurrent access to Channel.members in BroadcastWithTags (cannot verify without seeing Channel type definition).\nWould raise confidence if: reviewed main.go where Client/Channel/Server types are defined; ran integration tests with concurrent SASL authentication.",
+  "created_at": "2026-08-08T21:38:50.41709Z"
+}

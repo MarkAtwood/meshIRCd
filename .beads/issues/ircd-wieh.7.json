@@ -1,0 +1,29 @@
+{
+  "id": "ircd-wieh.7",
+  "title": "Multiple json.Marshal/Unmarshal errors silently ignored",
+  "description": "Several locations ignore json errors that could indicate data corruption:\n\n- Line 350-351: `data, _ := json.Marshal(raw)` in handlePeerMessage\n- Line 938-940: `data, _ := json.Marshal(evMap)` and `json.Unmarshal(data, \u0026evEnv) == nil` in handleSyncResponse\n- Line 1388-1391: Error checked but only logged, processing continues\n\nWhile unlikely to fail on already-parsed JSON, if raw contains unserializable types (e.g., functions from malformed data), the marshal fails silently and processing continues with empty/partial data.\n\nTrigger: Malformed or edge-case JSON data from peer\nBad behavior: Silent data loss, partial event processing, inconsistent state",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:16:27.732178Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:05:44.856332Z",
+  "closed_at": "2026-08-08T07:05:44.856332Z",
+  "close_reason": "Duplicate of ircd-00bk.4",
+  "labels": [
+    "correctness",
+    "error-handling",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-wieh.7",
+      "depends_on_id": "ircd-wieh",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:16:27.754986Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

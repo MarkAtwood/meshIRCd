@@ -1,0 +1,4 @@
+{"id":"019fe350-0808-791f-8366-78478ad36e20","issue_id":"ircd-9vk7.4","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:38:20.808599Z"}
+{"id":"019fe350-080e-75e3-9bad-b386b8fa4264","issue_id":"ircd-9vk7.4","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: efficiency","created_at":"2026-08-08T21:38:20.814386Z"}
+{"id":"019fe350-0812-7386-8f29-52fcb204d2c4","issue_id":"ircd-9vk7.4","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:38:20.818232Z"}
+{"id":"019fe35b-2204-7ad5-a549-0aa2eb55fbd7","issue_id":"ircd-9vk7.4","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Acknowledged in convergence iteration 4: P2 efficiency, not in hot path","created_at":"2026-08-08T21:50:28.35671Z"}

@@ -1,0 +1,28 @@
+{
+  "id": "ircd-huro.8",
+  "title": "URL percent-encoding only handles %3A in did:web",
+  "description": "**File:** identity.go:260\n\n**Issue:** URL decoding only handles `%3A` (colon) encoding:\n```go\nhost = strings.ReplaceAll(host, \"%3A\", \":\")\n```\n\n**Failure scenario:** DID web spec allows other percent-encoded characters in the identifier. A DID like `did:web:example%2Ecom` (%2E = dot) would not be decoded correctly, causing resolution to fail or hit wrong domain.\n\n**Fix:** Use `url.PathUnescape()` for proper decoding:\n```go\nhost, err := url.PathUnescape(host)\nif err != nil {\n    return nil, fmt.Errorf(\"invalid did:web identifier: %w\", err)\n}\n```",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:40:38.394201Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:07:37.048261Z",
+  "closed_at": "2026-08-08T07:07:37.048261Z",
+  "close_reason": "Duplicate of ircd-ar96.7",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-huro.8",
+      "depends_on_id": "ircd-huro",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:40:38.421491Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "ircd-fyx9.1",
+  "title": "identity_test.go:77: error comparison should use errors.Is",
+  "description": "Line 77 compares error using direct comparison:\n```go\nif tt.wantErr \u0026\u0026 err != ErrJSONTooDeep {\n```\n\nShould use errors.Is for proper error comparison per Go conventions:\n```go\nif tt.wantErr \u0026\u0026 !errors.Is(err, ErrJSONTooDeep) {\n```\n\nWhile the current code works because validateJSONDepth returns the sentinel directly, using errors.Is is more robust and follows Go idioms. This allows the function to wrap the error in the future without breaking tests.\n\ngolangci-lint errorlint flagged this.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:42:19.585375Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:54:05.144293Z",
+  "closed_at": "2026-08-08T20:54:05.144293Z",
+  "close_reason": "Fixed: Changed error comparison to use errors.Is() in identity_test.go",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-fyx9.1",
+      "depends_on_id": "ircd-fyx9",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:42:19.630611Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "ircd-l4wy.5",
+  "title": "TLS.Dial without context prevents cancellation",
+  "description": "Location: discovery.go line 435, peer.go line 213\n\ngolangci-lint noctx finding:\n```\ndiscovery.go:435:23: crypto/tls.Dial must not be called. use (*crypto/tls.Dialer).DialContext (noctx)\npeer.go:213:23: crypto/tls.Dial must not be called. use (*crypto/tls.Dialer).DialContext (noctx)\n```\n\nTLS connections for federation cannot be cancelled during establishment. If a peer is slow to respond during TLS handshake, the caller blocks indefinitely.\n\nFix: Use tls.Dialer.DialContext with a context that has appropriate timeout/cancellation.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:36:11.812006Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:38:33.186171Z",
+  "closed_at": "2026-08-08T08:38:33.186171Z",
+  "close_reason": "Issue is in discovery.go/peer.go, not main.go - skipped per task scope",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-l4wy.5",
+      "depends_on_id": "ircd-l4wy",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:36:11.845448Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{"id":"019fe33c-56f5-7835-80d1-d86d53a0975e","issue_id":"ircd-rpwc.3","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:16:50.293538Z"}
+{"id":"019fe33c-56fa-779d-9aea-33dc8599a8b2","issue_id":"ircd-rpwc.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T21:16:50.298499Z"}
+{"id":"019fe33c-56fc-7e4c-8b92-f1bb1194acaa","issue_id":"ircd-rpwc.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: go-idiom","created_at":"2026-08-08T21:16:50.300937Z"}
+{"id":"019fe33c-56ff-777d-b73c-6c4fd4241ea8","issue_id":"ircd-rpwc.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:16:50.303492Z"}
+{"id":"019fe34b-e7c0-73eb-926f-7635084d1ed5","issue_id":"ircd-rpwc.3","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Closed in convergence iteration 3: Not fixing - requires broader refactoring with context propagation","created_at":"2026-08-08T21:33:50.400258Z"}

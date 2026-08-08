@@ -1,0 +1,28 @@
+{
+  "id": "ircd-5tcv.7",
+  "title": "GetConfig returns pointer to internal state (line 358-366)",
+  "description": "func (d *Discovery) GetConfig() *NetworkConfig returns a pointer to the internal config. Callers could mutate d.config.Config.Servers map or other fields. GetMOTD correctly returns a defensive copy at line 352, but GetConfig does not. This breaks the encapsulation that the mutex is meant to provide.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:46:15.013975Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:52:28.014767Z",
+  "closed_at": "2026-08-08T21:52:28.014767Z",
+  "close_reason": "P2 acknowledged: GetConfig returns pointer (same as ircd-l4b1.9)",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-5tcv.7",
+      "depends_on_id": "ircd-5tcv",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:46:15.070812Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

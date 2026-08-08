@@ -1,0 +1,28 @@
+{
+  "id": "ircd-f09h.7",
+  "title": "ClientSecret field loaded/stored but never used in device flow",
+  "description": "GitHubOAuthConfig has a ClientSecret field (line 22) that is:\n- Loaded from flags/env/config file in LoadGitHubOAuthConfig (lines 33-36, 42-44, 55-57)\n- Saved in SaveGitHubOAuthConfig (line 627)\n- Never sent to GitHub in any OAuth request\n\nThe device flow (RFC 8628) is designed for public clients and doesn't require a client secret. GitHub's device flow docs confirm this.\n\nThe code is correct - it just has dead configuration that could confuse readers or suggest incomplete implementation.\n\nOptions:\n1. Remove ClientSecret from config struct and loading code\n2. Add a comment explaining why it exists but is unused\n3. Keep if planning to add web flow later (but then comment that intent)",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:39:59.56413Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:41:31.615842Z",
+  "closed_at": "2026-08-08T08:41:31.615842Z",
+  "close_reason": "Fixed in review-fix loop",
+  "labels": [
+    "elegance",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-f09h.7",
+      "depends_on_id": "ircd-f09h",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:39:59.601357Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

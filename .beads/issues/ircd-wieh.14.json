@@ -1,0 +1,28 @@
+{
+  "id": "ircd-wieh.14",
+  "title": "Missing mutex guard comment on remoteUsers map access",
+  "description": "The fm.mu mutex guards the remoteUsers map, but this isn't documented:\n```go\nmu          sync.RWMutex\nremoteUsers map[string]*RemoteUser // user URN -\u003e RemoteUser\n```\n\nGo standard: Document which fields a mutex guards:\n```go\nmu          sync.RWMutex           // guards remoteUsers and caps\nremoteUsers map[string]*RemoteUser // user URN -\u003e RemoteUser, protected by mu\ncaps        []string               // our supported capabilities, protected by mu\n```\n\nThe code correctly uses RLock for reads (e.g., line 671) and Lock for writes (e.g., line 599), but a reader unfamiliar with the code must trace all usages to verify correctness.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:17:12.907464Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:12:51.325951Z",
+  "closed_at": "2026-08-08T09:12:51.325951Z",
+  "close_reason": "Fixed: Added mutex guard comments documenting that fm.mu protects remoteUsers and caps",
+  "labels": [
+    "readability",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-wieh.14",
+      "depends_on_id": "ircd-wieh",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:17:12.924861Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "ircd-fw85",
+  "title": "Review: main.go 2026-08-08 round-3",
+  "description": "Review: main.go (round 3/3)\n\nLanguage: Go (go 1.23)\nMode: my-oss\nSupplements: review-crypto.md (crypto deps: crypto/ecdsa, crypto/ed25519, crypto/rand, crypto/subtle, crypto/tls, crypto/x509)\n\n## Review Scope\n- Full review of main.go (3763 lines)\n- golangci-lint with extended linters (no findings in main.go - all 11 findings were in other files)\n\n## Review Confidence\nReview confidence: 10% chance of missed bug.\nLeast confident areas: Complex channel event handling edge cases, federation integration points\nWould raise confidence if: Fuzz testing of parseMessage and matchMask functions, stress testing of channel actor shutdown sequences\n\n## Findings\nNo new findings. Code passes all checklist items:\n\n### Correctness\n- Constant-time password comparison used correctly (lines 1680, 2739)\n- Lock ordering consistent (s.mu before c.mu throughout)\n- Flood control token bucket implementation correct\n- Channel event handling with proper timeout handling\n- Graceful shutdown sequence correct\n\n### Crypto Security\n- CSPRNG used for all crypto operations (crypto/rand)\n- Password cleared after registration (line 1690)\n- Key generation uses proper entropy\n- No secrets in log output\n\n### Go Idiom\n- Error handling appropriate throughout\n- Mutex usage documented and correct\n- Channel patterns correct (buffered replies for async queries)",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:36:38.133769Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:38:06.312957Z",
+  "started_at": "2026-08-08T09:36:45.592057Z",
+  "closed_at": "2026-08-08T09:38:06.312957Z",
+  "close_reason": "Closed",
+  "labels": [
+    "review"
+  ]
+}

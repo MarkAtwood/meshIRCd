@@ -1,0 +1,28 @@
+{
+  "id": "ircd-l4wy.1",
+  "title": "Lock ordering violation in MONITOR S causes deadlock risk",
+  "description": "Location: main.go lines 2559-2576\n\nIn handleMONITOR case \"S\", the code holds c.mu.RLock() while calling s.getClient() which takes s.mu.RLock(). However, handleNICK (lines 1576-1592) takes s.mu.Lock() first then c.mu.Lock().\n\nThis inconsistent lock ordering (c.mu -\u003e s.mu vs s.mu -\u003e c.mu) creates deadlock risk when:\n- Goroutine A holds c.mu.RLock, waits for s.mu.RLock\n- Goroutine B holds s.mu.Lock, waits for c.mu.Lock\n\nFix: Copy c.monitor keys while holding c.mu, release c.mu, then call s.getClient for each. Same pattern already used correctly in handleWATCH L case (lines 2593-2598).",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:35:54.487777Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:38:29.373407Z",
+  "closed_at": "2026-08-08T08:38:29.373407Z",
+  "close_reason": "Fixed in review-fix loop: Copy monitor list before calling s.getClient to avoid lock ordering violation",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-l4wy.1",
+      "depends_on_id": "ircd-l4wy",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:35:54.522315Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

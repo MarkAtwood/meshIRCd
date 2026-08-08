@@ -1,0 +1,27 @@
+{
+  "id": "ircd-s6rx.3",
+  "title": "All map-based indexes properly initialized in constructors",
+  "description": "Verified all maps are initialized in their respective constructors, preventing nil map panics:\n\nSERVER (newServer, lines 1239-1274):\n- clients: make(map[string]*Client) - line 1241\n- channels: make(map[string]*Channel) - line 1242\n- watchIndex: make(map[string]map[*Client]bool) - line 1244\n- caps: inline initialization - lines 1248-1269\n\nCLIENT (newClient, lines 240-258):\n- modes: make(map[rune]bool) - line 247\n- channels: make(map[string]*Channel) - line 248\n- caps: make(map[string]bool) - line 251\n- monitor: make(map[string]bool) - line 252\n- watch: make(map[string]bool) - line 253\n- identities: make(map[string]string) - line 254\n\nCHANNEL (newChannel, lines 487-503):\n- modes: inline with defaults - line 491\n- members: make(map[*Client]string) - line 492\n- remoteMembers: make(map[string]*RemoteUser) - line 493\n- bans: make(map[string]banEntry) - line 494\n- invites: make(map[string]bool) - line 495\n\nCHALLENGE STORE (newChallengeStore, lines 1172-1176):\n- challenges: make(map[*Client]*PendingChallenge) - line 1174\n\nNo nil map access paths found.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T19:50:21.921848Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T19:54:21.822479Z",
+  "closed_at": "2026-08-08T19:54:21.822479Z",
+  "close_reason": "Fixed in review round 2",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-s6rx.3",
+      "depends_on_id": "ircd-s6rx",
+      "type": "parent-child",
+      "created_at": "2026-08-08T19:50:21.960848Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

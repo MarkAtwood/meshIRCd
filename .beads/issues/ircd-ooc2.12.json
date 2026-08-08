@@ -1,0 +1,28 @@
+{
+  "id": "ircd-ooc2.12",
+  "title": "resp.Body.Close error ignored in InitiateDeviceFlow defer",
+  "description": "Location: github.go:168\n\nThe defer resp.Body.Close() ignores the error return. While typically safe for reads, on some edge cases (e.g., premature close during chunked transfer), Close can return an error indicating data loss.\n\nContext: This is after a successful read so typically benign, but golangci-lint errcheck flags it. Consider whether to add a comment justifying the ignore.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:53:28.441171Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:06:16.119323Z",
+  "closed_at": "2026-08-08T09:06:16.119323Z",
+  "close_reason": "Closed",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-ooc2.12",
+      "depends_on_id": "ircd-ooc2",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:53:28.476189Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

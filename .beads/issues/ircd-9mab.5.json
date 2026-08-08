@@ -1,0 +1,29 @@
+{
+  "id": "ircd-9mab.5",
+  "title": "Error context missing at package boundaries",
+  "description": "federation.go - multiple locations\n\nErrors are logged but not wrapped with context when passed up:\n- Line 468-470: `Sign()` error logged but function returns void\n- Line 554-558: `Sign()` and `SendEnvelope()` errors logged, not propagated\n- Line 630-635: Same pattern in `sendUserOnlineToPeer`\n\nWhat goes wrong: Callers of these functions cannot handle errors programmatically or determine failure. The void return signatures make error handling impossible.\n\nFor broadcast functions this may be intentional (fire-and-forget), but at minimum the functions should document this contract. For `Start()` and other externally-called functions, errors should propagate.\n\nRecommend: Either return errors from these functions or document the fire-and-forget contract explicitly.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:35:31.686192Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:38:34.284471Z",
+  "closed_at": "2026-08-08T08:38:34.284471Z",
+  "close_reason": "Fixed in review-fix loop",
+  "labels": [
+    "go-idiom",
+    "error-handling",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-9mab.5",
+      "depends_on_id": "ircd-9mab",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:35:31.722119Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

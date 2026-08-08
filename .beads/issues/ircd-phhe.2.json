@@ -1,0 +1,28 @@
+{
+  "id": "ircd-phhe.2",
+  "title": "github.go: mutex fields undocumented about what they guard",
+  "description": "File: github.go\nLines: 124, 509\n\nPer Go convention, mutexes should document which fields they protect. Both mutex fields lack this:\n\n- Line 124: `mu sync.Mutex` in DeviceFlow guards `retryAfter` (lines 156, 162, 237, 241, 291-294, 449-451)\n- Line 509: `mu sync.RWMutex` in GitHubOAuthManager guards `pending` (lines 576-578, 587-589, 608-615, 633-639, 665-677)\n\nSuggested fix:\n```go\nmu sync.Mutex // guards retryAfter\n```\n```go\nmu sync.RWMutex // guards pending\n```",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:27:57.6898Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:35:16.406751Z",
+  "closed_at": "2026-08-08T09:35:16.406751Z",
+  "close_reason": "Fixed in review round 2: Added mutex documentation comments",
+  "labels": [
+    "readability",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-phhe.2",
+      "depends_on_id": "ircd-phhe",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:27:57.72769Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

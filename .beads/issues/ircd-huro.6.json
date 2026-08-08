@@ -1,0 +1,31 @@
+{
+  "id": "ircd-huro.6",
+  "title": "No replay protection for identity challenges",
+  "description": "**File:** identity.go:444-509\n\n**Issue:** VerifyIdentityProof validates the challenge timestamp and signature, but there's no mechanism to prevent replay attacks. A valid signed identity document can be reused within the 5-minute validity window.\n\n**Failure scenario:** \n1. User authenticates with signed identity document\n2. Attacker intercepts the document (network sniffing, log access)\n3. Attacker replays the same document to authenticate as victim within 5 minutes\n\n**Fix:** Track used challenges/nonces server-side and reject duplicates. Add a nonce field to the challenge that must be unique per authentication attempt.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:40:26.061329Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:51:28.572854Z",
+  "started_at": "2026-08-08T08:30:33.010242Z",
+  "closed_at": "2026-08-08T08:51:28.572854Z",
+  "close_reason": "Fixed in cleanup workflow",
+  "labels": [
+    "correctness",
+    "crypto-security",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-huro.6",
+      "depends_on_id": "ircd-huro",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:40:26.085912Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

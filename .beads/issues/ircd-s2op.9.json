@@ -1,0 +1,27 @@
+{
+  "id": "ircd-s2op.9",
+  "title": "Good: Challenge store with expiration and cleanup",
+  "description": "Lines 1086-1138: ChallengeStore manages pending identity challenges with TTL. Sweeps expired entries when map exceeds 100 entries (line 1107-1112). Prevents unbounded memory growth from abandoned challenges.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:37:27.417811Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:53:31.745024Z",
+  "closed_at": "2026-08-08T20:53:31.745024Z",
+  "close_reason": "Positive finding - no fix needed, good pattern acknowledged",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-s2op.9",
+      "depends_on_id": "ircd-s2op",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:37:27.461547Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "ircd-00bk.5",
+  "title": "handleSyncResponse recursively calls handlePeerMessage - infinite recursion possible",
+  "description": "federation.go:953-966 - handleSyncResponse extracts events from the response and calls fm.handlePeerMessage() for each. If a malicious or buggy peer sends a SyncResponse containing nested SyncResponse events, this recurses indefinitely.\n\nTrigger: Malicious peer sends SyncResponse with embedded SyncResponse event.\nFailure: Stack overflow / goroutine exhaustion; server crash (DoS).",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:42:40.212146Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:51:16.437099Z",
+  "started_at": "2026-08-08T08:28:57.862934Z",
+  "closed_at": "2026-08-08T08:51:16.437099Z",
+  "close_reason": "Fixed in cleanup workflow",
+  "labels": [
+    "correctness",
+    "security",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-00bk.5",
+      "depends_on_id": "ircd-00bk",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:42:40.246145Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

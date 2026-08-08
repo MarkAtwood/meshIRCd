@@ -1,0 +1,4 @@
+{"id":"019fe0b3-7e20-7ec5-899a-e5df35d0100c","issue_id":"ircd-eao8.1","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T09:28:07.456968Z"}
+{"id":"019fe0b3-7e27-79a4-b4e5-0a0cbd44f8f2","issue_id":"ircd-eao8.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: go-idiom","created_at":"2026-08-08T09:28:07.463633Z"}
+{"id":"019fe0b3-7e2a-740b-b9cd-e4f8df2e8267","issue_id":"ircd-eao8.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T09:28:07.466265Z"}
+{"id":"019fe0ba-15de-7290-afc5-3b934d2dee34","issue_id":"ircd-eao8.1","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in review round 2: Added _ = prefix with best-effort cleanup comment","created_at":"2026-08-08T09:35:19.518168Z"}

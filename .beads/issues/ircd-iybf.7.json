@@ -1,0 +1,28 @@
+{
+  "id": "ircd-iybf.7",
+  "title": "Unnecessary JSON marshal/unmarshal round-trip in handleSyncResponse",
+  "description": "Location: federation.go:1314-1320\n\nfor _, ev := range events {\n    if evMap, ok := ev.(map[string]interface{}); ok {\n        var evEnv Envelope\n        data, err := json.Marshal(evMap)    // marshal back to JSON\n        if err != nil { ... }\n        if err := json.Unmarshal(data, \u0026evEnv); err != nil {  // unmarshal again\n            ...\n        }\n\nThe event data is already in evMap as a parsed map[string]interface{}. Marshaling and unmarshaling again to populate Envelope fields is wasteful.\n\nTrigger: Processing delta sync events (common operation).\n\nConsequence: Extra allocations and CPU in sync path. Could directly extract Type, ID, Seq, Origin, Ts from evMap string assertions.\n\nLow priority: correctness not affected, just efficiency.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:28:36.277648Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:35:34.578981Z",
+  "closed_at": "2026-08-08T09:35:34.578981Z",
+  "close_reason": "Fixed in review round 2: Replaced JSON marshal/unmarshal with direct field extraction from map",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-iybf.7",
+      "depends_on_id": "ircd-iybf",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:28:36.318869Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

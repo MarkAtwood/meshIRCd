@@ -1,0 +1,30 @@
+{
+  "id": "ircd-ppjx.1",
+  "title": "GetPending returns mutable pointer without copy",
+  "description": "File: github.go, line 523-527\n\nGetPending() returns the internal *PendingDeviceAuth pointer directly:\n```go\nfunc (m *GitHubOAuthManager) GetPending(c *Client) *PendingDeviceAuth {\n    m.mu.RLock()\n    defer m.mu.RUnlock()\n    return m.pending[c]\n}\n```\n\nThe caller can then modify fields (LastPoll, Interval, ExpiresAt) without holding the lock, while PollAuth() modifies the same fields under write lock. This is a data race.\n\nTrigger: Two goroutines - one calling GetPending() and modifying the returned struct, another calling PollAuth() which updates LastPoll and Interval under lock.\n\nFix: Either return a copy of the struct, or document that the returned pointer must not be modified, or make fields read-only after construction.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T07:24:20.101811Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:51:16.097162Z",
+  "started_at": "2026-08-08T08:30:16.514521Z",
+  "closed_at": "2026-08-08T08:51:16.097162Z",
+  "close_reason": "Fixed in cleanup workflow",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-ppjx.1",
+      "depends_on_id": "ircd-ppjx",
+      "type": "parent-child",
+      "created_at": "2026-08-08T07:24:20.128221Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

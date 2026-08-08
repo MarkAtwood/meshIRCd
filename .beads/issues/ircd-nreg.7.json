@@ -1,0 +1,28 @@
+{
+  "id": "ircd-nreg.7",
+  "title": "parseMessage silent nil return on malformed prefix",
+  "description": "Location: main.go:157-159\n\n```go\nif line[0] == ':' {\n    idx := strings.Index(line, \" \")\n    if idx == -1 {\n        return nil\n    }\n    msg.Prefix = line[1:idx]\n```\n\nIf a line is exactly \":\", we have:\n- line[0] == ':' is true\n- strings.Index(\":\", \" \") returns -1\n- Returns nil\n\nThis is correct - malformed input returns nil.\n\nIf a line is \": text\" (colon-space), we have:\n- line[0] == ':' is true  \n- idx = 1\n- msg.Prefix = line[1:1] = \"\" (empty prefix)\n- line = line[2:] = \"text\"\n- Continues to parse \"text\" as command\n\nAn empty prefix after colon is unusual but not necessarily wrong. However, IRC specs say prefix should be servername or nick!user@host. Empty prefix is malformed but we silently accept it.\n\nConsider: either reject empty prefix explicitly, or document that it's allowed.\n\nPriority 2 since the impact is just accepting slightly malformed input.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:46:20.843251Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:46:32.724786Z",
+  "closed_at": "2026-08-08T20:46:32.724786Z",
+  "close_reason": "invalid",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-nreg.7",
+      "depends_on_id": "ircd-nreg",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:46:20.886138Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

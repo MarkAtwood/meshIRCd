@@ -1,0 +1,28 @@
+{
+  "id": "ircd-2mk1.7",
+  "title": "Race: evJoin accesses c.account and c.did outside client lock scope",
+  "description": "Location: main.go:594-600. Code reads c.account and c.did under c.mu.RLock(), stores in local vars, then releases the lock. This is correct. But lines 591-592 unlock c.mu, then lines 604-615 still use the c variable in a loop. The c.Prefix() and c.Realname() calls acquire locks internally, so this is actually safe. No action needed - false positive on initial review.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:16:26.241684Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T06:16:31.527678Z",
+  "closed_at": "2026-08-08T06:16:31.527678Z",
+  "close_reason": "False positive - lock pattern is actually correct. c.Prefix() and c.Realname() acquire their own locks internally.",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-2mk1.7",
+      "depends_on_id": "ircd-2mk1",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:16:26.263985Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

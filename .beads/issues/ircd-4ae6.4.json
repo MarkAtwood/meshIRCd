@@ -1,0 +1,28 @@
+{
+  "id": "ircd-4ae6.4",
+  "title": "scanner.Err() not checked after readLoop exits",
+  "description": "Location: main.go lines 307-333\n\nAfter scanner.Scan() returns false (line 312), the code does not check scanner.Err(). This means:\n- I/O errors are silently ignored\n- Cannot distinguish clean disconnect from network failure\n- No logging of read errors for debugging\n\nTrigger: Network hiccup causes read error. Client is removed without any indication of why.\n\nFix: After the for loop, check if err := scanner.Err(); err != nil and log appropriately.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:01:30.468344Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:14:38.822103Z",
+  "closed_at": "2026-08-08T21:14:38.822103Z",
+  "close_reason": "Fixed in convergence iteration 2 - added scanner.Err() check after loop",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-4ae6.4",
+      "depends_on_id": "ircd-4ae6",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:01:30.518354Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

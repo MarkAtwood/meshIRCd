@@ -1,0 +1,27 @@
+{
+  "id": "ircd-yn2r.15",
+  "title": "Good: MessageIDGenerator uses atomic increment for thread-safety",
+  "description": "Lines 100-103: The message ID generator uses `atomic.AddUint64` for the sequence counter, making it safe for concurrent use without locks:\n```go\nfunc (g *MessageIDGenerator) Next() string {\n    seq := atomic.AddUint64(\u0026g.seq, 1)\n    return fmt.Sprintf(\"%s/%d\", g.serverName, seq)\n}\n```",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:43:02.7414Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:10:42.795647Z",
+  "closed_at": "2026-08-08T07:10:42.795647Z",
+  "close_reason": "Positive finding: validates atomic thread-safety, not actionable",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-yn2r.15",
+      "depends_on_id": "ircd-yn2r",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:43:02.76699Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

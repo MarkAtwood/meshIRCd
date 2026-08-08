@@ -1,0 +1,28 @@
+{
+  "id": "ircd-5x0o.4",
+  "title": "resp.Body.Close error unchecked in defer",
+  "description": "File: identity.go:309\n\n```go\ndefer resp.Body.Close()\n```\n\n**Issue:** Error from Close() is silently discarded. Per Go idiom, when intentionally discarding an error, add a comment explaining why.\n\n**Fix:**\n```go\ndefer func() { _ = resp.Body.Close() }() // best-effort cleanup\n```\n\nOr use errcheck-compatible form:\n```go\ndefer resp.Body.Close() //nolint:errcheck // best-effort cleanup\n```",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:46:03.87092Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:54:08.937647Z",
+  "closed_at": "2026-08-08T20:54:08.937647Z",
+  "close_reason": "Fixed: Changed defer to use explicit error ignore with comment",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-5x0o.4",
+      "depends_on_id": "ircd-5x0o",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:46:03.916293Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

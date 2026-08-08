@@ -1,0 +1,29 @@
+{
+  "id": "ircd-z5fk.19",
+  "title": "broadcastEnvelope stores event before broadcast succeeds",
+  "description": "broadcastEnvelope (line 1381-1398) stores the event then broadcasts:\n\n```go\nfunc (fm *FederationManager) broadcastEnvelope(env *Envelope) {\n    if err := Sign(env, fm.privKey); err != nil {\n        log.Printf(\"federation: failed to sign envelope: %v\", err)\n        return\n    }\n\n    data, err := json.Marshal(env)\n    if err != nil {\n        log.Printf(\"federation: failed to marshal envelope: %v\", err)\n        return\n    }\n\n    // Store event for delta sync\n    fm.eventStore.Store(env.ID, env.Seq, env.Origin, data)\n\n    // Broadcast to all peers\n    fm.peers.Broadcast(data)\n}\n```\n\nIf Broadcast fails (all peers disconnected, network partition), the event is already stored. On reconnect, peers will receive this event via delta sync even though the original broadcast failed.\n\nThis is probably fine (at-least-once semantics with deduplication), but worth documenting. If the intent is exactly-once visible delivery, this could cause confusion when debugging 'phantom' events that appeared during partitions.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:27:16.134639Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:08:17.50356Z",
+  "closed_at": "2026-08-08T09:08:17.50356Z",
+  "close_reason": "Closed",
+  "labels": [
+    "risk",
+    "maintainer-burden",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-z5fk.19",
+      "depends_on_id": "ircd-z5fk",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:27:16.157405Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

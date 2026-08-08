@@ -1,0 +1,29 @@
+{
+  "id": "ircd-7rp4.5",
+  "title": "timestamp reference uses binary search candidate but linear scan",
+  "description": "findByReference (lines 443-457) for timestamp references does a linear scan to find the first message at or after the timestamp:\n\nfor i, m := range messages {\n    if !m.Time.Before(ts) {\n        return i\n    }\n}\n\nMessages are already sorted chronologically (ring buffer returns in order). This is O(n) but could be O(log n) using sort.Search. For MaxHistoryPerTarget=1000 messages, this matters for frequent CHATHISTORY queries.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:59:11.132064Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:10:36.379854Z",
+  "closed_at": "2026-08-08T22:10:36.379854Z",
+  "close_reason": "Fixed in convergence iteration 5: Changed timestamp lookup to use sort.Search for O(log n)",
+  "labels": [
+    "risk",
+    "maintainer-burden",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-7rp4.5",
+      "depends_on_id": "ircd-7rp4",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:59:11.194511Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

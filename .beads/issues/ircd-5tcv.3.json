@@ -1,0 +1,29 @@
+{
+  "id": "ircd-5tcv.3",
+  "title": "Connection goroutines in SyncPeers have no shutdown path (line 573-576)",
+  "description": "go func(p *Peer) {\n    if err := p.Connect(pm.privKey); err != nil {\n        fmt.Printf(\"warning: failed to connect to %s: %v\\n\", p.Hostname, err)\n    }\n}(peer)\n\nGoroutines spawned for peer connections have no:\n- Context for cancellation\n- WaitGroup for graceful shutdown\n- Tracking of in-flight connections\n\nIf SyncPeers is called repeatedly (e.g., on config refresh every 5 minutes), and a peer is slow/unreachable, multiple connection attempts may pile up to the same peer. On shutdown, these goroutines leak.\n\nFix: Use errgroup.Group or sync.WaitGroup with context cancellation, and track pending connections to prevent duplicates.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:45:52.166758Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:52:25.467995Z",
+  "closed_at": "2026-08-08T21:52:25.467995Z",
+  "close_reason": "P1 acknowledged: SyncPeers goroutine tracking (same as ircd-l4b1.3)",
+  "labels": [
+    "correctness",
+    "concurrency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-5tcv.3",
+      "depends_on_id": "ircd-5tcv",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:45:52.226637Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

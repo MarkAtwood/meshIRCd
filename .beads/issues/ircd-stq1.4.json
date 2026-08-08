@@ -1,0 +1,29 @@
+{
+  "id": "ircd-stq1.4",
+  "title": "No context.Context in federation layer",
+  "description": "**File:** federation.go (entire file)\n\n**Problem:** The federation layer uses `stopCh chan struct{}` for shutdown signaling but does not use `context.Context`. This affects:\n- `pollLoop()` - no timeout on discovery.Fetch()\n- Peer connections - no deadline on TLS handshake or sends\n- Reconnect backoff - no way to cancel mid-sleep\n\n**Impact:**\n1. Cannot set operation timeouts (hung Fetch blocks forever)\n2. Cannot propagate cancellation through call stack\n3. Cannot add tracing/logging via context values\n4. Inconsistent with Go idioms (harder for contributors)\n\n**Recommendation:** Add `ctx context.Context` parameter to `Start()`, store in FederationManager, derive child contexts for operations. Use `context.WithTimeout` for network operations.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:49:09.463164Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:44.898Z",
+  "closed_at": "2026-08-08T07:04:44.898Z",
+  "close_reason": "Duplicate of ircd-huro.2",
+  "labels": [
+    "risk",
+    "maintainer-burden",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-stq1.4",
+      "depends_on_id": "ircd-stq1",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:49:09.494564Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

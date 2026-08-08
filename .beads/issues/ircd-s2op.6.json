@@ -1,0 +1,27 @@
+{
+  "id": "ircd-s2op.6",
+  "title": "Good: Token bucket flood control with correct replenishment",
+  "description": "Lines 314-324: Token bucket flood control implementation is correct - replenishes at 5 msg/sec, caps at burst of 10, drops messages when tokens exhausted. Simple and effective. Worth defending against 'just use a rate limiter library'.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:37:20.975876Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:53:30.61172Z",
+  "closed_at": "2026-08-08T20:53:30.61172Z",
+  "close_reason": "Positive finding - no fix needed, good pattern acknowledged",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-s2op.6",
+      "depends_on_id": "ircd-s2op",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:37:21.017164Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

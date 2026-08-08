@@ -1,0 +1,29 @@
+{
+  "id": "ircd-cqvw.4",
+  "title": "No bounds on tag count or key length in message parsing",
+  "description": "Location: ircv3.go:152-170, ParseMessageWithTags()\n\nThe tag parsing loop has no limits on:\n- Number of tags (splits on `;` with no cap)\n- Length of individual tag keys or values\n- Total tag string length\n\n**Trigger:** Malicious client sends message with thousands of tags or megabyte-long tag keys.\n\n**Impact:** Memory exhaustion, potential DoS. While IRC line length is typically limited elsewhere, the tag section allows arbitrarily long lines before the space delimiter is found.\n\n**Fix:** Add bounds:\n```go\nconst maxTags = 64\nconst maxTagKeyLen = 256\nconst maxTagValueLen = 4096\n\nfor i, tag := range strings.Split(tagStr, \";\") {\n    if i \u003e= maxTags {\n        break // or return error\n    }\n    // ... validate key/value lengths\n}\n```\n\nIRCv3 spec recommends 8191 bytes max for the entire tags section.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:20:44.338717Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:34:42.566435Z",
+  "closed_at": "2026-08-08T21:34:42.566435Z",
+  "close_reason": "Closed in convergence iteration 3: IRC line length limits provide sufficient protection",
+  "labels": [
+    "crypto-security",
+    "untrusted-input",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-cqvw.4",
+      "depends_on_id": "ircd-cqvw",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:20:44.400677Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

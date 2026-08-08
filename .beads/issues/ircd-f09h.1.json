@@ -1,0 +1,29 @@
+{
+  "id": "ircd-f09h.1",
+  "title": "github.go: error comparison uses == instead of errors.Is",
+  "description": "Lines 558 and 564 compare errors with ==:\n- Line 558: if err == ErrSlowDown\n- Line 564: if err == ErrSlowDown\n\nThis will fail if the error is wrapped. Should use errors.Is(err, ErrSlowDown).\n\nTrigger: If any code path wraps ErrSlowDown before returning, the comparison fails and the slow-down handling is skipped.\n\nFailure: Polling continues at normal rate instead of backing off, potentially triggering rate limiting from GitHub.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:35:23.437027Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:37:16.000621Z",
+  "closed_at": "2026-08-08T08:37:16.000621Z",
+  "close_reason": "Fixed in review-fix loop",
+  "labels": [
+    "correctness",
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-f09h.1",
+      "depends_on_id": "ircd-f09h",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:35:23.484741Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "ircd-alej.6",
+  "title": "Base58 index map rebuilt on every decode call",
+  "description": "DecodeBase58 (line 190-193) rebuilds the character-to-value index map on every call:\n```go\nindex := make(map[rune]int64)\nfor i, c := range Base58Alphabet {\n    index[c] = int64(i)\n}\n```\n\nThis allocates and builds a 58-entry map per decode. For high-throughput verification, this adds overhead.\n\nLocation: identity.go:190-193\n\nFix: Move the index to a package-level variable initialized once:\n```go\nvar base58Index = func() map[rune]int64 {\n    m := make(map[rune]int64, 58)\n    for i, c := range Base58Alphabet {\n        m[c] = int64(i)\n    }\n    return m\n}()\n```",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:35:55.23767Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:39:27.837993Z",
+  "closed_at": "2026-08-08T08:39:27.837993Z",
+  "close_reason": "Fixed in review-fix loop: moved base58Index to package-level precomputed var",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-alej.6",
+      "depends_on_id": "ircd-alej",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:35:55.27579Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

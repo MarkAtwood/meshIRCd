@@ -1,0 +1,5 @@
+{"id":"019fe318-d54c-7d61-9b2a-c65935dd70db","issue_id":"ircd-vc7q.6","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T20:38:03.340878Z"}
+{"id":"019fe318-d552-7b2b-b22b-a9a369edff61","issue_id":"ircd-vc7q.6","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T20:38:03.346732Z"}
+{"id":"019fe318-d556-7a4c-90eb-7dd5f69366ee","issue_id":"ircd-vc7q.6","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: maintainer-burden","created_at":"2026-08-08T20:38:03.350675Z"}
+{"id":"019fe318-d55a-7576-84de-842f85409c48","issue_id":"ircd-vc7q.6","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T20:38:03.354359Z"}
+{"id":"019fe326-b2aa-72b3-8a76-300b658e69cb","issue_id":"ircd-vc7q.6","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed: Added documentation comments to decodeProofValue explaining multibase prefix handling","created_at":"2026-08-08T20:53:11.978178Z"}

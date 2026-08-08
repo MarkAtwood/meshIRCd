@@ -1,0 +1,7 @@
+{
+  "id": "1786223885147149000-1",
+  "issue_id": "ircd-4r9a",
+  "author": "Mark Atwood",
+  "text": "Review confidence: 15% chance of missed bug.\n\nLeast confident areas:\n- W3C Data Integrity spec compliance (signing input computation)\n- Base58 encoding/decoding edge cases with unusual inputs\n- did:web URL construction edge cases\n\nWould raise confidence if:\n- Review the W3C DID and Data Integrity specs directly\n- Fuzz testing on base58 codec\n- Integration tests against real DID resolvers\n\nSummary: 1 P0 (critical auth bypass), 4 P1, 2 P2, 2 P3 (including 1 positive finding)",
+  "created_at": "2026-08-08T21:18:05.147149Z"
+}

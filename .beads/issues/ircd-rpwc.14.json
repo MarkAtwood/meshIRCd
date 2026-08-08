@@ -1,0 +1,27 @@
+{
+  "id": "ircd-rpwc.14",
+  "title": "User cloaking implemented correctly",
+  "description": "main.go:219 in newClient:\n```go\nhostname: server.name,\n```\n\nAll users are cloaked with server name by default - no IP exposure. Combined with TLS-only operation, this is good privacy-by-default.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:17:36.623416Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:34:02.032975Z",
+  "closed_at": "2026-08-08T21:34:02.032975Z",
+  "close_reason": "Closed in convergence iteration 3: Positive finding - no action needed",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-rpwc.14",
+      "depends_on_id": "ircd-rpwc",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:17:36.666793Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

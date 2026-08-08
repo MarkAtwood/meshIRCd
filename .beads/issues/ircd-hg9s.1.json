@@ -1,0 +1,29 @@
+{
+  "id": "ircd-hg9s.1",
+  "title": "s2s.go: MarshalJSON allows Payload to override reserved envelope fields",
+  "description": "Location: s2s.go lines 79-95\n\nMarshalJSON iterates over Payload AFTER setting reserved fields (@context, @type, @id, seq, origin, ts, sig, sigAlg), allowing Payload entries to silently overwrite them:\n\n```go\nfor k, v := range e.Payload {\n    m[k] = v\n}\nreturn json.Marshal(m)\n```\n\nWhat goes wrong: If any code path sets Payload[\"@type\"] (for example), the marshaled output would have the wrong type, potentially causing type confusion at the receiving end. UnmarshalJSON correctly strips reserved keys from Payload, but MarshalJSON doesn't validate.\n\nFix options:\n1. Strip reserved keys from Payload during marshal\n2. Panic/error if Payload contains reserved keys\n3. Document that Payload must not contain reserved keys and add unit test",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:28:19.296522Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:35:41.504187Z",
+  "closed_at": "2026-08-08T09:35:41.504187Z",
+  "close_reason": "Fixed in review round 2: MarshalJSON now strips reserved keys from Payload to prevent override",
+  "labels": [
+    "correctness",
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-hg9s.1",
+      "depends_on_id": "ircd-hg9s",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:28:19.341228Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

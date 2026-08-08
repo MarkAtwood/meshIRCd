@@ -1,0 +1,28 @@
+{
+  "id": "ircd-eic0.11",
+  "title": "peer.go: sendPing has TODO-like stub with no tracking",
+  "description": "Lines 394-396: sendPing contains placeholder comment explaining incomplete implementation but no TODO/FIXME marker or tracking issue. Either implement the ping logic or file a proper TODO so it does not get lost.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:46:42.024893Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:52:15.189335Z",
+  "closed_at": "2026-08-08T21:52:15.189335Z",
+  "close_reason": "P3 documentation: sendPing TODO tracking",
+  "labels": [
+    "readability",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-eic0.11",
+      "depends_on_id": "ircd-eic0",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:46:42.095154Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

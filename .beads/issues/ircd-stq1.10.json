@@ -1,0 +1,28 @@
+{
+  "id": "ircd-stq1.10",
+  "title": "handleHello always sends Hello due to tautological condition",
+  "description": "File: federation.go:449-456\n\nCode:\npeer.setState(PeerStateSyncing)\nif peer.State() == PeerStateSyncing {\n    fm.sendHello(peer)\n}\n\nProblem: The condition peer.State() == PeerStateSyncing is always true because line 451 just set it to PeerStateSyncing. The comment says if this is first contact but the code does not actually check if this is first contact.\n\nImpact: Sends redundant Hello messages. Could cause Hello ping-pong between peers.\n\nFix: Check the previous state before setting to PeerStateSyncing, or use a different condition to detect first contact.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:49:56.584571Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:40.158104Z",
+  "closed_at": "2026-08-08T07:04:40.158104Z",
+  "close_reason": "Duplicate of ircd-dntp.1",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-stq1.10",
+      "depends_on_id": "ircd-stq1",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:49:56.614323Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

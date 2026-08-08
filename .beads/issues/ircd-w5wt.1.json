@@ -1,0 +1,29 @@
+{
+  "id": "ircd-w5wt.1",
+  "title": "peer.go: onDisconnect callback can fire multiple times in race",
+  "description": "Lines 459-486: handleDisconnect releases the mutex before calling onDisconnect. If writeLoop, readLoop, and keepaliveLoop all fail simultaneously, the first acquires the lock and sets state to Disconnected, but the mutex is released before onDisconnect runs. The other goroutines then see state==Disconnected and return early, but there's a TOCTOU window where two goroutines could both reach the onDisconnect call if the first hasn't executed it yet.\n\nFix: move the onDisconnect callback inside the critical section, or use sync.Once to ensure it fires exactly once.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:35:27.698602Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:40:29.142127Z",
+  "closed_at": "2026-08-08T08:40:29.142127Z",
+  "close_reason": "Fixed in review-fix loop: added sync.Once for onDisconnect callback",
+  "labels": [
+    "correctness",
+    "concurrency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-w5wt.1",
+      "depends_on_id": "ircd-w5wt",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:35:27.736703Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

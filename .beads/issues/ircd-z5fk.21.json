@@ -1,0 +1,28 @@
+{
+  "id": "ircd-z5fk.21",
+  "title": "Error handling inconsistency: some handlers silently return, others log+return",
+  "description": "Error handling is inconsistent across handlers:\n\nSilent returns (no logging):\n- handleJoin line 675: `if ru == nil { ... return }`\n- handlePart line 703-705: `if ru == nil { return }`\n- handleChannelMessage line 803: `if from == nil { return }`\n\nLogged returns:\n- handleJoin line 677: `log.Printf(\"federation: unknown user %s joining channel\", userURN)`\n\nThe pattern should be consistent. Either:\n1. All unknown user conditions log at debug level\n2. All silently return (if truly expected/benign)\n3. All return typed errors that callers can handle\n\nCurrent inconsistency makes debugging difficult - some missing users are logged, others aren't.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:27:31.130111Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:07:07.021616Z",
+  "closed_at": "2026-08-08T07:07:07.021616Z",
+  "close_reason": "Duplicate of ircd-00bk.18",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-z5fk.21",
+      "depends_on_id": "ircd-z5fk",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:27:31.154012Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

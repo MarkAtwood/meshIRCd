@@ -1,0 +1,28 @@
+{
+  "id": "ircd-stq1.11",
+  "title": "checkNickCollision has TOCTOU race between local and remote check",
+  "description": "File: federation.go:1113-1135\n\nPattern:\n1. Check local users (no lock held)\n2. Acquire fm.mu.RLock\n3. Check remote users\n\nRace: Between steps 1 and 2, a local user could connect with the same nick. The collision detection could miss this case.\n\nImpact: Low - eventual consistency handles it, but the race exists.\n\nRecommendation: Document the race or check local users while holding fm.mu for consistency.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:49:58.95531Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:35.812508Z",
+  "closed_at": "2026-08-08T07:04:35.812508Z",
+  "close_reason": "Duplicate of ircd-00bk.2",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-stq1.11",
+      "depends_on_id": "ircd-stq1",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:49:58.985667Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

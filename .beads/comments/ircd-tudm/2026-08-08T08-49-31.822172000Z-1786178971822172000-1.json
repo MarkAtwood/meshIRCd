@@ -1,0 +1,7 @@
+{
+  "id": "1786178971822172000-1",
+  "issue_id": "ircd-tudm",
+  "author": "Mark Atwood",
+  "text": "Review round 3/3 complete for federation.go.\n\nReview confidence: 15% chance of missed bug.\nLeast confident areas: race conditions in sync/reconnect paths under partition scenarios.\nWould raise confidence if: integration tests with network partitions and concurrent reconnects.\n\n**Findings this round:** None new. Existing findings cover the main issues.\n\n**Checked:**\n- golangci-lint with extended linters: no findings\n- Correctness: lock ordering, TOCTOU races (documented and acceptable)\n- Crypto: no key material in logs, proper signature verification\n- Error handling: covered by existing findings\n- Channel blocking: covered by existing finding ircd-z5fk.8\n\n**What is actually good:**\n- Origin verification for flood-routed messages (line 366-390)\n- Atomic collision checking with single lock acquisition (lines 753-786)\n- Two-pass sync user processing (lines 1288-1411) avoids holding lock during validation\n- Explicit transient message filtering in sync responses (lines 1254-1258)",
+  "created_at": "2026-08-08T08:49:31.822172Z"
+}

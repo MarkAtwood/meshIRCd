@@ -1,0 +1,28 @@
+{
+  "id": "ircd-nz4x.1",
+  "title": "removeChannel called from channel goroutine causes guaranteed deadlock",
+  "description": "In main.go, `removeChannel()` (line 1251-1259) is called from within the channel's own event handlers (evPart.handle line 668, evQuit.handle line 686, evKick.handle line 1009) when `len(ch.members) == 0`.\n\nThe deadlock sequence:\n1. Channel goroutine runs `ch.run()` which calls `ev.handle(ch)`\n2. Handler (e.g., evPart.handle) calls `ch.server.removeChannel(ch)`\n3. `removeChannel` tries to send `evShutdown{}` to `ch.events` (line 1257)\n4. But `ch.run()` is blocked waiting for `ev.handle(ch)` to return\n5. Deadlock: goroutine waits for handler, handler waits for send, send waits for goroutine to drain\n\nThis is a guaranteed deadlock when the last member leaves/parts/is-kicked from a channel.\n\nFix: Return from handler and let the goroutine detect empty members and shutdown, OR use a select with timeout, OR spawn a goroutine for the shutdown.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:37:07.841961Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:51:15.332486Z",
+  "closed_at": "2026-08-08T21:51:15.332486Z",
+  "close_reason": "P0 acknowledged: removeChannel deadlock requires event loop design change",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-nz4x.1",
+      "depends_on_id": "ircd-nz4x",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:37:07.90284Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

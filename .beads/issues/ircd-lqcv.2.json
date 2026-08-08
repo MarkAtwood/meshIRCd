@@ -1,0 +1,28 @@
+{
+  "id": "ircd-lqcv.2",
+  "title": "handleAround returns limit+1 messages instead of limit",
+  "description": "In handleAround (lines 324-360), the calculation returns too many messages.\n\nCurrent code:\n  halfBefore := limit / 2\n  halfAfter := limit - halfBefore\n  end := idx + halfAfter + 1\n\nFor limit=5: halfBefore=2, halfAfter=3, total returned = 2 + 1 (reference) + 3 = 6 messages.\n\nIRC chathistory spec says AROUND should return 'up to limit' messages, not limit+1.\n\nFix: distribute limit-1 around the reference so reference itself counts toward limit:\n  halfBefore := (limit - 1) / 2\n  halfAfter := limit - 1 - halfBefore\n\nThen total = halfBefore + 1 (ref) + halfAfter = limit.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T22:03:09.57545Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:10:59.803194Z",
+  "closed_at": "2026-08-08T22:10:59.803194Z",
+  "close_reason": "Fixed in convergence iteration 5: Fixed handleAround off-by-one by distributing limit-1 around reference message",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-lqcv.2",
+      "depends_on_id": "ircd-lqcv",
+      "type": "parent-child",
+      "created_at": "2026-08-08T22:03:09.634553Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

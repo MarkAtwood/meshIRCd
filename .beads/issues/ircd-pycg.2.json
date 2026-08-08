@@ -1,0 +1,29 @@
+{
+  "id": "ircd-pycg.2",
+  "title": "main.go: Challenge store leaks Client structs on disconnect",
+  "description": "Location: main.go lines 1126-1167 (ChallengeStore) and 1262-1305 (removeClient)\n\nChallengeStore maps *Client -\u003e *PendingChallenge. When a client disconnects:\n1. removeClient() is called\n2. Client is removed from s.clients map\n3. BUT s.challenges is never cleared for this client\n\nThe Client struct pointer remains in the challenges map until:\n- Challenge expires (5 minutes)\n- Another Set() call triggers sweep (only when \u003e100 entries)\n\nTrigger: Client connects, requests IDENTITY CHALLENGE, disconnects without completing\nResult: Client struct (plus its channels map, buffers, etc.) retained in memory up to 5 minutes\n\nImpact: Under high connection churn with identity-enabled clients, memory grows unbounded until sweep triggers.\n\nFix: Add `s.challenges.Clear(c)` to removeClient() alongside other cleanup.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:42:38.497907Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:51:52.271818Z",
+  "closed_at": "2026-08-08T21:51:52.271818Z",
+  "close_reason": "Fixed in convergence iteration 4: challenge store cleared on disconnect (same as ircd-wjir.1)",
+  "labels": [
+    "correctness",
+    "key-lifecycle",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-pycg.2",
+      "depends_on_id": "ircd-pycg",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:42:38.572446Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

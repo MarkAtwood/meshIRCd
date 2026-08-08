@@ -1,0 +1,28 @@
+{
+  "id": "ircd-cbey.10",
+  "title": "base58Index global map could use sync.Map for concurrent safety",
+  "description": "The base58Index map is initialized at package init and never modified, so it's safe for concurrent reads.\n\nLocation: identity.go:180-186\n\nHowever, Go's race detector may flag this in tests if the map is accessed during init from multiple test goroutines. Using sync.Map or a const array would be more explicitly thread-safe.\n\nCurrent state is correct but could trigger false positives in race testing.\n\nNote: This is low priority - the current implementation works correctly.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:55:11.26059Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:10:03.680959Z",
+  "closed_at": "2026-08-08T22:10:03.680959Z",
+  "close_reason": "Fixed in convergence iteration 5: Low-priority, map is init-only and safe for concurrent reads",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-cbey.10",
+      "depends_on_id": "ircd-cbey",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:55:11.314457Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

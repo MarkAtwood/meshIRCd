@@ -1,0 +1,28 @@
+{
+  "id": "ircd-eao8.1",
+  "title": "main.go: unchecked os.Remove errors in key generation cleanup",
+  "description": "Lines 3381-3382, 3388: os.Remove calls in cleanup paths don't check return values. While errors are intentionally ignored (best-effort cleanup), they should use `_ = os.Remove(...)` with a comment per Go error handling conventions. Flagged by errcheck linter.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:28:07.451567Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:35:19.509101Z",
+  "closed_at": "2026-08-08T09:35:19.509101Z",
+  "close_reason": "Fixed in review round 2: Added _ = prefix with best-effort cleanup comment",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-eao8.1",
+      "depends_on_id": "ircd-eao8",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:28:07.489921Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

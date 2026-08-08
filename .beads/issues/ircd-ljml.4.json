@@ -1,0 +1,28 @@
+{
+  "id": "ircd-ljml.4",
+  "title": "appendAssign bug: SASL buffer not appended correctly",
+  "description": "File: ircv3.go line 369\n\n```go\ndata := append(c.sasl.Buffer, []byte(param)...)\n```\n\ngolangci-lint (gocritic) flagged: \"append result not assigned to the same slice\"\n\nThe append result is assigned to `data` but `c.sasl.Buffer` is not updated. If `append` allocates a new backing array (which it does when capacity is exceeded), subsequent SASL chunks will be lost.\n\nExpected behavior: Multi-chunk SASL responses should accumulate in the buffer.\nActual behavior: Only the last chunk is processed; earlier chunks are lost.\n\nFix:\n```go\nc.sasl.Buffer = append(c.sasl.Buffer, []byte(param)...)\ndata := c.sasl.Buffer\n```",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:26:24.94592Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:05:44.230683Z",
+  "closed_at": "2026-08-08T07:05:44.230683Z",
+  "close_reason": "Duplicate of ircd-0vz7.7",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-ljml.4",
+      "depends_on_id": "ircd-ljml",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:26:24.967577Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

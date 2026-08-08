@@ -1,0 +1,18 @@
+{
+  "id": "ircd-cqvw",
+  "title": "Review: ircv3.go 2026-08-08",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:19:01.518887Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:11:27.417666Z",
+  "started_at": "2026-08-08T21:19:01.663183Z",
+  "closed_at": "2026-08-08T22:11:27.417666Z",
+  "close_reason": "Review epic complete",
+  "labels": [
+    "review"
+  ]
+}

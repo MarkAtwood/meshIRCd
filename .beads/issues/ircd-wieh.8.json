@@ -1,0 +1,28 @@
+{
+  "id": "ircd-wieh.8",
+  "title": "Stop() can panic if called before Start() completes",
+  "description": "Lines 212-218: Stop() closes stopCh and calls pollTicker.Stop(). However, if Start() is still running when Stop() is called:\n\n1. pollTicker may be nil (line 205 hasn't executed yet)\n2. stopCh is already closed, causing panic on second close\n\nThe stopCh is created in NewFederationManager (line 176), so double-close is unlikely. But pollTicker nil-check at line 214-216 shows awareness of partial init.\n\nTrigger: Rapid Start() then Stop() before ticker initialized, or double Stop()\nBad behavior: Panic on nil ticker (handled), but no protection against double close of stopCh",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:16:32.843162Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:05:32.424654Z",
+  "closed_at": "2026-08-08T07:05:32.424654Z",
+  "close_reason": "Duplicate of ircd-z5fk.3",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-wieh.8",
+      "depends_on_id": "ircd-wieh",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:16:32.85998Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

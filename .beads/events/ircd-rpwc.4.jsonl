@@ -1,0 +1,4 @@
+{"id":"019fe33c-6874-7ed0-bf2c-9b4bef924905","issue_id":"ircd-rpwc.4","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:16:54.772971Z"}
+{"id":"019fe33c-687b-7cd5-afaf-63a11101bccc","issue_id":"ircd-rpwc.4","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T21:16:54.779842Z"}
+{"id":"019fe33c-687f-76f9-a36a-02b62f7c8536","issue_id":"ircd-rpwc.4","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:16:54.783457Z"}
+{"id":"019fe34b-ea2e-754b-af0c-47969d922b94","issue_id":"ircd-rpwc.4","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Closed in convergence iteration 3: Not fixing - requires broader refactoring for graceful shutdown","created_at":"2026-08-08T21:33:51.022348Z"}

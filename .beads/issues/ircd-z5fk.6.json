@@ -1,0 +1,28 @@
+{
+  "id": "ircd-z5fk.6",
+  "title": "processFullSyncUsers missing Seq/Origin causes broken nick collision",
+  "description": "When processFullSyncUsers (line 959) creates RemoteUser entries, it does not populate Seq or Origin:\n\n```go\nfm.remoteUsers[userURN] = \u0026RemoteUser{\n    URN:      userURN,\n    Nick:     nick,\n    Ident:    ident,\n    Host:     host,\n    Realname: realname,\n    Server:   server,\n    Identity: identity,\n    DID:      did,\n    // Seq: 0 (zero value)\n    // Origin: \"\" (empty string)\n}\n```\n\ncheckNickCollision (line 1086-1097) uses these fields for collision resolution:\n```go\ncmp := Compare(ru.Seq, ru.Origin, remoteSeq, remoteOrigin)\n```\n\nWith Seq=0 and Origin=\"\", users from full sync will:\n1. Always lose nick collisions (lowest seq wins)\n2. Have unpredictable behavior with Compare() on empty origin\n\nFix: extract Seq and Origin from the sync payload, or track which users came from full sync and handle them differently in collision logic.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:25:47.742875Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:51.24779Z",
+  "closed_at": "2026-08-08T07:04:51.24779Z",
+  "close_reason": "Duplicate of ircd-00bk.13",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-z5fk.6",
+      "depends_on_id": "ircd-z5fk",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:25:47.762634Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

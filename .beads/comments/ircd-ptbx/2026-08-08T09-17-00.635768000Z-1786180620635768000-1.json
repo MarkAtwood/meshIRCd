@@ -1,0 +1,7 @@
+{
+  "id": "1786180620635768000-1",
+  "issue_id": "ircd-ptbx",
+  "author": "Mark Atwood",
+  "text": "Review confidence: 15% chance of missed bug.\nLeast confident areas: \n- Signature verification edge cases (malformed inputs beyond length)\n- Lamport clock correctness under high concurrency\n- Deduplicator pruning under memory pressure\n\nWould raise confidence if:\n- Fuzz testing on UnmarshalJSON and Verify paths\n- Concurrent stress tests on LamportClock and Deduplicator\n- Review of actual callers to understand invariants",
+  "created_at": "2026-08-08T09:17:00.635768Z"
+}

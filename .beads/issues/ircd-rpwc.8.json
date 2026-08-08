@@ -1,0 +1,27 @@
+{
+  "id": "ircd-rpwc.8",
+  "title": "Constant-time comparison used correctly for server/oper passwords",
+  "description": "main.go:1559 and main.go:2599 correctly use subtle.ConstantTimeCompare for server password and oper password. Worth defending - do not simplify to direct comparison.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:17:16.092597Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:33:54.419718Z",
+  "closed_at": "2026-08-08T21:33:54.419718Z",
+  "close_reason": "Closed in convergence iteration 3: Positive finding - no action needed",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-rpwc.8",
+      "depends_on_id": "ircd-rpwc",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:17:16.135187Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

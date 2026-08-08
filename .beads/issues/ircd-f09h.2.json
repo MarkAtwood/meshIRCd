@@ -1,0 +1,29 @@
+{
+  "id": "ircd-f09h.2",
+  "title": "github.go: StartAuth and PollAuth use context.Background()",
+  "description": "Lines 511 and 551 use context.Background() instead of accepting a context parameter:\n- StartAuth(c *Client) should be StartAuth(ctx context.Context, c *Client)\n- PollAuth(c *Client) should be PollAuth(ctx context.Context, c *Client)\n\nThese are server library functions, not CLI entry points. Using context.Background() means:\n1. No cancellation propagation - if client disconnects, the HTTP request continues\n2. No timeout control from caller\n3. Breaks the context chain pattern\n\nThe underlying deviceFlow methods already accept context, so this is just missing passthrough.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:35:27.298909Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:37:16.632318Z",
+  "closed_at": "2026-08-08T08:37:16.632318Z",
+  "close_reason": "Fixed in review-fix loop",
+  "labels": [
+    "risk",
+    "maintainer-burden",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-f09h.2",
+      "depends_on_id": "ircd-f09h",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:35:27.336368Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

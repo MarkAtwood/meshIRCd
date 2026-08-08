@@ -1,0 +1,27 @@
+{
+  "id": "ircd-55ml.8",
+  "title": "federation.go - Well-designed DoS protections and defensive coding",
+  "description": "Several patterns in this file are worth defending:\n\n1. **Memory DoS protection** - MaxEventSize (64KB, line 90) and MaxSyncResponseEvents (10000, line 419) prevent malicious peers from exhausting memory.\n\n2. **Defensive copies** - GetRemoteUser (line 2012) returns a copy of RemoteUser including deep-copying the Identities map, preventing data races with concurrent mutations.\n\n3. **Bounded parallelism** - notifyRemoteQuit (line 1614) uses semaphore pattern with maxWorkers=10 to prevent thundering herd when broadcasting to many channels.\n\n4. **Recursion prevention** - handleSyncResponse (line 1343) explicitly skips transient event types in nested events to prevent infinite recursion from malicious sync payloads.\n\n5. **Security model documentation** - Throughout the file, comments explicitly document trust boundaries (e.g., lines 759-762 'We verify that the user belongs to the originating server before accepting identity claims').\n\nThese patterns show thoughtful consideration of adversarial federation peers.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:39:54.932208Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:44:54.56755Z",
+  "closed_at": "2026-08-08T09:44:54.56755Z",
+  "close_reason": "Positive finding - no fix needed, documenting good DoS protections and defensive coding patterns",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-55ml.8",
+      "depends_on_id": "ircd-55ml",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:39:54.970502Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

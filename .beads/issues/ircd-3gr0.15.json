@@ -1,0 +1,29 @@
+{
+  "id": "ircd-3gr0.15",
+  "title": "Race: finishSASL resets c.sasl without mutex while pollGitHubAuth may read it",
+  "description": "**Location:** ircv3.go line 447-449\n\n**Bug:** `finishSASL` resets c.sasl via defer without holding any mutex:\n\n```go\nfunc (h *IRCv3Handler) finishSASL(c *Client, data []byte) {\n    defer func() {\n        c.sasl = SASLSession{}  // \u003c-- No mutex protection\n    }()\n    // ...\n}\n```\n\nThis races with pollGitHubAuth (which runs in a separate goroutine) that reads c.sasl.Mechanism and sets c.sasl = SASLSession{}.\n\n**Note:** This is related to ircd-3gr0.1 but is a distinct code path. finishSASL handles PLAIN/EXTERNAL/OAUTHBEARER completion, which happens in the message handler goroutine, while pollGitHubAuth runs in its own goroutine.\n\n**Trigger:** If for some reason both code paths execute simultaneously (e.g., a race where user starts GitHub flow then immediately sends data for another mechanism), data corruption or panic possible.\n\n**Fix:** Hold c.mu when modifying c.sasl, or use atomic operations, or ensure single-threaded access via channel.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:49:26.323516Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:05:02.445984Z",
+  "closed_at": "2026-08-08T07:05:02.445984Z",
+  "close_reason": "Duplicate of ircd-uiju.3",
+  "labels": [
+    "correctness",
+    "concurrency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-3gr0.15",
+      "depends_on_id": "ircd-3gr0",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:49:26.357675Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

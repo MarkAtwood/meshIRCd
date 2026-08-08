@@ -1,0 +1,27 @@
+{
+  "id": "ircd-eic0.13",
+  "title": "peer.go: Good use of subtle.ConstantTimeCompare for pubkey verification",
+  "description": "Line 211: Uses crypto/subtle.ConstantTimeCompare for pubkey comparison, preventing timing side-channel attacks. This is correct crypto hygiene.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:46:51.407319Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:52:16.50537Z",
+  "closed_at": "2026-08-08T21:52:16.50537Z",
+  "close_reason": "P3 positive finding: constant-time comparison",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-eic0.13",
+      "depends_on_id": "ircd-eic0",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:46:51.452863Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

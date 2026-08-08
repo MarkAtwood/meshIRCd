@@ -1,0 +1,28 @@
+{
+  "id": "ircd-stq1.8",
+  "title": "handleSyncResponse recursively calls handlePeerMessage",
+  "description": "**File:** federation.go:953-969 (handleSyncResponse)\n\n**Code:**\n```go\nif events, ok := raw[\"events\"].([]interface{}); ok {\n    for _, ev := range events {\n        if evMap, ok := ev.(map[string]interface{}); ok {\n            var evEnv Envelope\n            data, _ := json.Marshal(evMap)\n            if json.Unmarshal(data, \u0026evEnv) == nil {\n                if !fm.dedupe.IsDuplicate(evEnv.ID) {\n                    fm.handlePeerMessage(peer, \u0026evEnv, evMap)\n                }\n            }\n        }\n    }\n}\n```\n\n**Observation:** The recursive call to `handlePeerMessage` is intentional (replaying missed events), but:\n1. The marshal-unmarshal round trip is wasteful (already have evMap)\n2. No depth limit - a malicious SyncResponse containing nested SyncResponses could cause stack overflow\n3. Discards marshal error at line 959\n\n**Recommendation:**\n1. Parse Envelope directly from evMap without round-trip\n2. Add recursion depth limit or explicit check against TypeSyncResponse in the loop\n3. Handle marshal error (log and continue)",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:49:40.894877Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:50.596042Z",
+  "closed_at": "2026-08-08T07:04:50.596042Z",
+  "close_reason": "Duplicate of ircd-00bk.5",
+  "labels": [
+    "readability",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-stq1.8",
+      "depends_on_id": "ircd-stq1",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:49:40.92798Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "ircd-iybf.9",
+  "title": "Good: Origin verification prevents cross-server identity spoofing",
+  "description": "Location: federation.go:774-778, 1847-1856, 2059-2076\n\nThe isUserOwnedByOrigin function ensures:\n- Server A cannot announce users homed on Server B (handleUserOnline line 774)\n- Server A cannot claim identities for users on Server B (handleIdentityUpdate line 1850)\n- Server A cannot sync users from Server B (processFullSyncUsers line 1388)\n\nThis is correct trust boundary enforcement. Identity claims are per-server, and each server is trusted only for its own users.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:28:49.310005Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:35:36.438304Z",
+  "closed_at": "2026-08-08T09:35:36.438304Z",
+  "close_reason": "Fixed in review round 2: Positive finding - no fix needed",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-iybf.9",
+      "depends_on_id": "ircd-iybf",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:28:49.351653Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

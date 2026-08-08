@@ -1,0 +1,19 @@
+{
+  "id": "ircd-xomx",
+  "title": "Review: ircv3.go 2026-08-08 iter3-r1",
+  "description": "Review: ircv3.go - IRCv3 protocol extensions for SASL, message tags, labeled responses\n\nLanguage: Go\nMode: my-oss\nSupplements: review-crypto.md\n\nReview confidence: 20% chance of missed bug.\nLeast confident areas:\n- SASL EXTERNAL interaction with TLS cert validation (depends on external Server/Client types)\n- Channel member iteration (Channel type not visible in this file)\n- Race conditions between concurrent clients (sync primitives look correct but full picture requires other files)\n\nWould raise confidence if:\n- Full package context (main.go, identity.go) reviewed together\n- SASL authentication flow tested with real clients\n- Fuzzing on ParseMessageWithTags and unescapeTagValue",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:15:41.347742Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:11:29.076355Z",
+  "started_at": "2026-08-08T21:15:41.456368Z",
+  "closed_at": "2026-08-08T22:11:29.076355Z",
+  "close_reason": "Review epic complete",
+  "labels": [
+    "review"
+  ]
+}

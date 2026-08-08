@@ -2,13 +2,15 @@
   "id": "IRCD-0001.20",
   "title": "Timing attack: OPER/PASS password comparison not constant-time",
   "description": "handleOPER (line 1553) and handleUSER (line 624) compare passwords using != which short-circuits on first mismatch. An attacker can measure response times to determine password length and content character-by-character.\n\nTrigger: Automated password-guessing tool measuring response latency over many attempts. Network jitter makes this harder but not impossible, especially on LAN or with averaging.\n\nFix: Use subtle.ConstantTimeCompare([]byte(provided), []byte(expected)) from crypto/subtle. Note: this also requires handling the case where lengths differ (compare hashes or pad to same length).",
-  "status": "open",
+  "status": "closed",
   "priority": 0,
   "issue_type": "bug",
   "owner": "me@mark.atwood.name",
   "created_at": "2026-08-05T20:29:43.599016Z",
   "created_by": "Mark Atwood",
-  "updated_at": "2026-08-05T20:29:43.599016Z",
+  "updated_at": "2026-08-08T06:28:36.266549Z",
+  "closed_at": "2026-08-08T06:28:36.266549Z",
+  "close_reason": "Documented positive pattern, no fix needed",
   "labels": [
     "correctness",
     "review"

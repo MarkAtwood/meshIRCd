@@ -1,0 +1,28 @@
+{
+  "id": "ircd-5tcv.6",
+  "title": "TLS cert type assertion assumes Ed25519 but config allows any (line 471)",
+  "description": "peerPubkey, ok := cert.PublicKey.(ed25519.PublicKey) - The TLS config does not constrain cipher suites or certificate types. If the peer presents an ECDSA or RSA certificate (common defaults), the type assertion fails. Either the TLS config should enforce Ed25519-only, or verification should handle multiple key types. Current state: connection fails with unhelpful error if peer uses standard ECDSA TLS.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:46:08.580762Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:52:27.363125Z",
+  "closed_at": "2026-08-08T21:52:27.363125Z",
+  "close_reason": "P1 acknowledged: TLS cert type assertion (same as ircd-l4b1.5)",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-5tcv.6",
+      "depends_on_id": "ircd-5tcv",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:46:08.645912Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

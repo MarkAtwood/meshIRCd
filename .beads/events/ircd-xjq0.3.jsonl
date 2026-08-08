@@ -1,0 +1,4 @@
+{"id":"019fe31c-b1ed-7737-8aa9-fe0d08135d45","issue_id":"ircd-xjq0.3","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T20:42:16.429473Z"}
+{"id":"019fe31c-b1f4-7bf2-9cb0-26878e4a1030","issue_id":"ircd-xjq0.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T20:42:16.436783Z"}
+{"id":"019fe31c-b1f9-71b5-959c-44e11adaa12a","issue_id":"ircd-xjq0.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T20:42:16.441112Z"}
+{"id":"019fe327-576f-7956-8330-f0b2a1107c93","issue_id":"ircd-xjq0.3","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed: Restructured handleWATCH to release c.mu before calling s.getClient","created_at":"2026-08-08T20:53:54.159612Z"}

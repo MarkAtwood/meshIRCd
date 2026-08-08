@@ -1,0 +1,4 @@
+{"id":"019fe083-f560-7599-afb6-e9d2ee3968a7","issue_id":"ircd-w5wt.11","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T08:36:12.256368Z"}
+{"id":"019fe083-f567-7b37-8731-bce93a90a5ef","issue_id":"ircd-w5wt.11","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: go-idiom","created_at":"2026-08-08T08:36:12.263736Z"}
+{"id":"019fe083-f56a-7347-a5a7-4ee36f3b1f32","issue_id":"ircd-w5wt.11","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T08:36:12.266227Z"}
+{"id":"019fe088-0d6c-751c-9459-3d5e4d854bfc","issue_id":"ircd-w5wt.11","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in review-fix loop: added comment explaining double unmarshal is intentional for signature verification","created_at":"2026-08-08T08:40:40.556336Z"}

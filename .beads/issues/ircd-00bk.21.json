@@ -1,0 +1,31 @@
+{
+  "id": "ircd-00bk.21",
+  "title": "sendLocalUsers broadcasts to ALL peers instead of just the connecting peer",
+  "description": "Location: federation.go lines 507-519\n\nBug: When a new peer connects during handleHello, sendLocalUsers() is called to sync local users. However, sendLocalUsers() calls BroadcastUserOnline() for each client, which broadcasts to ALL connected peers via fm.broadcastEnvelope()/fm.peers.Broadcast().\n\nExpected: Send UserOnline events only to the newly connected peer.\nActual: Sends UserOnline events to ALL peers, causing duplicate notifications.\n\nImpact: Other already-connected peers receive redundant UserOnline events for users they already know about. While the deduplicator should filter these on the receiving end (by ID), this wastes network bandwidth and CPU on all peer connections.\n\nFix: sendLocalUsers should send directly to the specific peer, not broadcast. Either:\n1. Add a peer.SendEnvelope() call directly instead of BroadcastUserOnline()\n2. Or add a method like sendUserOnlineToPeer(peer, client)",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:56:34.127852Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:51:16.676817Z",
+  "started_at": "2026-08-08T08:29:00.097067Z",
+  "closed_at": "2026-08-08T08:51:16.676817Z",
+  "close_reason": "Fixed in cleanup workflow",
+  "labels": [
+    "correctness",
+    "federation",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-00bk.21",
+      "depends_on_id": "ircd-00bk",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:56:34.158633Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

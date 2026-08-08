@@ -1,0 +1,28 @@
+{
+  "id": "ircd-xjq0.6",
+  "title": "Channel events dropped silently when queue full cause state inconsistency",
+  "description": "Multiple locations use select with default to send events to channel goroutines, silently dropping events when the queue is full:\n\n1. Line 1267-1269 (removeClient): evQuit dropped -\u003e channel never removes client from members map, leaving stale member reference\n2. Line 1499-1505 (handleNICK): evNickChange dropped -\u003e channel members see old nick, nick change not broadcast to channel\n3. Line 1703-1706 (handleJOIN \"0\"): evPart dropped -\u003e user appears in channel after leaving\n4. Line 2307-2312 (handleAWAY): evAwayNotify dropped -\u003e away status not propagated\n\nThe most severe is #1: if evQuit is dropped, the channel's members map retains a pointer to a disconnected Client with a closed send channel. When the channel later tries to broadcast to this stale member, it will either panic or silently drop messages.\n\nTrigger: High message volume fills the 256-slot channel event queue, then a user disconnects.\nEffect: Stale client pointers in channel state, potential panics on broadcast.\n\nFix: Either increase queue size, use trySendChanEvent with logging (already exists but not used here), or implement backpressure.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:42:51.999266Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:53:57.905989Z",
+  "closed_at": "2026-08-08T20:53:57.905989Z",
+  "close_reason": "Deferred: P0 - known limitation, silently dropping events when queue full is current design, backpressure can be added if state inconsistency is observed",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-xjq0.6",
+      "depends_on_id": "ircd-xjq0",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:42:52.04477Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

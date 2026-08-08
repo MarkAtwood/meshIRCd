@@ -1,0 +1,5 @@
+{"id":"019fe363-1c21-7ac5-8479-31159f6c8715","issue_id":"ircd-7rp4.5","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:59:11.137707Z"}
+{"id":"019fe363-1c28-7af0-a675-2a83fb358f95","issue_id":"ircd-7rp4.5","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: risk","created_at":"2026-08-08T21:59:11.144717Z"}
+{"id":"019fe363-1c2d-7543-af12-f75747e5a6ae","issue_id":"ircd-7rp4.5","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: maintainer-burden","created_at":"2026-08-08T21:59:11.149345Z"}
+{"id":"019fe363-1c32-73b9-acd4-e95e34ba3057","issue_id":"ircd-7rp4.5","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:59:11.154244Z"}
+{"id":"019fe36d-90e4-7cb2-b3d4-a7d2f730a1ce","issue_id":"ircd-7rp4.5","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in convergence iteration 5: Changed timestamp lookup to use sort.Search for O(log n)","created_at":"2026-08-08T22:10:36.388833Z"}

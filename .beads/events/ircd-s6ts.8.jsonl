@@ -1,0 +1,3 @@
+{"id":"019fe353-1793-7343-9ac9-cefdddf9bad0","issue_id":"ircd-s6ts.8","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:41:41.395215Z"}
+{"id":"019fe353-1799-7dd6-8cec-830a9bfdcb9a","issue_id":"ircd-s6ts.8","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:41:41.401907Z"}
+{"id":"019fe35c-51b9-791c-a3eb-de9250ca2dc8","issue_id":"ircd-s6ts.8","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"P3 positive finding: defensive copying","created_at":"2026-08-08T21:51:46.105598Z"}

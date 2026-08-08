@@ -1,0 +1,7 @@
+{
+  "id": "1786169894706002000-1",
+  "issue_id": "ircd-a5fo",
+  "author": "Mark Atwood",
+  "text": "Review confidence: 15% chance of missed bug.\n\nLeast confident areas:\n- Federation protocol handling (peer.go, federation.go) - complex concurrent code not fully reviewed\n- IRCv3 extensions (ircv3.go) - large file, only SASL flow reviewed in detail\n- Chat history (chathistory.go) - not reviewed in depth\n\nWould raise confidence if:\n- Full review of federation peer connection handling\n- go test -race coverage of concurrent paths\n- Fuzz testing of IRC message parsing\n\nReview methodology: golangci-lint with extended linters, manual code review focused on concurrency, crypto, and error handling patterns.",
+  "created_at": "2026-08-08T06:18:14.706002Z"
+}

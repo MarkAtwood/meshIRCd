@@ -1,0 +1,29 @@
+{
+  "id": "ircd-9g32.1",
+  "title": "HandleAUTHENTICATE reads c.account/c.sasl without lock",
+  "description": "**Location:** ircv3.go:320-334\n\n**Issue:** HandleAUTHENTICATE reads `c.account` (line 320) and `c.sasl.State` (line 334) without holding `c.mu`, but completeAuth writes these fields under `c.mu.Lock()` (lines 474-478).\n\n**What goes wrong:**\nIf two goroutines handle messages for the same client concurrently (e.g., rapid AUTHENTICATE commands or a message arriving during auth completion), there is a data race. The read of c.account could see a torn value or miss a concurrent write.\n\n**Fix:**\nEither:\n1. Hold c.mu.RLock() when reading c.account and c.sasl.State in HandleAUTHENTICATE\n2. Make sasl.State an atomic value if only State needs synchronization\n3. Document that HandleAUTHENTICATE is never called concurrently for the same client (protocol guarantee)",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:59:04.091201Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:10:40.80598Z",
+  "closed_at": "2026-08-08T22:10:40.80598Z",
+  "close_reason": "Fixed in convergence iteration 5: Added proper locking when reading c.account and c.sasl.State in HandleAUTHENTICATE",
+  "labels": [
+    "correctness",
+    "concurrency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-9g32.1",
+      "depends_on_id": "ircd-9g32",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:59:04.151964Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

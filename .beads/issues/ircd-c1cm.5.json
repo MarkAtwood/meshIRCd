@@ -1,0 +1,28 @@
+{
+  "id": "ircd-c1cm.5",
+  "title": "5-second channel event timeout undocumented as availability/consistency trade-off",
+  "description": "Multiple handlers use sendChanEventWithTimeout with 5 seconds (lines 956, 994, 1030, etc.):\n\n```go\nif !ch.sendChanEventWithTimeout(evRemoteJoin{user: ru, modes: modes}, 5*time.Second) {\n    log.Printf(\"federation: timeout sending remote join...\")\n}\n```\n\nOn timeout, the event is dropped silently (only logged). This is a deliberate availability-over-consistency choice but not documented. A stuck channel causes message loss.\n\nConsider: document this trade-off, or implement retry/queue for dropped events.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:17:00.693482Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:24:45.139171Z",
+  "closed_at": "2026-08-08T09:24:45.139171Z",
+  "close_reason": "Fixed in review round 1",
+  "labels": [
+    "readability",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-c1cm.5",
+      "depends_on_id": "ircd-c1cm",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:17:00.754459Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

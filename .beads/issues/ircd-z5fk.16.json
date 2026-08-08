@@ -1,0 +1,27 @@
+{
+  "id": "ircd-z5fk.16",
+  "title": "Good: Security checks for user ownership before accepting identity claims",
+  "description": "The code correctly validates that UserOnline and IdentityUpdate messages come from the user's home server before trusting identity claims.\n\nAt handleUserOnline (line 564-570):\n```go\n// Verify the message origin owns this user (prevent server A from\n// announcing users homed on server B)\nif !fm.isUserOwnedByOrigin(userURN, env.Origin) {\n    log.Printf(\"federation: rejected UserOnline for %s from non-home server %s\", userURN, env.Origin)\n    fm.sendError(peer, ErrUnknownOrigin, \"cannot announce user on different server\", env.ID)\n    return\n}\n```\n\nSimilarly at handleIdentityUpdate (line 1328-1333) and processFullSyncUsers (line 978-982).\n\nThis is correct defense-in-depth: even though messages are signed, verifying the origin-user relationship prevents cross-server identity spoofing attacks.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:26:57.48796Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:06:40.527532Z",
+  "closed_at": "2026-08-08T07:06:40.527532Z",
+  "close_reason": "Duplicate of ircd-bgo5.11",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-z5fk.16",
+      "depends_on_id": "ircd-z5fk",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:26:57.511067Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

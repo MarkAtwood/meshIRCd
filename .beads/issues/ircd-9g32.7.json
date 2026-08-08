@@ -1,0 +1,27 @@
+{
+  "id": "ircd-9g32.7",
+  "title": "Well-done: Atomic account registration prevents race",
+  "description": "**Location:** ircv3.go:88-102, 440\n\nRegisterOrGet atomically registers a new account or returns an existing one under a single lock acquisition. This prevents the race condition where two connections with the same DID could register simultaneously and create duplicate accounts.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T22:00:10.833807Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:10:48.637795Z",
+  "closed_at": "2026-08-08T22:10:48.637795Z",
+  "close_reason": "Fixed in convergence iteration 5: Positive finding - atomic account registration is correct",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-9g32.7",
+      "depends_on_id": "ircd-9g32",
+      "type": "parent-child",
+      "created_at": "2026-08-08T22:00:10.888896Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

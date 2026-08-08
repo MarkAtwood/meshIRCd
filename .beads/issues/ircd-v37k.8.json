@@ -1,0 +1,30 @@
+{
+  "id": "ircd-v37k.8",
+  "title": "Correctness: trySendChanEvent ignores channel shutdown state",
+  "description": "Location: main.go:480-488\n\ntrySendChanEvent() does a non-blocking send but doesn't check if the channel is shutting down:\n\n```go\nfunc (ch *Channel) trySendChanEvent(ev chanEvent) bool {\n    select {\n    case ch.events \u003c- ev:\n        return true\n    default:\n        log.Printf(\"warning: dropped %T event for channel %s (queue full)\", ev, ch.name)\n        return false\n    }\n}\n```\n\nAfter removeChannelIfEmpty() deletes the channel from s.channels and sends evShutdown, but before it calls close(ch.events), another goroutine could call trySendChanEvent on this orphaned channel. The event would either:\n1. Queue up and be ignored (channel is shutting down)\n2. Block forever if evShutdown hasn't been processed yet\n3. Panic if ch.events is already closed\n\nRecommendation: Add a shutdown flag or check ch.done before sending:\n```go\nselect {\ncase \u003c-ch.done:\n    return false // channel shutting down\ncase ch.events \u003c- ev:\n    return true\ndefault:\n    return false\n}\n```",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:16:32.920246Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:45:49.951709Z",
+  "started_at": "2026-08-08T08:59:53.739853Z",
+  "closed_at": "2026-08-08T09:45:49.951709Z",
+  "close_reason": "Fixed in final cleanup round",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-v37k.8",
+      "depends_on_id": "ircd-v37k",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:16:32.936971Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

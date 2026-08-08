@@ -1,0 +1,28 @@
+{
+  "id": "ircd-jwsy.2",
+  "title": "chathistory.go: timestamp formatted as UTC but time not converted to UTC",
+  "description": "File: chathistory.go, line 479\n\nThe time tag is formatted with a Z suffix (UTC indicator) but the underlying time.Time may be in a different timezone:\n\n```go\n\"time\": msg.Time.Format(\"2006-01-02T15:04:05.000Z\"),\n```\n\nIf msg.Time is stored in local timezone (e.g., PDT), this produces incorrect timestamps like '2026-08-07T14:30:00.000Z' when the actual UTC time is '2026-08-07T21:30:00.000Z'.\n\nTrigger: Store message with non-UTC time, retrieve via CHATHISTORY\nExpected: Correct UTC timestamp\nActual: Local time with false Z suffix\n\nFix: msg.Time.UTC().Format(...)",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:37:21.868691Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:51:25.015481Z",
+  "closed_at": "2026-08-08T21:51:25.015481Z",
+  "close_reason": "Fixed in convergence iteration 4: time converted to UTC before formatting",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-jwsy.2",
+      "depends_on_id": "ircd-jwsy",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:37:21.924033Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

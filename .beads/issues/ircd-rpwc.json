@@ -1,0 +1,19 @@
+{
+  "id": "ircd-rpwc",
+  "title": "Review: IRCD 2026-08-08",
+  "description": "Review confidence: 15% chance of missed bug.\n\nLeast confident areas:\n- Federation protocol (peer.go, federation.go) - only partial review\n- SASL state machine edge cases (ircv3.go)\n- Channel actor model race conditions under extreme load\n\nWould raise confidence if:\n- Full review of federation.go and discovery.go\n- Stress testing with concurrent channel operations\n- Review of identity.go cryptographic implementation",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:15:35.547205Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:11:28.549934Z",
+  "started_at": "2026-08-08T21:15:35.661377Z",
+  "closed_at": "2026-08-08T22:11:28.549934Z",
+  "close_reason": "Review epic complete",
+  "labels": [
+    "review"
+  ]
+}

@@ -1,0 +1,5 @@
+{"id":"019fe08a-2a74-749f-b98e-6503701b413e","issue_id":"ircd-juww.1","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T08:42:59.060304Z"}
+{"id":"019fe08a-2a7a-7246-ba1e-bdad54e8bc7b","issue_id":"ircd-juww.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T08:42:59.066149Z"}
+{"id":"019fe08a-2a7d-7e7b-aa1b-c7c2d4c78994","issue_id":"ircd-juww.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: noctx","created_at":"2026-08-08T08:42:59.069949Z"}
+{"id":"019fe08a-2a81-7a6f-9e74-5be31a44d2e7","issue_id":"ircd-juww.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T08:42:59.073685Z"}
+{"id":"019fe08e-5386-7d6d-a12f-8d73191e9d6c","issue_id":"ircd-juww.1","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed: Use tls.Dialer with DialContext for cancellation support","created_at":"2026-08-08T08:47:31.71888Z"}

@@ -2,13 +2,15 @@
   "id": "IRCD-0001.2",
   "title": "handleChannelMode lock juggling is awkward but correct",
   "description": "In handleChannelMode (lines 1072-1079 and 1096-1105), the code unlocks ch.mu, calls IsMember() which takes its own read lock, then relocks ch.mu. This is correct for deadlock avoidance but reads awkwardly.\n\nThe pattern is repeated for 'o'/'v' modes and 'b' (ban list) mode. It's the right approach given IsMember takes its own lock, but the unlock-check-relock dance in a loop obscures the logic.\n\nFile: /Volumes/Attic/Desktop/Projects/Tasks/ircd/main.go\nLines: 1072-1079, 1096-1105\n\nNot a bug — documenting as a design decision. A comment explaining why the lock is released would help readers.",
-  "status": "open",
+  "status": "closed",
   "priority": 3,
   "issue_type": "decision",
   "owner": "me@mark.atwood.name",
   "created_at": "2026-08-05T20:28:38.384556Z",
   "created_by": "Mark Atwood",
-  "updated_at": "2026-08-05T20:28:38.384556Z",
+  "updated_at": "2026-08-08T06:28:36.393021Z",
+  "closed_at": "2026-08-08T06:28:36.393021Z",
+  "close_reason": "Documented positive pattern, no fix needed",
   "labels": [
     "elegance",
     "review"

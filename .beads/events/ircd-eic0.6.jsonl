@@ -1,0 +1,4 @@
+{"id":"019fe357-5231-76f5-bc6f-375885b6caba","issue_id":"ircd-eic0.6","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:46:18.545457Z"}
+{"id":"019fe357-5236-75fb-bfa1-aec3ccb5746d","issue_id":"ircd-eic0.6","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: efficiency","created_at":"2026-08-08T21:46:18.550392Z"}
+{"id":"019fe357-523a-79ee-bffe-30b5a98ad918","issue_id":"ircd-eic0.6","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:46:18.554651Z"}
+{"id":"019fe35c-b48c-7c73-9279-603197b4227d","issue_id":"ircd-eic0.6","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"P2 efficiency: double JSON unmarshal (same as ircd-q2m8.7)","created_at":"2026-08-08T21:52:11.404816Z"}

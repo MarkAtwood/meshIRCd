@@ -1,0 +1,19 @@
+{
+  "id": "ircd-wieh",
+  "title": "Review: federation.go 2026-08-07",
+  "description": "Review confidence: 20% chance of missed bug.\n\nLeast confident areas:\n- PeerConnection methods (Connect, SendEnvelope, ReconnectWithBackoff) not in this file - could have race conditions there\n- Channel event handler implementations (handleRemoteJoin etc.) interact with Channel struct not fully visible\n- Discovery and Deduplicator implementations not reviewed\n\nWould raise confidence if:\n- Full review of peer.go, channel.go, and discovery.go\n- Race detector test coverage for federation sync scenarios\n- Integration tests for partition/reconnect scenarios",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:15:40.800132Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:23:20.376284Z",
+  "started_at": "2026-08-08T06:15:40.88468Z",
+  "closed_at": "2026-08-08T08:23:20.376284Z",
+  "close_reason": "Stale claim, resetting",
+  "labels": [
+    "review"
+  ]
+}

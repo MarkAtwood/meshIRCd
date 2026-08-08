@@ -1,0 +1,28 @@
+{
+  "id": "ircd-dntp.4",
+  "title": "handleNickChange: TOCTOU race between nick collision check and update",
+  "description": "Lines 644-657: checkNickCollision is called without holding fm.mu, then fm.mu.Lock() is acquired for the update. Between the collision check and the lock acquisition, another goroutine could process a UserOnline or NickChange for the same nick, causing a collision the check missed. Move the collision check inside the lock, or use a different synchronization strategy.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:20:29.685374Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:35.731832Z",
+  "closed_at": "2026-08-08T07:04:35.731832Z",
+  "close_reason": "Duplicate of ircd-00bk.2",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-dntp.4",
+      "depends_on_id": "ircd-dntp",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:20:29.710502Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

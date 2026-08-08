@@ -1,0 +1,30 @@
+{
+  "id": "ircd-2mk1.6",
+  "title": "Security: notifyWatchers iterates all clients for every login/logout",
+  "description": "Location: main.go:1592-1629. notifyWatchers copies all clients then iterates all of them checking watch/monitor lists. O(clients * watchers) on every connect/disconnect. With 1000 clients each watching 100 nicks, this is 100K operations per login. Consider: inverted index mapping nick-\u003ewatchers, or lazy notification.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:16:22.718321Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:00:08.685176Z",
+  "started_at": "2026-08-08T19:40:56.47328Z",
+  "closed_at": "2026-08-08T20:00:08.685176Z",
+  "close_reason": "Replaced O(n) with O(1) map lookups",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-2mk1.6",
+      "depends_on_id": "ircd-2mk1",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:16:22.738399Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

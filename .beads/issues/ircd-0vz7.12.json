@@ -1,0 +1,28 @@
+{
+  "id": "ircd-0vz7.12",
+  "title": "GitHub poll auth success path calls completeAuth after m.CancelAuth",
+  "description": "ircv3.go:796-804 - In pollGitHubAuth success path: h.accounts operations, then h.completeAuth(c, account) which locks c.mu. But the outer PollAuth method (github.go:498) already called m.CancelAuth(c) on success. This is fine but creates confusing ownership - the cancel already happened before completeAuth modifies c.sasl. Consider documenting this contract.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:53:35.646793Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:08:00.321684Z",
+  "closed_at": "2026-08-08T09:08:00.321684Z",
+  "close_reason": "Closed",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-0vz7.12",
+      "depends_on_id": "ircd-0vz7",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:53:35.677622Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

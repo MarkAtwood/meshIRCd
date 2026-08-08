@@ -1,0 +1,4 @@
+{"id":"019fe32e-32dd-74f9-ac38-6dcaa6663207","issue_id":"ircd-4ae6.1","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:01:23.549327Z"}
+{"id":"019fe32e-32e3-793b-8123-6337c61fae07","issue_id":"ircd-4ae6.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T21:01:23.555606Z"}
+{"id":"019fe32e-32e7-772b-8f8b-d6b513588036","issue_id":"ircd-4ae6.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:01:23.559471Z"}
+{"id":"019fe33a-407b-7196-bbbb-1e3428e87098","issue_id":"ircd-4ae6.1","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in convergence iteration 2 - capture awayMsg before releasing lock","created_at":"2026-08-08T21:14:33.467105Z"}

@@ -1,0 +1,5 @@
+{"id":"019fe0bc-3329-7bb4-aee2-4900067624d0","issue_id":"ircd-ta1b.3","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T09:37:38.089768Z"}
+{"id":"019fe0bc-3331-7659-8771-af7b16da7b42","issue_id":"ircd-ta1b.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T09:37:38.097417Z"}
+{"id":"019fe0bc-3335-7708-b77e-acb5593957af","issue_id":"ircd-ta1b.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: untrusted-input","created_at":"2026-08-08T09:37:38.101461Z"}
+{"id":"019fe0bc-3339-7130-be3d-3ac85b7c7467","issue_id":"ircd-ta1b.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T09:37:38.105078Z"}
+{"id":"019fe0c2-f5ae-7d46-92fa-07a211a58432","issue_id":"ircd-ta1b.3","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in review round 3: Added ts field validation - must be present and valid RFC3339 format","created_at":"2026-08-08T09:45:01.102871Z"}

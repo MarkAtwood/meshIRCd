@@ -1,0 +1,28 @@
+{
+  "id": "ircd-v37k.10",
+  "title": "Correctness: ChallengeStore.Get uses Lock instead of RLock",
+  "description": "Location: main.go:1136-1146\n\nChallengeStore.Get() acquires a write lock even though it only needs to read in the common case:\n\n```go\nfunc (cs *ChallengeStore) Get(c *Client) string {\n    cs.mu.Lock()\n    defer cs.mu.Unlock()\n    if pc, ok := cs.challenges[c]; ok {\n        if time.Now().Before(pc.Expires) {\n            return pc.Challenge\n        }\n        // Clean up expired entry\n        delete(cs.challenges, c)\n    }\n    return \"\"\n}\n```\n\nThe write lock is needed for the delete path, but this pessimistically blocks concurrent reads. Could use RWMutex and upgrade to write lock only when deletion needed:\n\n```go\nfunc (cs *ChallengeStore) Get(c *Client) string {\n    cs.mu.RLock()\n    pc, ok := cs.challenges[c]\n    if !ok {\n        cs.mu.RUnlock()\n        return \"\"\n    }\n    if time.Now().Before(pc.Expires) {\n        challenge := pc.Challenge\n        cs.mu.RUnlock()\n        return challenge\n    }\n    cs.mu.RUnlock()\n    // Expired - upgrade to write lock and clean up\n    cs.mu.Lock()\n    delete(cs.challenges, c)\n    cs.mu.Unlock()\n    return \"\"\n}\n```\n\nImpact: Reduced concurrency during identity verification flows.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:16:46.988745Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:05:03.624624Z",
+  "closed_at": "2026-08-08T07:05:03.624624Z",
+  "close_reason": "Duplicate of ircd-mvmq.11",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-v37k.10",
+      "depends_on_id": "ircd-v37k",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:16:47.012036Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

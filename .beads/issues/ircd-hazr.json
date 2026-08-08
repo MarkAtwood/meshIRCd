@@ -1,0 +1,19 @@
+{
+  "id": "ircd-hazr",
+  "title": "Review: IRCD 2026-08-08",
+  "description": "Review of identity_test.go\n\nFindings:\n- 1 go-idiom issue (P2): Direct error comparison instead of errors.Is()\n\nWhat's good:\n- Comprehensive table-driven tests with named subtests\n- Good edge case coverage: empty, nested at limit, over limit, arrays, mixed nesting\n- Security-conscious: tests brackets-in-strings to prevent false positives on JSON parsing\n- Tests escaped quotes handling\n- Includes attack vector test with 50-level deep nesting\n\nReview confidence: 10% chance of missed bug.\nLeast confident areas: None - file is small and straightforward.\nWould raise confidence if: n/a - full coverage achieved.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:36:40.867693Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:53:49.799578Z",
+  "started_at": "2026-08-08T20:36:59.797119Z",
+  "closed_at": "2026-08-08T20:53:49.799578Z",
+  "close_reason": "Fixed all child issues",
+  "labels": [
+    "review"
+  ]
+}

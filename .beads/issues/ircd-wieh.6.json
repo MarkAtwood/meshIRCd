@@ -1,0 +1,31 @@
+{
+  "id": "ircd-wieh.6",
+  "title": "handlePrivateMessage uses unchecked array index on URN parsing",
+  "description": "Lines 838-841: The code splits toURN by ':' and accesses parts[4] without checking length:\n```go\nparts := strings.Split(toURN, \":\")\nif len(parts) \u003c 5 {\n    return\n}\ntargetNick := parts[4]\n```\n\nThis is safe because of the length check. However, the same pattern at lines 894-898 (handleNotice) also correctly guards. But if a malformed URN with exactly 5 empty parts passes (e.g. '::::'), targetNick will be empty string, and getClient('') will be called.\n\nTrigger: Malformed toURN field in PrivateMessage from peer\nBad behavior: getClient called with empty nick, behavior depends on getClient implementation\n\nNote: This is defense-in-depth; the peer should validate before sending. But the receiver should not crash or behave unexpectedly.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:16:19.31864Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:45:50.026007Z",
+  "started_at": "2026-08-08T08:59:32.212145Z",
+  "closed_at": "2026-08-08T09:45:50.026007Z",
+  "close_reason": "Fixed in final cleanup round",
+  "labels": [
+    "correctness",
+    "untrusted-input",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-wieh.6",
+      "depends_on_id": "ircd-wieh",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:16:19.338595Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

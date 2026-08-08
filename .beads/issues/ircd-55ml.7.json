@@ -1,0 +1,28 @@
+{
+  "id": "ircd-55ml.7",
+  "title": "federation.go:449-458 - signature verification before dedupe check wastes CPU",
+  "description": "In handlePeerMessage, signature verification (line 449) happens BEFORE the dedupe check (line 456):\n\n```go\n// Line 449-453\nif err := VerifyEnvelopeData(raw, pubkey); err != nil {\n    log.Printf(\"federation: signature verification failed...\")\n    fm.sendError(peer, ErrInvalidSignature, ...)\n    return\n}\n\n// Line 456-458\nif fm.dedupe.IsDuplicate(env.ID) {\n    return // Already processed\n}\n```\n\nSignature verification (Ed25519 verify) is computationally expensive. Dedupe check (map lookup on event ID) is O(1).\n\nFailure scenario: Attacker replays valid signed messages to waste CPU on signature verification. Each replay incurs full Ed25519 verify cost before being rejected as duplicate.\n\nSuggested fix: Move dedupe check before signature verification. Note: This changes security semantics slightly - an attacker could check if a message ID exists without providing a valid signature. If message ID privacy matters, keep current order; otherwise reorder for efficiency.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:39:41.741269Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:44:53.3504Z",
+  "closed_at": "2026-08-08T09:44:53.3504Z",
+  "close_reason": "Fixed in review round 3: Moved dedupe check before signature verification for efficiency",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-55ml.7",
+      "depends_on_id": "ircd-55ml",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:39:41.786235Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

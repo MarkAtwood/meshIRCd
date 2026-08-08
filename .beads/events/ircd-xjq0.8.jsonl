@@ -1,0 +1,4 @@
+{"id":"019fe31e-0132-761e-82bf-20e0f5cc5007","issue_id":"ircd-xjq0.8","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T20:43:42.258402Z"}
+{"id":"019fe31e-013a-7714-8b7a-35d562e02712","issue_id":"ircd-xjq0.8","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: efficiency","created_at":"2026-08-08T20:43:42.266465Z"}
+{"id":"019fe31e-013e-76ce-aeb2-cee443a217ce","issue_id":"ircd-xjq0.8","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T20:43:42.270446Z"}
+{"id":"019fe327-7803-79e3-8ab3-32a446dfa6b6","issue_id":"ircd-xjq0.8","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Deferred: P2 efficiency issue - accept loop error handling is acceptable, backoff can be added if CPU spike observed","created_at":"2026-08-08T20:54:02.499648Z"}

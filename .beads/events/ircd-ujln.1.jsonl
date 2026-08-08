@@ -1,0 +1,5 @@
+{"id":"019fe01f-be42-7249-ac7c-bbbc5684a7ad","issue_id":"ircd-ujln.1","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T06:46:44.546151Z"}
+{"id":"019fe01f-be49-7e9a-830a-369c2eb70211","issue_id":"ircd-ujln.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: go-idiom","created_at":"2026-08-08T06:46:44.553957Z"}
+{"id":"019fe01f-be4d-76a3-ae6c-e7c8e2ae2e59","issue_id":"ircd-ujln.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: dead-code","created_at":"2026-08-08T06:46:44.557435Z"}
+{"id":"019fe01f-be50-77a1-bd6c-636624bdfbd9","issue_id":"ircd-ujln.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T06:46:44.5605Z"}
+{"id":"019fe032-fa8a-7c7f-ba42-a60be48dd500","issue_id":"ircd-ujln.1","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Duplicate of ircd-0vz7.1","created_at":"2026-08-08T07:07:45.16282Z"}

@@ -1,0 +1,28 @@
+{
+  "id": "ircd-nreg.8",
+  "title": "HTTP requests missing context in identity resolution",
+  "description": "Location: main.go identity-related code calls external functions that use http.Get without context.\n\nThe main.go handleMETADATA code calls VerifyIdentityProof and other identity functions. Per the noctx linter findings, identity.go:305 uses client.Get() without context, and discovery.go has similar issues.\n\nWhile main.go itself doesn't make direct HTTP calls, the identity verification path it triggers (METADATA SET -\u003e VerifyIdentityProof -\u003e did:web resolution) lacks cancellation and timeout control.\n\nIf a malicious user provides a did:web identity pointing to a slow server, the verification blocks indefinitely. This is a DoS vector.\n\nAdd context.Context to identity verification path and enforce reasonable timeouts (e.g. 10 seconds for DID document fetch).",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:46:45.111127Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:54:33.822014Z",
+  "closed_at": "2026-08-08T20:54:33.822014Z",
+  "close_reason": "Fixed: Added context parameter to resolveDIDWeb and ResolveDIDDocument",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-nreg.8",
+      "depends_on_id": "ircd-nreg",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:46:45.162262Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

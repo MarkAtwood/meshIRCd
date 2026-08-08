@@ -1,0 +1,30 @@
+{
+  "id": "ircd-2mk1.10",
+  "title": "Correctness: tryRegister sets c.registered without holding lock",
+  "description": "Location: main.go:1569. c.registered = true is set without holding c.mu. While currently only called from handleNICK/handleUSER/handleCAP which are sequential in the read loop, this field is read in handleMessage line 1333 without a lock. Could race with concurrent capNeg read. Should hold c.mu when setting registered.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:16:40.886589Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:51:22.56813Z",
+  "started_at": "2026-08-08T08:29:13.805789Z",
+  "closed_at": "2026-08-08T08:51:22.56813Z",
+  "close_reason": "Fixed in cleanup workflow",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-2mk1.10",
+      "depends_on_id": "ircd-2mk1",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:16:40.904869Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

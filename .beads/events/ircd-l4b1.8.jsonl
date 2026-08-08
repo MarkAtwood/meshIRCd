@@ -1,0 +1,4 @@
+{"id":"019fe34f-1e86-78f4-84df-ad30e3d9f5cd","issue_id":"ircd-l4b1.8","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:37:21.030588Z"}
+{"id":"019fe34f-1e8b-7795-9b43-1dbac2ad6923","issue_id":"ircd-l4b1.8","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: readability","created_at":"2026-08-08T21:37:21.035498Z"}
+{"id":"019fe34f-1e8f-781e-82be-086ccfe90869","issue_id":"ircd-l4b1.8","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:37:21.039533Z"}
+{"id":"019fe35b-b35c-77bc-a5ea-c05d65a586a3","issue_id":"ircd-l4b1.8","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"P3 documentation: DER offset magic number","created_at":"2026-08-08T21:51:05.564508Z"}

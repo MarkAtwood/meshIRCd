@@ -1,0 +1,27 @@
+{
+  "id": "ircd-5x0o.9",
+  "title": "DIDWebMaxSize limit is good DoS prevention",
+  "description": "File: identity.go:35, 316-320\n\n```go\nDIDWebMaxSize = 64 * 1024 // 64KB max for DID documents\n\nbody, err := io.ReadAll(io.LimitReader(resp.Body, DIDWebMaxSize+1))\nif len(body) \u003e DIDWebMaxSize {\n    return nil, fmt.Errorf(\"did:web document too large (max %d bytes)\", DIDWebMaxSize)\n}\n```\n\nGood pattern:\n- LimitReader+1 then check allows distinguishing 'exactly at limit' from 'over limit'\n- Prevents memory exhaustion from malicious DID documents\n- 64KB is generous for DID documents while still preventing abuse\n\nWorth keeping.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:46:33.27246Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:54:17.589553Z",
+  "closed_at": "2026-08-08T20:54:17.589553Z",
+  "close_reason": "Positive finding - no fix needed, good pattern acknowledged",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-5x0o.9",
+      "depends_on_id": "ircd-5x0o",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:46:33.315808Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

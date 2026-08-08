@@ -1,0 +1,4 @@
+{"id":"019fe31c-c133-703a-a88e-fdbad28b1b8e","issue_id":"ircd-xjq0.4","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T20:42:20.339015Z"}
+{"id":"019fe31c-c13a-7864-8afe-4ff6a789173b","issue_id":"ircd-xjq0.4","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T20:42:20.34655Z"}
+{"id":"019fe31c-c13e-74f5-a287-a43a706e40c7","issue_id":"ircd-xjq0.4","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T20:42:20.350325Z"}
+{"id":"019fe327-5c62-7e0d-a59d-9f0a39ffdd68","issue_id":"ircd-xjq0.4","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed: Replaced fmt.Sscanf with strconv.Atoi for channel limit and port parsing","created_at":"2026-08-08T20:53:55.426921Z"}

@@ -1,0 +1,28 @@
+{
+  "id": "ircd-zchd.2",
+  "title": "resolveVerificationMethod returns unwrapped DecodeBase58 error",
+  "description": "**File:** identity.go\n\n**Location:** Line 791\n\n**Issue:** Error from DecodeBase58 is returned without wrapping:\n```go\ndecoded, err := DecodeBase58(pk.PublicKeyMultibase[1:])\nif err != nil {\n    return nil, err\n}\n```\n\nPer Go idiom: \"No bare return err without context at package boundaries - wrap or the caller gets a mystery\"\n\n**What goes wrong:**\nCaller receives generic \"invalid base58 character: X\" with no indication it came from public key decoding in verification method resolution.\n\n**Fix:**\n```go\nreturn nil, fmt.Errorf(\"decode public key multibase: %w\", err)\n```",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:42:27.257905Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:45:05.856626Z",
+  "closed_at": "2026-08-08T08:45:05.856626Z",
+  "close_reason": "Fixed: wrapped DecodeBase58 error with context",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-zchd.2",
+      "depends_on_id": "ircd-zchd",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:42:27.300946Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

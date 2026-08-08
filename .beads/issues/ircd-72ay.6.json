@@ -1,0 +1,29 @@
+{
+  "id": "ircd-72ay.6",
+  "title": "Federation Ed25519 key stored unencrypted at rest",
+  "description": "Lines 2969-2975 write the Ed25519 federation private key as plain PEM with mode 0600. While file permissions prevent casual access, the key is readable by root and vulnerable to disk theft, backup exposure, or privilege escalation.\n\nRisk: federation key compromise allows impersonating this server to the entire mesh.\n\nMitigation options:\n1. Document threat model accepts this (operator must protect the disk)\n2. Encrypt with passphrase-derived key, prompt at startup\n3. Use platform keychain/HSM for key storage",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:25:17.748587Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:05:54.971627Z",
+  "closed_at": "2026-08-08T07:05:54.971627Z",
+  "close_reason": "Duplicate of ircd-00bk.6",
+  "labels": [
+    "crypto-security",
+    "storage",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-72ay.6",
+      "depends_on_id": "ircd-72ay",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:25:17.772532Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

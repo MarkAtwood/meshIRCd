@@ -1,0 +1,30 @@
+{
+  "id": "ircd-0vz7.11",
+  "title": "completeAuth sets sasl.State but then SASLSession is about to be reset",
+  "description": "ircv3.go:553 - completeAuth sets c.sasl.State = SASLCompleted, but this is called from finishSASL which has 'defer func() { c.sasl = SASLSession{} }()' at line 447-449. The state is immediately overwritten. Either move the defer to not reset on success, or don't bother setting State in completeAuth.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:53:32.091637Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:12:41.827815Z",
+  "started_at": "2026-08-08T09:12:30.830841Z",
+  "closed_at": "2026-08-08T09:12:41.827815Z",
+  "close_reason": "Fixed: Removed redundant c.sasl.State = SASLCompleted in completeAuth since finishSASL defer resets it",
+  "labels": [
+    "elegance",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-0vz7.11",
+      "depends_on_id": "ircd-0vz7",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:53:32.126882Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

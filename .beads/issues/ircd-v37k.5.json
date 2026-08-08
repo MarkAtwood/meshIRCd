@@ -1,0 +1,30 @@
+{
+  "id": "ircd-v37k.5",
+  "title": "Error handling: JSON unmarshal error logged but identity doc.Proof could be nil",
+  "description": "Location: main.go:2726-2729\n\nAfter parsing the identity document JSON, the code checks doc.Proof for the challenge:\n\n```go\n// Verify the proof's challenge matches the server-issued challenge\nif doc.Proof == nil || doc.Proof.Challenge != pendingChallenge {\n    c.Send(fmt.Sprintf(\":%s FAIL METADATA INVALID_VALUE identity :Challenge mismatch; proof must use server-issued challenge\", s.name))\n    return\n}\n```\n\nThis is correct - it handles nil Proof. However, the error message 'Challenge mismatch' is misleading when doc.Proof is nil; it should distinguish 'no proof provided' from 'wrong challenge'.\n\nMore importantly, at line 2220-2235 in WHOIS, a similar pattern parses the identity but doesn't verify the Proof field before accessing doc.ID, doc.AlsoKnownAs, doc.Service - all of which are optional fields. If the stored identity JSON is malformed (e.g., from a bug or future schema change), these could panic.\n\nRecommendation: Validate required fields before accessing, or handle gracefully.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:16:15.504584Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:45:49.839945Z",
+  "started_at": "2026-08-08T08:59:32.017954Z",
+  "closed_at": "2026-08-08T09:45:49.839945Z",
+  "close_reason": "Fixed in final cleanup round",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-v37k.5",
+      "depends_on_id": "ircd-v37k",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:16:15.529843Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

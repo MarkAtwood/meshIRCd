@@ -1,0 +1,30 @@
+{
+  "id": "ircd-00bk.17",
+  "title": "handleSyncResponse events iteration: type assertion failures silently skipped",
+  "description": "Location: federation.go:955-968\n\n```go\nif events, ok := raw[\"events\"].([]interface{}); ok {\n    for _, ev := range events {\n        if evMap, ok := ev.(map[string]interface{}); ok {\n            var evEnv Envelope\n            data, _ := json.Marshal(evMap)  // Error ignored (already filed)\n            if json.Unmarshal(data, \u0026evEnv) == nil {\n                if !fm.dedupe.IsDuplicate(evEnv.ID) {\n                    fm.handlePeerMessage(peer, \u0026evEnv, evMap)\n                }\n            }\n        }\n    }\n}\n```\n\nIf any event in the array is not a map (e.g., null, string, number), it's silently skipped. More critically, if json.Unmarshal fails (malformed envelope), the event is silently skipped.\n\nFailure scenario: Attacker sends SyncResponse with events containing mix of valid events and malformed data. Valid events process normally but malformed ones are silently dropped. The receiving server's state may be incomplete compared to what the sender intended, with no indication of the problem.\n\nFix: Log unmarshal failures. Consider sending ErrMalformed for batches containing invalid events.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:53:55.460416Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:51:16.630358Z",
+  "started_at": "2026-08-08T08:28:59.98679Z",
+  "closed_at": "2026-08-08T08:51:16.630358Z",
+  "close_reason": "Fixed in cleanup workflow",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-00bk.17",
+      "depends_on_id": "ircd-00bk",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:53:55.49229Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

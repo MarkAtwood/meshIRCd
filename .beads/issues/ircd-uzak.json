@@ -1,0 +1,19 @@
+{
+  "id": "ircd-uzak",
+  "title": "Review: IRCD 2026-08-08",
+  "description": "Review of ircv3.go following bug fixes.\n\n## Findings Summary\n- P0: 1 (error comparison)\n- P1: 2 (race conditions in SASL/GitHub auth)\n- P2: 1 (design issue with BroadcastWithTags)\n\n## Confidence Calibration\nReview confidence: 15% chance of missed bug.\nLeast confident areas: interactions between Client fields and goroutines, particularly timing windows in GitHub device flow cancellation.\nWould raise confidence if: full code path review of all callers and integration tests for concurrent SASL flows.\n\n## What's Good\n- Constant-time password comparison (subtle.ConstantTimeCompare) at line 524\n- sync.Once used correctly to prevent double-close panic in cancelGitHubAuth\n- Tag escaping handles backslash sequences correctly with placeholder approach\n- Clear separation of SASL mechanisms with individual auth* functions",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T07:23:21.098657Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:23:20.140759Z",
+  "started_at": "2026-08-08T07:23:21.203233Z",
+  "closed_at": "2026-08-08T08:23:20.140759Z",
+  "close_reason": "Stale claim, resetting",
+  "labels": [
+    "review"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "ircd-juww.4",
+  "title": "peer.go:415-419 - readLoop stop check is racy with blocking read",
+  "description": "The readLoop uses a non-blocking stopCh check followed by a blocking read:\n\n```go\nselect {\ncase \u003c-p.stopCh:\n    return\ndefault:\n}\n// ... blocking ReadBytes call\n```\n\nIf stopCh is closed between the select and ReadBytes, the read will block until deadline (60 seconds).\n\nLocation: peer.go:415-427, 432-435\n\nWhat goes wrong: Disconnect() closes stopCh but readLoop won't exit until the 60-second read deadline fires or the connection is closed. The conn.Close() in Disconnect() mitigates this by causing ReadBytes to error, but there's a window where the goroutine lingers.\n\nCurrent mitigation: Disconnect() closes conn before waiting on wg, so ReadBytes errors immediately. This is correct but the stopCh check is misleading - it only prevents starting a new read, not interrupting one in progress.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:43:20.529875Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:47:34.896697Z",
+  "closed_at": "2026-08-08T08:47:34.896697Z",
+  "close_reason": "Fixed: Added comment explaining Disconnect closes conn to unblock read",
+  "labels": [
+    "correctness",
+    "concurrency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-juww.4",
+      "depends_on_id": "ircd-juww",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:43:20.569695Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

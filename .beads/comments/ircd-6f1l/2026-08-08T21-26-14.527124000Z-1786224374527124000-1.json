@@ -1,0 +1,7 @@
+{
+  "id": "1786224374527124000-1",
+  "issue_id": "ircd-6f1l",
+  "author": "Mark Atwood",
+  "text": "Review confidence: 15% chance of missed bug.\nLeast confident areas: W3C DID spec compliance (verification method controller validation may have spec-compliant alternatives), full test coverage of edge cases in base58 encoding.\nWould raise confidence if: Running test suite with coverage report, checking against W3C DID test vectors.",
+  "created_at": "2026-08-08T21:26:14.527124Z"
+}

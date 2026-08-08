@@ -1,0 +1,28 @@
+{
+  "id": "ircd-nreg.4",
+  "title": "Unused function memberCount()",
+  "description": "Location: main.go:524\n\n```go\nfunc (ch *Channel) memberCount() int {\n    return len(ch.members)\n}\n```\n\nThis function is never called. Dead code. Remove it.\n\nDetected by golangci-lint (unused).",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:45:50.315673Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:54:32.884964Z",
+  "closed_at": "2026-08-08T20:54:32.884964Z",
+  "close_reason": "Fixed: Removed unused memberCount function",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-nreg.4",
+      "depends_on_id": "ircd-nreg",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:45:50.362155Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

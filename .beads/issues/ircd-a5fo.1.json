@@ -1,0 +1,29 @@
+{
+  "id": "ircd-a5fo.1",
+  "title": "HTTP/TLS calls missing context - requests cannot be cancelled",
+  "description": "Five locations use http.NewRequest or tls.Dial without context, meaning requests cannot be cancelled/timed out properly:\n\n- discovery.go:202 http.NewRequest\n- discovery.go:300 http.NewRequest  \n- discovery.go:435 tls.Dial\n- identity.go:263 http.Client.Get\n- peer.go:163 tls.Dial\n\nImpact: If a federation peer or discovery URL becomes unresponsive, these calls will hang indefinitely. In a federated IRC scenario, a malicious or broken peer could cause goroutines to accumulate.\n\nFix: Use http.NewRequestWithContext and tls.Dialer.DialContext with appropriate timeouts.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:16:25.876588Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:44.668991Z",
+  "closed_at": "2026-08-08T07:04:44.668991Z",
+  "close_reason": "Duplicate of ircd-huro.2",
+  "labels": [
+    "correctness",
+    "security",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-a5fo.1",
+      "depends_on_id": "ircd-a5fo",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:16:25.901748Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

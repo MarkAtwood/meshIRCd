@@ -1,0 +1,4 @@
+{"id":"019fe019-aa0a-70bb-ab65-c14123127f6d","issue_id":"ircd-yn25.6","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T06:40:06.154048Z"}
+{"id":"019fe019-aa0e-7259-9e50-eaa287487956","issue_id":"ircd-yn25.6","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: readability","created_at":"2026-08-08T06:40:06.158155Z"}
+{"id":"019fe019-aa11-79cb-ab04-4e59ffbe494c","issue_id":"ircd-yn25.6","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T06:40:06.161642Z"}
+{"id":"019fe0a6-3ef9-7a87-89ae-7710830b8b6b","issue_id":"ircd-yn25.6","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Won't fix: ValidateToken and ValidateTokenWithClient serve different purposes - one returns username, other returns full GitHubUser struct","created_at":"2026-08-08T09:13:39.321691Z"}

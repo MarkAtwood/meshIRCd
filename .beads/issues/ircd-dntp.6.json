@@ -1,0 +1,28 @@
+{
+  "id": "ircd-dntp.6",
+  "title": "handleUserOnline: same TOCTOU race as handleNickChange",
+  "description": "Lines 593-612: checkNickCollision is called without holding fm.mu, then fm.mu.Lock() is acquired for the insert. Between the collision check and the lock, two concurrent UserOnline events for the same nick could both pass the check, resulting in two remote users with the same nick stored under different URNs. This is the same race pattern as handleNickChange (ircd-dntp.4). Both should check-and-insert atomically under one lock.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:21:01.375387Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:35.770413Z",
+  "closed_at": "2026-08-08T07:04:35.770413Z",
+  "close_reason": "Duplicate of ircd-00bk.2",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-dntp.6",
+      "depends_on_id": "ircd-dntp",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:21:01.395724Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

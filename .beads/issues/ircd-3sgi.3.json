@@ -1,0 +1,29 @@
+{
+  "id": "ircd-3sgi.3",
+  "title": "ifElseChain in getHistory - convert to switch",
+  "description": "Location: chathistory.go:409-428\n\ngolangci-lint (gocritic) flags this if-else chain:\n  if isValidChannel(target) { ... }\n  else if target == \"*\" { ... }\n  else { ... }\n\nRewrite as:\n  switch {\n  case isValidChannel(target):\n      ...\n  case target == \"*\":\n      ...\n  default:\n      ...\n  }\n\nMinor readability improvement.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:45:58.681212Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:52:38.531188Z",
+  "closed_at": "2026-08-08T21:52:38.531188Z",
+  "close_reason": "P3 style: if-else chain to switch (same as ircd-jwsy.4)",
+  "labels": [
+    "readability",
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-3sgi.3",
+      "depends_on_id": "ircd-3sgi",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:45:58.735647Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

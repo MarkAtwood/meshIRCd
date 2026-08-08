@@ -1,0 +1,29 @@
+{
+  "id": "ircd-uyhm.2",
+  "title": "federation.go:1896 - validateServerURN is unused (dead code)",
+  "description": "The function validateServerURN (lines 1896-1908) is defined but never called anywhere in the codebase. golangci-lint flagged this as unused.\n\nWhat goes wrong: Dead code adds maintenance burden and may indicate an incomplete refactoring (the function exists but the callsites were removed or never added).\n\nAction: Either delete the function or add the missing call sites where server URNs should be validated (e.g., in handlePeerMessage where origin is used).\n\nLocation: federation.go:1896-1908",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:41:42.551158Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:46:36.437488Z",
+  "closed_at": "2026-08-08T08:46:36.437488Z",
+  "close_reason": "Fixed in review-fix loop",
+  "labels": [
+    "correctness",
+    "dead-code",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-uyhm.2",
+      "depends_on_id": "ircd-uyhm",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:41:42.595967Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

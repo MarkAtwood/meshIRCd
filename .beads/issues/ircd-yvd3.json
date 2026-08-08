@@ -1,0 +1,19 @@
+{
+  "id": "ircd-yvd3",
+  "title": "Review: main.go locks/channels 2026-08-08",
+  "description": "Review of main.go focusing on lock ordering and channel safety fixes.\n\n**Review Focus:**\n1. Are channels checked before send?\n2. Is lock ordering consistent?\n3. Any new races introduced?\n\n**Confidence:** 85% chance of no missed bugs in the reviewed patterns.\nLeast confident areas: Complex shutdown coordination paths.\nWould raise confidence if: go test -race passes with concurrent load.\n\n**Summary:**\n- Channel safety patterns (trySendChanEvent, sendChanEventWithTimeout, Client.Send) are correctly implemented\n- Lock ordering (s.mu -\u003e c.mu) is consistent throughout except one location\n- No obvious new races from the recent fixes\n\n**Findings:** 1",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T17:48:19.58808Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:11:29.278576Z",
+  "started_at": "2026-08-08T17:48:19.871561Z",
+  "closed_at": "2026-08-08T22:11:29.278576Z",
+  "close_reason": "Review epic complete",
+  "labels": [
+    "review"
+  ]
+}

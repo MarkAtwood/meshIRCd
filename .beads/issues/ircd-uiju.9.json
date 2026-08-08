@@ -1,0 +1,28 @@
+{
+  "id": "ircd-uiju.9",
+  "title": "No cleanup of expired pending auths without explicit trigger",
+  "description": "Location: github.go:519-528 (CleanupExpired)\n\nGitHubOAuthManager.CleanupExpired() exists but is never called. Expired pending auths accumulate in memory until the client disconnects.\n\nTrigger: Many users start device flow but never complete (abandon the auth)\nBad behavior: Memory leak in m.pending map\n\nFix: Either call CleanupExpired periodically via goroutine, or clean up lazily in GetPending/StartAuth",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:39:59.415307Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:05:30.86038Z",
+  "closed_at": "2026-08-08T07:05:30.86038Z",
+  "close_reason": "Duplicate of ircd-84is.4",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-uiju.9",
+      "depends_on_id": "ircd-uiju",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:39:59.435223Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

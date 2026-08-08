@@ -1,0 +1,28 @@
+{
+  "id": "ircd-nreg.6",
+  "title": "matchMask pattern matching may have edge cases",
+  "description": "Location: main.go:2859-2888\n\nThe matchMask() function implements IRC wildcard matching (with * and ?). The current implementation uses a backtracking algorithm that handles most cases, but:\n\n1. Pattern `**` (multiple consecutive stars) should behave same as `*` - the code handles this in the trailing-star cleanup loop (line 2884-2886)\n\n2. Edge case: mask=\"*\" with empty string s=\"\" - this works (mi starts at 0, loop doesn't run, cleanup loop advances mi to 1, returns mi==1==len(mask))\n\n3. Edge case: mask=\"?\" with empty string s=\"\" - si \u003c len(s) is false, loop doesn't run, cleanup doesn't advance mi, returns mi==0 != len(mask)==1, correctly returns false\n\nThe algorithm appears correct. No bug filed, just noting the review was done.\n\nActually, looking more carefully at the algorithm - it's a standard two-pointer approach that handles `*` as a greedy-then-backtrack pattern. This is O(n*m) worst case but IRC masks are short, so acceptable.\n\nNo issue to file here.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:46:14.002924Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:46:32.572997Z",
+  "closed_at": "2026-08-08T20:46:32.572997Z",
+  "close_reason": "invalid",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-nreg.6",
+      "depends_on_id": "ircd-nreg",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:46:14.048663Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

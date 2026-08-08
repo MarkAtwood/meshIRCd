@@ -1,0 +1,27 @@
+{
+  "id": "ircd-4ae6.8",
+  "title": "Actor model for channels prevents most data races",
+  "description": "Location: main.go lines 346-477, 503-510\n\nThe channel actor pattern (single goroutine per channel, event queue, handlers run serially) is well-designed:\n- All channel state mutations happen in the channel's goroutine\n- No locks needed for channel-internal state\n- trySendChanEvent/sendChanEventWithTimeout handle backpressure\n\nThis architecture prevents the majority of data races that would otherwise require careful locking. Worth defending against suggestions to \"simplify\" by removing the actor model.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:01:53.958606Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:14:07.931523Z",
+  "closed_at": "2026-08-08T21:14:07.931523Z",
+  "close_reason": "Fixed in convergence iteration 2 - positive finding, no change needed",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-4ae6.8",
+      "depends_on_id": "ircd-4ae6",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:01:54.008755Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

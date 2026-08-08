@@ -1,0 +1,27 @@
+{
+  "id": "ircd-z5fk.17",
+  "title": "Good: Lamport clock + deduplicator for causal ordering and idempotency",
+  "description": "The federation layer correctly implements:\n\n1. Lamport clock for causal ordering (line 344):\n```go\nfm.clock.Merge(env.Origin, env.Seq)\n```\n\n2. Deduplicator for exactly-once semantics (line 338):\n```go\nif fm.dedupe.IsDuplicate(env.ID) {\n    return // Already processed\n}\n```\n\n3. Vector clock exchange during Hello for delta sync (line 413):\n```go\nenv.Payload[\"vector\"] = fm.clock.GetVector()\n```\n\nThis is the correct pattern for eventually-consistent distributed systems, allowing the network to tolerate message reordering and re-delivery during partition healing.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:27:03.615837Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:06:38.634988Z",
+  "closed_at": "2026-08-08T07:06:38.634988Z",
+  "close_reason": "Duplicate Lamport clock Good findings",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-z5fk.17",
+      "depends_on_id": "ircd-z5fk",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:27:03.636773Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

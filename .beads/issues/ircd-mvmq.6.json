@@ -1,0 +1,29 @@
+{
+  "id": "ircd-mvmq.6",
+  "title": "HTTP and TLS operations missing context for cancellation",
+  "description": "Multiple locations use HTTP/TLS operations without context, preventing proper cancellation during shutdown:\n\n1. discovery.go:202 - `http.NewRequest` without context\n2. discovery.go:300 - `http.NewRequest` without context\n3. discovery.go:435 - `tls.Dial` without context\n4. identity.go:263 - `client.Get` without context\n5. peer.go:163 - `tls.Dial` without context\n\nAll of these should use context-aware versions (`http.NewRequestWithContext`, `tls.Dialer.DialContext`) so they respect server shutdown signals and don't block indefinitely.\n\nImpact: During graceful shutdown, these operations may hang until their default timeouts expire.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:25:48.084702Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:44.746094Z",
+  "closed_at": "2026-08-08T07:04:44.746094Z",
+  "close_reason": "Duplicate of ircd-huro.2",
+  "labels": [
+    "correctness",
+    "noctx",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-mvmq.6",
+      "depends_on_id": "ircd-mvmq",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:25:48.114645Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

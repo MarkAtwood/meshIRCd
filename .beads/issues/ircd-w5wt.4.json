@@ -1,0 +1,28 @@
+{
+  "id": "ircd-w5wt.4",
+  "title": "peer.go: Broadcast silently drops messages on full buffer",
+  "description": "Lines 606-607 and 614-615: Broadcast and BroadcastExcept discard Send errors with '_ = p.Send(data)'. If a peer's sendCh buffer is full (capacity 256), the message is silently dropped with no logging or indication.\n\nFor IRC federation, silent message loss can cause split-brain state between peers.\n\nFix: either log dropped messages, return an error/count of failed sends, or block until space is available (with timeout).",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:35:39.660314Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:40:31.69172Z",
+  "closed_at": "2026-08-08T08:40:31.69172Z",
+  "close_reason": "Fixed in review-fix loop: Broadcast now logs and returns dropped count",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-w5wt.4",
+      "depends_on_id": "ircd-w5wt",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:35:39.690369Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

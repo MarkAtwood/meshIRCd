@@ -1,0 +1,28 @@
+{
+  "id": "ircd-nreg.3",
+  "title": "removeChannel can block indefinitely on shutdown",
+  "description": "Location: main.go:1227-1229\n\n```go\nch.events \u003c- evShutdown{}\n\u003c-ch.done\nclose(ch.events)\n```\n\nThis is a blocking send with no timeout. If the channel's event loop is blocked (e.g., waiting on a slow sendChanEventWithTimeout reply channel), this blocks forever. The server cannot remove empty channels.\n\nAlso, the close(ch.events) happens after \u003c-ch.done, but the channel goroutine's run() is:\n```go\nfor ev := range ch.events {\n    ev.handle(ch)\n    if _, ok := ev.(evShutdown); ok {\n        return\n    }\n}\n```\n\nAfter handling evShutdown, run() returns and closes done. But ch.events is still open - the range will wait for more events. This is actually fine because close(ch.events) happens immediately after, but the blocking send before it is the real problem.\n\nAdd a timeout with select, or use trySendChanEvent for consistency.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:45:48.320665Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:54:32.704398Z",
+  "closed_at": "2026-08-08T20:54:32.704398Z",
+  "close_reason": "Deferred: P1 - blocking send maintained for simplicity, timeout can be added if hangs observed",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-nreg.3",
+      "depends_on_id": "ircd-nreg",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:45:48.364107Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

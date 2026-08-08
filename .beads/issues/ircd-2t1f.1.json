@@ -1,0 +1,28 @@
+{
+  "id": "ircd-2t1f.1",
+  "title": "github.go: ValidateTokenWithClient duplicates validateTokenWithClient",
+  "description": "Lines 395-446 (validateTokenWithClient) and 450-497 (ValidateTokenWithClient) duplicate ~50 lines of HTTP request/response handling. The only difference is return type: one returns username string, the other returns full *GitHubUser.\n\nSuggestion: Have validateTokenWithClient call ValidateTokenWithClient and extract user.Login.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:09:48.136354Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:12:51.210274Z",
+  "closed_at": "2026-08-08T20:12:51.210274Z",
+  "close_reason": "Fixed: refactored validateTokenWithClient to call ValidateTokenWithClient and extract user.Login",
+  "labels": [
+    "elegance",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-2t1f.1",
+      "depends_on_id": "ircd-2t1f",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:09:48.173628Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

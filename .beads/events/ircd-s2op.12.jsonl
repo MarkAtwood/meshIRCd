@@ -1,0 +1,4 @@
+{"id":"019fe318-8727-7553-8de4-3f22042aec44","issue_id":"ircd-s2op.12","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T20:37:43.335357Z"}
+{"id":"019fe318-872c-7981-9535-dabd1d621f95","issue_id":"ircd-s2op.12","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: readability","created_at":"2026-08-08T20:37:43.340625Z"}
+{"id":"019fe318-872f-7900-ba05-cbddc3c54a09","issue_id":"ircd-s2op.12","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T20:37:43.343591Z"}
+{"id":"019fe327-178b-78d9-aa75-439374f0da81","issue_id":"ircd-s2op.12","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Deferred: P3 documentation issue - comment can be updated to list all protected fields","created_at":"2026-08-08T20:53:37.803581Z"}

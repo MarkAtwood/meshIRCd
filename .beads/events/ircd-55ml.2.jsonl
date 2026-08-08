@@ -1,0 +1,4 @@
+{"id":"019fe0bc-710f-7971-94ac-96978800ec9d","issue_id":"ircd-55ml.2","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T09:37:53.93562Z"}
+{"id":"019fe0bc-7115-7203-86ad-8a86fb637bc2","issue_id":"ircd-55ml.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T09:37:53.941133Z"}
+{"id":"019fe0bc-7117-7cb2-9266-e27269606fd8","issue_id":"ircd-55ml.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T09:37:53.943832Z"}
+{"id":"019fe0c2-b266-7e11-bc26-c7b0a8cd0c28","issue_id":"ircd-55ml.2","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in review round 3: Fixed Hello handshake to only send Hello when successfully transitioning from Connected state","created_at":"2026-08-08T09:44:43.878922Z"}

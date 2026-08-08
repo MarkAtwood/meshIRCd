@@ -1,0 +1,30 @@
+{
+  "id": "ircd-bgo5.6",
+  "title": "handleIdentityUpdate holds lock across json.Marshal and log.Printf",
+  "description": "In handleIdentityUpdate (lines 1432-1496):\n- Line 1432: fm.mu.Lock()\n- Lines 1453-1460: json.Marshal and string operations while holding lock\n- Lines 1490-1493: log.Printf while holding lock (can block on I/O)\n- Lock released at various points\n\nHolding mutex during I/O operations (logging, JSON marshaling) can cause contention. Other goroutines trying to read remoteUsers will block on log writes.\n\n**Fix**: Copy needed data under lock, release lock, then do I/O operations.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:40:34.29128Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:05:01.685548Z",
+  "started_at": "2026-08-08T09:04:53.98133Z",
+  "closed_at": "2026-08-08T09:05:01.685548Z",
+  "close_reason": "Closed",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-bgo5.6",
+      "depends_on_id": "ircd-bgo5",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:40:34.320643Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

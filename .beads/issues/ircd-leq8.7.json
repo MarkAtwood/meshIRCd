@@ -1,0 +1,30 @@
+{
+  "id": "ircd-leq8.7",
+  "title": "Non-constant-time pubkey comparison in verifyPeerCert",
+  "description": "Location: discovery.go:467-479\n\nThe verifyPeerCert function compares Ed25519 public keys byte-by-byte in a loop without using constant-time comparison. While the loop does not break early, compilers may optimize the match = false pattern or timing may leak through branch prediction.\n\nThis allows timing side-channel attacks to distinguish which byte position first mismatches, potentially allowing an attacker to iteratively guess the expected pubkey.\n\nFix: Use subtle.ConstantTimeCompare(peerPubkey, p.Pubkey) == 1 from crypto/subtle.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:16:35.844784Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:34:26.567976Z",
+  "closed_at": "2026-08-08T21:34:26.567976Z",
+  "close_reason": "Fixed in convergence iteration 3: Changed to subtle.ConstantTimeCompare",
+  "labels": [
+    "correctness",
+    "crypto-security",
+    "side-channel",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-leq8.7",
+      "depends_on_id": "ircd-leq8",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:16:35.90093Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

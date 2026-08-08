@@ -1,0 +1,29 @@
+{
+  "id": "ircd-00bk.30",
+  "title": "Plaintext password comparison in authPlain is timing-vulnerable",
+  "description": "In ircv3.go authPlain, password comparison uses ==:\n\nLocation: ircv3.go:507\n\n```go\n// ponytail: simple password check, production would use argon2/bcrypt\nif account.Password != password {\n```\n\nThis is a timing side-channel allowing password guessing. The comment documents this as intentional deferral.\n\nFor production: use constant-time comparison (subtle.ConstantTimeCompare) or verify against bcrypt/argon2 hash.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:57:49.524466Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:13:03.530166Z",
+  "closed_at": "2026-08-08T09:13:03.530166Z",
+  "close_reason": "Already fixed: Password comparison uses subtle.ConstantTimeCompare for constant-time comparison",
+  "labels": [
+    "crypto-security",
+    "opinion",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-00bk.30",
+      "depends_on_id": "ircd-00bk",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:57:49.56138Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "ircd-stq1.13",
+  "title": "Good: Security boundary enforcement for identity claims",
+  "description": "File: federation.go:549-572 (handleUserOnline), 981-1003 (processFullSyncUsers), 1414-1429 (handleIdentityUpdate)\n\nThe code correctly verifies that identity claims come from the users home server using isUserOwnedByOrigin before accepting them. This prevents server A from claiming identities for users on server B.\n\nWell-documented with security comments explaining the trust model. Worth defending if someone suggests simplifying by removing the origin checks.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:50:27.755971Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:06:40.809206Z",
+  "closed_at": "2026-08-08T07:06:40.809206Z",
+  "close_reason": "Duplicate security boundary Good findings",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-stq1.13",
+      "depends_on_id": "ircd-stq1",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:50:27.786024Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

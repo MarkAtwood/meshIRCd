@@ -1,0 +1,28 @@
+{
+  "id": "ircd-hrqv.2",
+  "title": "Dead code: Channel.memberCount() never called",
+  "description": "Location: main.go:581\n\nfunc (ch *Channel) memberCount() int is defined but never called anywhere in the codebase. This is dead code that should be removed.\n\nDetected by: golangci-lint unused",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:21:16.884921Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:05:11.77853Z",
+  "closed_at": "2026-08-08T07:05:11.77853Z",
+  "close_reason": "Duplicate of ircd-5meb.2",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-hrqv.2",
+      "depends_on_id": "ircd-hrqv",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:21:16.914403Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

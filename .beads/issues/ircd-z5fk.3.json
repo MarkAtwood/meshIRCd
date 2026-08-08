@@ -1,0 +1,31 @@
+{
+  "id": "ircd-z5fk.3",
+  "title": "Stop() will panic on double-close of stopCh",
+  "description": "FederationManager.Stop() (line 213) closes stopCh without any guard:\n\n```go\nfunc (fm *FederationManager) Stop() {\n    close(fm.stopCh)  // Will panic if called twice\n    if fm.pollTicker != nil {\n        fm.pollTicker.Stop()\n    }\n    fm.peers.Close()\n}\n```\n\nIf Stop() is called twice (e.g., error handling cleanup + graceful shutdown), the second close(fm.stopCh) will panic.\n\nFix: use sync.Once or an atomic flag:\n```go\ntype FederationManager struct {\n    stopOnce sync.Once\n    // ...\n}\n\nfunc (fm *FederationManager) Stop() {\n    fm.stopOnce.Do(func() {\n        close(fm.stopCh)\n    })\n    // ...\n}\n```",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:25:25.383754Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:51:16.291991Z",
+  "started_at": "2026-08-08T08:30:18.539857Z",
+  "closed_at": "2026-08-08T08:51:16.291991Z",
+  "close_reason": "Fixed in cleanup workflow",
+  "labels": [
+    "correctness",
+    "concurrency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-z5fk.3",
+      "depends_on_id": "ircd-z5fk",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:25:25.410144Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

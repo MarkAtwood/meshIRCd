@@ -1,0 +1,28 @@
+{
+  "id": "ircd-uyhm.4",
+  "title": "processFullSyncUsers accepts malformed URNs if server position matches",
+  "description": "In processFullSyncUsers (line 1235), the ownership check uses isUserOwnedByOrigin which only validates that the server name in position 3 of the URN matches the origin server. It does not validate the full URN format.\n\nA malformed URN like 'evil:format:baz:good.server:alice' would pass the ownership check if received from 'good.server', because:\n1. isUserOwnedByOrigin splits by ':' and extracts parts[3] = 'good.server'\n2. This matches the origin server, so ownership check passes\n3. The malformed URN gets stored in remoteUsers\n\nConsequence: The malformed user would be 'dead' - it can receive Join events but any handler calling validateUserURN (NickChange, Kick, etc.) would reject messages about it. This creates inconsistent state.\n\nRecommendation: Call validateUserURN on line 1249 (before isUserOwnedByOrigin) to reject malformed URNs early.\n\nLocation: federation.go:1235-1259",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:42:44.933736Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:46:37.652298Z",
+  "closed_at": "2026-08-08T08:46:37.652298Z",
+  "close_reason": "Fixed in review-fix loop",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-uyhm.4",
+      "depends_on_id": "ircd-uyhm",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:42:44.971022Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

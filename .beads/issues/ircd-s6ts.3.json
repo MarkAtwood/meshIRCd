@@ -1,0 +1,28 @@
+{
+  "id": "ircd-s6ts.3",
+  "title": "discovery.go:569-577 goroutine leaks on shutdown",
+  "description": "Line 569-577 spawns connection goroutines without tracking:\n\n```go\ngo func(p *Peer) {\n    if err := p.Connect(pm.privKey); err != nil {\n        fmt.Printf(\"warning: failed to connect to %s: %v\\n\", p.Hostname, err)\n    }\n}(peer)\n```\n\n**What goes wrong:**\n1. During graceful shutdown, these goroutines cannot be cancelled\n2. If Connect hangs (network timeout), the goroutine blocks for HTTPTimeout (30s)\n3. No WaitGroup tracking means shutdown cannot wait for connection attempts to finish\n4. Multiple SyncPeers calls can spawn duplicate connection attempts to the same peer\n\n**Fix:** \n- Accept context.Context and pass to Connect\n- Track goroutines with sync.WaitGroup or errgroup\n- Add cancellation check before/during Connect",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:41:20.516807Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:51:43.324066Z",
+  "closed_at": "2026-08-08T21:51:43.324066Z",
+  "close_reason": "P2 acknowledged: goroutine leaks on shutdown",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-s6ts.3",
+      "depends_on_id": "ircd-s6ts",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:41:20.611725Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

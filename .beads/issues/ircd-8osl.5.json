@@ -1,0 +1,27 @@
+{
+  "id": "ircd-8osl.5",
+  "title": "Atomic account registration prevents race conditions",
+  "description": "Location: ircv3.go:88-102\n\nGood: RegisterOrGet uses a single lock acquisition to atomically check-and-register:\n\n```go\nfunc (s *AccountStore) RegisterOrGet(account *Account) *Account {\n    s.mu.Lock()\n    defer s.mu.Unlock()\n    if existing := s.byDID[account.DID]; existing != nil {\n        return existing\n    }\n    // ... register new account\n    return account\n}\n```\n\nComment at line 88-89 documents the intent. This prevents race conditions where two connections with the same DID register simultaneously.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:42:14.632591Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:51:36.54616Z",
+  "closed_at": "2026-08-08T21:51:36.54616Z",
+  "close_reason": "P3 positive finding: atomic account registration",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-8osl.5",
+      "depends_on_id": "ircd-8osl",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:42:14.685736Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

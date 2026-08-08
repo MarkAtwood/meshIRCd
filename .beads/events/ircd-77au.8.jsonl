@@ -1,0 +1,4 @@
+{"id":"019fe026-fed9-7eec-897a-af6362477e99","issue_id":"ircd-77au.8","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T06:54:39.833979Z"}
+{"id":"019fe026-fee1-74a3-addf-b70329718f51","issue_id":"ircd-77au.8","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T06:54:39.841304Z"}
+{"id":"019fe026-fee4-7a0e-942e-1e2d3d35a8ee","issue_id":"ircd-77au.8","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: federation","created_at":"2026-08-08T06:54:39.844659Z"}
+{"id":"019fe035-74a2-7c58-91dd-b22297c90851","issue_id":"ircd-77au.8","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Positive finding: validates canonical JSON for signatures, not actionable","created_at":"2026-08-08T07:10:27.490809Z"}

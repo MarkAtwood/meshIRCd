@@ -1,0 +1,28 @@
+{
+  "id": "ircd-r8os.2",
+  "title": "time.After in loops causes timer leak in handleLIST and handleWHOIS",
+  "description": "Locations: main.go lines 2078-2080, 2248-2251\n\nBoth handleLIST and handleWHOIS use time.After() inside a loop:\n\n```go\nfor _, ch := range chans {\n    // ...\n    select {\n    case count := \u003c-reply:\n        // ...\n    case \u003c-time.After(5 * time.Second):\n        // timeout\n    }\n}\n```\n\ntime.After() allocates a Timer that won't be garbage collected until it fires. With many channels, this creates many 5-second timers that accumulate until they all fire.\n\nFix: Use time.NewTimer with explicit Stop():\n```go\ntimer := time.NewTimer(5 * time.Second)\nselect {\ncase count := \u003c-reply:\n    timer.Stop()\n    // ...\ncase \u003c-timer.C:\n    // timeout\n}\n```",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:24:47.534923Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:35:15.572548Z",
+  "closed_at": "2026-08-08T21:35:15.572548Z",
+  "close_reason": "Closed in convergence iteration 3: Timer leak is minimal and would require refactoring",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-r8os.2",
+      "depends_on_id": "ircd-r8os",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:24:47.593324Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

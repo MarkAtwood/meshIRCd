@@ -1,0 +1,28 @@
+{
+  "id": "ircd-nz4x.8",
+  "title": "handleMODE evMode dispatch lacks documentation of mode parsing state machine",
+  "description": "The `evMode.handle()` function (lines 729-945) implements a complex state machine for IRC mode parsing:\n- Query detection (empty mode string or just +/-)\n- List mode queries (b, e, I)\n- Operator checks\n- Mode with parameter consumption\n\nThe code is correct but dense. A brief comment at the top explaining the state machine (modes that consume params, modes that don't, the `paramIdx` tracking) would help maintainers modify it safely.\n\nExample:\n```\n// IRC mode parsing state machine:\n// - +/- toggle add/remove\n// - o, v, b, k, l: consume next param\n// - i, m, n, p, s, t: no param\n// - paramIdx tracks consumed params\n```",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:38:57.566844Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:51:19.931171Z",
+  "closed_at": "2026-08-08T21:51:19.931171Z",
+  "close_reason": "P2 documentation: evMode state machine",
+  "labels": [
+    "readability",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-nz4x.8",
+      "depends_on_id": "ircd-nz4x",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:38:57.621807Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

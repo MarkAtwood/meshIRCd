@@ -1,0 +1,4 @@
+{"id":"019fe34f-0f54-7c11-85da-ef5ee2f8b817","issue_id":"ircd-jwsy.1","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:37:17.140792Z"}
+{"id":"019fe34f-0f5d-73b9-b0a5-8aaed3894a4f","issue_id":"ircd-jwsy.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T21:37:17.149244Z"}
+{"id":"019fe34f-0f60-7d6d-8008-676f2e355a3b","issue_id":"ircd-jwsy.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:37:17.15288Z"}
+{"id":"019fe35b-fcf7-7324-ab8c-598c6301352b","issue_id":"ircd-jwsy.1","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in convergence iteration 4: findByReference returns -1 for past-end timestamp","created_at":"2026-08-08T21:51:24.407207Z"}

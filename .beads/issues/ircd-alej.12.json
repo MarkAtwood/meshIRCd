@@ -1,0 +1,27 @@
+{
+  "id": "ircd-alej.12",
+  "title": "Good: DID document ID mismatch validation",
+  "description": "resolveDIDWeb (line 393) validates that the returned document ID matches the requested DID:\n```go\nif doc.ID != did.Base {\n    return nil, fmt.Errorf(\"did:web document ID mismatch: requested %s, got %s\", did.Base, doc.ID)\n}\n```\n\nSimilarly, resolveDIDGitHub (line 493) validates the username matches:\n```go\nif !strings.EqualFold(ghUser.Login, username) { ... }\n```\n\nThis prevents identity confusion attacks where a malicious server returns a document for a different identity.\n\nLocation: identity.go:393-396, 493-495",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:36:22.816043Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:39:31.213159Z",
+  "closed_at": "2026-08-08T08:39:31.213159Z",
+  "close_reason": "Positive finding acknowledged",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-alej.12",
+      "depends_on_id": "ircd-alej",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:36:22.845218Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

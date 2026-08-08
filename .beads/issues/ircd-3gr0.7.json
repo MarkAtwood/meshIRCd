@@ -1,0 +1,28 @@
+{
+  "id": "ircd-3gr0.7",
+  "title": "HTTP requests missing context for cancellation",
+  "description": "github.go:156,218,287,335 — HTTP requests use http.NewRequest instead of http.NewRequestWithContext.\n\ngolangci-lint noctx confirms. Without context, requests cannot be cancelled on client disconnect or server shutdown.\n\nFor device flow polling, this means a disconnected client's poll goroutine continues making HTTP requests until timeout or success, wasting resources.\n\nFix: Pass context through the call chain, use http.NewRequestWithContext.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:40:24.498537Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:44.861152Z",
+  "closed_at": "2026-08-08T07:04:44.861152Z",
+  "close_reason": "Duplicate of ircd-huro.2",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-3gr0.7",
+      "depends_on_id": "ircd-3gr0",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:40:24.520459Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

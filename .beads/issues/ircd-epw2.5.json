@@ -1,0 +1,28 @@
+{
+  "id": "ircd-epw2.5",
+  "title": "ircv3.go:256-266 dead code path in ExtractDIDFromTLSCert",
+  "description": "The code attempts to extract an Ed25519 key by marshaling cert.PublicKey to PKIX format then immediately parsing it back. This round-trip is pointless: if the type assertion failed in the switch case above (line 251-252), marshaling and parsing won't change the key's Go type.\n\nLocation: ircv3.go:256-266\n\nEither:\n1. Remove this dead code path (the comment about 'certificates where the key is stored differently' appears incorrect)\n2. Or document a specific certificate format where this round-trip actually helps",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:36:21.553233Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:38:44.533174Z",
+  "closed_at": "2026-08-08T08:38:44.533174Z",
+  "close_reason": "Fixed: removed dead code path (marshal/parse round-trip was pointless)",
+  "labels": [
+    "elegance",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-epw2.5",
+      "depends_on_id": "ircd-epw2",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:36:21.585356Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

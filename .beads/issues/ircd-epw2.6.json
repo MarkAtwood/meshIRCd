@@ -1,0 +1,27 @@
+{
+  "id": "ircd-epw2.6",
+  "title": "ircv3.go: constant-time password comparison is correct",
+  "description": "Line 554 uses subtle.ConstantTimeCompare for password verification, which is the correct approach to prevent timing side-channel attacks. This is worth defending if someone suggests using == instead.\n\nLocation: ircv3.go:554",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:36:23.930055Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:38:45.302373Z",
+  "closed_at": "2026-08-08T08:38:45.302373Z",
+  "close_reason": "Acknowledged: constant-time password comparison is correct, no change needed",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-epw2.6",
+      "depends_on_id": "ircd-epw2",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:36:23.959183Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

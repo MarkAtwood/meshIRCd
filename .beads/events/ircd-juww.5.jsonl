@@ -1,0 +1,4 @@
+{"id":"019fe08a-923e-792f-b694-00d264aaa73c","issue_id":"ircd-juww.5","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T08:43:25.630602Z"}
+{"id":"019fe08a-9244-7b62-ab1a-8748c53cc559","issue_id":"ircd-juww.5","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: readability","created_at":"2026-08-08T08:43:25.636746Z"}
+{"id":"019fe08a-9247-78a6-b333-d9dd844787cb","issue_id":"ircd-juww.5","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T08:43:25.639568Z"}
+{"id":"019fe08e-6293-7756-b639-5c2bf87ff242","issue_id":"ircd-juww.5","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed: Use closure variable to capture actual read error for disconnect","created_at":"2026-08-08T08:47:35.571482Z"}

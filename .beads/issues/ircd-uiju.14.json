@@ -1,0 +1,28 @@
+{
+  "id": "ircd-uiju.14",
+  "title": "Error wrapping inconsistent: some use %w, some use string interpolation",
+  "description": "Locations:\n- github.go:147 uses fmt.Errorf with %w correctly\n- github.go:178 uses fmt.Errorf with %s (should be errors.New or just return)\n- ircv3.go:495 returns bare error strings\n\nGo idiom: use %w when callers need errors.Is/As, use simple errors when they don't need to unwrap.\n\nThe code is inconsistent - some errors are wrapped for error chain checks (ErrRateLimited), others are not.\n\nFix: Decide on error handling strategy and apply consistently",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:40:23.154691Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:13:38.701384Z",
+  "closed_at": "2026-08-08T09:13:38.701384Z",
+  "close_reason": "Won't fix: Error wrapping is contextually appropriate - %w used when errors.Is needed, string interpolation used otherwise",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-uiju.14",
+      "depends_on_id": "ircd-uiju",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:40:23.176219Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

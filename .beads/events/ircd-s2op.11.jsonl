@@ -1,0 +1,5 @@
+{"id":"019fe318-7be7-7075-b9fa-25e455167b79","issue_id":"ircd-s2op.11","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T20:37:40.455031Z"}
+{"id":"019fe318-7bee-7284-b4e4-53aaf0a85015","issue_id":"ircd-s2op.11","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: risk","created_at":"2026-08-08T20:37:40.462165Z"}
+{"id":"019fe318-7bf1-7ea9-b915-cc5ed9a2fb4c","issue_id":"ircd-s2op.11","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: maintainer-burden","created_at":"2026-08-08T20:37:40.465961Z"}
+{"id":"019fe318-7bf5-7d27-b087-7e24b436ef40","issue_id":"ircd-s2op.11","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T20:37:40.469862Z"}
+{"id":"019fe327-0929-79b0-b9ea-ae7f1afb2f93","issue_id":"ircd-s2op.11","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Deferred: P1 risk - blocking send maintained for simplicity, timeout can be added if hangs observed in production","created_at":"2026-08-08T20:53:34.121635Z"}

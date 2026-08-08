@@ -1,0 +1,28 @@
+{
+  "id": "ircd-epw2.2",
+  "title": "ircv3.go:867-879 cancelGitHubAuth race with sync.Once after lock release",
+  "description": "cancelGitHubAuth captures a pointer to c.sasl.GitHubCancelOnce under lock, then releases the lock before calling cancelOnce.Do(). If another goroutine acquires the lock and does c.sasl = SASLSession{} (zeroing GitHubCancelOnce), this creates a data race between the struct assignment and sync.Once.Do's internal atomic operations.\n\nLocation: ircv3.go:867-879\nTrigger: Client disconnects or aborts while pollGitHubAuth is resetting the session\n\nFix: Either keep the lock held during the close, or copy the sync.Once value (not pointer) under lock. Better approach: use a context.CancelFunc instead of channel+sync.Once for cleaner cancellation.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:36:10.09486Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:38:41.450803Z",
+  "closed_at": "2026-08-08T08:38:41.450803Z",
+  "close_reason": "Fixed: close channel under lock to avoid race with concurrent struct zeroing",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-epw2.2",
+      "depends_on_id": "ircd-epw2",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:36:10.131078Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

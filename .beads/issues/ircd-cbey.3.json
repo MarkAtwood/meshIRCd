@@ -1,0 +1,27 @@
+{
+  "id": "ircd-cbey.3",
+  "title": "Good: SSRF protection in resolveDIDWeb is thorough",
+  "description": "The resolveDIDWeb function implements comprehensive SSRF protections:\n\n1. DNS resolution with context cancellation (line 369)\n2. Checks ALL resolved IPs for private ranges (line 378-381)\n3. Uses first validated IP directly to prevent DNS rebinding TOCTOU (line 387)\n4. Blocks all redirects (line 333-335)\n5. Response size limit (line 424-429)\n6. JSON depth limit (line 432-435)\n7. Document ID validation (line 443-445)\n\nThis is defense-in-depth done correctly. Worth defending if someone suggests simplifying.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:54:37.627946Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:09:58.005079Z",
+  "closed_at": "2026-08-08T22:09:58.005079Z",
+  "close_reason": "Fixed in convergence iteration 5: Positive finding - SSRF protection is thorough and correct",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-cbey.3",
+      "depends_on_id": "ircd-cbey",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:54:37.678272Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

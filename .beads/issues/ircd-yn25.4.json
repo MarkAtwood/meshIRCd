@@ -1,0 +1,28 @@
+{
+  "id": "ircd-yn25.4",
+  "title": "HTTP requests created without context.Context",
+  "description": "Lines 156, 218, 289, 335: All HTTP requests use http.NewRequest instead of http.NewRequestWithContext. While the httpClient has a 30s Timeout, using context enables:\n- Caller-controlled cancellation (e.g., client disconnect during device flow)\n- Propagation of deadlines from parent contexts\n- Integration with graceful shutdown\n\nThis is less critical for one-shot CLI but matters for long-running server operations like device flow polling.\n\nFix: Add context.Context parameter to relevant methods and use http.NewRequestWithContext.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:39:58.524981Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:05:24.300341Z",
+  "closed_at": "2026-08-08T07:05:24.300341Z",
+  "close_reason": "Duplicate of ircd-ar96.1",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-yn25.4",
+      "depends_on_id": "ircd-yn25",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:39:58.546113Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

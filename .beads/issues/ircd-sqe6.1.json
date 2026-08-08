@@ -1,0 +1,28 @@
+{
+  "id": "ircd-sqe6.1",
+  "title": "peer.go:447 backoff overflow causes rapid reconnect spam after ~64 failures",
+  "description": "The bit shift at line 447 'backoff := ReconnectInitial * time.Duration(1\u003c\u003cuint(cnt-1))' overflows when cnt \u003e= 64. In Go, 1\u003c\u003c63 overflows signed int to -9223372036854775808, and 1\u003c\u003c64 = 0. Either produces a zero or negative backoff, causing time.Sleep(backoff) to return immediately. After 64 consecutive reconnect failures, the peer enters a tight reconnect loop with no backoff, spamming connection attempts. Fix: cap cnt before the shift, e.g. 'if cnt \u003e 30 { cnt = 30 }' limits backoff to ReconnectMax without overflow.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:42:40.4414Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:51:37.245129Z",
+  "closed_at": "2026-08-08T21:51:37.245129Z",
+  "close_reason": "Fixed in convergence iteration 4: backoff cnt capped to prevent overflow",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-sqe6.1",
+      "depends_on_id": "ircd-sqe6",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:42:40.497276Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

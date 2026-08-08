@@ -1,0 +1,7 @@
+{
+  "id": "1786226587338494000-1",
+  "issue_id": "ircd-e9uh",
+  "author": "Mark Atwood",
+  "text": "Review confidence: 90% chance of missed bug. Least confident areas: Reconnection logic edge cases, potential for goroutine leaks under specific timing. Would raise confidence if: Tested with -race under concurrent connection/disconnection stress. Round 3/3 complete - no new findings.",
+  "created_at": "2026-08-08T22:03:07.338494Z"
+}

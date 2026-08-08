@@ -1,0 +1,4 @@
+{"id":"019fe354-9503-77d7-b3ea-2f1d4da264e1","issue_id":"ircd-sqe6.2","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:43:19.043514Z"}
+{"id":"019fe354-950b-7090-897f-1e2a7a9f3c00","issue_id":"ircd-sqe6.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T21:43:19.051037Z"}
+{"id":"019fe354-950e-7854-80c3-36f7d7c8f336","issue_id":"ircd-sqe6.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:43:19.054546Z"}
+{"id":"019fe35c-3016-700b-8823-376ab382b26f","issue_id":"ircd-sqe6.2","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in convergence iteration 4: SetCaps now deep copies slice","created_at":"2026-08-08T21:51:37.494004Z"}

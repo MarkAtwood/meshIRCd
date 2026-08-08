@@ -1,0 +1,28 @@
+{
+  "id": "ircd-z5fk.20",
+  "title": "sendLocalUsers calls BroadcastUserOnline which broadcasts to all peers, not just the new peer",
+  "description": "sendLocalUsers (line 506-519) is called during handleHello to send local users to a newly connected peer:\n\n```go\nfunc (fm *FederationManager) sendLocalUsers(peer *PeerConnection) {\n    // ... collect clients ...\n    for _, c := range clients {\n        fm.BroadcastUserOnline(c)\n    }\n}\n```\n\nBut BroadcastUserOnline (line 1149) calls broadcastEnvelope which broadcasts to ALL peers:\n```go\nfm.peers.Broadcast(data)\n```\n\nThis means every time a new peer connects, all local users are re-announced to ALL peers, not just the new one.\n\nEffects:\n1. Existing peers receive duplicate UserOnline events (caught by dedupe, but wasteful)\n2. Actually, each call generates a new envelope with new ID/Seq, so it's NOT caught by dedupe\n3. Remote servers will see users 're-joining' and may update Seq/Origin unnecessarily\n\nFix: sendLocalUsers should use peer.SendEnvelope() directly instead of BroadcastUserOnline.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:27:25.997047Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:55.509946Z",
+  "closed_at": "2026-08-08T07:04:55.509946Z",
+  "close_reason": "Duplicate of ircd-00bk.21",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-z5fk.20",
+      "depends_on_id": "ircd-z5fk",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:27:26.019385Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

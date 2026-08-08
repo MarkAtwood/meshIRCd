@@ -1,0 +1,27 @@
+{
+  "id": "ircd-0vz7.14",
+  "title": "Good: SASL state machine cleanly separates mechanisms",
+  "description": "ircv3.go:349-443 - HandleAUTHENTICATE implements a clear state machine with distinct states (None, Initiated, WaitingResponse, GitHubPending, Completed). Each mechanism (EXTERNAL, PLAIN, OAUTHBEARER, GITHUB) has its own handler. Worth defending if someone suggests 'simplifying' into ad-hoc conditionals.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:53:45.345315Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:10:21.020653Z",
+  "closed_at": "2026-08-08T07:10:21.020653Z",
+  "close_reason": "Positive finding: validates clean SASL design, not actionable",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-0vz7.14",
+      "depends_on_id": "ircd-0vz7",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:53:45.376012Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

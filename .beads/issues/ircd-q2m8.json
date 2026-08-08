@@ -1,0 +1,19 @@
+{
+  "id": "ircd-q2m8",
+  "title": "Review: IRCD 2026-08-08",
+  "description": "Review of peer.go - IRC peer connection and registry management.\n\nReview confidence: 15% chance of missed bug.\nLeast confident areas: interaction with external types (Envelope, PingInterval, etc.) not visible in this file.\nWould raise confidence if: reviewed federation.go and other files that define the missing types and constants.\n\nChecked: error handling, concurrency, callback thread-safety, crypto usage, resource management.\nNot checked: integration with federation manager, actual protocol message format.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:36:14.64336Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:11:28.351504Z",
+  "started_at": "2026-08-08T21:36:20.28128Z",
+  "closed_at": "2026-08-08T22:11:28.351504Z",
+  "close_reason": "Review epic complete",
+  "labels": [
+    "review"
+  ]
+}

@@ -1,0 +1,5 @@
+{"id":"019fe35f-2c23-7d94-b82f-2724be99626f","issue_id":"ircd-cbey.6","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:54:53.09189Z"}
+{"id":"019fe35f-2c2a-7e25-9946-2eabdfac5f57","issue_id":"ircd-cbey.6","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: risk","created_at":"2026-08-08T21:54:53.098928Z"}
+{"id":"019fe35f-2c2e-78d1-b368-4443c20cfa98","issue_id":"ircd-cbey.6","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: maintainer-burden","created_at":"2026-08-08T21:54:53.102578Z"}
+{"id":"019fe35f-2c31-7b94-82c7-adac3e8af68b","issue_id":"ircd-cbey.6","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:54:53.105759Z"}
+{"id":"019fe36d-04f2-76d2-998b-1498d108353f","issue_id":"ircd-cbey.6","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in convergence iteration 5: Added clarifying comment explaining the authorization check is a policy gate, not source of key material","created_at":"2026-08-08T22:10:00.562448Z"}

@@ -1,0 +1,28 @@
+{
+  "id": "ircd-s2op.1",
+  "title": "evKick uses wrong mutex to protect client.channels",
+  "description": "Line 971: evKick handler acquires ch.server.mu.Lock() to modify ev.target.channels, but client.channels is documented (line 199) to be protected by c.mu, not server.mu. This is a race condition. Should be: ev.target.mu.Lock() / ev.target.mu.Unlock()",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:37:08.393615Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:53:20.280312Z",
+  "closed_at": "2026-08-08T20:53:20.280312Z",
+  "close_reason": "Fixed: Changed ch.server.mu to ev.target.mu in evKick handler to protect client.channels correctly",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-s2op.1",
+      "depends_on_id": "ircd-s2op",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:37:08.450898Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

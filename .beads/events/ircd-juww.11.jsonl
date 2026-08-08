@@ -1,0 +1,4 @@
+{"id":"019fe08b-53ba-70d6-9123-63ebac9518a1","issue_id":"ircd-juww.11","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T08:44:15.162056Z"}
+{"id":"019fe08b-53be-7c3c-9e8f-796375d4819a","issue_id":"ircd-juww.11","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T08:44:15.166803Z"}
+{"id":"019fe08b-53c3-77a5-b268-c524a7fe3f1c","issue_id":"ircd-juww.11","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T08:44:15.171502Z"}
+{"id":"019fe08e-73c9-75d4-9a83-2a678668ce0a","issue_id":"ircd-juww.11","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed: Changed from recursive goroutines to single loop","created_at":"2026-08-08T08:47:39.977382Z"}

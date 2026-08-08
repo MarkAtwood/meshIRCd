@@ -1,0 +1,30 @@
+{
+  "id": "ircd-mvmq.8",
+  "title": "gocritic: append result not assigned to same slice in SASL handling",
+  "description": "ircv3.go:369:\n\n```go\ndata := append(c.sasl.Buffer, []byte(param)...)\n```\n\nThis creates a new variable `data` from the append result instead of assigning back to `c.sasl.Buffer`. This is usually a bug - append may or may not reallocate, and assigning to a new variable instead of the same slice loses updates.\n\nShould likely be:\n```go\nc.sasl.Buffer = append(c.sasl.Buffer, []byte(param)...)\ndata := c.sasl.Buffer\n```\n\nOr if `data` is intentionally separate, document why.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:25:58.890234Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:27:12.941674Z",
+  "started_at": "2026-08-08T07:22:13.599914Z",
+  "closed_at": "2026-08-08T07:27:12.941674Z",
+  "close_reason": "Closed",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-mvmq.8",
+      "depends_on_id": "ircd-mvmq",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:25:58.912402Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

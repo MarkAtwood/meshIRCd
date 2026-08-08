@@ -1,0 +1,27 @@
+{
+  "id": "ircd-5tcv.11",
+  "title": "Good: UpdateVector makes defensive copy (line 504-510)",
+  "description": "UpdateVector creates a new map and copies values rather than storing the caller-provided map directly. This prevents the caller from mutating internal state after the call.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:46:24.325505Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:52:30.656892Z",
+  "closed_at": "2026-08-08T21:52:30.656892Z",
+  "close_reason": "P3 positive finding: defensive copying",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-5tcv.11",
+      "depends_on_id": "ircd-5tcv",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:46:24.391474Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

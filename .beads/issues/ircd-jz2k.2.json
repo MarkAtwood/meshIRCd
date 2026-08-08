@@ -1,0 +1,29 @@
+{
+  "id": "ircd-jz2k.2",
+  "title": "No context.Context usage - operations cannot be cancelled or timed out",
+  "description": "Location: federation.go (entire file)\n\nThe federation code uses no context.Context anywhere. Instead it uses a bare stopCh channel. This creates several problems:\n\n1. No timeout on peer connection attempts (line 287)\n2. No timeout on SendEnvelope operations\n3. No cancellation propagation to nested operations\n4. Incompatible with standard Go cancellation patterns\n\nThe stopCh is only checked in pollLoop. Other long-running operations (peer message handling, sync responses, reconnects) have no way to respect cancellation.\n\nFailure scenario: A slow/malicious peer holds a connection open indefinitely. The server cannot force disconnect because there's no timeout context. Or: Stop() is called but peer operations block because they don't check for cancellation.\n\nFix: Add context.Context parameter to Start() and propagate to:\n- Peer connection/reconnection\n- Message send operations\n- Sync request/response handling\nReplace stopCh with context.Done() where appropriate.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:45:38.303955Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:44.710455Z",
+  "closed_at": "2026-08-08T07:04:44.710455Z",
+  "close_reason": "Duplicate of ircd-huro.2",
+  "labels": [
+    "correctness",
+    "context",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-jz2k.2",
+      "depends_on_id": "ircd-jz2k",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:45:38.354665Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

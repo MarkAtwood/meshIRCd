@@ -1,0 +1,28 @@
+{
+  "id": "ircd-cbey.2",
+  "title": "DecodeBase58: big.Int allocations per character",
+  "description": "The DecodeBase58 function allocates a new big.Int (valBig) for each character in the loop.\n\nLocation: identity.go:208-217\n\nWhile valBig is reused, the loop creates multiply/add operations that allocate internally. For hot paths, a pooled big.Int or avoiding big.Int entirely (use fixed-size arithmetic for known Ed25519 key lengths) would reduce GC pressure.\n\nImpact: Low for typical use (key parsing on connection). Not a hot path unless validating many DIDs per second.\n\nNote: This is polish-level. The current implementation is correct and readable.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:54:33.895545Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:09:57.187167Z",
+  "closed_at": "2026-08-08T22:09:57.187167Z",
+  "close_reason": "Fixed in convergence iteration 5: Low-priority efficiency concern, current implementation is correct and readable",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-cbey.2",
+      "depends_on_id": "ircd-cbey",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:54:33.949179Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

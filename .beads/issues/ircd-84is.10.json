@@ -1,0 +1,27 @@
+{
+  "id": "ircd-84is.10",
+  "title": "Good: Defensive handling of missing Interval in DeviceFlowResponse",
+  "description": "\nLine 187-189: Default interval to 5 seconds if not specified in response.\n\nGitHub may not always send an interval; this prevents zero-interval busy-looping.\n\nDefensive coding practice worth preserving.\n",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:45:51.542516Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:10:28.717083Z",
+  "closed_at": "2026-08-08T07:10:28.717083Z",
+  "close_reason": "Positive finding: validates defensive coding, not actionable",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-84is.10",
+      "depends_on_id": "ircd-84is",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:45:51.566917Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -2,17 +2,17 @@
   "id": "IRCD-0001",
   "title": "Review: ircd 2026-08-05",
   "notes": "Review confidence: 15% chance of missed bug.\nLeast confident areas: edge cases in ban mask matching (matchMask), IRCv3 CAP negotiation completeness, multi-byte UTF-8 handling in nick/channel validation.\nWould raise confidence if: ran go test -race with real IRC client traffic, fuzz-tested message parsing.",
-  "status": "in_progress",
+  "status": "closed",
   "priority": 1,
   "issue_type": "epic",
   "assignee": "Mark Atwood",
   "owner": "me@mark.atwood.name",
   "created_at": "2026-08-05T20:27:28.233329Z",
   "created_by": "Mark Atwood",
-  "updated_at": "2026-08-05T20:31:55.429176Z",
+  "updated_at": "2026-08-08T08:23:17.047806Z",
   "started_at": "2026-08-05T20:27:28.33151Z",
-  "lease_expires_at": "2026-08-05T20:32:28.33151Z",
-  "heartbeat_at": "2026-08-05T20:27:28.33151Z",
+  "closed_at": "2026-08-08T08:23:17.047806Z",
+  "close_reason": "Stale claim, resetting",
   "labels": [
     "review"
   ]

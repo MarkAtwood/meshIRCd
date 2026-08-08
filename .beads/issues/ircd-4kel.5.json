@@ -1,0 +1,27 @@
+{
+  "id": "ircd-4kel.5",
+  "title": "github.go: Well-designed rate limit and OAuth flow",
+  "description": "Worth defending:\n- Proper rate limit handling with Retry-After parsing and X-RateLimit-Reset fallback\n- Copy-on-read pattern in GetPending() prevents data races on returned struct\n- Context propagation throughout for cancellation support\n- Validation of required fields (DeviceCode, UserCode, VerificationURI) before returning\n- Background cleanup goroutine for expired auths prevents memory leaks",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:43:11.130296Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:44:29.718216Z",
+  "closed_at": "2026-08-08T08:44:29.718216Z",
+  "close_reason": "Positive finding: no code change needed",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-4kel.5",
+      "depends_on_id": "ircd-4kel",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:43:11.164927Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

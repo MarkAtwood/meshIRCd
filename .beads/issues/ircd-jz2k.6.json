@@ -1,0 +1,28 @@
+{
+  "id": "ircd-jz2k.6",
+  "title": "notifyRemoteQuit sends to ALL channels, not just user membership",
+  "description": "notifyRemoteQuit (lines 1153-1166) and notifyRemoteNickChange (lines 1170-1184) copy ALL server channels and send events to each. With many channels, most will discard the event because the user was not a member. Fix: track channel membership per remote user and only notify relevant channels.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:46:18.692979Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:05:23.886443Z",
+  "closed_at": "2026-08-08T07:05:23.886443Z",
+  "close_reason": "Duplicate of ircd-bgo5.8",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-jz2k.6",
+      "depends_on_id": "ircd-jz2k",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:46:18.718604Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

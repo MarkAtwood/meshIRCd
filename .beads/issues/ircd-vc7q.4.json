@@ -1,0 +1,28 @@
+{
+  "id": "ircd-vc7q.4",
+  "title": "validateJSONDepth: use tagged switch for cleaner byte dispatch",
+  "description": "File: identity.go:69-76\n\nstaticcheck QF1003: the if/else chain on byte values could be a tagged switch.\n\nCurrent:\n```go\nif b == '{' || b == '[' {\n    depth++\n    ...\n} else if b == '}' || b == ']' {\n    depth--\n}\n```\n\nSuggested:\n```go\nswitch b {\ncase '{', '[':\n    depth++\n    if depth \u003e maxDepth {\n        return ErrJSONTooDeep\n    }\ncase '}', ']':\n    depth--\n}\n```",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:37:40.81707Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:53:10.057321Z",
+  "closed_at": "2026-08-08T20:53:10.057321Z",
+  "close_reason": "Fixed: Refactored if/else chain to switch statement in validateJSONDepth",
+  "labels": [
+    "elegance",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-vc7q.4",
+      "depends_on_id": "ircd-vc7q",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:37:40.861114Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

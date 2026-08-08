@@ -1,0 +1,18 @@
+{
+  "id": "ircd-7rp4",
+  "title": "Review: IRCD chathistory.go 2026-08-08",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:57:54.997198Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:10:54.429428Z",
+  "started_at": "2026-08-08T21:58:29.827208Z",
+  "closed_at": "2026-08-08T22:10:54.429428Z",
+  "close_reason": "Fixed in convergence iteration 5: All children issues addressed",
+  "labels": [
+    "review"
+  ]
+}

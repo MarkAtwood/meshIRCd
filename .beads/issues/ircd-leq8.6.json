@@ -1,0 +1,29 @@
+{
+  "id": "ircd-leq8.6",
+  "title": "Unchecked conn.Close error in Connect failure path",
+  "description": "Location: discovery.go:442\n\nWhen pubkey verification fails, `conn.Close()` error is not checked:\n\n```go\nif err := p.verifyPeerCert(conn); err != nil {\n    conn.Close()  // errcheck: return value not checked\n    return err\n}\n```\n\nWhile Close errors are often not actionable, the errcheck linter flags this. The code should either explicitly ignore it with `_ = conn.Close()` and a comment, or check it.\n\nNote: This pattern is already correctly used elsewhere in the file (lines 224, 314, 490).\n\nFix: Change to `_ = conn.Close() // best-effort cleanup` for consistency with other locations.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:16:27.376935Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:34:26.140082Z",
+  "closed_at": "2026-08-08T21:34:26.140082Z",
+  "close_reason": "Fixed in convergence iteration 3: Added best-effort cleanup comment",
+  "labels": [
+    "correctness",
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-leq8.6",
+      "depends_on_id": "ircd-leq8",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:16:27.430805Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

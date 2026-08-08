@@ -1,0 +1,27 @@
+{
+  "id": "ircd-s2op.7",
+  "title": "Good: Actor model for channel state with event queue",
+  "description": "Lines 345-476, 480-500: Channel state isolated in its own goroutine, communicated via typed events. trySendChanEvent and sendChanEventWithTimeout provide backpressure. Clean separation prevents data races on channel membership. Worth defending.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:37:23.551731Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:53:30.822078Z",
+  "closed_at": "2026-08-08T20:53:30.822078Z",
+  "close_reason": "Positive finding - no fix needed, good pattern acknowledged",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-s2op.7",
+      "depends_on_id": "ircd-s2op",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:37:23.590669Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

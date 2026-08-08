@@ -1,0 +1,28 @@
+{
+  "id": "ircd-v37k.9",
+  "title": "Correctness: WATCH list has no size limit",
+  "description": "Location: main.go:2495-2562\n\nhandleWATCH() adds entries to c.watch without checking a limit:\n```go\ncase '+':\n    c.mu.Lock()\n    c.watch[nickLower] = true\n    c.mu.Unlock()\n```\n\nCompare to handleMONITOR() at line 2423-2427 which enforces monitorLimit (100):\n```go\nif len(c.monitor) \u003e= monitorLimit {\n    c.mu.Unlock()\n    c.SendNumeric(ERR_MONLISTFULL, ...)\n    return\n}\n```\n\nA malicious client could add unlimited entries to their WATCH list, consuming server memory.\n\nThe ISUPPORT line at 1601 advertises 'WATCH=100' but this limit is not enforced.\n\nImpact: Memory exhaustion from single malicious client.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:16:37.916086Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:06:06.896458Z",
+  "closed_at": "2026-08-08T07:06:06.896458Z",
+  "close_reason": "Duplicate of ircd-2mk1.5",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-v37k.9",
+      "depends_on_id": "ircd-v37k",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:16:37.946932Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

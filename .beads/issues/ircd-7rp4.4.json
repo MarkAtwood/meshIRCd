@@ -1,0 +1,28 @@
+{
+  "id": "ircd-7rp4.4",
+  "title": "Unbounded memory growth in ChatHistoryStore",
+  "description": "ChatHistoryStore (lines 74-85) creates new HistoryBuffers on demand but never removes them:\n\n- channels map grows with every channel that receives a message\n- dms map grows with every unique DM pair\n\nFor long-running servers, this could lead to memory exhaustion. Consider:\n- LRU eviction of inactive buffers\n- Configurable max total buffers\n- Periodic cleanup of empty channels/DM pairs",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:59:07.333312Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:10:35.799526Z",
+  "closed_at": "2026-08-08T22:10:35.799526Z",
+  "close_reason": "Fixed in convergence iteration 5: Low-priority architecture concern, requires larger refactoring",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-7rp4.4",
+      "depends_on_id": "ircd-7rp4",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:59:07.389405Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

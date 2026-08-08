@@ -1,0 +1,27 @@
+{
+  "id": "ircd-nz4x.5",
+  "title": "Good: Non-blocking channel event sends with explicit drop handling",
+  "description": "The code consistently uses `trySendChanEvent()` (lines 505-513) for non-critical events with explicit logging when events are dropped due to full queues.\n\nCritical events like QUIT use `select` with logging (lines 1703-1708, 1296-1299).\n\nThis is a well-thought-out design that prevents deadlocks at the cost of occasional message loss under load, with proper observability via logging.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:38:41.428041Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:51:18.27374Z",
+  "closed_at": "2026-08-08T21:51:18.27374Z",
+  "close_reason": "P3 positive finding: non-blocking channel event sends",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-nz4x.5",
+      "depends_on_id": "ircd-nz4x",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:38:41.476406Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

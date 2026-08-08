@@ -1,0 +1,30 @@
+{
+  "id": "ircd-xomx.2",
+  "title": "authPlain: timing side-channel in password comparison",
+  "description": "File: ircv3.go line 443\n\nPassword comparison uses '!=' operator:\n  if account.Password != password {\n\nThis leaks password length and content via timing side-channel. Attacker can determine correct password by measuring response time for varying inputs.\n\nEven with the 'ponytail' comment acknowledging simplified auth, this is exploitable and should use subtle.ConstantTimeCompare.\n\nFix: import 'crypto/subtle' and use subtle.ConstantTimeCompare([]byte(account.Password), []byte(password)).",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:17:07.493714Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:34:04.575058Z",
+  "closed_at": "2026-08-08T21:34:04.575058Z",
+  "close_reason": "Fixed in convergence iteration 3: Changed to subtle.ConstantTimeCompare",
+  "labels": [
+    "correctness",
+    "crypto-security",
+    "side-channel",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-xomx.2",
+      "depends_on_id": "ircd-xomx",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:17:07.551265Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

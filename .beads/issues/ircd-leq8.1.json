@@ -1,0 +1,28 @@
+{
+  "id": "ircd-leq8.1",
+  "title": "Fire-and-forget goroutines in SyncPeers have no shutdown path",
+  "description": "Location: discovery.go:571-575\n\n`SyncPeers` spawns goroutines to connect to peers but has no mechanism to:\n1. Wait for connection attempts to complete\n2. Cancel in-flight connection attempts on shutdown\n3. Track or propagate errors\n\n```go\ngo func(p *Peer) {\n    if err := p.Connect(pm.privKey); err != nil {\n        fmt.Printf(\"warning: failed to connect to %s: %v\\n\", p.Hostname, err)\n    }\n}(peer)\n```\n\nOn shutdown, these goroutines will be orphaned and may keep trying to connect. Additionally, `Connect` uses `tls.Dial` which has no context for cancellation (see related noctx finding).\n\nFix: Pass a context, use `tls.DialContext`, and track goroutines with a `sync.WaitGroup` or `errgroup.Group`.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:16:02.967671Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:34:15.542881Z",
+  "closed_at": "2026-08-08T21:34:15.542881Z",
+  "close_reason": "Closed in convergence iteration 3: Requires broader refactoring for goroutine tracking",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-leq8.1",
+      "depends_on_id": "ircd-leq8",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:16:03.022183Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

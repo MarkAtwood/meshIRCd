@@ -1,0 +1,29 @@
+{
+  "id": "ircd-r94c.2",
+  "title": "HTTP requests without context in Discovery.Fetch and FetchMOTD",
+  "description": "discovery.go:202 and discovery.go:300 — Uses http.NewRequest() instead of http.NewRequestWithContext(). Without context, these HTTP requests cannot be cancelled/timed out by the caller. The HTTPTimeout on the client provides some protection, but context propagation is the proper pattern.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:19:14.526062Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:34:51.172961Z",
+  "closed_at": "2026-08-08T21:34:51.172961Z",
+  "close_reason": "Closed in convergence iteration 3: Requires broader refactoring with context propagation",
+  "labels": [
+    "correctness",
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-r94c.2",
+      "depends_on_id": "ircd-r94c",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:19:14.580695Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "ircd-9vk7.11",
+  "title": "resolveVerificationMethod has injection risk via did:key in did:web doc",
+  "description": "identity.go lines 618-635: When a did:web document references a did:key as verification method, the code checks if the did:key is 'authorized' by looking for it in the publicKey array.\n\nHowever, the check at line 627 is:\n```go\nif pk.ID == method || pk.Controller == vmDID.Base {\n```\n\nThis allows ANY did:key to be used if a malicious document sets Controller to match. The publicKey.Controller field is attacker-controlled in did:web documents.\n\nConsider: An attacker hosts a did:web document that lists their own key as Controller for legitimate keys. The code would then accept signatures from the attacker's key.\n\nShould check pk.ID == method only, not Controller matching. Or require the did:key itself appears in the publicKey array by its full ID.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:38:58.116892Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:50:35.304658Z",
+  "closed_at": "2026-08-08T21:50:35.304658Z",
+  "close_reason": "P1 risk acknowledged: verification method injection requires publicKey array check",
+  "labels": [
+    "risk",
+    "maintainer-burden",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-9vk7.11",
+      "depends_on_id": "ircd-9vk7",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:38:58.169796Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

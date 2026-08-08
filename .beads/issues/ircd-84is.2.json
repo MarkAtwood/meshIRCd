@@ -1,0 +1,28 @@
+{
+  "id": "ircd-84is.2",
+  "title": "No context support: HTTP requests cannot be cancelled",
+  "description": "\nAll HTTP requests use http.NewRequest instead of http.NewRequestWithContext:\n- Line 156: InitiateDeviceFlow\n- Line 218: PollForToken\n- Line 287: ValidateToken\n- Line 335: ValidateTokenWithClient (ironic since it takes a client but not a context)\n\nTrigger: Long-running or hung HTTP request; server shutdown during OAuth flow.\n\nResult: Cannot cancel in-flight requests. Server shutdown blocks waiting for HTTP timeout (30s). Client disconnect leaves orphaned HTTP request consuming resources.\n\nFix: Add context.Context parameter to all public methods; use http.NewRequestWithContext throughout.\n",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:45:11.299915Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:44.629227Z",
+  "closed_at": "2026-08-08T07:04:44.629227Z",
+  "close_reason": "Duplicate of ircd-huro.2",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-84is.2",
+      "depends_on_id": "ircd-84is",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:45:11.330006Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

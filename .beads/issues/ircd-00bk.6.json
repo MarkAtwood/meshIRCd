@@ -1,0 +1,29 @@
+{
+  "id": "ircd-00bk.6",
+  "title": "Private key stored as plain struct field, not wrapped or zeroized",
+  "description": "federation.go:39 - 'privKey ed25519.PrivateKey' is stored as a regular byte slice. Per crypto hygiene standards:\n1. Not wrapped in a secret type that prevents accidental logging/serialization\n2. Not zeroized on FederationManager shutdown\n\nTrigger: Debug logging of FederationManager struct; crash dump; shutdown without explicit clear.\nFailure: Private key exposed in logs/dumps; key material persists in memory after shutdown.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:42:44.009622Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T17:33:41.640154Z",
+  "closed_at": "2026-08-08T17:33:41.640154Z",
+  "close_reason": "Not in threat envelope - hobbyist IRC, no side-channel attackers",
+  "labels": [
+    "crypto-security",
+    "key-lifecycle",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-00bk.6",
+      "depends_on_id": "ircd-00bk",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:42:44.044453Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

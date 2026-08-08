@@ -1,0 +1,7 @@
+{
+  "id": "1786181346845509000-1",
+  "issue_id": "ircd-iybf",
+  "author": "Mark Atwood",
+  "text": "Review confidence: 25% chance of missed bug.\n\nLeast confident areas:\n- Lock ordering between server.mu and fm.mu throughout the file (checked a few paths, not exhaustive)\n- Channel actor event handling (handlers in federation.go, but actor loop is elsewhere)\n- PeerConnection internals (state transitions, concurrent access patterns)\n\nWould raise confidence if:\n- go test -race on federation-related tests\n- Trace all paths where RemoteUser pointers are stored in channels\n- Review the Channel.sendChanEventWithTimeout implementation for deadlock potential\n\nLabels summary:\n- 1 correctness/P0 (ghost users)\n- 2 correctness/concurrency/P1 (data race, TOCTOU)\n- 3 P2 (efficiency, go-idiom, crypto-security)\n- 4 P3 (1 efficiency, 3 positive findings)",
+  "created_at": "2026-08-08T09:29:06.845509Z"
+}

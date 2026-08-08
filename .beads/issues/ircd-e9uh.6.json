@@ -1,0 +1,28 @@
+{
+  "id": "ircd-e9uh.6",
+  "title": "SetWriteDeadline/SetReadDeadline errors silently discarded",
+  "description": "peer.go:298 and peer.go:330: SetWriteDeadline and SetReadDeadline errors are discarded with bare '_'. While deadline errors are rare and non-fatal, the pattern should be: '_ = conn.SetWriteDeadline(...) // error only on closed conn, which Write will catch'. Without the comment, readers wonder if this is intentional or oversight.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:54:23.388146Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:10:13.858748Z",
+  "closed_at": "2026-08-08T22:10:13.858748Z",
+  "close_reason": "Fixed in convergence iteration 5: Added comments explaining intentional error discard for SetDeadline calls",
+  "labels": [
+    "elegance",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-e9uh.6",
+      "depends_on_id": "ircd-e9uh",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:54:23.440678Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

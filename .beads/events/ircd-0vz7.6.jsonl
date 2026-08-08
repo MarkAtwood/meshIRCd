@@ -1,0 +1,4 @@
+{"id":"019fe025-9b3c-7ea6-9e0d-ce14bb6803d8","issue_id":"ircd-0vz7.6","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T06:53:08.796961Z"}
+{"id":"019fe025-9b44-7242-8b1b-7543b6320896","issue_id":"ircd-0vz7.6","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T06:53:08.804148Z"}
+{"id":"019fe025-9b47-75d0-b5bf-4d3d9251d568","issue_id":"ircd-0vz7.6","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T06:53:08.807381Z"}
+{"id":"019fe078-cd10-7daf-b198-ed34df2d0950","issue_id":"ircd-0vz7.6","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Won't fix: BroadcastWithTags is dead code per ircd-3gr0.16","created_at":"2026-08-08T08:24:01.040898Z"}

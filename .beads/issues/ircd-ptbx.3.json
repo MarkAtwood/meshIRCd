@@ -1,0 +1,29 @@
+{
+  "id": "ircd-ptbx.3",
+  "title": "Verify creates shallow copy sharing Payload map",
+  "description": "File: s2s.go:535\n\n```go\nenvCopy := *env\nenvCopy.Sig = \"\"\nenvCopy.SigAlg = \"\"\n```\n\n**Analysis:** The struct copy is shallow - envCopy.Payload points to the same map as env.Payload. However, CanonicalJSON immediately marshals to JSON and unmarshals into a fresh map, so the original Payload is not mutated.\n\n**Current status:** Safe by accident. The code works because CanonicalJSON does a marshal/unmarshal round-trip that isolates the copy.\n\n**Risk:** If CanonicalJSON is later optimized to skip the round-trip (e.g., directly canonicalizing the struct), the shallow copy would cause the original envelope's Payload to be modified.\n\n**Fix:** Make the copy explicit:\n```go\nenvCopy := *env\nenvCopy.Payload = make(map[string]interface{}, len(env.Payload))\nfor k, v := range env.Payload {\n    envCopy.Payload[k] = v\n}\n```\n\nPriority 1 because the current implementation is safe but fragile.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:16:02.592956Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:24:49.709004Z",
+  "closed_at": "2026-08-08T09:24:49.709004Z",
+  "close_reason": "Fixed in review round 1",
+  "labels": [
+    "correctness",
+    "crypto-security",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-ptbx.3",
+      "depends_on_id": "ircd-ptbx",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:16:02.637906Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

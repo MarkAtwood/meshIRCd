@@ -1,0 +1,29 @@
+{
+  "id": "ircd-a5fo.4",
+  "title": "did:web resolution follows untrusted URLs - SSRF risk",
+  "description": "identity.go:259 constructs URLs from user-supplied DID identifiers:\n\n```go\nurl := \"https://\" + host + path\n```\n\nWhere `host` is derived from the user's DID (e.g., did:web:evil.com).\n\nMitigations already present:\n- 10s timeout (DIDWebFetchTimeout)  \n- 64KB response limit (DIDWebMaxSize)\n- HTTPS only\n\nMissing mitigations to consider:\n- No IP address blocklist (could hit internal services on 127.0.0.1, 10.x.x.x, etc.)\n- No host validation against localhost/private ranges\n\nImpact: Low-to-medium. A user could potentially probe internal services by registering did:web identities pointing to internal hosts. The timeout and size limits reduce impact.\n\nRecommendation: Add validation to reject private/localhost IP addresses and RFC1918 ranges before making the request.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:17:13.74454Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:53.762779Z",
+  "closed_at": "2026-08-08T07:04:53.762779Z",
+  "close_reason": "Duplicate of ircd-huro.1",
+  "labels": [
+    "crypto-security",
+    "risk",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-a5fo.4",
+      "depends_on_id": "ircd-a5fo",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:17:13.775316Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

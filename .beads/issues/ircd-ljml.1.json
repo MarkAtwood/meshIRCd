@@ -1,0 +1,29 @@
+{
+  "id": "ircd-ljml.1",
+  "title": "Data race: handleWHOIS reads target.channels under wrong lock",
+  "description": "File: main.go lines 2216-2221\n\n```go\ns.mu.RLock()\nchannelList := make([]*Channel, 0, len(target.channels))\nfor _, ch := range target.channels {\n    channelList = append(channelList, ch)\n}\ns.mu.RUnlock()\n```\n\nThe code iterates over `target.channels` while holding `s.mu.RLock()`, but `target.channels` is protected by `target.mu` (see line 198: `channels   map[string]*Channel // protected by c.mu`).\n\nConcurrent channel join/part events modify `target.channels` under `target.mu`, not `s.mu`. This is a data race that can cause:\n- Map corruption / panic during iteration\n- Missing or duplicated channels in WHOIS output\n- Memory corruption under high concurrency\n\nFix: Use `target.mu.RLock()` instead of `s.mu.RLock()` when iterating over target.channels.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:26:07.61916Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:24.374066Z",
+  "closed_at": "2026-08-08T07:04:24.374066Z",
+  "close_reason": "Duplicate of ircd-2mk1.2",
+  "labels": [
+    "correctness",
+    "concurrency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-ljml.1",
+      "depends_on_id": "ircd-ljml",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:26:07.64454Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

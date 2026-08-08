@@ -1,0 +1,28 @@
+{
+  "id": "ircd-vc3b.1",
+  "title": "pollGitHubDeviceFlow uses deprecated ValidateToken instead of shared client",
+  "description": "Location: main.go:3108 -- pollGitHubDeviceFlow calls global ValidateToken() which is deprecated (see github.go:385) and uses defaultHTTPClient instead of the shared GitHubClient. This bypasses connection pooling. Fix: use manager.GitHubClient().ValidateToken(validateCtx, token)",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:18:25.342994Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:19:49.003997Z",
+  "closed_at": "2026-08-08T20:19:49.003997Z",
+  "close_reason": "Fixed in review round 3",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-vc3b.1",
+      "depends_on_id": "ircd-vc3b",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:18:25.392891Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

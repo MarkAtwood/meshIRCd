@@ -1,0 +1,29 @@
+{
+  "id": "ircd-quad.2",
+  "title": "Plaintext password storage in Account struct",
+  "description": "File: ircv3.go:49\n\nAccount.Password stores passwords in plaintext. The ponytail comment acknowledges this ('production would use argon2/bcrypt'), but it remains a crypto issue for any deployment.\n\nImpact: Password database leak exposes credentials directly.\n\nFix when ready: Store bcrypt/argon2 hash, verify with constant-time compare (the compare at line 456 is already constant-time, just needs hash comparison instead of plaintext).",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:46:10.990784Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:52:02.862242Z",
+  "closed_at": "2026-08-08T21:52:02.862242Z",
+  "close_reason": "P2 acknowledged: plaintext password storage",
+  "labels": [
+    "crypto-security",
+    "storage",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-quad.2",
+      "depends_on_id": "ircd-quad",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:46:11.051987Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

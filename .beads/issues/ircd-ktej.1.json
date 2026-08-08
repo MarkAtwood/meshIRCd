@@ -1,0 +1,29 @@
+{
+  "id": "ircd-ktej.1",
+  "title": "ircv3.go: timing side-channel in authPlain reveals account existence",
+  "description": "Lines 581-597: When an account doesn't exist or has no password, authPlain returns immediately. When an account exists with a password, it performs sha256 + subtle.ConstantTimeCompare before returning.\n\nThis timing difference allows an attacker to enumerate valid account names by measuring response time.\n\n```go\naccount := h.accounts.GetByName(authcid)\nif account == nil || account.Password == \"\" {\n    c.SendNumeric(ERR_SASLFAIL, \":SASL authentication failed\")\n    return  // Fast path - no hashing\n}\n\n// Slow path - hashing done\nstoredHash := sha256.Sum256([]byte(account.Password))\ninputHash := sha256.Sum256([]byte(password))\n```\n\nFix: Always compute a dummy hash even when account doesn't exist:\n```go\ndummyPassword := \"dummy-for-timing\"\nif account == nil || account.Password == \"\" {\n    sha256.Sum256([]byte(dummyPassword))\n    sha256.Sum256([]byte(password))\n    c.SendNumeric(ERR_SASLFAIL, \":SASL authentication failed\")\n    return\n}\n```",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:28:28.361015Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:35:17.605956Z",
+  "closed_at": "2026-08-08T09:35:17.605956Z",
+  "close_reason": "Fixed in review round 2: Added dummy hash computation to equalize timing for missing accounts",
+  "labels": [
+    "crypto-security",
+    "side-channel",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-ktej.1",
+      "depends_on_id": "ircd-ktej",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:28:28.411252Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

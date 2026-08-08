@@ -1,0 +1,29 @@
+{
+  "id": "ircd-mvmq.5",
+  "title": "SASL state machine missing SASLInitiated case in switch",
+  "description": "From golangci-lint exhaustive check - ircv3.go:321 has a switch on SASLState that's missing the SASLInitiated case:\n\n```\nircv3.go:321:2: missing cases in switch of type main.SASLState: main.SASLInitiated (exhaustive)\n    switch c.sasl.State {\n```\n\nWhen a new enum value is added, switches need to handle it. This could cause unexpected behavior if a client is in the SASLInitiated state when this switch is evaluated.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:25:43.704075Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:25.640599Z",
+  "closed_at": "2026-08-08T07:04:25.640599Z",
+  "close_reason": "Duplicate of ircd-0vz7.1",
+  "labels": [
+    "correctness",
+    "exhaustive",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-mvmq.5",
+      "depends_on_id": "ircd-mvmq",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:25:43.734027Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

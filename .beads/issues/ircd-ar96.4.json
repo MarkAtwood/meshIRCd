@@ -1,0 +1,28 @@
+{
+  "id": "ircd-ar96.4",
+  "title": "resolveDIDGitHub username not validated for path traversal",
+  "description": "identity.go:311 - The username from did:github:\u003cusername\u003e is directly concatenated into the URL:\n\n```go\nurl := \"https://api.github.com/users/\" + username\n```\n\nWhile GitHub's API should reject invalid usernames, defense-in-depth suggests validating the format before making the request.\n\n**Fix:** Validate username matches GitHub's constraints (alphanumeric, hyphen, 1-39 chars, no consecutive hyphens, doesn't start/end with hyphen):\n```go\nif !regexp.MustCompile(`^[a-zA-Z0-9]([a-zA-Z0-9-]{0,37}[a-zA-Z0-9])?$`).MatchString(username) {\n    return nil, fmt.Errorf(\"invalid github username: %s\", username)\n}\n```",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:53:05.736925Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:07:14.732589Z",
+  "closed_at": "2026-08-08T07:07:14.732589Z",
+  "close_reason": "Duplicate of ircd-huro.7",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-ar96.4",
+      "depends_on_id": "ircd-ar96",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:53:05.765282Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "ircd-hazr.1",
+  "title": "identity_test.go:77 uses direct error comparison instead of errors.Is()",
+  "description": "Line 77 uses `err != ErrJSONTooDeep` instead of `!errors.Is(err, ErrJSONTooDeep)`.\n\nThis violates Go idiom (errorlint linter rule). While it works today because validateJSONDepth returns the sentinel directly, if the implementation ever wraps the error, this test will fail incorrectly.\n\nFix: Change line 77 from:\n```go\nif tt.wantErr \u0026\u0026 err != ErrJSONTooDeep {\n```\nto:\n```go\nif tt.wantErr \u0026\u0026 !errors.Is(err, ErrJSONTooDeep) {\n```\n\nAlso requires adding \"errors\" to the import block.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:37:35.053673Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:53:41.001422Z",
+  "closed_at": "2026-08-08T20:53:41.001422Z",
+  "close_reason": "Fixed: Changed error comparison to use errors.Is() in identity_test.go",
+  "labels": [
+    "go-idiom",
+    "errorlint",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-hazr.1",
+      "depends_on_id": "ircd-hazr",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:37:35.104624Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

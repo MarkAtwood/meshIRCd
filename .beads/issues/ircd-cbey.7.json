@@ -1,0 +1,28 @@
+{
+  "id": "ircd-cbey.7",
+  "title": "decodeProofValue: silent fallback to base64 may mask errors",
+  "description": "The decodeProofValue function falls back to raw base64 when no multibase prefix is recognized.\n\nLocation: identity.go:724-732\n\nIf a proof value has an unrecognized multibase prefix (e.g., 'u' for base64url per RFC multibase), it will be decoded as raw base64, likely producing garbage bytes that fail signature verification downstream.\n\nThe error message 'signature verification failed' won't indicate the actual problem was encoding.\n\nRecommendation: Either explicitly support known multibase prefixes and reject unknown ones, or add a comment explaining the legacy base64 fallback is intentional.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:54:55.741399Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:10:01.15354Z",
+  "closed_at": "2026-08-08T22:10:01.15354Z",
+  "close_reason": "Fixed in convergence iteration 5: Added comment documenting intentional legacy base64 fallback behavior",
+  "labels": [
+    "readability",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-cbey.7",
+      "depends_on_id": "ircd-cbey",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:54:55.794186Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

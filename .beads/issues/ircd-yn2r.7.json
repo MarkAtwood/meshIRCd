@@ -1,0 +1,29 @@
+{
+  "id": "ircd-yn2r.7",
+  "title": "Internal error details leaked to client in SASL failure messages",
+  "description": "Multiple locations send `err.Error()` directly to clients:\n- Line 474: `fmt.Sprintf(\":SASL EXTERNAL failed: %s\", err.Error())`\n- Line 718: `fmt.Sprintf(\":SASL GITHUB failed: %s\", err.Error())`\n- Line 775: `fmt.Sprintf(\":SASL GITHUB failed: %s\", err.Error())`\n- Line 783: `fmt.Sprintf(\":SASL GITHUB failed: %s\", err.Error())`\n\n**Risk:** Error messages may contain internal paths, certificate details, or OAuth implementation specifics useful for reconnaissance.\n\n**Fix:** Send generic failure messages to clients. Log the detailed error server-side for debugging.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:42:16.80465Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:05:56.22026Z",
+  "closed_at": "2026-08-08T07:05:56.22026Z",
+  "close_reason": "Duplicate of ircd-00bk.29",
+  "labels": [
+    "crypto-security",
+    "logging",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-yn2r.7",
+      "depends_on_id": "ircd-yn2r",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:42:16.836692Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

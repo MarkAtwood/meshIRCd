@@ -1,0 +1,19 @@
+{
+  "id": "ircd-2ub0",
+  "title": "Review: github.go 2026-08-08",
+  "description": "Review confidence: 15% chance of missed bug.\nLeast confident areas: concurrent access patterns between CancelAuth/CleanupExpired/PollAuth - traced carefully but complex state machine.\nWould raise confidence if: ran with -race flag under concurrent test load.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:15:03.598284Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:45:49.360083Z",
+  "started_at": "2026-08-08T09:15:11.527056Z",
+  "closed_at": "2026-08-08T09:45:49.360083Z",
+  "close_reason": "Fixed in final cleanup round",
+  "labels": [
+    "review"
+  ]
+}

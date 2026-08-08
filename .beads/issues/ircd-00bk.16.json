@@ -1,0 +1,30 @@
+{
+  "id": "ircd-00bk.16",
+  "title": "handleNotice with both channelURN and toURN empty drops message silently",
+  "description": "Location: federation.go:883-936\n\n```go\nfunc (fm *FederationManager) handleNotice(peer *PeerConnection, env *Envelope, raw map[string]interface{}) {\n    channelURN, _ := raw[\"channel\"].(string)\n    // ...\n    toURN, _ := raw[\"to\"].(string)\n    // ...\n    if channelURN != \"\" {\n        // Channel notice path\n    } else if toURN != \"\" {\n        // Private notice path\n    }\n    // If both empty, falls through to nothing - message silently dropped\n}\n```\n\nFailure scenario: Malformed Notice message with neither channel nor to field (or both are wrong type and type assertion fails) is silently dropped. No error sent to peer, no logging.\n\nFix: Add else clause that logs and/or sends ErrMalformed.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:53:44.282559Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:27:13.25399Z",
+  "started_at": "2026-08-08T07:22:23.043058Z",
+  "closed_at": "2026-08-08T07:27:13.25399Z",
+  "close_reason": "Closed",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-00bk.16",
+      "depends_on_id": "ircd-00bk",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:53:44.31533Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

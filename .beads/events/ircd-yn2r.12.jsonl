@@ -1,0 +1,4 @@
+{"id":"019fe01c-1fce-791c-b00b-43ccbe19ce78","issue_id":"ircd-yn2r.12","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T06:42:47.374597Z"}
+{"id":"019fe01c-1fd5-7b6d-b469-75c6a5abc4a8","issue_id":"ircd-yn2r.12","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: readability","created_at":"2026-08-08T06:42:47.381749Z"}
+{"id":"019fe01c-1fd9-78b6-b67e-43d433068ad5","issue_id":"ircd-yn2r.12","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T06:42:47.385571Z"}
+{"id":"019fe0a6-5304-7547-b41b-ea1bd8a3322e","issue_id":"ircd-yn2r.12","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Deferred: SASL state machine refactoring would be significant; current implementation is correct and tested","created_at":"2026-08-08T09:13:44.452346Z"}

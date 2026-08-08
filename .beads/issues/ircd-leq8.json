@@ -1,0 +1,19 @@
+{
+  "id": "ircd-leq8",
+  "title": "Review: discovery.go 2026-08-08 iter3",
+  "description": "Review: discovery.go iteration 3, round 3 (final)\n\nLanguage: Go\nMode: my-oss\nSupplements: review-crypto.md\n\nReview confidence: 10% chance of missed bug.\nLeast confident areas: The pubkey verification flow may have additional issues not caught; the concurrent connection logic has complex state that could have subtler races.\nWould raise confidence if: Fuzz testing on ParsePubkey, race detector run on connection management.\n\nFindings summary (round 3 final):\n- P0: 1 (side-channel)\n- P1: 4 (concurrency/context/DoS)\n- P2: 4 (correctness/polish)\n\nNew in round 3:\n- ircd-leq8.8: Unused ownPrivKey parameter (P2)\n- ircd-leq8.9: Unbounded io.ReadAll memory DoS (P1)",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:15:47.31289Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:11:27.914517Z",
+  "started_at": "2026-08-08T21:15:47.476661Z",
+  "closed_at": "2026-08-08T22:11:27.914517Z",
+  "close_reason": "Review epic complete",
+  "labels": [
+    "review"
+  ]
+}

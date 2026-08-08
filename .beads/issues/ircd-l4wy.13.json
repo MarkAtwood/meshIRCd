@@ -1,0 +1,28 @@
+{
+  "id": "ircd-l4wy.13",
+  "title": "main.go: c.pass not cleared after registration",
+  "description": "Line 1557 stores the client password during PASS:\n\n```go\nc.pass = msg.Params[0]\n```\n\nThe password is compared at line 1634-1636 in tryRegister using constant-time comparison (good), but it is never cleared after successful or failed registration. This leaves the plaintext password in memory for the lifetime of the client connection.\n\nWhile the server memory is trusted, this increases exposure window if:\n- Memory is dumped/swapped\n- Client struct is logged or inspected\n- Heap is examined in debugging\n\nFix: Clear c.pass after password check completes:\n```go\ndefer func() { c.pass = \"\" }()\n```",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:41:45.890684Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:43:42.819392Z",
+  "closed_at": "2026-08-08T08:43:42.819392Z",
+  "close_reason": "Fixed in review-fix loop",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-l4wy.13",
+      "depends_on_id": "ircd-l4wy",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:41:45.922612Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "ircd-r94c.6",
+  "title": "PeerManager.SyncPeers spawns goroutines without shutdown path",
+  "description": "discovery.go:570-575 — Goroutines are spawned to connect to peers with no mechanism to track or cancel them. If SyncPeers is called repeatedly while connections are still in progress, or if the PeerManager is being shut down, these goroutines have no way to be stopped. Should use errgroup or track goroutines with a WaitGroup and context.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:19:24.68518Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:34:54.483488Z",
+  "closed_at": "2026-08-08T21:34:54.483488Z",
+  "close_reason": "Closed in convergence iteration 3: Requires broader refactoring for goroutine tracking",
+  "labels": [
+    "correctness",
+    "risk",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-r94c.6",
+      "depends_on_id": "ircd-r94c",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:19:24.734706Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{"id":"019fe0b3-e13a-7d17-a59b-944658239e95","issue_id":"ircd-ktej.2","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T09:28:32.826859Z"}
+{"id":"019fe0b3-e140-716b-a891-f329b99e7ef4","issue_id":"ircd-ktej.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T09:28:32.832093Z"}
+{"id":"019fe0b3-e144-7451-a8d2-14f1d7e7cb88","issue_id":"ircd-ktej.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: go-idiom","created_at":"2026-08-08T09:28:32.836283Z"}
+{"id":"019fe0b3-e147-7bee-86e3-375278e3164c","issue_id":"ircd-ktej.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T09:28:32.839782Z"}
+{"id":"019fe0ba-10fd-7908-82e3-f869435834a2","issue_id":"ircd-ktej.2","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in review round 2: Added ErrInvalidToken sentinel and use errors.Is instead of string matching","created_at":"2026-08-08T09:35:18.269592Z"}

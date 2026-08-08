@@ -1,0 +1,28 @@
+{
+  "id": "ircd-yn2r.11",
+  "title": "ValidateToken and PollAuth external calls have no timeout",
+  "description": "Lines 525, 751: `ValidateToken(token)` and `h.githubOAuth.PollAuth(c)` are called without visible timeout or context. If GitHub's API hangs, the goroutine blocks indefinitely.\n\n**Trigger:** GitHub API becomes unresponsive during authentication.\n\n**Note:** Cannot confirm without seeing github_oauth.go implementation, but the calls here pass no context.\n\n**Fix:** Pass `context.Context` with deadline to all external HTTP calls. Use `http.NewRequestWithContext`.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:42:43.100302Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:06:51.370687Z",
+  "closed_at": "2026-08-08T07:06:51.370687Z",
+  "close_reason": "Duplicate of ircd-uiju.6",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-yn2r.11",
+      "depends_on_id": "ircd-yn2r",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:42:43.129679Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

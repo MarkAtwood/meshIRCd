@@ -1,0 +1,28 @@
+{
+  "id": "ircd-eic0.6",
+  "title": "peer.go: readLoop unmarshals JSON twice",
+  "description": "Lines 336-345: Each received message is unmarshaled twice:\n\n  var raw map[string]interface{}\n  if err := json.Unmarshal(line, \u0026raw); err != nil {\n      continue\n  }\n\n  var env Envelope\n  if err := json.Unmarshal(line, \u0026env); err != nil {\n      continue\n  }\n\nThe first unmarshal produces a generic map, the second produces a typed Envelope. This doubles CPU/allocation cost per message.\n\nFix: Unmarshal to Envelope once. If you need the raw map for dynamic access, use json.RawMessage in the Envelope struct for the payload field.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:46:18.540705Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:52:11.397227Z",
+  "closed_at": "2026-08-08T21:52:11.397227Z",
+  "close_reason": "P2 efficiency: double JSON unmarshal (same as ircd-q2m8.7)",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-eic0.6",
+      "depends_on_id": "ircd-eic0",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:46:18.592178Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

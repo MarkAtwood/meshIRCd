@@ -1,3 +1,4 @@
 {
-  "issue_prefix": "ircd"
+  "issue_prefix": "ircd",
+  "kv.memory.review-ircd-yn2r-confidence-20-chance-of-missed": "Review ircd-yn2r confidence: 20% chance of missed bug. Least confident: github_oauth.go (not reviewed), client disconnect handler (not in file), HTTP timeout config. Would raise confidence with: github_oauth.go review, verify disconnect calls cancelGitHubAuth, run go test -race."
 }

@@ -1,0 +1,19 @@
+{
+  "id": "ircd-po0e",
+  "title": "Review: chathistory.go 2026-08-08 iter4-r2",
+  "description": "Review confidence: 80% chance of missed bug.\nLeast confident areas: Integration with Server/Client types (not visible in this file), exact IRC protocol compliance.\nWould raise confidence if: Saw test coverage report, reviewed how StoredMessage is populated.\n\nIteration 4, Round 2 of 3. One new finding: P1 security issue (DM history keyed by nick).",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:41:03.118019Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:11:28.264245Z",
+  "started_at": "2026-08-08T21:41:03.240224Z",
+  "closed_at": "2026-08-08T22:11:28.264245Z",
+  "close_reason": "Review epic complete",
+  "labels": [
+    "review"
+  ]
+}

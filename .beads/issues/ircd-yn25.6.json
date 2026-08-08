@@ -1,0 +1,28 @@
+{
+  "id": "ircd-yn25.6",
+  "title": "ValidateToken and ValidateTokenWithClient have duplicated logic",
+  "description": "Lines 282-331 and 334-375: These two functions have nearly identical HTTP request building, header setting, rate limit handling, and response parsing. The only difference is:\n- ValidateToken creates its own http.Client and returns (string, error)\n- ValidateTokenWithClient accepts a client and returns (*GitHubUser, error)\n\nThis duplication means bug fixes need to be applied twice.\n\nFix: Have ValidateToken call ValidateTokenWithClient internally, or extract shared logic into a helper.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:40:06.149326Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:13:39.313008Z",
+  "closed_at": "2026-08-08T09:13:39.313008Z",
+  "close_reason": "Won't fix: ValidateToken and ValidateTokenWithClient serve different purposes - one returns username, other returns full GitHubUser struct",
+  "labels": [
+    "readability",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-yn25.6",
+      "depends_on_id": "ircd-yn25",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:40:06.173056Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

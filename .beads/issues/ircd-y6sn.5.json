@@ -1,0 +1,28 @@
+{
+  "id": "ircd-y6sn.5",
+  "title": "handleBetween boundary exclusion needs comment",
+  "description": "In chathistory.go lines 392-397:\n\n    // Ensure correct order\n    if startIdx \u003e endIdx {\n        startIdx, endIdx = endIdx, startIdx\n    }\n\n    // Exclude the boundary messages themselves\n    startIdx++\n\nThe boundary exclusion behavior (startIdx++) is mentioned in a brief comment but lacks justification. Is this per IRCv3 CHATHISTORY spec or a design choice? Worth documenting the rationale or citing spec section.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:55:25.683316Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:10:24.436366Z",
+  "closed_at": "2026-08-08T22:10:24.436366Z",
+  "close_reason": "Fixed in convergence iteration 5: Added comment explaining BETWEEN boundary exclusion per IRCv3 spec",
+  "labels": [
+    "readability",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-y6sn.5",
+      "depends_on_id": "ircd-y6sn",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:55:25.742744Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

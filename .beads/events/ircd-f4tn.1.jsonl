@@ -1,0 +1,4 @@
+{"id":"019fe2e7-6b39-76c2-8103-840343b2ca3e","issue_id":"ircd-f4tn.1","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T19:44:04.921444Z"}
+{"id":"019fe2e7-6b41-7cfc-a000-819d943b4284","issue_id":"ircd-f4tn.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T19:44:04.929852Z"}
+{"id":"019fe2e7-6b48-7265-ac22-1686187e88d2","issue_id":"ircd-f4tn.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T19:44:04.936158Z"}
+{"id":"019fe2ea-594d-74ca-a89e-5ca38546acad","issue_id":"ircd-f4tn.1","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in review round 1: added notifyRemoteQuit call in handleNickChange for evicted collision loser","created_at":"2026-08-08T19:47:16.941314Z"}

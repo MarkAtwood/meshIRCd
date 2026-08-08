@@ -1,0 +1,4 @@
+{"id":"019fe00d-74fc-775a-9cd5-c6618b334f6b","issue_id":"ircd-z5fk.15","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T06:26:46.140483Z"}
+{"id":"019fe00d-7501-7455-a624-303ed97562d2","issue_id":"ircd-z5fk.15","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: readability","created_at":"2026-08-08T06:26:46.145285Z"}
+{"id":"019fe00d-7503-7e6b-bcb0-6e9b227de27d","issue_id":"ircd-z5fk.15","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T06:26:46.147945Z"}
+{"id":"019fe0a6-5d42-725d-a749-12243332ef9c","issue_id":"ircd-z5fk.15","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Already fixed: isUserOwnedByOrigin has proper validation with validateUserURN called before this function","created_at":"2026-08-08T09:13:47.074156Z"}

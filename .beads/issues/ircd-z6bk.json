@@ -1,0 +1,19 @@
+{
+  "id": "ircd-z6bk",
+  "title": "Review: identity.go 2026-08-08 iter5-r2",
+  "description": "Review confidence: 15% chance of missed bug.\nLeast confident areas: CanonicalJSON implementation in s2s.go (not reviewed), edge cases in URL parsing.\nWould raise confidence if: reviewed CanonicalJSON for JSON field ordering consistency, ran fuzzing on ParseChallenge/ParseDID.\n\nFindings: 0 new issues. Previous iterations (ircd-cbey.1-10) were thorough.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:58:03.355261Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:00:23.769848Z",
+  "started_at": "2026-08-08T21:58:03.484407Z",
+  "closed_at": "2026-08-08T22:00:23.769848Z",
+  "close_reason": "Closed",
+  "labels": [
+    "review"
+  ]
+}

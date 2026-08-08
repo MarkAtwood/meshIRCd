@@ -1,0 +1,28 @@
+{
+  "id": "ircd-taxh.1",
+  "title": "main.go:1312-1322 - Race condition: send to closed ch.events panics",
+  "description": "In removeChannel(), if evShutdown times out, close(ch.events) is called. However, other goroutines may still hold references to the channel (e.g., during handleAWAY, handleNICK iteration over c.channels snapshot). If trySendChanEvent is called after close(ch.events), the select statement's send case will panic.\n\nScenario:\n1. User A iterates c.channels snapshot in handleAWAY (copies map under RLock)\n2. User B kicks User A from channel, channel becomes empty\n3. removeChannel is called, channel removed from s.channels\n4. evShutdown times out (run() goroutine stuck or slow)\n5. close(ch.events) called\n6. User A's handleAWAY loop reaches that channel, calls trySendChanEvent\n7. PANIC: send on closed channel\n\nThe 5-second timeout makes this unlikely but not impossible under load.\n\nFix options:\n- Track closed state with atomic bool, check before send\n- Use mutex-protected closed flag\n- Never close ch.events, let GC clean up\n- Use sync.Once for close to prevent double-close and add done channel select",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:47:17.258922Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:50:01.679552Z",
+  "closed_at": "2026-08-08T08:50:01.679552Z",
+  "close_reason": "Fixed in review-fix loop",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-taxh.1",
+      "depends_on_id": "ircd-taxh",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:47:17.299301Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

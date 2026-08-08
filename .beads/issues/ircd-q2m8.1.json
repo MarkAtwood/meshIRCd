@@ -1,0 +1,28 @@
+{
+  "id": "ircd-q2m8.1",
+  "title": "peer.go:329 error comparison uses == instead of errors.Is",
+  "description": "Line 329: `if err != io.EOF` uses direct comparison instead of `errors.Is(err, io.EOF)`. Wrapped errors (e.g., from bufio.Reader on top of a net.Conn returning wrapped io.EOF) won't match, causing the code to call handleDisconnect with EOF errors that should be silent. Fix: use `if !errors.Is(err, io.EOF)`.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:36:46.286741Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:50:47.754519Z",
+  "closed_at": "2026-08-08T21:50:47.754519Z",
+  "close_reason": "Fixed in convergence iteration 4: errors.Is used for io.EOF",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-q2m8.1",
+      "depends_on_id": "ircd-q2m8",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:36:46.35572Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

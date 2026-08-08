@@ -1,0 +1,30 @@
+{
+  "id": "ircd-2mk1.22",
+  "title": "Race: handleMONITOR lock ordering violation with enforceNickOwnership",
+  "description": "Location: main.go lines 2449-2461 (handleMONITOR) and 1208-1217 (enforceNickOwnership)\n\nLock ordering violation that can cause deadlock:\n\nhandleMONITOR acquires locks in order: c.mu.Lock -\u003e s.mu.RLock (via getClient)\nenforceNickOwnership acquires locks in order: s.mu.Lock -\u003e victim.mu.RLock\n\nIf client X is running MONITOR + command while another client Y logs in and triggers nick reclamation against X:\n\n1. Thread A (handleMONITOR): holds X.mu.Lock, waits for s.mu.RLock\n2. Thread B (enforceNickOwnership): holds s.mu.Lock, waits for X.mu.RLock\n\nClassic ABBA deadlock. The lock is held across the entire nick iteration loop, increasing the window.\n\nFix: Release c.mu before calling s.getClient in the MONITOR + handler (like WATCH does at line 2577-2580), or restructure to avoid nested lock acquisition.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:48:39.490081Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:51:22.709009Z",
+  "started_at": "2026-08-08T08:29:14.893031Z",
+  "closed_at": "2026-08-08T08:51:22.709009Z",
+  "close_reason": "Fixed in cleanup workflow",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-2mk1.22",
+      "depends_on_id": "ircd-2mk1",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:48:39.513532Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

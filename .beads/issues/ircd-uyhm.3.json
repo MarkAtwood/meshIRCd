@@ -1,0 +1,29 @@
+{
+  "id": "ircd-uyhm.3",
+  "title": "Inconsistent URN validation across message handlers",
+  "description": "URN format validation is applied inconsistently across federation message handlers:\n\n**Validated:**\n- handleUserOnline: validates user URN (line 697)\n- handleNickChange: validates user URN (line 816)\n- handleKick: validates user/by/channel URNs (lines 943-954)\n- handlePrivateMessage: validates from/to URNs (lines 1065-1073)\n- handleNotice: validates to URN (line 1139) but not from/channel URN\n\n**Not validated:**\n- handleJoin: no validation of user or channel URN\n- handlePart: no validation of user or channel URN  \n- handleMode: no validation of channel or by URN\n- handleTopic: no validation of channel or by URN\n- handleChannelMessage: no validation of channel or from URN\n\nWhat goes wrong: Malformed URNs in unvalidated handlers would result in silent message drops (nil user lookups, empty channel names), which is safe but inconsistent. More concerning: a future change expecting uniform validation could introduce bugs in the unvalidated paths.\n\nRecommendation: Apply consistent validation using validateUserURN/validateChannelURN in all handlers, or document why certain handlers don't need it.\n\nLocations: federation.go:873-932, 975-1057",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:42:39.935189Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:46:37.016587Z",
+  "closed_at": "2026-08-08T08:46:37.016587Z",
+  "close_reason": "Fixed in review-fix loop",
+  "labels": [
+    "correctness",
+    "consistency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-uyhm.3",
+      "depends_on_id": "ircd-uyhm",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:42:39.977106Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "ircd-e9uh.5",
+  "title": "InsecureSkipVerify: true without clear documentation",
+  "description": "peer.go:166: TLS config sets InsecureSkipVerify: true with only a brief inline comment. While the code does manual pubkey verification via verifyPeerCert(), this pattern is a common audit red flag. The comment should explicitly state: (1) why standard certificate verification is disabled, (2) what alternative verification is performed (Ed25519 pubkey pinning), and (3) that this is intentional, not a security hole. Without this, future maintainers or security auditors may flag this as a vulnerability.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:54:20.295367Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:10:13.131248Z",
+  "closed_at": "2026-08-08T22:10:13.131248Z",
+  "close_reason": "Fixed in convergence iteration 5: Added detailed comment explaining InsecureSkipVerify usage and Ed25519 pubkey verification",
+  "labels": [
+    "risk",
+    "maintainer-burden",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-e9uh.5",
+      "depends_on_id": "ircd-e9uh",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:54:20.530664Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

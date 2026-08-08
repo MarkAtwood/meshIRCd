@@ -1,0 +1,28 @@
+{
+  "id": "ircd-4r9a.6",
+  "title": "DecodeBase58 allocates new big.Int on each iteration",
+  "description": "File: identity.go:197-207\n\nThe DecodeBase58 loop creates big.NewInt(val) on every character:\n  bi.Mul(bi, base)\n  bi.Add(bi, big.NewInt(val))\n\nFor a typical 32-byte key encoded as ~44 base58 characters, this allocates 44 big.Int values that are immediately discarded.\n\nSuggested fix: Reuse a single big.Int for the value:\n  valBig := new(big.Int)\n  for _, c := range s[leadingZeros:] {\n      val, ok := base58Index[c]\n      if !ok {\n          return nil, fmt.Errorf(\"invalid base58 character: %c\", c)\n      }\n      bi.Mul(bi, base)\n      bi.Add(bi, valBig.SetInt64(val))\n  }\n\nNot critical since this is not a hot path, but easy fix.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:17:25.096478Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:33:40.619119Z",
+  "closed_at": "2026-08-08T21:33:40.619119Z",
+  "close_reason": "Fixed in convergence iteration 3: Reused single big.Int for value",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-4r9a.6",
+      "depends_on_id": "ircd-4r9a",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:17:25.144779Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

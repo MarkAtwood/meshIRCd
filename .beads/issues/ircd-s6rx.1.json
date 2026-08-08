@@ -1,0 +1,28 @@
+{
+  "id": "ircd-s6rx.1",
+  "title": "Data race: c.caps map read without lock in multiple locations",
+  "description": "The caps map is written under c.mu.Lock() during CAP REQ (lines 1669-1676), but read WITHOUT any lock at multiple locations:\n\n- Line 658: member.caps[\"extended-join\"] in evJoin.handle()\n- Line 666: member.caps[\"identity\"] in evJoin.handle()\n- Line 1150: member.caps[\"away-notify\"] in evAwayNotify.handle()\n- Line 2073: c.caps[\"echo-message\"] in handlePRIVMSG\n- Lines 2106-2108: c.caps[\"echo-message\"] in handlePRIVMSG (federation path)\n- Lines 2131-2134: c.caps[\"echo-message\"] in handlePRIVMSG (DM path)\n- Lines 2156-2167: recipient.caps in buildMsgTags()\n- Line 2469: c.caps[\"identity\"] in handleWHOIS\n- Line 2564: c.caps[\"identity\"] in sendRemoteWhois\n- Line 2923: c.caps[\"draft/chathistory\"] in handleCHATHISTORY\n\nSince CAP REQ can be sent at any time during a session (not just during registration), this is a real data race. Go maps are not safe for concurrent read/write.\n\nFailure scenario: Client sends CAP REQ to change caps while server is reading caps to decide which message tags to include. Map read during write causes undefined behavior (panic, corruption, or wrong value).\n\nFix: Either take c.mu.RLock() before reading caps, or copy caps to a local variable under lock once at the start of message handling. The channel actor methods (evJoin, evMessage, evAwayNotify) need special care since they run in the channel goroutine but access client state.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T19:49:12.07832Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T19:54:20.848Z",
+  "closed_at": "2026-08-08T19:54:20.848Z",
+  "close_reason": "Fixed in review round 2",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-s6rx.1",
+      "depends_on_id": "ircd-s6rx",
+      "type": "parent-child",
+      "created_at": "2026-08-08T19:49:12.117264Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "1786172043394489000-1",
+  "issue_id": "ircd-0vz7",
+  "author": "Mark Atwood",
+  "text": "Review confidence: 20% chance of missed bug.\nLeast confident areas: (1) Channel concurrency model - assumed actor-based but didn't verify ch.members is safe to iterate; (2) Federation message format - didn't have IRCv3 spec in front of me to verify numeric formats precisely.\nWould raise confidence if: Read Channel implementation to verify concurrency model; cross-reference IRCv3 SASL spec for exact numeric formats.\n\nSummary by label:\n- correctness: 7 issues\n- crypto-security: 2 issues  \n- go-idiom: 1 issue\n- elegance: 2 issues\n- readability: 1 issue\n- review (positive): 2 decisions worth defending\n\nLanguage: Go\nMode: my-oss (personal project, external issue exposure)\nSupplements loaded: review-crypto.md (ed25519/tls usage detected)",
+  "created_at": "2026-08-08T06:54:03.394489Z"
+}

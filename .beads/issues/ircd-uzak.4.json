@@ -1,0 +1,29 @@
+{
+  "id": "ircd-uzak.4",
+  "title": "ircv3.go: BroadcastWithTags bypasses channel event loop",
+  "description": "BroadcastWithTags (line 634) directly iterates over ch.members:\n\n    for member := range ch.members {\n        ...\n    }\n\nThe Channel type uses an event-driven model (ch.events channel, ch.run() goroutine). Direct access to ch.members outside the event loop creates a potential race condition.\n\nCurrently this function is defined but not called anywhere, so no active bug. However, if called from outside the channel goroutine (e.g., from IRCv3Handler methods), it would race with channel event handlers modifying ch.members.\n\nFix: Either document that this must only be called from within channel event handlers, or send messages through ch.events.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T07:24:54.85461Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:24:01.14325Z",
+  "closed_at": "2026-08-08T08:24:01.14325Z",
+  "close_reason": "Won't fix: BroadcastWithTags is dead code per ircd-3gr0.16",
+  "labels": [
+    "correctness",
+    "design",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-uzak.4",
+      "depends_on_id": "ircd-uzak",
+      "type": "parent-child",
+      "created_at": "2026-08-08T07:24:54.891692Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

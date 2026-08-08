@@ -1,0 +1,27 @@
+{
+  "id": "ircd-9vk7.7",
+  "title": "Correct constant-time comparison for challenge matching",
+  "description": "identity.go lines 521-527: Uses subtle.ConstantTimeCompare after case normalization for nick/server matching. While nick/server aren't truly secret, this prevents timing oracle attacks that could be used to enumerate valid users.\n\nThe case normalization with strings.ToLower() happens before comparison, which is acceptable since the values being compared (nick/server) are not high-entropy secrets.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:38:32.367785Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:50:33.596287Z",
+  "closed_at": "2026-08-08T21:50:33.596287Z",
+  "close_reason": "P3 positive finding: correct constant-time comparison",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-9vk7.7",
+      "depends_on_id": "ircd-9vk7",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:38:32.416423Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

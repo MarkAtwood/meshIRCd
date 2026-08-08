@@ -1,0 +1,4 @@
+{"id":"019fe019-7fe1-7dee-840c-0dac1ec1e8f4","issue_id":"ircd-7de4.4","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T06:39:55.361914Z"}
+{"id":"019fe019-7fe8-7d94-806e-72ffd9c1d766","issue_id":"ircd-7de4.4","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: error-handling","created_at":"2026-08-08T06:39:55.36889Z"}
+{"id":"019fe019-7fed-71f0-b4e1-772e2afe80e5","issue_id":"ircd-7de4.4","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T06:39:55.373128Z"}
+{"id":"019fe079-64a8-76dd-835f-3892c38d4b0a","issue_id":"ircd-7de4.4","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Duplicate of ircd-uiju.5 (error messages leaking sensitive data)","created_at":"2026-08-08T08:24:39.848452Z"}

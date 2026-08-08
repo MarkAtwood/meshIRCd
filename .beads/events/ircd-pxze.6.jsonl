@@ -1,0 +1,4 @@
+{"id":"019fe320-edb3-79a8-b197-c3af9fa92e1d","issue_id":"ircd-pxze.6","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T20:46:53.875633Z"}
+{"id":"019fe320-edb8-783d-b352-cbf620366b53","issue_id":"ircd-pxze.6","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: efficiency","created_at":"2026-08-08T20:46:53.88054Z"}
+{"id":"019fe320-edbb-7274-9727-a356b3bcc1b2","issue_id":"ircd-pxze.6","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T20:46:53.883162Z"}
+{"id":"019fe328-1498-7c96-93df-640c5585cff5","issue_id":"ircd-pxze.6","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed: Changed PollForCompletion to use actual interval from GetPending instead of hardcoded 10s","created_at":"2026-08-08T20:54:42.584825Z"}

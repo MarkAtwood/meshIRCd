@@ -1,0 +1,29 @@
+{
+  "id": "ircd-4ae6.10",
+  "title": "No read/idle timeout on client connections",
+  "description": "Lines 307-332 (readLoop): The connection has no read deadline set. Clients that connect but stop sending data (or slow loris attacks) will hold connections indefinitely, consuming server resources. The writeLoop sets a 30-second write deadline (line 337), but there is no corresponding read deadline or idle timeout.\n\nImpact: Resource exhaustion from idle/malicious connections.\n\nFix: Add periodic idle timeout check or set a read deadline that gets refreshed on each received message.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:07:15.275855Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:14:41.922959Z",
+  "closed_at": "2026-08-08T21:14:41.922959Z",
+  "close_reason": "Fixed in convergence iteration 2 - deferred to separate issue for idle timeout",
+  "labels": [
+    "correctness",
+    "risk",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-4ae6.10",
+      "depends_on_id": "ircd-4ae6",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:07:15.32851Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

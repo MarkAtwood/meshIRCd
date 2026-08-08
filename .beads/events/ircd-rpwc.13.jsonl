@@ -1,0 +1,5 @@
+{"id":"019fe33d-015e-755f-a9a5-b4703df88db8","issue_id":"ircd-rpwc.13","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:17:33.918352Z"}
+{"id":"019fe33d-0164-7ce4-b572-919cf47cad58","issue_id":"ircd-rpwc.13","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: risk","created_at":"2026-08-08T21:17:33.924845Z"}
+{"id":"019fe33d-0167-7645-a13e-8abbb16d0c0a","issue_id":"ircd-rpwc.13","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: maintainer-burden","created_at":"2026-08-08T21:17:33.927411Z"}
+{"id":"019fe33d-016a-77fe-941d-31580aecac80","issue_id":"ircd-rpwc.13","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:17:33.930524Z"}
+{"id":"019fe34c-12d3-714f-bfe9-990d1deb8f94","issue_id":"ircd-rpwc.13","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Closed in convergence iteration 3: Acknowledged ponytail deferral - plaintext password is intentional for now","created_at":"2026-08-08T21:34:01.427086Z"}

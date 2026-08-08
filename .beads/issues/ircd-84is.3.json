@@ -1,0 +1,28 @@
+{
+  "id": "ircd-84is.3",
+  "title": "errors.Is not used for error comparison at line 490",
+  "description": "\nLine 490: `if err == ErrSlowDown` uses direct equality comparison.\n\nIf any code path wraps ErrSlowDown with fmt.Errorf(\"...: %w\", ErrSlowDown), this comparison will fail.\n\nTrigger: Future refactoring adds error context via wrapping.\n\nResult: SlowDown handling silently stops working; interval not increased.\n\nFix: Use errors.Is(err, ErrSlowDown) for error matching.\n",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:45:13.90316Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:41.605108Z",
+  "closed_at": "2026-08-08T07:04:41.605108Z",
+  "close_reason": "Duplicate of ircd-00bk.27",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-84is.3",
+      "depends_on_id": "ircd-84is",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:45:13.934164Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

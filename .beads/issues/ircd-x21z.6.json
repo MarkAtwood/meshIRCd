@@ -1,0 +1,26 @@
+{
+  "id": "ircd-x21z.6",
+  "title": "GITHUB.md spec document",
+  "description": "Write GITHUB.md documenting the GitHub identity integration.\n\n**Sections:**\n- Overview of three mechanisms\n- Configuration (OAuth app setup, env vars)\n- SASL OAUTHBEARER flow\n- SASL GITHUB device flow\n- did:github resolution and proof\n- Federation propagation\n- Client compatibility notes",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:15:35.522319Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T06:38:05.749927Z",
+  "started_at": "2026-08-08T06:36:11.949371Z",
+  "closed_at": "2026-08-08T06:38:05.749927Z",
+  "close_reason": "Closed",
+  "dependencies": [
+    {
+      "issue_id": "ircd-x21z.6",
+      "depends_on_id": "ircd-x21z",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:15:35.538379Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

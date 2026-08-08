@@ -1,0 +1,5 @@
+{"id":"019fe0bd-088c-702e-97d7-8a5bf6fa7183","issue_id":"ircd-ta1b.7","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T09:38:32.716012Z"}
+{"id":"019fe0bd-0892-7f17-9ab7-7f6c3202a60c","issue_id":"ircd-ta1b.7","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: crypto-security","created_at":"2026-08-08T09:38:32.72299Z"}
+{"id":"019fe0bd-0897-7173-86f2-4316806c63b6","issue_id":"ircd-ta1b.7","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: algorithm","created_at":"2026-08-08T09:38:32.727095Z"}
+{"id":"019fe0bd-089b-72f5-997a-d5019736e999","issue_id":"ircd-ta1b.7","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T09:38:32.731194Z"}
+{"id":"019fe0c3-04fb-7422-9181-732da13cc0db","issue_id":"ircd-ta1b.7","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in review round 3: Documented limitation - Ed25519 is currently secure, migration path can be added when needed","created_at":"2026-08-08T09:45:05.019271Z"}

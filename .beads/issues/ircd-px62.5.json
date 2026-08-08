@@ -1,0 +1,28 @@
+{
+  "id": "ircd-px62.5",
+  "title": "LabeledResponseTracker leaks entries for disconnected clients",
+  "description": "**Location**: ircv3.go:109-140\n\n**Issue**: `LabeledResponseTracker.labels` is a map of `*Client` to label string. When a client disconnects, its entry is never removed. The map entry holds a reference to the Client, preventing garbage collection.\n\nOver time, this leaks memory proportional to the number of clients that:\n1. Used labeled-response capability\n2. Had a label set when they disconnected\n\n**Fix**: Add cleanup when client disconnects. Either:\n1. Call `ClearLabel(c)` from client cleanup code, or\n2. Use a sync.Map with weak references (complex), or\n3. Track labels per-client instead of globally (store in Client struct)\n\nOption 3 is cleanest - move label storage to Client struct and eliminate LabeledResponseTracker.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:47:53.851309Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:50:54.676881Z",
+  "closed_at": "2026-08-08T08:50:54.676881Z",
+  "close_reason": "Fixed in review-fix loop",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-px62.5",
+      "depends_on_id": "ircd-px62",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:47:53.89022Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

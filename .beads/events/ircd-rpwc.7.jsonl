@@ -1,0 +1,5 @@
+{"id":"019fe33c-b1b1-728c-b2ef-e8904b0a618c","issue_id":"ircd-rpwc.7","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:17:13.521167Z"}
+{"id":"019fe33c-b1b6-7a25-a055-eb918bd69e3a","issue_id":"ircd-rpwc.7","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: risk","created_at":"2026-08-08T21:17:13.526665Z"}
+{"id":"019fe33c-b1b9-7213-b607-d9b5dce71aff","issue_id":"ircd-rpwc.7","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: maintainer-burden","created_at":"2026-08-08T21:17:13.529136Z"}
+{"id":"019fe33c-b1bc-7128-a356-00396018c121","issue_id":"ircd-rpwc.7","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:17:13.532076Z"}
+{"id":"019fe34b-f49b-7119-86a0-55a76ffa0a2a","issue_id":"ircd-rpwc.7","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in convergence iteration 3: Added best-effort cleanup comments","created_at":"2026-08-08T21:33:53.691072Z"}

@@ -1,0 +1,28 @@
+{
+  "id": "ircd-ptbx.2",
+  "title": "UnmarshalJSON does not validate seq field presence",
+  "description": "File: s2s.go:114\n\n```go\nif seq, ok := m[\"seq\"].(float64); ok {\n    e.Seq = int64(seq)\n}\n```\n\n**Failure scenario:** If an incoming envelope lacks a `seq` field, it silently defaults to 0. This bypasses sequence regression checks and could allow:\n1. Old replayed events to be accepted (seq 0 \u003c any legitimate seq)\n2. Lamport clock synchronization to break (all missing-seq events appear simultaneous)\n\nThe function validates `@type`, `@id`, and `origin` as required but does not enforce `seq`.\n\n**Fix:** Add validation after field extraction:\n```go\nif e.Seq == 0 {\n    return errors.New(\"missing or zero required field: seq\")\n}\n```\n\nOr if seq=0 is intentionally valid for Hello messages, document the exception and validate per-type.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:15:57.24645Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:24:49.104637Z",
+  "closed_at": "2026-08-08T09:24:49.104637Z",
+  "close_reason": "Fixed in review round 1",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-ptbx.2",
+      "depends_on_id": "ircd-ptbx",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:15:57.280686Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

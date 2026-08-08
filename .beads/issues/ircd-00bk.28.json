@@ -1,0 +1,29 @@
+{
+  "id": "ircd-00bk.28",
+  "title": "Missing SASLInitiated case in HandleAUTHENTICATE switch",
+  "description": "In ircv3.go HandleAUTHENTICATE, switch on c.sasl.State is missing the SASLInitiated case.\n\nLocation: ircv3.go:369\n\n```go\nswitch c.sasl.State {\ncase SASLNone:\n    // ...\ncase SASLGitHubPending:\n    // ...\ncase SASLWaitingResponse:\n    // ...\ncase SASLCompleted:\n    // ...\n// MISSING: case SASLInitiated:\n}\n```\n\nSASLState enum values (lines 30-37):\n- SASLNone\n- SASLInitiated  \u003c-- not handled\n- SASLWaitingResponse\n- SASLCompleted\n- SASLGitHubPending\n\nIf state is SASLInitiated when AUTHENTICATE is called, the switch falls through silently with no response to client.\n\ngolangci-lint exhaustive flagged this.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:57:35.284984Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:25.562323Z",
+  "closed_at": "2026-08-08T07:04:25.562323Z",
+  "close_reason": "Duplicate of ircd-0vz7.1",
+  "labels": [
+    "correctness",
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-00bk.28",
+      "depends_on_id": "ircd-00bk",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:57:35.325906Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

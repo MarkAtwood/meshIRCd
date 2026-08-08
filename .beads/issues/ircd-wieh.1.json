@@ -1,0 +1,28 @@
+{
+  "id": "ircd-wieh.1",
+  "title": "handleHello always sends duplicate Hello due to state check after state change",
+  "description": "Lines 450-454: handleHello sets state to PeerStateSyncing at line 450, then immediately checks if state is PeerStateSyncing at line 452-454 to decide whether to send Hello. The check will always be true because state was just set. This causes a duplicate Hello to be sent on every incoming Hello, which could cause a Hello loop between peers.\n\nTrigger: Any peer connects and sends Hello\nBad behavior: Double Hello sent, potential infinite Hello exchange if peer logic mirrors this\n\nFix: Check state BEFORE setting it:\n```go\nwasFirstContact := peer.State() != PeerStateSyncing\npeer.setState(PeerStateSyncing)\n// ...\nif wasFirstContact {\n    fm.sendHello(peer)\n}\n```",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:15:49.493696Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:40.114746Z",
+  "closed_at": "2026-08-08T07:04:40.114746Z",
+  "close_reason": "Duplicate of ircd-dntp.1",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-wieh.1",
+      "depends_on_id": "ircd-wieh",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:15:49.516459Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

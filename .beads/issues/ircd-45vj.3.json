@@ -1,0 +1,30 @@
+{
+  "id": "ircd-45vj.3",
+  "title": "processFullSyncUsers skips nick collision check",
+  "description": "Lines 1127-1139: processFullSyncUsers adds users directly to remoteUsers without checking for nick collisions with local users or other remote users. This differs from handleUserOnline which has atomic collision detection. A full sync could overwrite existing user state or create nick conflicts. Fix: apply the same collision logic as handleUserOnline, or document why sync is exempt.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T07:24:30.933601Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:51:22.799153Z",
+  "started_at": "2026-08-08T08:29:16.236155Z",
+  "closed_at": "2026-08-08T08:51:22.799153Z",
+  "close_reason": "Fixed in cleanup workflow",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-45vj.3",
+      "depends_on_id": "ircd-45vj",
+      "type": "parent-child",
+      "created_at": "2026-08-08T07:24:30.970872Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

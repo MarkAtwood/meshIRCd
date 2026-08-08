@@ -1,0 +1,28 @@
+{
+  "id": "ircd-alej.8",
+  "title": "UsedChallengeTracker cleanup trigger is non-obvious",
+  "description": "The cleanup in MarkUsed (line 64) triggers every 100 entries:\n```go\nif len(t.used) \u003e 0 \u0026\u0026 len(t.used)%100 == 0 {\n```\n\nThis is probabilistic cleanup that only happens when the map size is exactly a multiple of 100. A comment explaining why this approach was chosen (amortized cleanup cost vs background goroutine) would help maintainers.\n\nLocation: identity.go:64\n\nFix: Add comment:\n```go\n// Amortized cleanup: rather than a background goroutine, we clean expired\n// entries every 100 additions. This keeps memory bounded while avoiding\n// the complexity of a separate cleanup routine.\n```",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:36:06.527359Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:39:29.108555Z",
+  "closed_at": "2026-08-08T08:39:29.108555Z",
+  "close_reason": "Fixed in review-fix loop: added explanatory comment for cleanup trigger",
+  "labels": [
+    "readability",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-alej.8",
+      "depends_on_id": "ircd-alej",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:36:06.563844Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

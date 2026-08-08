@@ -1,0 +1,29 @@
+{
+  "id": "ircd-4r9a.2",
+  "title": "Timing side-channel in challenge matching",
+  "description": "**File:** identity.go:496-498\n**Category:** Crypto Security, Side-channel\n\n**Issue:** `Challenge.Matches` uses `strings.EqualFold` which is not constant-time. This leaks timing information about how many characters match.\n\n**Code:**\n```go\nfunc (c *Challenge) Matches(nick, server string) bool {\n    return strings.EqualFold(c.Nick, nick) \u0026\u0026 strings.EqualFold(c.Server, server)\n}\n```\n\n**Risk:** An attacker who can measure response timing could potentially infer valid nick/server pairs through timing attacks. The risk is lower than for secrets (nick/server are not secret), but the pattern sets a bad example in security-sensitive code.\n\n**Fix:** Use `subtle.ConstantTimeCompare` after normalizing case:\n```go\nreturn subtle.ConstantTimeCompare(\n    []byte(strings.ToLower(c.Nick)), []byte(strings.ToLower(nick)),\n) == 1 \u0026\u0026 subtle.ConstantTimeCompare(\n    []byte(strings.ToLower(c.Server)), []byte(strings.ToLower(server)),\n) == 1\n```",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:16:40.602411Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:33:38.21839Z",
+  "closed_at": "2026-08-08T21:33:38.21839Z",
+  "close_reason": "Fixed in convergence iteration 3: Changed to subtle.ConstantTimeCompare",
+  "labels": [
+    "crypto-security",
+    "side-channel",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-4r9a.2",
+      "depends_on_id": "ircd-4r9a",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:16:40.655583Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

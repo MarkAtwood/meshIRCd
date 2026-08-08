@@ -1,0 +1,29 @@
+{
+  "id": "ircd-oqbd.3",
+  "title": "No graceful shutdown mechanism in main()",
+  "description": "Lines 3198-3208 in main.go run the main accept loop with no signal handling:\n```go\nfor {\n    conn, err := listener.Accept()\n    if err != nil {\n        log.Printf(\"Accept error: %v\", err)\n        continue\n    }\n    client := newClient(conn, server)\n    go client.writeLoop()\n    go client.readLoop()\n}\n```\n\nConsequences:\n- SIGTERM/SIGINT abruptly terminates all connections\n- Clients get 'connection reset' instead of proper QUIT messages\n- Federation peers see connection drops, may retry unnecessarily\n- Any in-flight writes are lost\n- defer statements (like fm.Stop() at line 3193) may not run reliably\n\nProduction servers should:\n1. Catch SIGTERM/SIGINT\n2. Stop accepting new connections  \n3. Send QUIT to all clients\n4. Wait for writeLoop goroutines to drain\n5. Clean up federation connections\n6. Exit\n\nLocation: main.go:3198-3208",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:21:45.468477Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:05:18.556142Z",
+  "closed_at": "2026-08-08T07:05:18.556142Z",
+  "close_reason": "Duplicate of ircd-2mk1.18",
+  "labels": [
+    "risk",
+    "maintainer-burden",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-oqbd.3",
+      "depends_on_id": "ircd-oqbd",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:21:45.493097Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

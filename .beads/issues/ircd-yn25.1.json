@@ -1,0 +1,28 @@
+{
+  "id": "ircd-yn25.1",
+  "title": "Race condition in PollAuth: pending struct modified without lock",
+  "description": "Lines 487-492 in github.go: After retrieving 'pending' under RLock at line 469, the code releases the lock and then modifies pending.LastPoll (line 488) and pending.Interval (line 492) without holding any lock. Concurrent calls to PollAuth for the same client will race on these fields.\n\nTrigger: Two goroutines call PollAuth simultaneously for the same client.\nBad behavior: Data race on LastPoll and Interval; interval may be incorrectly incremented multiple times or updates may be lost.\n\nFix: Hold the write lock while modifying pending, or use atomic operations, or copy values before releasing the read lock.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:39:46.162636Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:42.816162Z",
+  "closed_at": "2026-08-08T07:04:42.816162Z",
+  "close_reason": "Duplicate of ircd-84is.1",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-yn25.1",
+      "depends_on_id": "ircd-yn25",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:39:46.182578Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

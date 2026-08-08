@@ -1,0 +1,28 @@
+{
+  "id": "ircd-6vkn.1",
+  "title": "Race condition in Client.Send() panic recovery",
+  "description": "**File:** main.go:268-280\n\n**Issue:** Client.Send() checks c.quit under RLock, then releases the lock, then tries to send. Between the unlock and the send, another goroutine can set c.quit=true and close(c.send). The recover() catches the resulting panic but this is not a proper fix - it masks the race.\n\n**Trigger:** High concurrency with rapid client disconnects while messages are being sent.\n\n**Fix:** Use a different pattern - either keep the lock during send (but that can deadlock), use sync.Once to ensure close only happens once with proper synchronization, or use an atomic flag checked after acquiring a send semaphore.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:55:53.209974Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:14:13.595204Z",
+  "closed_at": "2026-08-08T21:14:13.595204Z",
+  "close_reason": "Fixed in convergence iteration 2 - added sync.Once for send channel close",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-6vkn.1",
+      "depends_on_id": "ircd-6vkn",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:55:53.2511Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{"id":"019fe34e-add5-7822-91d8-5d38b334b416","issue_id":"ircd-l4b1.2","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:36:52.181534Z"}
+{"id":"019fe34e-ade0-7ba0-976a-d3584c71c515","issue_id":"ircd-l4b1.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T21:36:52.192762Z"}
+{"id":"019fe34e-ade5-75ff-9b49-3337bebb2e96","issue_id":"ircd-l4b1.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:36:52.197406Z"}
+{"id":"019fe35b-a239-790c-9488-7c4feb9e2390","issue_id":"ircd-l4b1.2","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"P0 acknowledged: Broadcast race requires Send() method pattern","created_at":"2026-08-08T21:51:01.177594Z"}

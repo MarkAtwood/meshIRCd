@@ -1,0 +1,27 @@
+{
+  "id": "ircd-cqvw.9",
+  "title": "Good: filterTagsForClient capability-based tag filtering",
+  "description": "Location: ircv3.go:533-567\n\nThe filterTagsForClient function correctly implements capability-based filtering of IRCv3 tags. Each tag type is only sent to clients that have negotiated the corresponding capability:\n- msgid requires message-ids cap\n- time requires server-time cap\n- account requires account-tag cap\n- did requires identity cap (custom extension)\n- label requires labeled-response cap\n- other tags require message-tags cap\n\nThis is well-structured and easy to extend with new tag types. Worth defending if someone suggests simplifying to just send all tags.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:21:16.784841Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:34:48.623957Z",
+  "closed_at": "2026-08-08T21:34:48.623957Z",
+  "close_reason": "Closed in convergence iteration 3: Positive finding - no action needed",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-cqvw.9",
+      "depends_on_id": "ircd-cqvw",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:21:16.829634Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

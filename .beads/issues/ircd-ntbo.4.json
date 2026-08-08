@@ -1,0 +1,27 @@
+{
+  "id": "ircd-ntbo.4",
+  "title": "identity.go: correct W3C Data Integrity implementation",
+  "description": "File: identity.go lines 672-714\n\nWhat is good: The dataIntegritySigningInput function correctly implements the W3C Data Integrity specification for Ed25519Signature2020:\n\n1. Constructs proof options (proof without proofValue)\n2. Canonicalizes both proof options and document-without-proof\n3. Hashes both with SHA-256\n4. Concatenates hashes: signingInput = hash(proof_options) || hash(document)\n\nThis matches the spec and enables interoperability with other W3C DID implementations.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:47:38.765783Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:51:56.954367Z",
+  "closed_at": "2026-08-08T21:51:56.954367Z",
+  "close_reason": "P3 positive finding: correct W3C Data Integrity implementation",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-ntbo.4",
+      "depends_on_id": "ircd-ntbo",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:47:38.816503Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

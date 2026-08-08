@@ -1,0 +1,5 @@
+{"id":"019fe350-80e7-7d00-b960-c3747275064f","issue_id":"ircd-nz4x.7","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:38:51.751852Z"}
+{"id":"019fe350-80ee-7829-996e-845cdac14e77","issue_id":"ircd-nz4x.7","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: risk","created_at":"2026-08-08T21:38:51.758535Z"}
+{"id":"019fe350-80f1-7ca2-9fb9-447a56ec7d07","issue_id":"ircd-nz4x.7","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: maintainer-burden","created_at":"2026-08-08T21:38:51.761828Z"}
+{"id":"019fe350-80f5-7196-aabd-6fbe0b346321","issue_id":"ircd-nz4x.7","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:38:51.765104Z"}
+{"id":"019fe35b-ea58-72a3-95ae-4738cbc40bb5","issue_id":"ircd-nz4x.7","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"P1 documentation: JSON depth threshold needs comment","created_at":"2026-08-08T21:51:19.640173Z"}

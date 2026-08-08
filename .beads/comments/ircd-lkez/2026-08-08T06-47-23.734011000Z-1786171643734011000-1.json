@@ -1,0 +1,7 @@
+{
+  "id": "1786171643734011000-1",
+  "issue_id": "ircd-lkez",
+  "author": "Mark Atwood",
+  "text": "## Second Pass Review Summary\n\n**Specific areas checked (per request):**\n\n### Goroutine Lifecycle\n- NO goroutines spawned in identity.go\n- All functions are synchronous request handlers\n- No lifecycle issues to flag\n\n### Context Cancellation  \n- Already flagged in round 1 (ircd-huro.2): HTTP clients don't accept context.Context\n- No additional context issues found\n\n### Rate Limit Handling\n- NEW finding (ircd-lkez.1): GitHub API rate limiting not handled\n- github.go has proper rate limiting infrastructure that identity.go doesn't use\n\n### Lock Discipline\n- NO locks in identity.go\n- All functions are stateless with no shared mutable state\n- No locking issues possible in this file\n\n**Additional finding:**\n- ircd-lkez.2: HTTP redirect following could bypass SSRF host validation\n\n**Round 1 findings still valid (ircd-huro):**\n- 2 P0: SSRF, did:github not in verify switch\n- 4 P1: No context, doc ID unvalidated, no replay protection, path traversal\n- 4 P2: Error body leak, error discarded, URL encoding, efficiency\n- 3 P3: Positive findings (size limits, Data Integrity impl, Base58)\n\n**Review confidence:** 85% - high confidence no missed bugs in requested areas\n**Would raise to 95%:** Full integration test of DID flows with mocked external services",
+  "created_at": "2026-08-08T06:47:23.734011Z"
+}

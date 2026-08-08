@@ -1,0 +1,28 @@
+{
+  "id": "ircd-6yoy.6",
+  "title": "if-else chains should be switch statements",
+  "description": "File: ircv3.go:609, ircv3.go:793\n\ngocritic suggests rewriting error-handling if-else chains to switch statements for clarity:\n\nLine 609: if errors.Is(err, ErrRateLimited) { ... } else if ...\nLine 793: if errors.Is(err, ErrRateLimited) { ... } else if ...\n\nThese read more clearly as switch true { case errors.Is(...): ... } or type-switching on unwrapped errors.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:16:23.710532Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:24:38.435476Z",
+  "closed_at": "2026-08-08T09:24:38.435476Z",
+  "close_reason": "Fixed in review round 1",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-6yoy.6",
+      "depends_on_id": "ircd-6yoy",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:16:23.752373Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

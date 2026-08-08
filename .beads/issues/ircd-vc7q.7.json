@@ -1,0 +1,28 @@
+{
+  "id": "ircd-vc7q.7",
+  "title": "Missing doc comments on exported functions",
+  "description": "File: identity.go\n\nSeveral exported functions lack doc comments, which Go convention and golint expect:\n\n- ParseDID (line 126)\n- GenerateChallenge (line 346)\n- ParseChallenge (line 358) - has a brief format comment but not a doc comment\n- VerifyIdentityProof (line 404)\n- CreateIdentityProof (line 573)\n- EncodeBase58 (line 603)\n- CreateDIDKey (line 652)\n- DecodeBase58 (line 170) - has implementation detail but not a proper doc comment\n\nDoc comments should start with the function name: \"ParseDID parses a DID string into its components.\"",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:38:07.42547Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:53:15.87635Z",
+  "closed_at": "2026-08-08T20:53:15.87635Z",
+  "close_reason": "Not fixed: Low priority P3 documentation issue - doc comments can be added later",
+  "labels": [
+    "readability",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-vc7q.7",
+      "depends_on_id": "ircd-vc7q",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:38:07.472257Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

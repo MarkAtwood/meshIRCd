@@ -1,0 +1,4 @@
+{"id":"019fe0bc-bc12-74e5-8f88-dff41340470b","issue_id":"ircd-ta1b.6","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T09:38:13.138321Z"}
+{"id":"019fe0bc-bc18-7cd5-9301-413be81bc76a","issue_id":"ircd-ta1b.6","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: efficiency","created_at":"2026-08-08T09:38:13.144842Z"}
+{"id":"019fe0bc-bc1b-7305-8e9a-d3afa8a7cd52","issue_id":"ircd-ta1b.6","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T09:38:13.147198Z"}
+{"id":"019fe0c3-0249-7be6-8738-191026cb4bee","issue_id":"ircd-ta1b.6","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in review round 3: Documented trade-off - signing is not a hot path, approach handles arbitrary nested structures","created_at":"2026-08-08T09:45:04.32978Z"}

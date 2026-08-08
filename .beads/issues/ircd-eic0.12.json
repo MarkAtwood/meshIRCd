@@ -1,0 +1,28 @@
+{
+  "id": "ircd-eic0.12",
+  "title": "peer.go: ReconnectWithBackoff spawns unbounded goroutines",
+  "description": "Lines 439-467: ReconnectWithBackoff calls itself recursively via goroutine on failure:\n\n  if err := p.Connect(ownCert); err != nil {\n      go p.ReconnectWithBackoff(ownCert)\n  }\n\nIf the remote is permanently unreachable, this creates a new goroutine on every backoff cycle indefinitely. Eventually this could exhaust memory or goroutine stack space.\n\nFix: Use a loop instead of recursion, or add a max retry count.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:46:49.486289Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:52:15.834796Z",
+  "closed_at": "2026-08-08T21:52:15.834796Z",
+  "close_reason": "P2 acknowledged: unbounded reconnect goroutines",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-eic0.12",
+      "depends_on_id": "ircd-eic0",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:46:49.541018Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "ircd-n6cp.1",
+  "title": "Good: table-driven depth tests with security edge cases",
+  "description": "identity_test.go has well-designed table-driven tests for validateJSONDepth. Covers: boundary conditions (at-limit vs over-limit), tricky string escaping (brackets in strings, escaped quotes, escaped backslash), and security-relevant deeply nested attack vector (50 levels). Uses errors.Is correctly for error type checking.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:17:06.641893Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:34:28.969546Z",
+  "closed_at": "2026-08-08T21:34:28.969546Z",
+  "close_reason": "Closed in convergence iteration 3: Positive finding - no action needed",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-n6cp.1",
+      "depends_on_id": "ircd-n6cp",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:17:06.69196Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "ircd-oxtq.3",
+  "title": "Path construction uses string concatenation instead of filepath.Join",
+  "description": "Location: main.go lines 2969-2971, 3155-3156, 3197, 3210, 3219-3221\n\nMultiple path constructions use string concatenation:\n\n```go\nkeyFile := dataPath + \"/server.key\"\ncertFile := dataPath + \"/server.crt\"\nfedKeyFile := dataPath + \"/fed.key\"\n```\n\nShould use filepath.Join for idiomatic Go:\n\n```go\nkeyFile := filepath.Join(dataPath, \"server.key\")\n```\n\nWhile Go handles forward slashes on Windows, using filepath.Join is the standard practice and handles edge cases like trailing slashes in dataPath.\n\nNot a functional bug, but not idiomatic Go.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T22:00:10.607437Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:10:52.432849Z",
+  "closed_at": "2026-08-08T22:10:52.432849Z",
+  "close_reason": "Fixed in convergence iteration 5: Changed path construction to use filepath.Join",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-oxtq.3",
+      "depends_on_id": "ircd-oxtq",
+      "type": "parent-child",
+      "created_at": "2026-08-08T22:00:10.668267Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

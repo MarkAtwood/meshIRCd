@@ -1,0 +1,28 @@
+{
+  "id": "ircd-juww.6",
+  "title": "peer.go:451-460 - Double JSON unmarshal on every received message",
+  "description": "Every message from a peer is unmarshaled twice:\n\n```go\nvar raw map[string]interface{}\nif err := json.Unmarshal(line, \u0026raw); err != nil { ... }\n\nvar env Envelope\nif err := json.Unmarshal(line, \u0026env); err != nil { ... }\n```\n\nThe comment says this is 'intentional for cryptographic correctness' - signature verification needs the raw map representation.\n\nLocation: peer.go:448-460\n\nWhat goes wrong: Performance impact is 2x JSON parsing per message. For high-throughput federation this adds latency and CPU load.\n\nAlternatives:\n1. Use json.RawMessage for the signed portion and unmarshal once\n2. Unmarshal to struct first, re-marshal the signed portion for verification\n3. Accept the cost if message rate is low (document this as intentional)\n\nIf the rate is expected to be low (federation sync messages), add a comment noting the tradeoff.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:43:31.314155Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:47:36.794474Z",
+  "closed_at": "2026-08-08T08:47:36.794474Z",
+  "close_reason": "Fixed: Added performance tradeoff comment documenting intentional 2x parse",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-juww.6",
+      "depends_on_id": "ircd-juww",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:43:31.348948Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

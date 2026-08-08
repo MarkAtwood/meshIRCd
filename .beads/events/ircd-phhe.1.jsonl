@@ -1,0 +1,4 @@
+{"id":"019fe0b2-7b2e-77d0-ae87-9e5951615af4","issue_id":"ircd-phhe.1","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T09:27:01.166512Z"}
+{"id":"019fe0b2-7b37-7e25-93ec-70f539d5bf78","issue_id":"ircd-phhe.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T09:27:01.175927Z"}
+{"id":"019fe0b2-7b3d-79fa-9e4a-4fdea3023175","issue_id":"ircd-phhe.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T09:27:01.181655Z"}
+{"id":"019fe0ba-07e9-7c25-a46c-2aeee6a70258","issue_id":"ircd-phhe.1","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in review round 2: Added sync.Once to guard Cancel channel close, preventing double-close panic","created_at":"2026-08-08T09:35:15.945796Z"}

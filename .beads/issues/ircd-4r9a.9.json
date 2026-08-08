@@ -1,0 +1,29 @@
+{
+  "id": "ircd-4r9a.9",
+  "title": "CreateIdentityProof uses hardcoded key fragment without validation",
+  "description": "File: identity.go:681-688\n\nIssue: CreateIdentityProof hardcodes the verification method as `did + \"#key-1\"` without validating that such a key exists in the caller's DID document.\n\nCode:\n  doc.Proof = \u0026Proof{\n      ...\n      VerificationMethod: did + \"#key-1\",\n      ...\n  }\n\nFor did:key this is fine (key-1 is conventional), but for did:web the caller might have a different key ID structure. This creates a mismatch between signed proofs and actual key identifiers.\n\nRisk: Proofs created with CreateIdentityProof for did:web may fail verification if the did:web document uses different key IDs.\n\nFix: Accept verification method as parameter, or derive it from the DID method:\n  func CreateIdentityProof(did string, verificationMethod string, challenge string, privKey ed25519.PrivateKey)",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:17:47.137134Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:33:43.177396Z",
+  "closed_at": "2026-08-08T21:33:43.177396Z",
+  "close_reason": "Fixed in convergence iteration 3: Added verificationMethod parameter to CreateIdentityProof",
+  "labels": [
+    "correctness",
+    "crypto-security",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-4r9a.9",
+      "depends_on_id": "ircd-4r9a",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:17:47.191885Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

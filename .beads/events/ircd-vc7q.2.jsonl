@@ -1,0 +1,5 @@
+{"id":"019fe318-656b-734f-8219-452d84f253ba","issue_id":"ircd-vc7q.2","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T20:37:34.699217Z"}
+{"id":"019fe318-65b1-76d6-b7b4-3a3f816a9b84","issue_id":"ircd-vc7q.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T20:37:34.769449Z"}
+{"id":"019fe318-65b5-735f-ba59-51d418dd1ab8","issue_id":"ircd-vc7q.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: go-idiom","created_at":"2026-08-08T20:37:34.773222Z"}
+{"id":"019fe318-65b9-76a3-982d-b97f8f8d0626","issue_id":"ircd-vc7q.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T20:37:34.777435Z"}
+{"id":"019fe326-a174-7b46-b993-c412bed23d38","issue_id":"ircd-vc7q.2","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed: Added context parameter to resolveDIDWeb and ResolveDIDDocument for cancellation support","created_at":"2026-08-08T20:53:07.57274Z"}

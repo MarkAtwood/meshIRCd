@@ -1,0 +1,19 @@
+{
+  "id": "ircd-xjq0",
+  "title": "Review: IRCD main.go round 2 2026-08-08",
+  "description": "Review confidence: 25% chance of missed bug.\nLeast confident areas: \n- Federation integration (calls to s.federation.* methods) - reviewed superficially, most federation logic is in other files\n- Channel event actor model - complex async patterns, may have subtle race conditions not caught\n- IRCv3 capability negotiation - CAP handling looks correct but edge cases around capability dependencies not deeply verified\n\nWould raise confidence if: \n- Run go test -race with high-concurrency test scenarios\n- Review federation.go for similar patterns\n- Fuzz test the message parser with malformed input",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:41:21.722908Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:11:29.030167Z",
+  "started_at": "2026-08-08T20:41:21.845637Z",
+  "closed_at": "2026-08-08T22:11:29.030167Z",
+  "close_reason": "Review epic complete",
+  "labels": [
+    "review"
+  ]
+}

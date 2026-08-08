@@ -1,0 +1,29 @@
+{
+  "id": "ircd-8osl.1",
+  "title": "ircv3.go:374 gocritic appendAssign: confusing append pattern",
+  "description": "Location: ircv3.go:374\n\nFinding: `data := append(c.sasl.Buffer, []byte(param)...)` triggers gocritic appendAssign because result is not assigned to same slice.\n\nThe pattern works correctly (data captures result, c.sasl.Buffer is cleared next line), but contrasts with line 365 which uses proper `c.sasl.Buffer = append(...)`. A comment explaining the intent would help.\n\nSuggested fix: Add comment explaining this is intentional to capture combined buffer before clearing.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:25:12.614617Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:35:16.22429Z",
+  "closed_at": "2026-08-08T21:35:16.22429Z",
+  "close_reason": "Fixed in convergence iteration 3: Added comment explaining intent",
+  "labels": [
+    "readability",
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-8osl.1",
+      "depends_on_id": "ircd-8osl",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:25:12.675401Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "ircd-ooc2.8",
+  "title": "Unused function escapeJSON",
+  "description": "Location: github.go:546-569\n\nThe escapeJSON function is defined but never called anywhere in the codebase. Dead code.\n\nFix: Remove the function, or document why it exists and where it should be used.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:52:54.792473Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:05:20.696745Z",
+  "closed_at": "2026-08-08T07:05:20.696745Z",
+  "close_reason": "Duplicate of ircd-84is.5",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-ooc2.8",
+      "depends_on_id": "ircd-ooc2",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:52:54.820787Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

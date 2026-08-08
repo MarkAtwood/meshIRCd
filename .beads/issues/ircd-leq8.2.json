@@ -1,0 +1,29 @@
+{
+  "id": "ircd-leq8.2",
+  "title": "Missing context in HTTP requests (noctx)",
+  "description": "Locations: discovery.go:202, discovery.go:300, discovery.go:435\n\nThree locations use network APIs without context:\n1. Line 202: `http.NewRequest(\"GET\", d.url, nil)` - should use `http.NewRequestWithContext`\n2. Line 300: `http.NewRequest(\"GET\", motdURL, nil)` - should use `http.NewRequestWithContext`  \n3. Line 435: `tls.Dial(\"tcp\", addr, config)` - should use `tls.Dialer.DialContext`\n\nWithout context, these operations cannot be cancelled and rely solely on the HTTP client timeout or TCP timeouts. This makes graceful shutdown impossible and can leave connections hanging.\n\nFix: Add context parameters to `Fetch`, `FetchMOTD`, and `Connect` methods. Use `http.NewRequestWithContext` and `(*tls.Dialer).DialContext`.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:16:06.807235Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:34:16.819301Z",
+  "closed_at": "2026-08-08T21:34:16.819301Z",
+  "close_reason": "Closed in convergence iteration 3: Requires broader refactoring with context propagation",
+  "labels": [
+    "correctness",
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-leq8.2",
+      "depends_on_id": "ircd-leq8",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:16:06.862009Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

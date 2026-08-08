@@ -1,0 +1,28 @@
+{
+  "id": "ircd-v37k.12",
+  "title": "Correctness: notifyWatchers iterates all clients for each online/offline event",
+  "description": "Location: main.go:1619-1655\n\nnotifyWatchers() iterates ALL connected clients to check if they're watching the target:\n\n```go\ns.mu.RLock()\nclients := make([]*Client, 0, len(s.clients))\nfor _, c := range s.clients {\n    clients = append(clients, c)\n}\ns.mu.RUnlock()\n\nfor _, c := range clients {\n    c.mu.RLock()\n    inMonitor := c.monitor[targetNickLower]\n    inWatch := c.watch[targetNickLower]\n    c.mu.RUnlock()\n    // ...\n}\n```\n\nWith N clients and M MONITOR/WATCH entries total, this is O(N) per login/logout event. If many users are online/offline rapidly, this creates O(N*E) work where E is the event rate.\n\nRecommendation: Maintain a reverse index: nick -\u003e set of clients watching that nick. This makes notification O(W) where W is the number of watchers for that specific nick (typically much smaller than N).\n\nCurrent impact: Acceptable for small servers, but will scale poorly with thousands of concurrent users.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:16:57.841455Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:05:09.19594Z",
+  "closed_at": "2026-08-08T07:05:09.19594Z",
+  "close_reason": "Duplicate of ircd-2mk1.6",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-v37k.12",
+      "depends_on_id": "ircd-v37k",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:16:57.858777Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

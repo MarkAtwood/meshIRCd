@@ -1,0 +1,28 @@
+{
+  "id": "ircd-6f1l.4",
+  "title": "Missing doc comment on exported validateJSONDepth function",
+  "description": "File: identity.go\nLines: 52-83\n\nvalidateJSONDepth is unexported (lowercase), but ErrJSONTooDeep and maxJSONDepth constants are part of the API. The function's purpose is clear from the name and error, but the choice of depth limit (32) and the attack it prevents (stack exhaustion from recursive JSON parsing) could use a brief comment.\n\nCurrent comment on line 44-45 says 'JSON parsing limits to prevent stack exhaustion' which is good, but the function itself could reference the specific attack vector or link to a CVE/advisory for context.\n\nThis is documentation polish, not a correctness issue.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:25:51.479578Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:35:07.978413Z",
+  "closed_at": "2026-08-08T21:35:07.978413Z",
+  "close_reason": "Closed in convergence iteration 3: Comment is sufficient",
+  "labels": [
+    "readability",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-6f1l.4",
+      "depends_on_id": "ircd-6f1l",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:25:51.525827Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

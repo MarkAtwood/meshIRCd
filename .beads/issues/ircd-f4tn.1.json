@@ -1,0 +1,28 @@
+{
+  "id": "ircd-f4tn.1",
+  "title": "handleNickChange missing notifyRemoteQuit for evicted collision loser",
+  "description": "In handleNickChange lines 960-963, when a nick collision is won by the incoming nick change, the existing user is deleted from remoteUsers/remoteUsersByNick maps but notifyRemoteQuit is NOT called. This leaves ghost users in channel.remoteMembers maps. Compare to handleUserOnline lines 888-893 which correctly calls notifyRemoteQuit for evicted users. The evicted user will remain visible in NAMES/WHO replies indefinitely.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T19:44:04.9134Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T19:47:16.930796Z",
+  "closed_at": "2026-08-08T19:47:16.930796Z",
+  "close_reason": "Fixed in review round 1: added notifyRemoteQuit call in handleNickChange for evicted collision loser",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-f4tn.1",
+      "depends_on_id": "ircd-f4tn",
+      "type": "parent-child",
+      "created_at": "2026-08-08T19:44:04.965967Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

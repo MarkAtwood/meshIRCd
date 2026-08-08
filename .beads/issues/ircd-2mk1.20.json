@@ -1,0 +1,27 @@
+{
+  "id": "ircd-2mk1.20",
+  "title": "Good: Channel actor model with event queues prevents lock contention",
+  "description": "Location: main.go:346-486, 531-1086\n\nThe channel implementation uses an actor model: each channel has its own goroutine (run()) that processes events from a buffered channel. This design:\n\n1. Eliminates lock contention between channels\n2. Makes event handling deterministic within each channel\n3. Prevents deadlocks between channel and client locks\n4. Allows non-blocking event dispatch (trySendChanEvent)\n\nThe evShutdown pattern with done channel ensures clean goroutine shutdown.\n\nWorth defending if someone suggests replacing with traditional locks.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:47:56.698039Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:10:22.383461Z",
+  "closed_at": "2026-08-08T07:10:22.383461Z",
+  "close_reason": "Positive finding: validates good concurrency design, not actionable",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-2mk1.20",
+      "depends_on_id": "ircd-2mk1",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:47:56.718759Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

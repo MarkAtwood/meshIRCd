@@ -1,0 +1,29 @@
+{
+  "id": "ircd-4ae6.9",
+  "title": "Flood control fields modified without synchronization",
+  "description": "Location: main.go lines 315-325\n\nfloodTokens and floodLastTime are modified in readLoop without holding any lock:\n\n```go\nc.floodTokens += now.Sub(c.floodLastTime).Seconds() * 5.0\nif c.floodTokens \u003e 10 {\n    c.floodTokens = 10\n}\nc.floodLastTime = now\n```\n\nWhile readLoop is currently single-threaded per client, these fields are not protected by c.mu. If any future code reads these fields from another goroutine (stats, monitoring, admin commands), it will race.\n\nImpact: Latent bug. Currently safe but violates the mutex hygiene documented in the Client struct comment (line 199: \"mu sync.RWMutex // protects nick, away, modes, lastActive...\").\n\nFix: Add floodTokens and floodLastTime to the fields protected by c.mu, or document that these are only accessed from readLoop.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:02:11.417869Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:14:41.300136Z",
+  "closed_at": "2026-08-08T21:14:41.300136Z",
+  "close_reason": "Fixed in convergence iteration 2 - documented flood control fields as readLoop-only",
+  "labels": [
+    "correctness",
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-4ae6.9",
+      "depends_on_id": "ircd-4ae6",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:02:11.473059Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

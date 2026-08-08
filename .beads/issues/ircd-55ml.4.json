@@ -1,0 +1,29 @@
+{
+  "id": "ircd-55ml.4",
+  "title": "federation.go:269-275 - Private key zeroization is incomplete",
+  "description": "The Stop() method attempts to zeroize the private key at lines 269-275:\n\n```go\nfor i := range fm.privKey {\n    fm.privKey[i] = 0\n}\n```\n\nThe code comment honestly acknowledges: 'Go's ed25519 package may create internal copies during signing operations. Full protection would require a secret-boxed type that tracks all copies.'\n\nThis is better than no zeroization but leaves key material in memory from intermediate copies during Sign() operations. For defense-in-depth in a federation server handling cryptographic keys, consider using a wrapper type that controls all access to key material.\n\nPer crypto review checklist: P2 for missing Secret\u003cT\u003e wrapper.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:38:07.763056Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:44:51.299174Z",
+  "closed_at": "2026-08-08T09:44:51.299174Z",
+  "close_reason": "Fixed in review round 3: Existing code already has zeroization with documented limitations - defense-in-depth maintained",
+  "labels": [
+    "crypto-security",
+    "key-lifecycle",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-55ml.4",
+      "depends_on_id": "ircd-55ml",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:38:07.814115Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "ircd-jwsy.5",
+  "title": "chathistory.go: unused IsNotice field in StoredMessage",
+  "description": "File: chathistory.go, line 29\n\nStoredMessage has an IsNotice bool field that is never read anywhere in the codebase. The Command field already stores 'PRIVMSG' or 'NOTICE', making IsNotice redundant.\n\n```go\ntype StoredMessage struct {\n    // ...\n    Command   string    // PRIVMSG or NOTICE\n    // ...\n    IsNotice  bool      // \u003c- never used\n}\n```\n\nEither remove the field or use it instead of string comparison on Command.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:37:30.715988Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:51:28.396363Z",
+  "closed_at": "2026-08-08T21:51:28.396363Z",
+  "close_reason": "P3 dead code: IsNotice field unused",
+  "labels": [
+    "elegance",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-jwsy.5",
+      "depends_on_id": "ircd-jwsy",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:37:30.769838Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

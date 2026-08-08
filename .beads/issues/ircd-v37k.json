@@ -1,0 +1,19 @@
+{
+  "id": "ircd-v37k",
+  "title": "Review: main.go 2026-08-07",
+  "description": "## Review Summary\n\n**File**: /Volumes/Attic/Desktop/Projects/IRCD/.claude/worktrees/wf_a3e85a7d-9f5-23/main.go\n**Language**: Go\n**Mode**: my-oss  \n**Supplements**: crypto (crypto/ecdsa, crypto/ed25519, crypto/tls, crypto/subtle, crypto/x509)\n\n### Findings by Priority\n\n| Priority | Count | Category |\n|----------|-------|----------|\n| P0 (Must fix) | 4 | Race conditions |\n| P1 (Should fix) | 4 | Security/Error handling |\n| P2 (Worth fixing) | 4 | Efficiency/Readability |\n| P3 (Positive) | 2 | Good patterns to preserve |\n\n### Confidence Calibration\n\n**Review confidence**: 75% chance of missed bug in concurrency/federation paths.\n\n**Least confident areas**:\n- Federation code (other files not reviewed: federation.go, ircv3.go, etc.)\n- SASL/EXTERNAL authentication flow\n- ChatHistory handler internals\n\n**Would raise confidence if**:\n- go test -race passes\n- Full codebase review including federation.go, identity.go\n- golangci-lint with staticcheck/gocritic enabled",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:15:39.853338Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:23:20.260186Z",
+  "started_at": "2026-08-08T06:15:39.939262Z",
+  "closed_at": "2026-08-08T08:23:20.260186Z",
+  "close_reason": "Stale claim, resetting",
+  "labels": [
+    "review"
+  ]
+}

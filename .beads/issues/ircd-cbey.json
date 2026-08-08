@@ -1,0 +1,19 @@
+{
+  "id": "ircd-cbey",
+  "title": "Review: identity.go 2026-08-08",
+  "description": "Review: identity.go (830 lines)\n\n## Summary\n- P0 (Must fix): 0\n- P1 (Should fix): 1\n- P2 (Worth fixing): 4\n- P3 (Polish): 5\n\n## Confidence Calibration\nReview confidence: 15% chance of missed bug.\nLeast confident areas: \n- DID resolution chain (resolveDIDWeb -\u003e resolveVerificationMethod) - complex state machine\n- Base58 encoding edge cases with leading zeros\nWould raise confidence if: Fuzzing DID parsing with malformed inputs; tracing full verification path with debugger.\n\n## Positive Findings\n4 items worth defending: SSRF protection, constant-time comparison, future timestamp rejection, defensive copy.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:53:26.449799Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:11:27.31643Z",
+  "started_at": "2026-08-08T21:53:26.57592Z",
+  "closed_at": "2026-08-08T22:11:27.31643Z",
+  "close_reason": "Review epic complete",
+  "labels": [
+    "review"
+  ]
+}

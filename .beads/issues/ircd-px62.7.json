@@ -1,0 +1,27 @@
+{
+  "id": "ircd-px62.7",
+  "title": "Good: sync.Once prevents double-close panic on cancel channel",
+  "description": "Location: ircv3.go:893-896\n\nThe cancelGitHubAuth function uses sync.Once to ensure the cancel channel is closed exactly once, preventing double-close panics when multiple goroutines call cancel concurrently. Correct pattern for channel cleanup.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:48:16.248286Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:50:55.467756Z",
+  "closed_at": "2026-08-08T08:50:55.467756Z",
+  "close_reason": "Fixed in review-fix loop",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-px62.7",
+      "depends_on_id": "ircd-px62",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:48:16.281992Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

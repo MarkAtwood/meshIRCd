@@ -1,0 +1,28 @@
+{
+  "id": "ircd-4kel.4",
+  "title": "github.go: Stop() doesn't wait for goroutine shutdown",
+  "description": "GitHubOAuthManager.Stop() closes the done channel but doesn't wait for cleanupLoop() to actually exit. Callers expecting synchronous shutdown may be surprised. Consider adding a sync.WaitGroup to ensure the goroutine exits before Stop() returns, or document that shutdown is asynchronous.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:43:02.131029Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:44:29.172744Z",
+  "closed_at": "2026-08-08T08:44:29.172744Z",
+  "close_reason": "Fixed in review-fix loop: added sync.WaitGroup so Stop() waits for goroutine shutdown",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-4kel.4",
+      "depends_on_id": "ircd-4kel",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:43:02.17036Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

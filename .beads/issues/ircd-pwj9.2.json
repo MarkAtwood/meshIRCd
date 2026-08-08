@@ -1,0 +1,29 @@
+{
+  "id": "ircd-pwj9.2",
+  "title": "ircv3.go: StartAuth call lacks timeout, can block indefinitely",
+  "description": "**Location:** authGitHubStart line 770\n\n**Issue:** StartAuth is called with context.Background() and no timeout:\n```go\npending, err := h.githubOAuth.StartAuth(context.Background(), c)\n```\n\nIf GitHub's API is slow or unresponsive, this HTTP request can block indefinitely.\n\n**Compare:** authOAuthBearer (lines 619-621) correctly uses a 30-second timeout:\n```go\nctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)\ndefer cancel()\n```\n\n**Fix:** Add timeout consistent with other OAuth operations:\n```go\nctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)\ndefer cancel()\npending, err := h.githubOAuth.StartAuth(ctx, c)\n```",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:39:06.134108Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:44:41.319049Z",
+  "closed_at": "2026-08-08T09:44:41.319049Z",
+  "close_reason": "Fixed in review round 3: Added 30s timeout to StartAuth call",
+  "labels": [
+    "correctness",
+    "risk",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-pwj9.2",
+      "depends_on_id": "ircd-pwj9",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:39:06.183553Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

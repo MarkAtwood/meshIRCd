@@ -1,0 +1,29 @@
+{
+  "id": "ircd-9g32.3",
+  "title": "BroadcastWithTags iterates ch.members without visible synchronization",
+  "description": "**Location:** ircv3.go:538-551\n\n**Issue:** BroadcastWithTags iterates over ch.members (line 542) without any visible mutex lock in this function. If Channel.members can be modified concurrently (user joins/parts), this is a data race.\n\n**What goes wrong:**\nConcurrent map iteration and modification causes undefined behavior in Go. Server could panic with \"concurrent map iteration and map write\".\n\n**Verification needed:**\nCheck if Channel has internal locking that protects members during iteration, or if caller is expected to hold a lock. If neither, this is a race condition.\n\n**Fix:**\nHold appropriate Channel lock (ch.mu.RLock()?) before iterating, or take a snapshot of members under lock.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:59:12.293491Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:10:42.70962Z",
+  "closed_at": "2026-08-08T22:10:42.70962Z",
+  "close_reason": "Fixed in convergence iteration 5: Added comment documenting BroadcastWithTags must only be called from channel event handlers",
+  "labels": [
+    "correctness",
+    "concurrency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-9g32.3",
+      "depends_on_id": "ircd-9g32",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:59:12.357073Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

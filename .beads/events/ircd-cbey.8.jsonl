@@ -1,0 +1,5 @@
+{"id":"019fe35f-45f5-71d8-8d1d-c7b86583f63a","issue_id":"ircd-cbey.8","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:54:59.701121Z"}
+{"id":"019fe35f-45fc-7a2d-ad2b-787bcb7692a3","issue_id":"ircd-cbey.8","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: crypto-security","created_at":"2026-08-08T21:54:59.708667Z"}
+{"id":"019fe35f-4600-7d42-925a-aa2ab792244c","issue_id":"ircd-cbey.8","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: algorithm","created_at":"2026-08-08T21:54:59.712869Z"}
+{"id":"019fe35f-4604-770c-bb86-f6a7d85bd107","issue_id":"ircd-cbey.8","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:54:59.716463Z"}
+{"id":"019fe36d-0c44-7d8c-87db-0ad7b7320d9b","issue_id":"ircd-cbey.8","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in convergence iteration 5: Added comment documenting Ed25519 deterministic nonce strategy per RFC 8032","created_at":"2026-08-08T22:10:02.436889Z"}

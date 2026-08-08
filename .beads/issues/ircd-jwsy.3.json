@@ -1,0 +1,28 @@
+{
+  "id": "ircd-jwsy.3",
+  "title": "chathistory.go: batch ID collision possible with concurrent history requests",
+  "description": "File: chathistory.go, lines 464, 497\n\nBatch IDs are generated from UnixNano:\n```go\nbatchID := fmt.Sprintf(\"hist%d\", time.Now().UnixNano())\n```\n\nTwo concurrent CHATHISTORY requests processed at the same nanosecond will get identical batch IDs, causing IRC clients to conflate the two batches.\n\nTrigger: High-concurrency scenario, two clients request history simultaneously\nExpected: Unique batch IDs\nActual: Possible collision\n\nFix: Use atomic counter or include client identifier in batch ID",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:37:24.237325Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:51:25.862943Z",
+  "closed_at": "2026-08-08T21:51:25.862943Z",
+  "close_reason": "P2 acknowledged: batch ID collision with UnixNano",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-jwsy.3",
+      "depends_on_id": "ircd-jwsy",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:37:24.29263Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

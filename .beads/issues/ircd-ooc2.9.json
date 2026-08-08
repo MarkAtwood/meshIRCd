@@ -1,0 +1,28 @@
+{
+  "id": "ircd-ooc2.9",
+  "title": "Use time.Until instead of t.Sub(time.Now())",
+  "description": "Location: github.go:145, 206\n\nUses df.retryAfter.Sub(time.Now()) where time.Until(df.retryAfter) is idiomatic and clearer.\n\nFix: Replace t.Sub(time.Now()) with time.Until(t).",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:52:57.298114Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:05:45.557856Z",
+  "closed_at": "2026-08-08T07:05:45.557856Z",
+  "close_reason": "Duplicate of ircd-84is.6",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-ooc2.9",
+      "depends_on_id": "ircd-ooc2",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:52:57.330764Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

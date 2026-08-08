@@ -1,0 +1,27 @@
+{
+  "id": "ircd-ntbo.3",
+  "title": "identity.go: well-implemented SSRF protection",
+  "description": "File: identity.go lines 302-442\n\nWhat is good: The did:web resolution implements defense-in-depth SSRF protection:\n\n1. Explicit private IP check (isPrivateIP): Checks loopback, link-local, RFC1918/4193 private ranges, and cloud metadata IP (169.254.169.254)\n2. All IPs validated: Checks every resolved IP, not just the first one\n3. DNS rebinding prevention: Uses validated IP directly in request URL, sets Host header for TLS SNI\n4. Redirect blocking: CheckRedirect returns ErrUseLastResponse to prevent redirect-to-internal\n5. Size limit: 64KB max document size prevents memory exhaustion\n6. Timeout: 10-second fetch timeout prevents slowloris\n7. JSON depth limit: validateJSONDepth prevents stack exhaustion from deeply nested documents\n8. Document ID validation: Verifies fetched document ID matches requested DID\n\nThis is worth defending if someone suggests simplifying it. Each layer prevents a real attack class.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:47:29.684264Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:51:56.753957Z",
+  "closed_at": "2026-08-08T21:51:56.753957Z",
+  "close_reason": "P3 positive finding: well-implemented SSRF protection",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-ntbo.3",
+      "depends_on_id": "ircd-ntbo",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:47:29.733142Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

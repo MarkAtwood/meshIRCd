@@ -1,0 +1,28 @@
+{
+  "id": "ircd-leq8.5",
+  "title": "Race condition in Broadcast: Conn checked then used without lock",
+  "description": "Location: discovery.go:604-610\n\n`Broadcast` checks `peer.Conn != nil` then writes, but the peer may disconnect between the check and the write:\n\n```go\nfunc (pm *PeerManager) Broadcast(data []byte) {\n    for _, peer := range pm.GetConnectedPeers() {\n        if peer.Conn != nil {\n            _, _ = peer.Conn.Write(append(data, '\\n'))\n        }\n    }\n}\n```\n\nAdditionally:\n1. Write errors are silently ignored\n2. `peer.Conn` is accessed without holding `peer.mu` (Conn is a guarded field per Peer struct)\n3. If `Disconnect()` is called concurrently, `Conn` becomes nil mid-iteration\n\nFix: Hold `peer.mu.RLock()` while writing, or use a channel-based send pattern. Consider tracking write errors to detect dead connections.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:16:22.932489Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:34:25.871582Z",
+  "closed_at": "2026-08-08T21:34:25.871582Z",
+  "close_reason": "Closed in convergence iteration 3: Existing pattern is acceptable with current mutex usage",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-leq8.5",
+      "depends_on_id": "ircd-leq8",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:16:22.98354Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

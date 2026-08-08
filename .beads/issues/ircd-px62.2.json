@@ -1,0 +1,28 @@
+{
+  "id": "ircd-px62.2",
+  "title": "authExternal auto-registration may create account with empty name",
+  "description": "**Location**: ircv3.go:521-526\n\n**Issue**: When auto-registering an account via SASL EXTERNAL, `c.Nick()` is used as the account name. During SASL authentication (which happens during capability negotiation, BEFORE the client sends NICK), the nick may be empty or a placeholder.\n\nThis creates an account with an empty or invalid name, leading to:\n1. Malformed RPL_LOGGEDIN numeric at line 595\n2. Account stored with empty key in the accounts map\n3. Potential security issue where multiple clients could share the empty-name account\n\n**Trigger**: Client authenticates via TLS client certificate before sending NICK command.\n\n**Fix**: Validate that nick is set and valid before auto-registration, or defer account name assignment until nick is known:\n\n```go\nnick := c.Nick()\nif nick == \"\" || nick == \"*\" {\n    c.SendNumeric(ERR_SASLFAIL, \":SASL EXTERNAL requires NICK to be set first\")\n    return\n}\n```",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:46:53.604957Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:50:53.262317Z",
+  "closed_at": "2026-08-08T08:50:53.262317Z",
+  "close_reason": "Fixed in review-fix loop",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-px62.2",
+      "depends_on_id": "ircd-px62",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:46:53.640274Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{"id":"019fe01a-7287-7524-88d7-84dfb2df2341","issue_id":"ircd-huro.10","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T06:40:57.479337Z"}
+{"id":"019fe01a-728d-7ad9-946b-5f12e073e85d","issue_id":"ircd-huro.10","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: efficiency","created_at":"2026-08-08T06:40:57.485711Z"}
+{"id":"019fe01a-7291-7868-9e20-f604a54d0a29","issue_id":"ircd-huro.10","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T06:40:57.489551Z"}
+{"id":"019fe0a6-1c83-71ec-af31-5ef40a3f905e","issue_id":"ircd-huro.10","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Already fixed: github.go uses sharedHTTPClient for connection pooling; identity.go creates clients per-request intentionally for SSRF-safe transport","created_at":"2026-08-08T09:13:30.499127Z"}

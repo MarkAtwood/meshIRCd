@@ -1,0 +1,19 @@
+{
+  "id": "ircd-y5y5",
+  "title": "Review: main.go 2026-08-08 iter5-round1",
+  "description": "Review: main.go 2026-08-08 iter5-round1\n\nLanguage: Go\nMode: my-oss\nSupplements: review-crypto.md\n\nReview confidence: 25% chance of missed bug.\nLeast confident areas: Complex mode parsing state machine in evMode.handle, federation broadcast timing within channel goroutines.\nWould raise confidence if: Integration test exercising channel lifecycle with concurrent joins/parts/kicks confirming no deadlock.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:53:24.357671Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:11:29.126091Z",
+  "started_at": "2026-08-08T21:53:24.538517Z",
+  "closed_at": "2026-08-08T22:11:29.126091Z",
+  "close_reason": "Review epic complete",
+  "labels": [
+    "review"
+  ]
+}

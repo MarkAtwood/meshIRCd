@@ -1,0 +1,27 @@
+{
+  "id": "ircd-rpwc.11",
+  "title": "JSON depth validation prevents stack exhaustion",
+  "description": "identity.go:50-77 implements validateJSONDepth to prevent deeply nested JSON from causing stack exhaustion during unmarshal. Used before all json.Unmarshal calls on untrusted input (main.go:2207, 2297, 2741). Good defensive measure.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:17:26.294777Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:33:59.519935Z",
+  "closed_at": "2026-08-08T21:33:59.519935Z",
+  "close_reason": "Closed in convergence iteration 3: Positive finding - no action needed",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-rpwc.11",
+      "depends_on_id": "ircd-rpwc",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:17:26.338632Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

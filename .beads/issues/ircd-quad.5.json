@@ -1,0 +1,27 @@
+{
+  "id": "ircd-quad.5",
+  "title": "Good: atomic RegisterOrGet prevents race",
+  "description": "File: ircv3.go:88-102\n\nRegisterOrGet uses a single lock acquisition to check-and-register atomically, preventing race conditions where two connections with the same DID could register simultaneously. The comment at lines 88-90 documents this design decision.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:46:18.454232Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:52:04.04619Z",
+  "closed_at": "2026-08-08T21:52:04.04619Z",
+  "close_reason": "P3 positive finding: atomic RegisterOrGet",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-quad.5",
+      "depends_on_id": "ircd-quad",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:46:18.507305Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

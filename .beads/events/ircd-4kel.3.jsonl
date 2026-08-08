@@ -1,0 +1,4 @@
+{"id":"019fe08a-2e6e-74d2-a14f-fb154c1020f6","issue_id":"ircd-4kel.3","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T08:43:00.078316Z"}
+{"id":"019fe08a-2e75-75dc-b76e-a987ba1d314b","issue_id":"ircd-4kel.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T08:43:00.085384Z"}
+{"id":"019fe08a-2e79-7747-b7db-495e657ed399","issue_id":"ircd-4kel.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T08:43:00.089477Z"}
+{"id":"019fe08b-882d-70ea-8143-bb423689d04a","issue_id":"ircd-4kel.3","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in review-fix loop: added sync.Once to Stop() to prevent double-close panic","created_at":"2026-08-08T08:44:28.58906Z"}

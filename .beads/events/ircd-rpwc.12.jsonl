@@ -1,0 +1,4 @@
+{"id":"019fe33c-f90d-718a-9cf5-2736473e9202","issue_id":"ircd-rpwc.12","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:17:31.789102Z"}
+{"id":"019fe33c-f914-75a9-b187-14dbe9a16738","issue_id":"ircd-rpwc.12","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: readability","created_at":"2026-08-08T21:17:31.796371Z"}
+{"id":"019fe33c-f917-7c7f-a781-9ab58fbc5a99","issue_id":"ircd-rpwc.12","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:17:31.799819Z"}
+{"id":"019fe34c-0de1-77f3-954a-0767e992b111","issue_id":"ircd-rpwc.12","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Closed in convergence iteration 3: Minor readability, not actionable","created_at":"2026-08-08T21:34:00.161522Z"}

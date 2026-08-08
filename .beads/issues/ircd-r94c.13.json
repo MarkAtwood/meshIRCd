@@ -1,0 +1,27 @@
+{
+  "id": "ircd-r94c.13",
+  "title": "Good: Validation before use pattern",
+  "description": "discovery.go:165-167, 248-250 — Both LoadCached and Fetch call config.Validate() before storing the config. This ensures no invalid config ever reaches GetConfig(). Proper defensive pattern.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:19:44.095694Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:35:03.833024Z",
+  "closed_at": "2026-08-08T21:35:03.833024Z",
+  "close_reason": "Closed in convergence iteration 3: Positive finding - no action needed",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-r94c.13",
+      "depends_on_id": "ircd-r94c",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:19:44.141207Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

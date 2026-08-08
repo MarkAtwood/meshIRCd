@@ -1,0 +1,19 @@
+{
+  "id": "ircd-jwsy",
+  "title": "Review: IRCD 2026-08-08",
+  "description": "Review confidence: 15% chance of missed bug.\nLeast confident areas: IRC protocol compliance (CHATHISTORY spec edge cases), interaction with ircv3.go and client.go.\nWould raise confidence if: Full protocol test suite run, review of how messages are stored (where StoreChannelMessage is called).",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:36:04.751571Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:11:27.708189Z",
+  "started_at": "2026-08-08T21:36:04.908384Z",
+  "closed_at": "2026-08-08T22:11:27.708189Z",
+  "close_reason": "Review epic complete",
+  "labels": [
+    "review"
+  ]
+}

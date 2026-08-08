@@ -1,0 +1,5 @@
+{"id":"019fe356-fa5c-79cb-9602-3c8569010477","issue_id":"ircd-eic0.2","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:45:56.060643Z"}
+{"id":"019fe356-fa62-772b-8091-17d06e4c8640","issue_id":"ircd-eic0.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T21:45:56.066472Z"}
+{"id":"019fe356-fa65-7999-9dce-0fa846540c7a","issue_id":"ircd-eic0.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: concurrency","created_at":"2026-08-08T21:45:56.06963Z"}
+{"id":"019fe356-fa68-7543-bce6-118fcf41c499","issue_id":"ircd-eic0.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:45:56.072345Z"}
+{"id":"019fe35c-aae3-7860-82a2-0778b37d37fa","issue_id":"ircd-eic0.2","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in convergence iteration 4: UpdateVector copies map (same as ircd-q2m8.2)","created_at":"2026-08-08T21:52:08.931549Z"}

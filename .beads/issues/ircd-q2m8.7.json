@@ -1,0 +1,28 @@
+{
+  "id": "ircd-q2m8.7",
+  "title": "peer.go:336-344 double JSON unmarshal",
+  "description": "Lines 336-344 unmarshal the same JSON line twice: once into `map[string]interface{}` (line 337) and once into `Envelope` (line 343). This doubles the parsing cost. Consider using json.RawMessage for the raw fields needed, or restructuring the callback to pass only the Envelope.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:37:04.501317Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:50:51.544993Z",
+  "closed_at": "2026-08-08T21:50:51.544993Z",
+  "close_reason": "P2 efficiency: double JSON unmarshal",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-q2m8.7",
+      "depends_on_id": "ircd-q2m8",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:37:04.548662Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

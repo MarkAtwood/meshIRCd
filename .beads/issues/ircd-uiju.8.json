@@ -1,0 +1,28 @@
+{
+  "id": "ircd-uiju.8",
+  "title": "SASL buffer accumulation unbounded before check",
+  "description": "Location: ircv3.go:427-433\n\nThe SASL buffer check happens after appending:\n```go\nc.sasl.Buffer = append(c.sasl.Buffer, []byte(param)...)\nif len(c.sasl.Buffer) \u003e 8192 {\n```\n\nA malicious client can send many 400-byte chunks. Each chunk is appended before the length check, so memory grows unbounded until the check fires.\n\nTrigger: Client sends many 400-byte AUTHENTICATE chunks\nBad behavior: Memory allocation grows to 8192+ bytes per malicious client before rejection\n\nFix: Check `len(c.sasl.Buffer) + len(param) \u003e 8192` before appending",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:39:53.032168Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:05:44.189966Z",
+  "closed_at": "2026-08-08T07:05:44.189966Z",
+  "close_reason": "Duplicate of ircd-0vz7.7",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-uiju.8",
+      "depends_on_id": "ircd-uiju",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:39:53.05565Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

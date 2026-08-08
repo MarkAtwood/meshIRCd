@@ -1,0 +1,31 @@
+{
+  "id": "ircd-00bk.29",
+  "title": "Error messages in SASL handlers may leak implementation details to clients",
+  "description": "Several SASL error paths send raw error strings to clients, which could leak implementation details.\n\nLocations in ircv3.go:\n- Line 474: `:SASL EXTERNAL failed: %s` with err.Error()\n- Line 519: `:SASL OAUTHBEARER: token validation failed`\n- Line 716: `:SASL GITHUB failed: %s` with err.Error()\n- Line 775: `:SASL GITHUB failed: %s` with err.Error()\n- Line 785: `:SASL GITHUB failed: %s` with err.Error()\n\nExample problematic output:\n`:SASL EXTERNAL failed: x509: certificate signed by unknown authority`\n\nRecommendation: Send generic failure messages to clients, log detailed errors server-side:\n```go\nlog.Printf(\"SASL EXTERNAL failed for %s: %v\", c.Nick(), err)\nc.SendNumeric(ERR_SASLFAIL, \":SASL EXTERNAL authentication failed\")\n```",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:57:40.238741Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:05:00.427222Z",
+  "started_at": "2026-08-08T09:04:52.79512Z",
+  "closed_at": "2026-08-08T09:05:00.427222Z",
+  "close_reason": "Closed",
+  "labels": [
+    "risk",
+    "crypto-security",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-00bk.29",
+      "depends_on_id": "ircd-00bk",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:57:40.279604Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

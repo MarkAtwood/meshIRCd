@@ -1,0 +1,28 @@
+{
+  "id": "ircd-yslu.1",
+  "title": "decodeProofValue loses context when both base58 and base64 fail",
+  "description": "**Location:** identity.go lines 883-895\n\n**Issue:** When proof value doesn't start with 'z' (base58btc prefix), the function falls back to base64 decoding and returns only that error. If a malformed multibase value is passed (e.g., `x...`), the error message won't indicate that base58 was also considered.\n\n**Impact:** User confusion when debugging encoding issues. Minor since correct implementations use known encodings.\n\n**Suggested fix:**\n```go\n// Try base64\ndecoded, err := base64.StdEncoding.DecodeString(value)\nif err != nil {\n    return nil, fmt.Errorf(\"proof value not valid base58btc (no 'z' prefix) or base64: %w\", err)\n}\nreturn decoded, nil\n```",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:16:51.942931Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:24:58.73672Z",
+  "closed_at": "2026-08-08T09:24:58.73672Z",
+  "close_reason": "Fixed in review round 1",
+  "labels": [
+    "elegance",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-yslu.1",
+      "depends_on_id": "ircd-yslu",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:16:51.985585Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

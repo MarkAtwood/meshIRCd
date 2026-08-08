@@ -1,0 +1,29 @@
+{
+  "id": "ircd-bgo5.3",
+  "title": "EventStore.byOrigin map leaks memory - never cleaned on prune",
+  "description": "In EventStore.prune (line 107-133):\n- Line 129-130 has comment: '// Note: byOrigin would need cleanup too in production'\n- Line 127 cleans byID but byOrigin is never pruned\n- Old events remain indexed in byOrigin forever\n\nThis causes unbounded memory growth proportional to total events over time, not just maxCount/maxAge.\n\n**Fix**: Clean up byOrigin entries when pruning events.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:40:22.26353Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:25.990799Z",
+  "closed_at": "2026-08-08T07:04:25.990799Z",
+  "close_reason": "Duplicate of ircd-00bk.1",
+  "labels": [
+    "correctness",
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-bgo5.3",
+      "depends_on_id": "ircd-bgo5",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:40:22.292071Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

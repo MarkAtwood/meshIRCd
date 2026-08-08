@@ -1,0 +1,28 @@
+{
+  "id": "ircd-xhat.3",
+  "title": "net.LookupIP called without context (noctx)",
+  "description": "**Location:** identity.go:341\n\n**Issue:**\n```go\nips, err := net.LookupIP(host)\n```\n\ngolangci-lint noctx: net.LookupIP does not accept a context, so DNS resolution cannot be cancelled if the parent context is cancelled. The function already has a context parameter available.\n\n**What goes wrong:** If the caller cancels the context (e.g., client disconnect, timeout), the DNS lookup continues running until it completes or times out on its own. Resource waste and slower cancellation.\n\n**Fix:**\n```go\nips, err := net.DefaultResolver.LookupIPAddr(ctx, host)\n```\n\nThis also helps with the TOCTOU fix since the same resolver can be used in a custom DialContext.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:06:55.787471Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:14:48.997113Z",
+  "closed_at": "2026-08-08T21:14:48.997113Z",
+  "close_reason": "Fixed in convergence iteration 2 - using context-aware LookupIPAddr",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-xhat.3",
+      "depends_on_id": "ircd-xhat",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:06:55.838305Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

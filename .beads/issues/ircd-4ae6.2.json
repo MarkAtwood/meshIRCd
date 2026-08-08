@@ -1,0 +1,28 @@
+{
+  "id": "ircd-4ae6.2",
+  "title": "time.After timer leak in sendChanEventWithTimeout",
+  "description": "Location: main.go lines 493-500\n\nsendChanEventWithTimeout uses time.After which creates a timer that won't be garbage collected until it fires, even if the select completes early on the channel send.\n\nThis is called from handleLIST (line 2044) and handleWHOIS (line 2210) for every channel. In a busy server with many channels, this leaks timers.\n\nFix: Use time.NewTimer with timer.Stop() in a defer, or use context.WithTimeout.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:01:24.275938Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:14:34.168256Z",
+  "closed_at": "2026-08-08T21:14:34.168256Z",
+  "close_reason": "Fixed in convergence iteration 2 - using time.NewTimer with defer Stop()",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-4ae6.2",
+      "depends_on_id": "ircd-4ae6",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:01:24.328325Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

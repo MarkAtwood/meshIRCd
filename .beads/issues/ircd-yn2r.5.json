@@ -1,0 +1,29 @@
+{
+  "id": "ircd-yn2r.5",
+  "title": "SASLSession struct assignment races with concurrent reads",
+  "description": "Line 724-727: After starting GitHub device flow, the code assigns a new `SASLSession{}` struct. This is a non-atomic multi-field assignment that races with any concurrent read of `c.sasl.State` (line 369) or `c.sasl.Mechanism` (line 451).\n\n**Trigger:** Client sends two AUTHENTICATE commands in rapid succession while a previous GitHub flow is being set up.\n\n**Fix:** All access to `c.sasl` must be protected by `c.mu`. Currently only `completeAuth` (line 547-553) holds the lock when modifying `c.sasl.State`.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:42:08.991417Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:05:02.408434Z",
+  "closed_at": "2026-08-08T07:05:02.408434Z",
+  "close_reason": "Duplicate of ircd-uiju.3",
+  "labels": [
+    "correctness",
+    "concurrency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-yn2r.5",
+      "depends_on_id": "ircd-yn2r",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:42:09.025605Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{"id":"019fe34f-8ccc-780a-b494-d906c8dc745b","issue_id":"ircd-kb6u.1","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:37:49.260528Z"}
+{"id":"019fe34f-8cd3-74ba-8aa4-e0adaa790c91","issue_id":"ircd-kb6u.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T21:37:49.26731Z"}
+{"id":"019fe34f-8cd7-7789-9d79-1d40a805a4f0","issue_id":"ircd-kb6u.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: security","created_at":"2026-08-08T21:37:49.271495Z"}
+{"id":"019fe34f-8cdc-712c-bdc5-766175d8d211","issue_id":"ircd-kb6u.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:37:49.276077Z"}
+{"id":"019fe35b-54e3-75b1-854d-4c7042fb5863","issue_id":"ircd-kb6u.1","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in convergence iteration 4: size check added for final SASL chunk","created_at":"2026-08-08T21:50:41.379374Z"}

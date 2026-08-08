@@ -1,0 +1,30 @@
+{
+  "id": "ircd-2mk1.18",
+  "title": "Server has no graceful shutdown or signal handling",
+  "description": "Location: main.go:3445-3455\n\nProblem: The main accept loop runs indefinitely with no graceful shutdown mechanism. There is no handling for SIGTERM or SIGINT. The defer fm.Stop() at line 3430 will not run if the process is killed with SIGTERM.\n\nWhat goes wrong:\n1. On container stop (SIGTERM), federation connections are not cleanly closed\n2. Active client connections are not notified of shutdown\n3. Any pending writes may be lost\n4. No opportunity to persist state before exit\n\nFix: Add signal handling with context cancellation:\n- Listen for SIGTERM/SIGINT\n- Stop accepting new connections\n- Send QUIT to all clients\n- Wait for channel goroutines to exit\n- Then exit\n\nSeverity: P2 - affects production deployment and container orchestration.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:47:38.472946Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:05:02.926344Z",
+  "started_at": "2026-08-08T09:04:55.867277Z",
+  "closed_at": "2026-08-08T09:05:02.926344Z",
+  "close_reason": "Closed",
+  "labels": [
+    "maintainer-burden",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-2mk1.18",
+      "depends_on_id": "ircd-2mk1",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:47:38.502149Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "ircd-4r9a.1",
+  "title": "Critical: Verification method bypass allows DID spoofing",
+  "description": "**File:** identity.go:570-580\n**Category:** Correctness, Crypto Security\n\n**Issue:** `resolveVerificationMethod` accepts any did:key as verification method, even when verifying a did:web document. An attacker can forge identity proofs for any did:web identity.\n\n**Trigger:**\n1. Attacker creates document claiming `\"id\": \"did:web:victim.com\"`\n2. Sets `proof.verificationMethod` to their own `did:key:zAttackerKey#key-1`\n3. Signs with their own private key\n4. `VerifyIdentityProof` passes because line 578-579 derives key directly from the attacker's did:key\n\n**Code path:**\n```go\n// Line 578-579 - no validation that vmDID belongs to doc.ID\nif vmDID.Method == DIDMethodKey {\n    return DeriveEd25519FromDIDKey(vmDID)\n}\n```\n\n**Impact:** Complete authentication bypass. Attacker can impersonate any did:web identity.\n\n**Fix:** Validate that the verification method's controller matches the document's ID, or that the verification method is listed in the document's publicKey array.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:16:35.282553Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:33:37.861246Z",
+  "closed_at": "2026-08-08T21:33:37.861246Z",
+  "close_reason": "Fixed in convergence iteration 3: Added validation that verification method belongs to document for did:web",
+  "labels": [
+    "correctness",
+    "crypto-security",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-4r9a.1",
+      "depends_on_id": "ircd-4r9a",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:16:35.332289Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

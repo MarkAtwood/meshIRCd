@@ -1,0 +1,28 @@
+{
+  "id": "ircd-2mk1.19",
+  "title": "Error handling: fmt.Sscanf error not checked for channel limit",
+  "description": "Location: main.go:865\n\nProblem: The error return from fmt.Sscanf is discarded. If the limit parameter is malformed (e.g., MODE #chan +l abc), Sscanf fails silently and limit remains 0, which means no limit is set.\n\nWhat goes wrong: A channel operator setting a limit with a typo would silently fail to set the limit. The operator would believe the channel has a limit when it does not.\n\nSeverity: P2 - silent failure on malformed input.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:47:43.101658Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:05:14.5316Z",
+  "closed_at": "2026-08-08T07:05:14.5316Z",
+  "close_reason": "Duplicate of ircd-5meb.1",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-2mk1.19",
+      "depends_on_id": "ircd-2mk1",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:47:43.129843Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

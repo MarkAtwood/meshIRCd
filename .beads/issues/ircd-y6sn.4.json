@@ -1,0 +1,28 @@
+{
+  "id": "ircd-y6sn.4",
+  "title": "ChatHistoryStore.mu needs field comment",
+  "description": "In chathistory.go lines 74-78:\n\n    type ChatHistoryStore struct {\n        mu       sync.RWMutex\n        channels map[string]*HistoryBuffer\n        dms      map[string]*HistoryBuffer\n    }\n\nGo convention: \"A mutex protects data, not code. Document which fields it guards.\"\n\nShould be:\n    mu       sync.RWMutex // guards channels and dms",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:55:22.232187Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:10:23.807017Z",
+  "closed_at": "2026-08-08T22:10:23.807017Z",
+  "close_reason": "Fixed in convergence iteration 5: Added comment documenting mu guards channels and dms maps",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-y6sn.4",
+      "depends_on_id": "ircd-y6sn",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:55:22.285014Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

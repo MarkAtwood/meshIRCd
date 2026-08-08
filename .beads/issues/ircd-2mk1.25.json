@@ -1,0 +1,28 @@
+{
+  "id": "ircd-2mk1.25",
+  "title": "Dead code: Channel.memberCount() is unused",
+  "description": "Location: main.go line 527-529\n\nfunc (ch *Channel) memberCount() int {\n    return len(ch.members)\n}\n\nThis function is never called. Either remove it or use it in evListInfo.handle instead of accessing ch.members directly.\n\nFlagged by: golangci-lint unused linter",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:49:10.163735Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:05:11.741906Z",
+  "closed_at": "2026-08-08T07:05:11.741906Z",
+  "close_reason": "Duplicate of ircd-5meb.2",
+  "labels": [
+    "readability",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-2mk1.25",
+      "depends_on_id": "ircd-2mk1",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:49:10.19293Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

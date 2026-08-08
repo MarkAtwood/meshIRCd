@@ -1,0 +1,19 @@
+{
+  "id": "ircd-tra6",
+  "title": "Review: IRCD main.go 2026-08-08",
+  "description": "Review confidence: 15% chance of missed bug.\nLeast confident areas: Federation message handling paths not deeply traced; identity.go and github.go integration points.\nWould raise confidence if: Reviewed with go test -race, traced all sendChanEventWithTimeout callers for reply handling.\n\nSummary by label:\n- correctness: 2 issues (1 P1, 1 P2)\n- review: 1 issue (P3 positive finding)",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T17:41:17.557994Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:11:28.793018Z",
+  "started_at": "2026-08-08T17:41:17.668376Z",
+  "closed_at": "2026-08-08T22:11:28.793018Z",
+  "close_reason": "Review epic complete",
+  "labels": [
+    "review"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "ircd-3ee0.5",
+  "title": "New http.Client created per resolveDIDWeb call",
+  "description": "Location: identity.go:359\n\nIssue: Each call to resolveDIDWeb creates a new http.Client{}. While Go's http.Client is cheap to create, the underlying transport connection pool is not reused across calls.\n\nTrigger: Multiple did:web resolutions in sequence.\n\nImpact: Minor - extra TCP/TLS handshakes for repeated resolutions to the same host. Not a bug, but inefficient for high-volume use cases.\n\nFix: Use a package-level http.Client with appropriate timeout and transport settings, or pass the client as a parameter for testability.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:56:53.314108Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:14:29.593901Z",
+  "closed_at": "2026-08-08T21:14:29.593901Z",
+  "close_reason": "Fixed in convergence iteration 2 - using shared ssrfSafeClient",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-3ee0.5",
+      "depends_on_id": "ircd-3ee0",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:56:53.35569Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

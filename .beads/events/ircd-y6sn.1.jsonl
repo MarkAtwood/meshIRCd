@@ -1,0 +1,4 @@
+{"id":"019fe35f-7a10-7daf-8df0-680aba273b29","issue_id":"ircd-y6sn.1","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:55:13.040897Z"}
+{"id":"019fe35f-7a18-780e-8f98-63b23d3ea372","issue_id":"ircd-y6sn.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T21:55:13.048528Z"}
+{"id":"019fe35f-7a1c-78f4-b872-b6edbaf6cc35","issue_id":"ircd-y6sn.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:55:13.052588Z"}
+{"id":"019fe36d-4222-7f32-a396-785652dbb55b","issue_id":"ircd-y6sn.1","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in convergence iteration 5: Fixed handleAround off-by-one by distributing limit-1 around reference message","created_at":"2026-08-08T22:10:16.226997Z"}

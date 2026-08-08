@@ -1,0 +1,34 @@
+{
+  "id": "ircd-x21z.5",
+  "title": "Federation: GitHub identity propagation",
+  "description": "Propagate GitHub identity across federation.\n\n**UserOnline event extension:**\nAdd identities array to federation events:\n{\n  \"@type\": \"UserOnline\",\n  \"nick\": \"alice\",\n  \"identities\": [\n    {\"type\": \"did:key\", \"id\": \"did:key:z6Mk...\"},\n    {\"type\": \"did:github\", \"id\": \"did:github:alice\"}\n  ]\n}\n\n**WHOIS for remote users:**\nInclude GitHub identity in WHOIS responses for federated users.\n\n**Identity update events:**\nWhen a local user verifies GitHub identity, broadcast to peers.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:15:33.522126Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T06:35:56.507067Z",
+  "started_at": "2026-08-08T06:33:15.795076Z",
+  "closed_at": "2026-08-08T06:35:56.507067Z",
+  "close_reason": "Closed",
+  "dependencies": [
+    {
+      "issue_id": "ircd-x21z.5",
+      "depends_on_id": "ircd-x21z",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:15:33.534982Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    },
+    {
+      "issue_id": "ircd-x21z.5",
+      "depends_on_id": "ircd-x21z.4",
+      "type": "blocks",
+      "created_at": "2026-08-08T06:15:44.22473Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

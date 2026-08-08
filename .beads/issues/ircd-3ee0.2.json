@@ -1,0 +1,28 @@
+{
+  "id": "ircd-3ee0.2",
+  "title": "isPrivateIP metadata hostname check never matches",
+  "description": "**Location:** identity.go:310-312\n\n**Bug:** The isPrivateIP function checks if `ip.String() == \"metadata.google.internal\"`, but ip.String() returns an IP address string (e.g., \"169.254.169.254\") while \"metadata.google.internal\" is a hostname. This comparison will never be true.\n\n**Trigger:** Any call to isPrivateIP with the GCP metadata IP.\n\n**Impact:** GCP metadata IP (169.254.169.254) is already covered by isLinkLocalUnicast(), so the practical impact is nil. But \"metadata.google.internal\" hostname check is dead code providing false confidence.\n\n**Fix:** Either remove the dead hostname from the check, or resolve hostnames in the metadataIPs list and compare resolved IPs. The simpler fix is just removing it since 169.254.0.0/16 is already blocked.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:56:32.762755Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:14:11.027346Z",
+  "closed_at": "2026-08-08T21:14:11.027346Z",
+  "close_reason": "Fixed in convergence iteration 2 - removed dead hostname check from metadataIPs",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-3ee0.2",
+      "depends_on_id": "ircd-3ee0",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:56:32.803876Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

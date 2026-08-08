@@ -1,0 +1,29 @@
+{
+  "id": "ircd-e6qt.1",
+  "title": "watchIndex race: stale entries after client disconnect",
+  "description": "In MONITOR/WATCH handling, there's a race window between updating c.monitor/c.watch (under c.mu) and calling s.addWatch() (takes s.mu) where a concurrent removeClient could:\n\n1. Read the monitor/watch list (sees the nick just added)\n2. Call clearWatches() which checks watchIndex and finds nothing (addWatch hasn't run yet\n3. Then addWatch() runs, adding the client to watchIndex\n4. Client is now disconnected but remains in watchIndex\n\n**Locations:**\n- main.go:2677-2681 (MONITOR +): c.mu.Unlock() before s.addWatch()\n- main.go:2838-2840 (WATCH +): same pattern\n- main.go:1470-1479 (removeClient): reads lists then calls clearWatches\n\n**Impact:** Memory leak - stale entries accumulate as clients connect/disconnect. Send() no-ops for quit clients, so no crash, but watchIndex grows unboundedly.\n\n**Fix options:**\n1. Hold c.mu while calling s.addWatch (but beware lock ordering)\n2. Check c.quit inside addWatch and skip if true\n3. Add periodic cleanup of stale watchIndex entries (watchers with c.quit=true)\nEOF\n)",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T19:43:40.877629Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T19:47:20.399014Z",
+  "closed_at": "2026-08-08T19:47:20.399014Z",
+  "close_reason": "Fixed in review round 1: added c.quit check in addWatch to prevent stale watchIndex entries",
+  "labels": [
+    "correctness",
+    "concurrency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-e6qt.1",
+      "depends_on_id": "ircd-e6qt",
+      "type": "parent-child",
+      "created_at": "2026-08-08T19:43:40.946768Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

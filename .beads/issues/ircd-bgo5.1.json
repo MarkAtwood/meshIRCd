@@ -1,0 +1,31 @@
+{
+  "id": "ircd-bgo5.1",
+  "title": "Forwarded messages fail signature verification - wrong pubkey used",
+  "description": "In handlePeerMessage (line 317-335), signature verification looks up the pubkey using peer.Hostname but the message may have been forwarded from another origin server. For messages originating from server C forwarded via peer B:\n- We lookup B's config (line 318)\n- We get B's pubkey (line 329)\n- We verify with B's pubkey (line 332)\n- But the message was signed by C's key\n- Verification fails!\n\nThis breaks the flood routing design in forwardToPeers (line 401-408) which forwards raw signed messages without re-signing.\n\n**Fix**: Use env.Origin to lookup the signing key, or verify messages only accept from the direct connection (no forwarding).",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:40:15.180388Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:27:12.270656Z",
+  "started_at": "2026-08-08T07:14:52.310625Z",
+  "closed_at": "2026-08-08T07:27:12.270656Z",
+  "close_reason": "Closed",
+  "labels": [
+    "correctness",
+    "crypto-security",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-bgo5.1",
+      "depends_on_id": "ircd-bgo5",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:40:15.203167Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "ircd-rpwc.1",
+  "title": "SASL PLAIN password comparison vulnerable to timing attack",
+  "description": "ircv3.go:443 uses direct string comparison for password:\n```go\nif account.Password != password {\n```\n\nServer password (main.go:1559) and oper password (main.go:2599) correctly use `subtle.ConstantTimeCompare`, but SASL PLAIN does not.\n\n**Failure scenario:** Attacker can measure response time to leak password characters one by one. String comparison in Go typically short-circuits on first mismatch.\n\n**Fix:** Use `subtle.ConstantTimeCompare([]byte(account.Password), []byte(password)) != 1`",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:16:42.69643Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:33:49.15908Z",
+  "closed_at": "2026-08-08T21:33:49.15908Z",
+  "close_reason": "Fixed in convergence iteration 3: Changed to subtle.ConstantTimeCompare",
+  "labels": [
+    "correctness",
+    "crypto-security",
+    "side-channel",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-rpwc.1",
+      "depends_on_id": "ircd-rpwc",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:16:42.755393Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

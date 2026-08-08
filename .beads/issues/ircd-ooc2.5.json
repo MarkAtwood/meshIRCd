@@ -1,0 +1,31 @@
+{
+  "id": "ircd-ooc2.5",
+  "title": "Empty JSON response in InitiateDeviceFlow returns success with zero values",
+  "description": "Location: github.go:180-191\n\nIf GitHub returns an empty JSON object {} or responds with unexpected fields, DeviceFlowResponse will have all zero values (DeviceCode=\"\", UserCode=\"\", Interval=0). The function returns success, but subsequent polling will fail with empty device code.\n\nTrigger: GitHub API returns {} due to transient error, or API changes field names.\n\nBad behavior: StartAuth succeeds but returns empty UserCode to display to user, and empty DeviceCode for polling. User sees blank verification prompt.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:52:44.469844Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:51:28.85443Z",
+  "started_at": "2026-08-08T08:33:43.50041Z",
+  "closed_at": "2026-08-08T08:51:28.85443Z",
+  "close_reason": "Fixed in cleanup workflow",
+  "labels": [
+    "correctness",
+    "edge-case",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-ooc2.5",
+      "depends_on_id": "ircd-ooc2",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:52:44.503659Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

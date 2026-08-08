@@ -1,0 +1,28 @@
+{
+  "id": "ircd-cqvw.10",
+  "title": "SASL buffer not cleared on SASLTooLong error path",
+  "description": "Location: ircv3.go:366-370\n\nWhen the SASL buffer exceeds 8192 bytes, the session is reset:\n  c.sasl = SASLSession{}\n  c.SendNumeric(ERR_SASLTOOLONG, ...)\n\nHowever, this happens inside the len(param)==400 branch, after the append. The accumulated buffer data is cleared by resetting c.sasl, but there is no return statement. The code falls through and continues processing.\n\nWait, actually there IS no return but the next code is return. Let me re-read...\n\nActually looking at line 369-370:\n  c.SendNumeric(ERR_SASLTOOLONG, ...)\n  }\n  return\n\nThe return is at line 371, and it returns after the if block closes. So the flow is correct - error is sent, then return. The session is reset before the error is sent.\n\nActually this is NOT a bug. I misread. Let me not file this one.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:21:26.249074Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:21:47.899189Z",
+  "closed_at": "2026-08-08T21:21:47.899189Z",
+  "close_reason": "Invalid - re-read the code and the return statement IS present after the error. Not a bug.",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-cqvw.10",
+      "depends_on_id": "ircd-cqvw",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:21:26.299736Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

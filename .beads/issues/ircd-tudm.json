@@ -1,0 +1,18 @@
+{
+  "id": "ircd-tudm",
+  "title": "Review: IRCD 2026-08-08 (federation.go round 3)",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:47:05.235626Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:49:50.739155Z",
+  "started_at": "2026-08-08T08:47:11.978259Z",
+  "closed_at": "2026-08-08T08:49:50.739155Z",
+  "close_reason": "Round 3/3 review complete. No new findings - existing beads from previous rounds cover all identified issues.",
+  "labels": [
+    "review"
+  ]
+}

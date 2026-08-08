@@ -1,0 +1,4 @@
+{"id":"019fe089-a2dd-791f-9817-ffdcbb5d7649","issue_id":"ircd-zchd.1","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T08:42:24.349598Z"}
+{"id":"019fe089-a2e5-7518-bd78-5fba4a525ba7","issue_id":"ircd-zchd.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: efficiency","created_at":"2026-08-08T08:42:24.357335Z"}
+{"id":"019fe089-a2e8-7b08-bfee-daba083e6454","issue_id":"ircd-zchd.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T08:42:24.360723Z"}
+{"id":"019fe08c-177b-7c31-a210-5d8442832333","issue_id":"ircd-zchd.1","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed: changed cleanup trigger from map size modulo to insertion counter for reliable amortized cleanup","created_at":"2026-08-08T08:45:05.275799Z"}

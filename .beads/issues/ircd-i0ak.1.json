@@ -1,0 +1,29 @@
+{
+  "id": "ircd-i0ak.1",
+  "title": "Accept loop logs 'Accept error' on clean shutdown",
+  "description": "Location: main.go:3705-3710\n\nOn graceful shutdown, the Accept goroutine checks sigCh in a select default case, but sigCh has already been consumed by the main goroutine at line 3722. This causes 'Accept error: use of closed network connection' to be logged during clean shutdown.\n\nTrigger: Normal SIGTERM/SIGINT shutdown\nBehavior: Spurious error log message during clean shutdown\n\nFix: Use a separate done channel or context to signal shutdown to the Accept goroutine, or check error type for net.ErrClosed.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:17:11.495012Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:24:42.008929Z",
+  "closed_at": "2026-08-08T09:24:42.008929Z",
+  "close_reason": "Fixed in review round 1",
+  "labels": [
+    "correctness",
+    "cosmetic",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-i0ak.1",
+      "depends_on_id": "ircd-i0ak",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:17:11.541162Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

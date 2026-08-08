@@ -1,0 +1,29 @@
+{
+  "id": "ircd-6vkn.3",
+  "title": "HTTP requests without context prevent cancellation/timeout",
+  "description": "**File:** discovery.go:202, discovery.go:300, discovery.go:435, peer.go:163, identity.go:341\n\n**Issue:** Several network operations use non-context variants:\n- `http.NewRequest()` instead of `http.NewRequestWithContext()`\n- `tls.Dial()` instead of `tls.DialContext()`\n- `net.LookupIP()` instead of `(*net.Resolver).LookupIPAddr()`\n\nThese cannot be cancelled and have no timeout beyond the global http.Client timeout.\n\n**Trigger:** Server shutdown while federation discovery is in progress hangs until network timeout.\n\n**Fix:** Pass context.Context through the call chain and use context-aware variants.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:56:02.002863Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:14:18.66462Z",
+  "closed_at": "2026-08-08T21:14:18.66462Z",
+  "close_reason": "Fixed in convergence iteration 2 - addressed in identity.go with context-aware DNS lookup",
+  "labels": [
+    "correctness",
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-6vkn.3",
+      "depends_on_id": "ircd-6vkn",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:56:02.062004Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

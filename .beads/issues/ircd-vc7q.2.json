@@ -1,0 +1,29 @@
+{
+  "id": "ircd-vc7q.2",
+  "title": "HTTP request lacks context: cannot cancel or propagate deadline",
+  "description": "File: identity.go:305\n\nclient.Get(url) does not accept a context.Context. While the client has a timeout (DIDWebFetchTimeout = 10s), the caller cannot cancel the operation.\n\nIf the parent context is cancelled (e.g., server shutdown), this request will continue running until it times out.\n\nFix: Use http.NewRequestWithContext and client.Do:\n```go\nreq, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)\nif err != nil { return nil, err }\nresp, err := client.Do(req)\n```\n\nThis requires adding a ctx parameter to resolveDIDWeb and ResolveDIDDocument.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:37:34.692879Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:53:07.540864Z",
+  "closed_at": "2026-08-08T20:53:07.540864Z",
+  "close_reason": "Fixed: Added context parameter to resolveDIDWeb and ResolveDIDDocument for cancellation support",
+  "labels": [
+    "correctness",
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-vc7q.2",
+      "depends_on_id": "ircd-vc7q",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:37:34.80742Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

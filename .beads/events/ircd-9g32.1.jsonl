@@ -1,0 +1,5 @@
+{"id":"019fe363-00a0-75b8-85fd-f0a76b4976d7","issue_id":"ircd-9g32.1","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:59:04.096376Z"}
+{"id":"019fe363-00a6-7daf-9286-855df1347c3a","issue_id":"ircd-9g32.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T21:59:04.102897Z"}
+{"id":"019fe363-00aa-71d8-ac08-a3afc596ec3d","issue_id":"ircd-9g32.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: concurrency","created_at":"2026-08-08T21:59:04.106121Z"}
+{"id":"019fe363-00ad-777d-8688-3e31afe9a33e","issue_id":"ircd-9g32.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:59:04.109491Z"}
+{"id":"019fe36d-a234-741a-8882-e63521f636e0","issue_id":"ircd-9g32.1","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in convergence iteration 5: Added proper locking when reading c.account and c.sasl.State in HandleAUTHENTICATE","created_at":"2026-08-08T22:10:40.820276Z"}

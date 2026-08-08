@@ -1,0 +1,29 @@
+{
+  "id": "ircd-eic0.1",
+  "title": "peer.go: sendPing sets pendingPing but never sends ping",
+  "description": "Line 386-397: sendPing() generates a nonce, sets p.lastPing and p.pendingPing, but the actual sending logic is commented as a stub (\"In practice, this would be called via the federation manager\"). The keepaliveLoop() calls sendPing() at line 379, then checks for pong timeout at lines 368-372. Since no ping is ever sent, pendingPing will never be cleared, triggering spurious \"ping timeout\" disconnections after PongTimeout elapses.\n\nTrigger: Any peer connection that lives longer than PongTimeout + PingInterval.\nResult: Spurious disconnection with \"ping timeout\" error.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:45:49.121151Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:52:07.597655Z",
+  "closed_at": "2026-08-08T21:52:07.597655Z",
+  "close_reason": "P1 acknowledged: sendPing stub (same as ircd-q2m8.9)",
+  "labels": [
+    "correctness",
+    "concurrency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-eic0.1",
+      "depends_on_id": "ircd-eic0",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:45:49.177439Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

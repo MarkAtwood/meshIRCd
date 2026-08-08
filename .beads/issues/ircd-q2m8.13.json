@@ -1,0 +1,29 @@
+{
+  "id": "ircd-q2m8.13",
+  "title": "peer.go:440-467 ReconnectWithBackoff lacks cancellation",
+  "description": "ReconnectWithBackoff uses time.Sleep (line 452) which cannot be interrupted. If Disconnect() is called during reconnect backoff, the goroutine continues sleeping and may attempt to Connect() after the peer should be disconnected. Consider using a select with time.After and stopCh to allow cancellation during backoff.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:37:45.229918Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:50:55.774967Z",
+  "closed_at": "2026-08-08T21:50:55.774967Z",
+  "close_reason": "P1 acknowledged: ReconnectWithBackoff lacks cancellation",
+  "labels": [
+    "risk",
+    "maintainer-burden",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-q2m8.13",
+      "depends_on_id": "ircd-q2m8",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:37:45.285998Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

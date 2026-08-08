@@ -1,0 +1,29 @@
+{
+  "id": "ircd-1him.1",
+  "title": "discovery.go: HTTP requests without context cancellation",
+  "description": "discovery.go uses http.NewRequest() instead of http.NewRequestWithContext() at lines 202 and 300.\n\nLocations:\n- Line 202: Fetch() method\n- Line 300: FetchMOTD() method\n\nImpact: These HTTP requests cannot be cancelled via context. If the HTTP server hangs, these calls will block until the client timeout (30s) rather than respecting any caller-provided context deadline.\n\nFix: Change to http.NewRequestWithContext(ctx, ...) and accept a context parameter in both methods.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:09:51.894032Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:12:55.709792Z",
+  "closed_at": "2026-08-08T20:12:55.709792Z",
+  "close_reason": "Fixed: changed Fetch() and FetchMOTD() to accept context and use http.NewRequestWithContext",
+  "labels": [
+    "correctness",
+    "noctx",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-1him.1",
+      "depends_on_id": "ircd-1him",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:09:51.948709Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

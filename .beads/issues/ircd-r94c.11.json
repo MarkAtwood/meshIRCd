@@ -1,0 +1,28 @@
+{
+  "id": "ircd-r94c.11",
+  "title": "Inconsistent User-Agent strings",
+  "description": "discovery.go:218 uses 'ircd-federation/1.0' while discovery.go:309 uses 'meshircd/1.0'. Should be consistent across all HTTP requests.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:19:40.241705Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:35:02.437898Z",
+  "closed_at": "2026-08-08T21:35:02.437898Z",
+  "close_reason": "Fixed in convergence iteration 3: Changed to ircd-federation/1.0",
+  "labels": [
+    "elegance",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-r94c.11",
+      "depends_on_id": "ircd-r94c",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:19:40.289696Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

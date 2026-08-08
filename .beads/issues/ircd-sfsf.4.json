@@ -1,0 +1,28 @@
+{
+  "id": "ircd-sfsf.4",
+  "title": "DecodeBase58: Rebuilds character index map on every call",
+  "description": "File: identity.go:176-179\n\n```go\n// Build index\nindex := make(map[rune]int64)\nfor i, c := range Base58Alphabet {\n    index[c] = int64(i)\n}\n```\n\n**Issue:** Every call to DecodeBase58 allocates and populates a 58-entry map. For identity verification during IRC connections, this runs on every IDENTIFY command.\n\n**Impact:** Low-moderate. Each call allocates ~2KB for the map. In a busy server with many identity verifications, this adds GC pressure.\n\n**Fix:** Move to package-level initialization:\n```go\nvar base58Index = func() map[rune]int64 {\n    index := make(map[rune]int64, 58)\n    for i, c := range Base58Alphabet {\n        index[c] = int64(i)\n    }\n    return index\n}()\n```",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:43:06.925072Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:53:46.096653Z",
+  "closed_at": "2026-08-08T20:53:46.096653Z",
+  "close_reason": "Fixed: Moved base58Index to package-level initialization",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-sfsf.4",
+      "depends_on_id": "ircd-sfsf",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:43:06.972297Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

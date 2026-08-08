@@ -1,0 +1,28 @@
+{
+  "id": "ircd-l4wy.10",
+  "title": "ircv3.go: pollGitHubAuth leaks pending auth entries on error/success paths",
+  "description": "Lines 809-858 in pollGitHubAuth: When the poll loop exits due to ErrExpiredToken, ErrAccessDenied, other errors, or even success, it does not call h.githubOAuth.CancelAuth(c) to remove the pending auth entry from GitHubOAuthManager.\n\nOnly the explicit cancel path (lines 794-796, triggered by user sending '*') properly cleans up:\n```go\ncase \u003c-cancel:\n    h.githubOAuth.CancelAuth(c)\n    return\n```\n\nTrigger: User starts SASL GITHUB auth, then disconnects or the device code expires. The pending entry stays in memory.\n\nImpact: Slow memory accumulation on servers with many GitHub auth attempts.\n\nFix: Add `defer h.githubOAuth.CancelAuth(c)` at the start of pollGitHubAuth, or call CancelAuth before each return.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:41:34.08616Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:44:23.913929Z",
+  "closed_at": "2026-08-08T08:44:23.913929Z",
+  "close_reason": "Fixed: Added defer h.githubOAuth.CancelAuth(c) to clean up pending auth on all exit paths",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-l4wy.10",
+      "depends_on_id": "ircd-l4wy",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:41:34.121734Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

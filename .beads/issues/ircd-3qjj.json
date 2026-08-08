@@ -1,0 +1,19 @@
+{
+  "id": "ircd-3qjj",
+  "title": "Review: github.go 2026-08-08 iter2-round3",
+  "description": "Review: github.go (iteration 2, round 3/3)\n\nLanguage: Go\nMode: my-oss\nSupplements: none\n\nFindings:\n- P1: 1 (data race on LastPoll/Interval reads)\n- P3: 1 (good patterns to preserve)\n\nReview confidence: 15% chance of missed bug.\nLeast confident areas: Rate limit backoff timing interactions, edge cases in PollForCompletion loop.\nWould raise confidence if: Review of calling code in ircv3.go to verify single-poller-per-client assumption.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:05:03.516435Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:11:26.751499Z",
+  "started_at": "2026-08-08T21:05:03.627054Z",
+  "closed_at": "2026-08-08T22:11:26.751499Z",
+  "close_reason": "Review epic complete",
+  "labels": [
+    "review"
+  ]
+}

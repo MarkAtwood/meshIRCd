@@ -1,0 +1,3 @@
+{"id":"019fe00d-6b0d-76a7-8d1c-e5feba09921a","issue_id":"ircd-mvmq.18","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T06:26:43.597437Z"}
+{"id":"019fe00d-6b11-78d5-8687-75d17fd42ca5","issue_id":"ircd-mvmq.18","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T06:26:43.601579Z"}
+{"id":"019fe035-9ee7-7dfe-a66f-89a2482b3fda","issue_id":"ircd-mvmq.18","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Positive finding: validates hostname cloaking, not actionable","created_at":"2026-08-08T07:10:38.311917Z"}

@@ -1,0 +1,28 @@
+{
+  "id": "ircd-2t1f.2",
+  "title": "github.go: Deprecation notices should be in dedicated paragraphs",
+  "description": "gocritic finding: Deprecated notices at lines 173, 382, 575 should be in separate paragraphs per Go documentation conventions.\n\nCurrent:\n```go\n// NewDeviceFlow creates a new DeviceFlow instance with its own HTTP client.\n// Deprecated: Use NewDeviceFlowWithClient for connection pooling.\n```\n\nShould be:\n```go\n// NewDeviceFlow creates a new DeviceFlow instance with its own HTTP client.\n//\n// Deprecated: Use NewDeviceFlowWithClient for connection pooling.\n```",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:09:50.76225Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:12:53.796738Z",
+  "closed_at": "2026-08-08T20:12:53.796738Z",
+  "close_reason": "Fixed: added blank comment lines before Deprecated notices at lines 173, 382, 575",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-2t1f.2",
+      "depends_on_id": "ircd-2t1f",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:09:50.810616Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

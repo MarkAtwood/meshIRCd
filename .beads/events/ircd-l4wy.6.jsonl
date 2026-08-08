@@ -1,0 +1,5 @@
+{"id":"019fe084-02b3-7cd9-96bf-a88e47d0ca20","issue_id":"ircd-l4wy.6","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T08:36:15.667842Z"}
+{"id":"019fe084-02b9-78d1-a229-2ba6aab68836","issue_id":"ircd-l4wy.6","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T08:36:15.673579Z"}
+{"id":"019fe084-02bc-7192-a5e9-a12a2eeef24d","issue_id":"ircd-l4wy.6","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: go-idiom","created_at":"2026-08-08T08:36:15.676103Z"}
+{"id":"019fe084-02bf-7737-a97a-c7685a9cacf4","issue_id":"ircd-l4wy.6","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T08:36:15.679474Z"}
+{"id":"019fe086-1e2e-7a39-9ebe-fbd28a7a1289","issue_id":"ircd-l4wy.6","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Issue is in github.go, not main.go - skipped per task scope","created_at":"2026-08-08T08:38:33.77467Z"}

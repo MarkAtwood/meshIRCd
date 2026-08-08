@@ -1,0 +1,29 @@
+{
+  "id": "ircd-clzk.1",
+  "title": "identity.go:308 - HTTP request without context",
+  "description": "resolveDIDWeb uses client.Get() without context, preventing request cancellation and timeout propagation. Should use http.NewRequestWithContext with a caller-provided or derived context.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T07:23:51.620476Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:24:11.10615Z",
+  "closed_at": "2026-08-08T08:24:11.10615Z",
+  "close_reason": "Duplicate of ircd-huro.2 (HTTP request without context in identity.go)",
+  "labels": [
+    "go-idiom",
+    "noctx",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-clzk.1",
+      "depends_on_id": "ircd-clzk",
+      "type": "parent-child",
+      "created_at": "2026-08-08T07:23:51.651219Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

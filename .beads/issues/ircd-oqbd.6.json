@@ -1,0 +1,28 @@
+{
+  "id": "ircd-oqbd.6",
+  "title": "Round 1 review note: v37k.7 and v37k.10 may be false positives",
+  "description": "Two findings from round 1 (ircd-v37k) appear to be incorrect on closer analysis:\n\n**v37k.7: 'Identity doc size checked after JSON parsing'**\nActual code order (main.go lines 2690-2699):\n```go\nif len(value) \u003e maxIdentitySize {  // line 2690 - size check FIRST\n    c.Send(...)\n    return\n}\n// ...\nif err := json.Unmarshal([]byte(value), \u0026doc); err != nil {  // line 2699 - parsing SECOND\n```\nThe size check IS before parsing. No vulnerability.\n\n**v37k.10: 'ChallengeStore.Get uses Lock instead of RLock'**\nThe Get function (lines 1139-1148) can delete expired entries:\n```go\nfunc (cs *ChallengeStore) Get(c *Client) string {\n    cs.mu.Lock()  // Correct - uses Lock because...\n    defer cs.mu.Unlock()\n    if pc, ok := cs.challenges[c]; ok {\n        if time.Now().Before(pc.Expires) {\n            return pc.Challenge\n        }\n        delete(cs.challenges, c)  // ...it can WRITE here\n    }\n    return \"\"\n}\n```\nLock is correct because the function can modify the map.\n\nRecommend closing these as false positives or updating their descriptions.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:22:18.104578Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:10:46.941762Z",
+  "closed_at": "2026-08-08T07:10:46.941762Z",
+  "close_reason": "Meta review note, not actionable bug",
+  "labels": [
+    "review",
+    "opinion"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-oqbd.6",
+      "depends_on_id": "ircd-oqbd",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:22:18.123932Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "ircd-yn2r.9",
+  "title": "Error wrapping uses %s instead of %w",
+  "description": "Lines 265, 310: Errors are wrapped with `fmt.Errorf(...%s, err)` pattern:\n- Line 265: `fmt.Errorf(\"invalid base64: %w\", err)` - correct\n- Line 310: `fmt.Errorf(\"invalid base64: %w\", err)` - correct\n\nActually on review these are correct. But checking more carefully:\n- Line 256: `fmt.Errorf(\"certificate does not contain Ed25519 key\")` - no wrapping needed, terminal error\n\nNo issue here - withdrawing this finding.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:42:25.648665Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T06:43:00.416509Z",
+  "closed_at": "2026-08-08T06:43:00.416509Z",
+  "close_reason": "wontfix",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-yn2r.9",
+      "depends_on_id": "ircd-yn2r",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:42:25.672338Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

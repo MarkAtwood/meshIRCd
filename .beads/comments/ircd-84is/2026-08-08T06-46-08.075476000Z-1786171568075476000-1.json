@@ -1,0 +1,7 @@
+{
+  "id": "1786171568075476000-1",
+  "issue_id": "ircd-84is",
+  "author": "Mark Atwood",
+  "text": "Review confidence: 15% chance of missed bug.\n\nLeast confident areas:\n- Integration with IRC client lifecycle (need to see how StartAuth/CancelAuth are called from main.go)\n- Full OAuth flow edge cases (device code expiry mid-flow, network partitions)\n\nWould raise confidence if:\n- Reviewed calling code in main.go for client disconnect handling\n- Tested with actual GitHub API rate limiting scenarios\n- Added fuzz testing for parseRetryAfter\n\nSecond pass review focused on: goroutine lifecycle, context cancellation, rate limit handling, lock discipline.\n\nNo goroutines in this file - lifecycle is caller's responsibility.\nContext cancellation: Missing throughout - filed as P1.\nRate limit handling: Good for DeviceFlow, inconsistent for ValidateToken.\nLock discipline: One race condition found in PollAuth.",
+  "created_at": "2026-08-08T06:46:08.075476Z"
+}

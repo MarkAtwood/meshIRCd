@@ -1,0 +1,28 @@
+{
+  "id": "ircd-ooc2.4",
+  "title": "Error comparison uses == instead of errors.Is",
+  "description": "Location: github.go:490\n\nUses err == ErrSlowDown instead of errors.Is(err, ErrSlowDown). If the error is wrapped anywhere in the call chain, this comparison will fail even when the underlying error is ErrSlowDown.\n\nTrigger: PollForToken wraps ErrSlowDown with additional context.\n\nBad behavior: Slow-down signal is ignored, interval is not increased, server may be rate-limited by GitHub.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:52:40.439098Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:41.644255Z",
+  "closed_at": "2026-08-08T07:04:41.644255Z",
+  "close_reason": "Duplicate of ircd-00bk.27",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-ooc2.4",
+      "depends_on_id": "ircd-ooc2",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:52:40.46772Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

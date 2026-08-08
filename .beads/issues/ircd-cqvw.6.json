@@ -1,0 +1,28 @@
+{
+  "id": "ircd-cqvw.6",
+  "title": "Dead code: PKIX re-parse fallback in ExtractDIDFromTLSCert",
+  "description": "Location: ircv3.go:244-251\n\nThe code marshals a public key to PKIX format and immediately parses it back. If the original type assertion cert.PublicKey.(ed25519.PublicKey) failed, re-parsing the same key will not change its type. This path will never succeed.\n\nAssessment: Dead code. The fallback logic appears to be a misunderstanding of how Go type assertions work.\n\nFix: Remove the dead code block and just return the error for non-Ed25519 keys.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:20:58.709977Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:34:43.077213Z",
+  "closed_at": "2026-08-08T21:34:43.077213Z",
+  "close_reason": "Fixed in convergence iteration 3: Removed dead code",
+  "labels": [
+    "elegance",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-cqvw.6",
+      "depends_on_id": "ircd-cqvw",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:20:58.759434Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

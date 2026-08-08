@@ -1,0 +1,31 @@
+{
+  "id": "ircd-00bk.27",
+  "title": "GitHub auth error comparisons use == instead of errors.Is",
+  "description": "In ircv3.go pollGitHubAuth, sentinel errors are compared with == which will fail if errors are wrapped.\n\nLocations: ircv3.go lines 753, 757, 762, 768\n\n```go\nif err == ErrAuthorizationPending {  // line 753\nif err == ErrSlowDown {              // line 757\nif err == ErrExpiredToken {          // line 762\nif err == ErrAccessDenied {          // line 768\n```\n\nThe codebase wraps errors with %w in github.go (e.g. line 307: `fmt.Errorf(\"%w: retry after %v\", ErrRateLimited, ...)`).\n\nCorrect pattern already used in main.go:2750:\n```go\nif errors.Is(err, ErrAuthorizationPending) {\n```\n\ngolangci-lint errorlint flagged lines 753 and 757.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:57:30.452697Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:51:16.771785Z",
+  "started_at": "2026-08-08T08:29:01.234631Z",
+  "closed_at": "2026-08-08T08:51:16.771785Z",
+  "close_reason": "Fixed in cleanup workflow",
+  "labels": [
+    "correctness",
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-00bk.27",
+      "depends_on_id": "ircd-00bk",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:57:30.500104Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

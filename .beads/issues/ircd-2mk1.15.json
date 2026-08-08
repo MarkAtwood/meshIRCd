@@ -1,0 +1,28 @@
+{
+  "id": "ircd-2mk1.15",
+  "title": "Memory leak: ChallengeStore.Clear not called on client disconnect",
+  "description": "**Location:** main.go:1292-1337 (removeClient)\n\n**Problem:** When a client disconnects, `removeClient` does not call `s.challenges.Clear(c)`. If a client requested an IDENTITY CHALLENGE and then disconnected before using it, the challenge entry remains in the ChallengeStore.challenges map indefinitely.\n\nThe cleanup at lines 1110-1117 only triggers when:\n1. Map size exceeds 100 entries AND\n2. A new Set() is called AND\n3. The specific entry has expired\n\nSince the map uses `*Client` as key, the client struct cannot be garbage collected while the entry exists.\n\n**What goes wrong:** Under sustained load with clients requesting challenges and disconnecting, the challenges map grows unbounded. Memory usage increases over time.\n\n**Fix:** Add `s.challenges.Clear(c)` to removeClient, before closing the send channel:\n\n```go\n// Clear any pending identity challenge\ns.challenges.Clear(c)\n\nclose(c.send)\nc.conn.Close()\n```\n\n**Severity:** P1 - memory leak under normal usage patterns.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:47:05.400653Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:05:30.82058Z",
+  "closed_at": "2026-08-08T07:05:30.82058Z",
+  "close_reason": "Duplicate of ircd-84is.4",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-2mk1.15",
+      "depends_on_id": "ircd-2mk1",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:47:05.431531Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

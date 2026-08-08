@@ -1,0 +1,27 @@
+{
+  "id": "ircd-ooc2.14",
+  "title": "Good: Config loading priority hierarchy",
+  "description": "Location: github.go:24-67\n\nLoadGitHubOAuthConfig implements a correct three-tier config priority:\n1. Command-line flags (highest priority)\n2. Environment variables\n3. Config file in dataDir (lowest priority)\n\nEach level can partially override the previous (e.g., flag sets ClientID, env sets ClientSecret). This matches standard 12-factor app patterns.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:53:42.008841Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:10:39.573585Z",
+  "closed_at": "2026-08-08T07:10:39.573585Z",
+  "close_reason": "Positive finding: validates config loading, not actionable",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-ooc2.14",
+      "depends_on_id": "ircd-ooc2",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:53:42.039496Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

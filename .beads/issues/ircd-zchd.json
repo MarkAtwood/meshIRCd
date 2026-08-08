@@ -1,0 +1,19 @@
+{
+  "id": "ircd-zchd",
+  "title": "Review: IRCD 2026-08-08",
+  "description": "Review of identity.go - round 2/3\n\n## Summary\n- P0: 0 issues\n- P1: 1 issue (multicodec prefix inconsistency - crypto/correctness)\n- P2: 2 issues (cleanup logic, error wrapping)\n- P3: 3 issues (1 efficiency, 2 positive findings)\n\n## Confidence Calibration\nReview confidence: 15% chance of missed bug\nLeast confident areas: \n- Base58 encode/decode edge cases (not exhaustively tested)\n- W3C Data Integrity spec compliance details\n- Challenge timestamp collision probability\n\nWould raise confidence if:\n- Fuzzing DecodeBase58/EncodeBase58\n- Cross-referencing W3C DID/Data Integrity specs\n- Unit test coverage review",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:40:07.219189Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:51:29.239786Z",
+  "started_at": "2026-08-08T08:40:07.337693Z",
+  "closed_at": "2026-08-08T08:51:29.239786Z",
+  "close_reason": "Fixed in cleanup workflow",
+  "labels": [
+    "review"
+  ]
+}

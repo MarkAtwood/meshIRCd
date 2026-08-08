@@ -1,0 +1,30 @@
+{
+  "id": "ircd-00bk.10",
+  "title": "checkNickCollision returns inside loop without releasing lock in all paths",
+  "description": "federation.go:1122-1135 - In checkNickCollision(), the RLock is acquired at line 1124 and released at 1132. However, if the return at line 1130 is taken, RUnlock() on line 1129 is called. But there's also a path where we return false from inside the loop on a different condition.\n\nLooking more closely: the code correctly releases the lock before returning, but the pattern of unlock-inside-loop is error-prone. The compare-and-return pattern at lines 1127-1130 is subtle:\n\nif cmp := Compare(...); cmp \u003c 0 {\n    fm.mu.RUnlock()\n    return true\n}\n\nIf Compare panics, the lock is never released.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:43:28.259249Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:51:16.533849Z",
+  "started_at": "2026-08-08T08:28:58.691102Z",
+  "closed_at": "2026-08-08T08:51:16.533849Z",
+  "close_reason": "Fixed in cleanup workflow",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-00bk.10",
+      "depends_on_id": "ircd-00bk",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:43:28.280099Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

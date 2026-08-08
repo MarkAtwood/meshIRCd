@@ -1,0 +1,30 @@
+{
+  "id": "ircd-2mk1.14",
+  "title": "Error handling: os.WriteFile errors in runInit should clean up partial state",
+  "description": "Location: main.go:2938-3001. If writing server.key succeeds but writing fed.key or server.crt fails, partial files are left behind. Next run with --init will fail due to server.key existing check. Consider: atomic approach - write to temp files first, then rename all on success.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:16:57.906126Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:05:02.644956Z",
+  "started_at": "2026-08-08T09:04:55.466456Z",
+  "closed_at": "2026-08-08T09:05:02.644956Z",
+  "close_reason": "Closed",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-2mk1.14",
+      "depends_on_id": "ircd-2mk1",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:16:57.926411Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

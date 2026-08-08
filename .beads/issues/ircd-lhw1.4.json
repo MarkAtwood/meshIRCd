@@ -1,0 +1,27 @@
+{
+  "id": "ircd-lhw1.4",
+  "title": "GOOD: SSRF protection is comprehensive and well-implemented",
+  "description": "**File:** identity.go\n**Lines:** 339-436, 471-490\n\n**What is good:**\n1. Host validation (isValidDIDWebHost) rejects localhost, IP addresses, single-label domains\n2. DNS rebinding protection (ssrfSafeDialContext) validates ALL resolved IPs before connecting\n3. Connects directly to validated IP addresses, eliminating TOCTOU window\n4. isPrivateIP checks all relevant ranges: loopback, link-local, RFC1918, RFC4193, unspecified\n\nThis is defense-in-depth done right. Worth defending if someone suggests \"simplifying\" by removing the DNS rebinding check.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:38:36.27503Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:45:13.551543Z",
+  "closed_at": "2026-08-08T09:45:13.551543Z",
+  "close_reason": "Positive finding - no fix needed, SSRF protection is comprehensive and well-implemented",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-lhw1.4",
+      "depends_on_id": "ircd-lhw1",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:38:36.314702Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

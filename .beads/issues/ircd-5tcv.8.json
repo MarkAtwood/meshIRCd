@@ -1,0 +1,28 @@
+{
+  "id": "ircd-5tcv.8",
+  "title": "GetConnectedPeers iterates all peers under read lock (line 592-602)",
+  "description": "GetConnectedPeers holds RLock while iterating all peers and calling peer.IsConnected() which acquires another RLock. With many peers, this creates lock contention. The pattern should either: (1) copy the peer list first then release lock before checking IsConnected(), or (2) track connected peers in a separate slice updated on connect/disconnect.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:46:17.786154Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:52:28.670999Z",
+  "closed_at": "2026-08-08T21:52:28.670999Z",
+  "close_reason": "P2 efficiency: GetConnectedPeers lock contention",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-5tcv.8",
+      "depends_on_id": "ircd-5tcv",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:46:17.846322Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "ircd-xomx.9",
+  "title": "HandleAUTHENTICATE: SASLInitiated state never reached",
+  "description": "File: ircv3.go lines 343-347\n\nThe switch handles SASLInitiated:\n  case SASLInitiated:\n    c.sasl = SASLSession{}\n    c.SendNumeric(ERR_SASLFAIL, \":Unexpected AUTHENTICATE in initiated state\")\n\nBut SASLInitiated is never assigned anywhere in the code. The state machine goes:\n  SASLNone -\u003e SASLWaitingResponse -\u003e SASLCompleted\n\nSASLInitiated is dead code. Either remove it or document when it should be used.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:17:40.520394Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:34:13.669973Z",
+  "closed_at": "2026-08-08T21:34:13.669973Z",
+  "close_reason": "Closed in convergence iteration 3: SASLInitiated is placeholder for future use",
+  "labels": [
+    "elegance",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-xomx.9",
+      "depends_on_id": "ircd-xomx",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:17:40.567511Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

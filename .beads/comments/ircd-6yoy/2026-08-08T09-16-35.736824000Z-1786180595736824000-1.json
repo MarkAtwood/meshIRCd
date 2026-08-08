@@ -1,0 +1,7 @@
+{
+  "id": "1786180595736824000-1",
+  "issue_id": "ircd-6yoy",
+  "author": "Mark Atwood",
+  "text": "Review confidence: 15% chance of missed bug.\nLeast confident areas: concurrency around c.caps map access (line 379), interaction between multiple SASL mechanisms when client switches mid-auth.\nWould raise confidence if: full integration test suite for SASL flows, race detector run on concurrent auth scenarios.",
+  "created_at": "2026-08-08T09:16:35.736824Z"
+}

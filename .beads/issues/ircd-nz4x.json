@@ -1,0 +1,18 @@
+{
+  "id": "ircd-nz4x",
+  "title": "Review: main.go 2026-08-08 iter4",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:36:04.890112Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:11:28.106509Z",
+  "started_at": "2026-08-08T21:36:05.018981Z",
+  "closed_at": "2026-08-08T22:11:28.106509Z",
+  "close_reason": "Review epic complete",
+  "labels": [
+    "review"
+  ]
+}

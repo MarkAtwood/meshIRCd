@@ -1,0 +1,5 @@
+{"id":"019fe0b3-d851-7e25-9431-b8cc14f6cdff","issue_id":"ircd-iybf.6","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T09:28:30.545927Z"}
+{"id":"019fe0b3-d859-76e1-b34e-ecfa935e1302","issue_id":"ircd-iybf.6","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: crypto-security","created_at":"2026-08-08T09:28:30.553451Z"}
+{"id":"019fe0b3-d85c-78fc-aed6-35a13e320f0f","issue_id":"ircd-iybf.6","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: key-lifecycle","created_at":"2026-08-08T09:28:30.556589Z"}
+{"id":"019fe0b3-d85f-799c-887f-9bd8c55ef736","issue_id":"ircd-iybf.6","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T09:28:30.559631Z"}
+{"id":"019fe0ba-4e31-78d5-8032-fbd034b7669a","issue_id":"ircd-iybf.6","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in review round 2: Updated zeroization comment to document the limitation of Go ed25519 internal copies","created_at":"2026-08-08T09:35:33.937579Z"}

@@ -1,0 +1,27 @@
+{
+  "id": "ircd-huro.12",
+  "title": "Good: Size limits on fetched documents prevent memory exhaustion",
+  "description": "**File:** identity.go:277-282, 336-341\n\n**What's good:** Both resolveDIDWeb and resolveDIDGitHub use LimitReader to cap response size:\n```go\nbody, err := io.ReadAll(io.LimitReader(resp.Body, DIDWebMaxSize+1))\nif len(body) \u003e DIDWebMaxSize {\n    return nil, fmt.Errorf(\"did:web document too large\")\n}\n```\n\nThis prevents memory exhaustion from malicious servers returning huge responses. The +1 pattern correctly detects oversized responses. Worth defending if someone suggests removing the limit.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:41:04.466885Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:06:30.903314Z",
+  "closed_at": "2026-08-08T07:06:30.903314Z",
+  "close_reason": "Duplicate of ircd-ar96.11",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-huro.12",
+      "depends_on_id": "ircd-huro",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:41:04.519344Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

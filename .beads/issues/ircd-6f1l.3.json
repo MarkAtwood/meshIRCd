@@ -1,0 +1,28 @@
+{
+  "id": "ircd-6f1l.3",
+  "title": "base58Index map lookup on every character is slower than array",
+  "description": "File: identity.go\nLines: 172-178, 200-201\n\nbase58Index is a map[rune]int64 built at init time. Each character decode in DecodeBase58() does a map lookup (line 201). For the 58-character Base58 alphabet, a 256-byte lookup table indexed by byte value would be faster and avoid hash computation.\n\nImpact: Minor - base58 decoding is not in a hot path for typical IRC identity flows. The map is pre-computed at package init, so the overhead is just the hash+lookup vs array index.\n\nFix (if optimization desired):\nvar base58Index [256]int64\nfunc init() {\n    for i := range base58Index { base58Index[i] = -1 }\n    for i, c := range Base58Alphabet { base58Index[c] = int64(i) }\n}\nThen: val := base58Index[c]; if val \u003c 0 { return nil, err }",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:25:21.192657Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:35:06.350729Z",
+  "closed_at": "2026-08-08T21:35:06.350729Z",
+  "close_reason": "Fixed in convergence iteration 3: Reused single big.Int for value",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-6f1l.3",
+      "depends_on_id": "ircd-6f1l",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:25:21.244078Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

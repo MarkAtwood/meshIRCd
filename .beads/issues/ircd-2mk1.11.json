@@ -1,0 +1,30 @@
+{
+  "id": "ircd-2mk1.11",
+  "title": "Crypto: TLS config sets MinVersion but not cipher suites",
+  "description": "Location: main.go:3115-3119. TLS config sets MinVersion to TLS 1.2 (good) but uses default cipher suites. Go defaults are generally good, but explicitly listing suites documents security posture and prevents future Go version changes from weakening config. Consider: add CipherSuites field excluding weak ciphers.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:16:43.478362Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:05:00.963492Z",
+  "started_at": "2026-08-08T09:04:53.197Z",
+  "closed_at": "2026-08-08T09:05:00.963492Z",
+  "close_reason": "Closed",
+  "labels": [
+    "crypto-security",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-2mk1.11",
+      "depends_on_id": "ircd-2mk1",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:16:43.499749Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

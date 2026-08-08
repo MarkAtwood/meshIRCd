@@ -1,0 +1,27 @@
+{
+  "id": "ircd-cbey.4",
+  "title": "Good: constant-time challenge comparison",
+  "description": "The Challenge.Matches function uses subtle.ConstantTimeCompare for nick and server comparison after case normalization.\n\nLocation: identity.go:525-533\n\nThis prevents timing attacks that could leak information about partial nick/server matches. The constant-time approach is correct even though the input is not a secret - the challenge response protocol could be probed by an attacker.\n\nWorth defending if someone suggests using simple == for 'readability'.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:54:40.277222Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:09:58.594345Z",
+  "closed_at": "2026-08-08T22:09:58.594345Z",
+  "close_reason": "Fixed in convergence iteration 5: Positive finding - constant-time comparison is correct",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-cbey.4",
+      "depends_on_id": "ircd-cbey",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:54:40.325059Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

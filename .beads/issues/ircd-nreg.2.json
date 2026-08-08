@@ -1,0 +1,28 @@
+{
+  "id": "ircd-nreg.2",
+  "title": "fmt.Sscanf errors silently ignored when parsing integers",
+  "description": "Locations: main.go:862, main.go:2990\n\nTwo places parse integers using fmt.Sscanf without checking return value:\n\nLine 862 (channel limit):\n```go\nfmt.Sscanf(params[paramIdx], \"%d\", \u0026limit)\n```\n\nLine 2990 (port extraction):\n```go\nfmt.Sscanf(portStr, \"%d\", \u0026port)\n```\n\nIf the format fails, the variable retains its zero/prior value. For the limit case, a non-numeric param silently keeps limit=0, which then fails the `if limit \u003e 0` check - benign but confusing. For the port case, invalid port keeps default 6697 - also benign but hides malformed input.\n\nUse strconv.Atoi or check the Sscanf return count to detect malformed input and report errors.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:45:42.940763Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:54:30.553591Z",
+  "closed_at": "2026-08-08T20:54:30.553591Z",
+  "close_reason": "Fixed: Replaced fmt.Sscanf with strconv.Atoi for channel limit and port parsing",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-nreg.2",
+      "depends_on_id": "ircd-nreg",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:45:42.986374Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

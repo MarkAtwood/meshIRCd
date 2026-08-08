@@ -1,0 +1,27 @@
+{
+  "id": "ircd-8osl.4",
+  "title": "Correct constant-time password comparison",
+  "description": "Location: ircv3.go:456\n\nGood: Uses crypto/subtle.ConstantTimeCompare for password comparison, preventing timing attacks:\n\n```go\nif subtle.ConstantTimeCompare([]byte(account.Password), []byte(password)) != 1 {\n    c.SendNumeric(ERR_SASLFAIL, \":SASL authentication failed\")\n    return\n}\n```\n\nWorth defending if someone suggests simplifying to `==`.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:42:11.816239Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:51:35.903881Z",
+  "closed_at": "2026-08-08T21:51:35.903881Z",
+  "close_reason": "P3 positive finding: constant-time password comparison",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-8osl.4",
+      "depends_on_id": "ircd-8osl",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:42:11.866892Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

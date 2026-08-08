@@ -1,0 +1,4 @@
+{"id":"019fe318-0609-7753-b0e2-651f6aa12d3a","issue_id":"ircd-s2op.2","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T20:37:10.28148Z"}
+{"id":"019fe318-0612-7298-9604-3504c9ff1a67","issue_id":"ircd-s2op.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T20:37:10.290171Z"}
+{"id":"019fe318-0616-7bb8-83f5-637e5622d659","issue_id":"ircd-s2op.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T20:37:10.294768Z"}
+{"id":"019fe326-ec4b-7d36-a5d5-991719a8e89d","issue_id":"ircd-s2op.2","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed: Changed s.mu.RLock() to target.mu.RLock() in handleWHOIS for channel list access","created_at":"2026-08-08T20:53:26.731867Z"}

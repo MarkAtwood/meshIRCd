@@ -1,0 +1,28 @@
+{
+  "id": "ircd-alej.5",
+  "title": "ParseChallenge fails if nick contains @ character",
+  "description": "ParseChallenge (line 545) uses strings.Index to find the first @ separator:\n```go\natIdx := strings.Index(nickServer, \"@\")\n```\n\nIf a nick contains @ (e.g., \"user@work\"), the split produces wrong nick/server values. While IRC nicks typically don't contain @, the function has no validation and would silently produce incorrect parsing.\n\nLocation: identity.go:566-569\n\nFix: Either:\n1. Validate nick doesn't contain @ before generating challenges, or\n2. Use LastIndex instead of Index (server names don't contain @), or\n3. Document the assumption that nicks never contain @",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:35:51.164996Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:39:26.569243Z",
+  "closed_at": "2026-08-08T08:39:26.569243Z",
+  "close_reason": "Fixed in review-fix loop: use LastIndex for @ to handle nicks with @ chars",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-alej.5",
+      "depends_on_id": "ircd-alej",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:35:51.203935Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

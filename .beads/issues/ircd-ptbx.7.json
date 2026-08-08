@@ -1,0 +1,28 @@
+{
+  "id": "ircd-ptbx.7",
+  "title": "MakeChannelURN only strips # prefix, ignores other channel types",
+  "description": "File: s2s.go:710-715\n\n```go\nfunc MakeChannelURN(name string) string {\n    if len(name) \u003e 0 \u0026\u0026 name[0] == '#' {\n        name = name[1:]\n    }\n    return \"urn:irc:channel:\" + name\n}\n```\n\n**Issue:** IRC supports multiple channel types:\n- `#channel` - standard network-wide channel\n- `\u0026channel` - local server-only channel  \n- `+channel` - modeless channel (rare)\n- `!channel` - timestamped safe channel (rare)\n\nThe function only strips `#`, so `\u0026local` becomes `urn:irc:channel:\u0026local` with the prefix embedded.\n\n**Impact:** URN inconsistency - same logical channel could have different URNs depending on how it was referenced. May cause channel state mismatches in federation.\n\n**Fix:** Strip any valid IRC channel prefix:\n```go\nfunc MakeChannelURN(name string) string {\n    if len(name) \u003e 0 \u0026\u0026 (name[0] == '#' || name[0] == '\u0026' || name[0] == '+' || name[0] == '!') {\n        name = name[1:]\n    }\n    return \"urn:irc:channel:\" + name\n}\n```\n\nOr document that only `#` channels are supported in federation.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:16:36.316491Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:24:51.632372Z",
+  "closed_at": "2026-08-08T09:24:51.632372Z",
+  "close_reason": "Fixed in review round 1",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-ptbx.7",
+      "depends_on_id": "ircd-ptbx",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:16:36.352675Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

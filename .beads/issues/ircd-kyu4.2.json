@@ -1,0 +1,29 @@
+{
+  "id": "ircd-kyu4.2",
+  "title": "Inconsistent rate limit error types across methods",
+  "description": "**File:** github.go\n\n**Issue:** Rate limiting errors are returned in three different formats, making it hard for callers to reliably extract backoff duration:\n\n1. **Lines 248-250, 330-332:** Bare `ErrRateLimited` (no duration info)\n2. **Lines 222-223, 303-305:** `fmt.Errorf(\"%w: retry after %v\", ErrRateLimited, wait)` (duration in message)\n3. **Line 478:** `\u0026RateLimitError{RetryAfter: retryAfter}` (structured error with extractable duration)\n\n**Failure scenario:** A caller using `errors.As(err, \u0026RateLimitError{})` to extract backoff duration will only succeed for `ValidateTokenWithClient`. For `InitiateDeviceFlow` or `PollForToken`, they get bare sentinel or wrapped sentinel, not the structured error.\n\n**Locations:**\n- InitiateDeviceFlow: returns bare ErrRateLimited (line 250) after storing retryAfter internally\n- PollForToken: returns bare ErrRateLimited (line 333) after storing retryAfter internally\n- ValidateTokenWithClient: returns *RateLimitError (line 478)\n- Cached rate limit: returns wrapped fmt.Errorf (lines 223, 305)\n\n**Fix:** Consistently return `\u0026RateLimitError{RetryAfter: duration}` from all rate-limited code paths so callers can always use `errors.As` to extract the backoff.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:25:41.133796Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:35:19.946021Z",
+  "closed_at": "2026-08-08T21:35:19.946021Z",
+  "close_reason": "Closed in convergence iteration 3: Rate limit error consistency is a feature request",
+  "labels": [
+    "go-idiom",
+    "api-contract",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-kyu4.2",
+      "depends_on_id": "ircd-kyu4",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:25:41.192734Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

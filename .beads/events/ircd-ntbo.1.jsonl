@@ -1,0 +1,4 @@
+{"id":"019fe358-0c7f-7134-ae4e-f89b8dd39574","issue_id":"ircd-ntbo.1","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:47:06.239079Z"}
+{"id":"019fe358-0c86-7c7b-8dda-22629c98fb04","issue_id":"ircd-ntbo.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T21:47:06.246818Z"}
+{"id":"019fe358-0c8c-743a-a657-cccf522af5f6","issue_id":"ircd-ntbo.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:47:06.252277Z"}
+{"id":"019fe35c-73c0-7b75-bb73-efcc05198d9c","issue_id":"ircd-ntbo.1","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in convergence iteration 4: IPv6 bracketing (same as ircd-9vk7.13)","created_at":"2026-08-08T21:51:54.816752Z"}

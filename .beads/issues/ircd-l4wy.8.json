@@ -1,0 +1,27 @@
+{
+  "id": "ircd-l4wy.8",
+  "title": "Good: Constant-time password comparison prevents timing attacks",
+  "description": "Location: main.go lines 1636, 2677\n\nThe code correctly uses subtle.ConstantTimeCompare for password verification:\n```go\nif s.password != \"\" \u0026\u0026 subtle.ConstantTimeCompare([]byte(c.pass), []byte(s.password)) != 1 {\n```\n\nThis prevents timing-based side-channel attacks on password checking. Worth preserving if anyone suggests \"simplifying\" to direct comparison.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:36:21.654776Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:38:35.097521Z",
+  "closed_at": "2026-08-08T08:38:35.097521Z",
+  "close_reason": "Positive finding - no fix needed",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-l4wy.8",
+      "depends_on_id": "ircd-l4wy",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:36:21.682442Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

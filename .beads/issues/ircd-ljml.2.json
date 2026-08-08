@@ -1,0 +1,29 @@
+{
+  "id": "ircd-ljml.2",
+  "title": "Data race: evKick modifies target.channels under wrong lock",
+  "description": "File: main.go lines 987-989\n\n```go\nch.server.mu.Lock()\ndelete(ev.target.channels, strings.ToLower(ch.name))\nch.server.mu.Unlock()\n```\n\nThe code modifies `ev.target.channels` while holding `ch.server.mu`, but `channels` map is protected by the client's own mutex `c.mu` (see line 198).\n\nThis races with:\n- `handleNICK` reading c.channels (line 1505-1509)\n- `handleQUIT` reading c.channels (line 1685-1690)  \n- `handleAWAY` reading c.channels (line 2312-2317)\n- `evJoin` writing c.channels (line 590-592)\n- `evPart` writing c.channels (line 650-652)\n\nFix: Replace `ch.server.mu.Lock()` with `ev.target.mu.Lock()`.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:26:13.448025Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:23.978457Z",
+  "closed_at": "2026-08-08T07:04:23.978457Z",
+  "close_reason": "Duplicate of ircd-2mk1.1",
+  "labels": [
+    "correctness",
+    "concurrency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-ljml.2",
+      "depends_on_id": "ircd-ljml",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:26:13.477268Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

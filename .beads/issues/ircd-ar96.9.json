@@ -1,0 +1,30 @@
+{
+  "id": "ircd-ar96.9",
+  "title": "CreateIdentityProof does not validate DID format",
+  "description": "identity.go:613 - CreateIdentityProof accepts any string as a DID without validation:\n\n```go\nfunc CreateIdentityProof(did string, challenge string, privKey ed25519.PrivateKey) (*IdentityDocument, error) {\n    doc := \u0026IdentityDocument{\n        Context: []string{DIDContextURL, IdentityContextURL},\n        ID:      did,  // Not validated\n    }\n```\n\nPassing an invalid DID (empty string, malformed format) will create a document that cannot be verified.\n\n**Fix:** Validate the DID format before creating the document:\n```go\n_, err := ParseDID(did)\nif err != nil {\n    return nil, fmt.Errorf(\"invalid DID: %w\", err)\n}\n```",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:53:35.183659Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:27:13.212351Z",
+  "started_at": "2026-08-08T07:22:22.945605Z",
+  "closed_at": "2026-08-08T07:27:13.212351Z",
+  "close_reason": "Closed",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-ar96.9",
+      "depends_on_id": "ircd-ar96",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:53:35.214305Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

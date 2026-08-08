@@ -1,0 +1,27 @@
+{
+  "id": "ircd-yn2r.13",
+  "title": "Good: OAuth bearer token is not logged or echoed",
+  "description": "Lines 516-543: The authOAuthBearer function extracts the token, validates it with GitHub, but never logs it or includes it in error messages sent to the client. The token value stays in local scope.\n\nThis is the correct security pattern for handling bearer tokens.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:42:49.903421Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:06:18.439468Z",
+  "closed_at": "2026-08-08T07:06:18.439468Z",
+  "close_reason": "Duplicate of ircd-3gr0.10",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-yn2r.13",
+      "depends_on_id": "ircd-yn2r",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:42:49.923488Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{"id":"019fe343-4d18-79bc-9c57-05b9e536675d","issue_id":"ircd-eohi.1","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:24:26.520639Z"}
+{"id":"019fe343-4d1c-74e9-927c-61c6030cdc50","issue_id":"ircd-eohi.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: test-coverage","created_at":"2026-08-08T21:24:26.524323Z"}
+{"id":"019fe343-4d1f-7075-b726-018bd41048b6","issue_id":"ircd-eohi.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T21:24:26.52703Z"}
+{"id":"019fe343-4d21-7abe-82b0-7f6db0be4bbc","issue_id":"ircd-eohi.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:24:26.529705Z"}
+{"id":"019fe34d-3c32-74be-bb2b-529685d59cca","issue_id":"ircd-eohi.1","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in convergence iteration 3: validateJSONDepth now rejects unbalanced brackets","created_at":"2026-08-08T21:35:17.554311Z"}

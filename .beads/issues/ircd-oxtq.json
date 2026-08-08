@@ -1,0 +1,19 @@
+{
+  "id": "ircd-oxtq",
+  "title": "Review: IRCD 2026-08-08 iteration5-r2",
+  "description": "## Review Summary: main.go iteration 5, round 2\n\n**Language:** Go\n**Mode:** my-oss\n**Supplements:** crypto (due to crypto/tls, crypto/ed25519, crypto/subtle usage)\n\n### Findings by Priority:\n- P0 (must fix): 0\n- P1 (should fix): 0\n- P2 (worth fixing): 1\n- P3 (polish/good): 4\n\n### New Findings This Round:\n1. ircd-oxtq.1 - P2 bug: MODE +l silently fails on invalid parameter\n2. ircd-oxtq.2 - P3 readability: matchMask if-else chain\n3. ircd-oxtq.3 - P3 go-idiom: path construction should use filepath.Join\n4. ircd-oxtq.4 - P3 decision: Good actor model for channels\n5. ircd-oxtq.5 - P3 decision: Good constant-time password comparison\n\n### Confidence Calibration\nReview confidence: 15% chance of missed P0/P1 bug.\nLeast confident areas: \n- Federation integration points (references FederationManager from other files)\n- SASL authentication flow (SASLSession defined elsewhere)\n- IRCv3 message handling (ParseMessageWithTags etc. defined elsewhere)\nWould raise confidence if: reviewed federation.go, ircv3.go, and peer.go in same pass.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:57:56.727107Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:11:28.152145Z",
+  "started_at": "2026-08-08T21:57:56.854262Z",
+  "closed_at": "2026-08-08T22:11:28.152145Z",
+  "close_reason": "Review epic complete",
+  "labels": [
+    "review"
+  ]
+}

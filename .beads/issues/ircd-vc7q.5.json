@@ -1,0 +1,28 @@
+{
+  "id": "ircd-vc7q.5",
+  "title": "Incomplete URL decoding in resolveDIDWeb",
+  "description": "File: identity.go:299\n\nThe host is URL-decoded by only replacing %3A with colon:\n```go\nhost = strings.ReplaceAll(host, \"%3A\", \":\")\n```\n\nThis is incomplete. A DID web identifier can contain other percent-encoded characters. For example, `did:web:example%2Ecom` (with encoded dot) would not be decoded correctly.\n\nFix: Use url.PathUnescape or url.QueryUnescape:\n```go\nimport \"net/url\"\n\nhost, err = url.PathUnescape(host)\nif err != nil {\n    return nil, fmt.Errorf(\"invalid did:web host encoding: %w\", err)\n}\n```",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:37:57.655847Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:53:11.505914Z",
+  "closed_at": "2026-08-08T20:53:11.505914Z",
+  "close_reason": "Fixed: Replaced manual %3A replacement with url.PathUnescape for proper URL decoding",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-vc7q.5",
+      "depends_on_id": "ircd-vc7q",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:37:57.70247Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

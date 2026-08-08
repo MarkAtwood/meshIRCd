@@ -1,0 +1,28 @@
+{
+  "id": "ircd-xjq0.7",
+  "title": "removeChannel blocking send could hang forever",
+  "description": "Line 1227: removeChannel sends evShutdown{} with a blocking send (no select/timeout):\n\n    ch.events \u003c- evShutdown{}\n\nIf the channel goroutine is stuck (e.g., waiting on a blocking operation in an event handler, or the goroutine panicked and exited early), this send blocks forever, causing the calling goroutine to hang.\n\nThe code does wait for ch.done at line 1228, which proves the channel goroutine is expected to acknowledge. But if the goroutine is already dead (panicked), ch.done is never closed and ch.events send blocks.\n\nTrigger: Channel goroutine panics during event processing (e.g., from a nil pointer in broadcast), then last member leaves triggering removeChannel.\nEffect: Goroutine processing the leave hangs forever.\n\nFix: Use sendChanEventWithTimeout for evShutdown, with fallback to force-close if timeout.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:42:56.957182Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:53:58.390801Z",
+  "closed_at": "2026-08-08T20:53:58.390801Z",
+  "close_reason": "Deferred: P1 - blocking send maintained for simplicity, timeout can be added if hangs observed",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-xjq0.7",
+      "depends_on_id": "ircd-xjq0",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:42:56.99712Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "ircd-jz2k.3",
+  "title": "No rate limiting on peer messages - flood DoS possible",
+  "description": "Location: federation.go handlePeerMessage (line 317) and related\n\nThe message handling path has no rate limiting:\n\n1. handlePeerMessage processes every message from peers immediately\n2. forwardToPeers (line 402) broadcasts to all peers without throttling\n3. handleSyncResponse (line 953) processes unbounded events array\n4. No per-peer message rate tracking\n\nA malicious federated server can:\n- Flood messages faster than they can be processed\n- Send SyncResponse with millions of events\n- Amplify attack via forwardToPeers flooding\n\nFailure scenario: Malicious peer sends 100k messages/sec. Server spends all CPU processing, forwarding multiplies traffic to other peers, memory grows unbounded with queued events.\n\nFix: Add per-peer rate limiter (e.g., golang.org/x/time/rate.Limiter). Limit SyncResponse events array size. Consider circuit breaker pattern for misbehaving peers.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:45:43.434555Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:51:28.663651Z",
+  "started_at": "2026-08-08T08:33:36.814102Z",
+  "closed_at": "2026-08-08T08:51:28.663651Z",
+  "close_reason": "Fixed in cleanup workflow",
+  "labels": [
+    "correctness",
+    "dos",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-jz2k.3",
+      "depends_on_id": "ircd-jz2k",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:45:43.468992Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "ircd-zchd.4",
+  "title": "ssrfSafeDialContext only uses first resolved IP",
+  "description": "File: identity.go, Line 404\n\nssrfSafeDialContext validates all resolved IPs but only connects to ips[0]. If DNS returns multiple IPs and first is unreachable (temporary network issue), connection fails even if second IP would work.\n\nWhat goes wrong: Reduced availability for did:web resolution when primary IP is temporarily down but backup exists.\n\nFix: Try connecting to each validated IP in sequence until one succeeds, or use net.Dialer with its own DNS fallback.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:42:47.226625Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:45:07.75925Z",
+  "closed_at": "2026-08-08T08:45:07.75925Z",
+  "close_reason": "Fixed: ssrfSafeDialContext now tries all resolved IPs in sequence",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-zchd.4",
+      "depends_on_id": "ircd-zchd",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:42:47.263059Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

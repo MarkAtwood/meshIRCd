@@ -1,0 +1,29 @@
+{
+  "id": "ircd-zchd.3",
+  "title": "resolveVerificationMethod accepts raw keys without multicodec prefix",
+  "description": "File: identity.go, Lines 794-803 vs 266-274\n\nInconsistent multicodec prefix handling:\n- DeriveEd25519FromDIDKey (line 266) REQUIRES Ed25519 multicodec prefix (0xed 0x01), errors if absent\n- resolveVerificationMethod (line 794-796) makes prefix OPTIONAL - accepts raw 32-byte keys\n\nWhat goes wrong:\n1. did:web document with raw 32-byte publicKeyMultibase (no prefix) would be accepted\n2. Same key as did:key would be rejected (different code path)\n3. Type confusion: 32 bytes starting with 0xed 0x01 but not multicodec get prefix stripped, yielding wrong key\n\nFix: resolveVerificationMethod should require multicodec prefix like DeriveEd25519FromDIDKey",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:42:35.08843Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:45:07.133897Z",
+  "closed_at": "2026-08-08T08:45:07.133897Z",
+  "close_reason": "Fixed: resolveVerificationMethod now requires multicodec prefix, consistent with DeriveEd25519FromDIDKey",
+  "labels": [
+    "correctness",
+    "crypto-security",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-zchd.3",
+      "depends_on_id": "ircd-zchd",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:42:35.126988Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

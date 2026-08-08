@@ -1,0 +1,28 @@
+{
+  "id": "ircd-72ay.8",
+  "title": "matchMask glob matcher could have exponential time on adversarial input",
+  "description": "Lines 2892-2921: matchMask implements a backtracking glob matcher for ban checking. With patterns containing multiple '*' characters and input designed to maximize backtracking (e.g., 'a*a*a*a*b' against 'aaaaaaaa'), runtime is exponential.\n\nTrigger: malicious operator sets ban mask with many wildcards.\n\nRisk is low because:\n- Only operators can set bans\n- Ban masks and client prefixes are short\n- This runs per-JOIN, not in a hot loop\n\nBut for defense-in-depth, consider using a linear-time algorithm (NFA simulation or pre-compiled regex).",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:26:11.121099Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:07:44.696934Z",
+  "closed_at": "2026-08-08T07:07:44.696934Z",
+  "close_reason": "Duplicate of ircd-5meb.10",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-72ay.8",
+      "depends_on_id": "ircd-72ay",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:26:11.142072Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

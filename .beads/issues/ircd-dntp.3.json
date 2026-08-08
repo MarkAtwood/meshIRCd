@@ -1,0 +1,28 @@
+{
+  "id": "ircd-dntp.3",
+  "title": "EventStore.prune leaks byOrigin map entries",
+  "description": "Lines 106-131: When pruning old events, the byID map is cleaned up but byOrigin is not. Comment on line 129 acknowledges this: 'Note: byOrigin would need cleanup too in production'. Over time this causes unbounded memory growth as stale slices accumulate in byOrigin map. Should either rebuild the map from remaining events or maintain a reverse index to remove entries efficiently.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:20:13.663111Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:26.06756Z",
+  "closed_at": "2026-08-08T07:04:26.06756Z",
+  "close_reason": "Duplicate of ircd-00bk.1",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-dntp.3",
+      "depends_on_id": "ircd-dntp",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:20:13.689457Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

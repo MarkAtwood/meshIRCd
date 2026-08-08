@@ -1,0 +1,28 @@
+{
+  "id": "ircd-leq8.3",
+  "title": "TOCTOU race on ETag read in Fetch",
+  "description": "Location: discovery.go:194-200\n\n`Fetch` reads `currentETag` under RLock, releases the lock, then uses the ETag in the HTTP request:\n\n```go\nd.mu.RLock()\ncurrentETag := \"\"\nif d.config != nil {\n    currentETag = d.config.ETag\n}\nd.mu.RUnlock()  // lock released\n\nreq, err := http.NewRequest(\"GET\", d.url, nil)  // ETag used after unlock\nif currentETag != \"\" {\n    req.Header.Set(\"If-None-Match\", currentETag)\n}\n```\n\nAnother goroutine could update `d.config` between the unlock and when the request completes. If the config changes mid-flight, the 304 Not Modified response may be processed against stale state, or a new config may be wrongly considered \"unchanged\".\n\nImpact: Low severity in practice since config updates are infrequent, but this is a data race that could cause stale config to be used.\n\nFix: Hold the lock through the entire fetch operation, or use an atomic snapshot pattern.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:16:12.834709Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:34:17.466892Z",
+  "closed_at": "2026-08-08T21:34:17.466892Z",
+  "close_reason": "Closed in convergence iteration 3: Low severity TOCTOU, would require significant refactoring",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-leq8.3",
+      "depends_on_id": "ircd-leq8",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:16:12.888208Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

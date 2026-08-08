@@ -1,0 +1,28 @@
+{
+  "id": "ircd-6f1l.1",
+  "title": "did:web port handling broken: DNS lookup fails on host:port",
+  "description": "File: identity.go\nLines: 336-355, 370-375\n\nThe code splits the did:web identifier on ':' to separate path components (line 337), then URL-decodes the host (line 345). If the DID contains a port encoded as %3A (e.g., did:web:example.com%3A8080), the split happens first, leaving '%3A8080' attached to host. After URL-decode, host becomes 'example.com:8080'.\n\nProblems:\n1. resolver.LookupIPAddr(ctx, 'example.com:8080') fails - it expects bare hostname, not host:port\n2. Even if DNS worked, the port is lost when constructing URL on line 373 (uses only validatedIP)\n\nTrigger: Any did:web with non-standard port (e.g., did:web:example.com%3A8443:identity)\nBehavior: DNS resolution error or wrong port used for fetch\n\nFix: Parse host and port separately before DNS resolution. Use net.SplitHostPort or similar after URL-decode, then include port in URL construction.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:25:08.475987Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:35:05.018465Z",
+  "closed_at": "2026-08-08T21:35:05.018465Z",
+  "close_reason": "Fixed in convergence iteration 3: Added port handling after URL-decode",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-6f1l.1",
+      "depends_on_id": "ircd-6f1l",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:25:08.52601Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

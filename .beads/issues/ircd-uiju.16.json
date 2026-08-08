@@ -1,0 +1,28 @@
+{
+  "id": "ircd-uiju.16",
+  "title": "pollGitHubAuth ticker never fully stopped on all exit paths",
+  "description": "Location: ircv3.go:741-807\n\nThe ticker is deferred Stop() but consider:\n- On success (line 803), we return and ticker stops\n- On cancel (line 748), we return and ticker stops\n- On error (line 777), ticker stops\n\nThis is actually correct - defer handles all paths. But the select cases are asymmetric: cancel returns without sending any response, while other errors send responses then return. This asymmetry makes the flow harder to follow.\n\nSuggestion: Consider restructuring to make exit paths symmetric",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:40:32.115319Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:13:22.602057Z",
+  "closed_at": "2026-08-08T09:13:22.602057Z",
+  "close_reason": "Already correct: pollGitHubAuth uses defer ticker.Stop() which handles all exit paths properly",
+  "labels": [
+    "readability",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-uiju.16",
+      "depends_on_id": "ircd-uiju",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:40:32.142015Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

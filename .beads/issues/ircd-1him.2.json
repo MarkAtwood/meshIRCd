@@ -1,0 +1,28 @@
+{
+  "id": "ircd-1him.2",
+  "title": "identity.go: Creates local HTTP client per request instead of shared",
+  "description": "identity.go creates a new http.Client for each DID resolution request instead of using a shared client.\n\nLocations:\n- Line 495-500: resolveDIDWeb() creates local client\n- Line 589-593: resolveDIDGitHub() creates local client\n\nImpact: Each HTTP request creates a new TCP connection and TLS handshake, bypassing connection pooling. Under load (many DID lookups), this wastes resources and increases latency.\n\nNote: The local client includes SSRF-safe transport configuration which is intentional for security. The fix should create a shared client at the package/server level that still uses the SSRF-safe transport, rather than creating a new transport per request.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:09:55.666034Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:12:57.314569Z",
+  "closed_at": "2026-08-08T20:12:57.314569Z",
+  "close_reason": "Fixed: created shared ssrfSafeHTTPClient at package level with connection pooling",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-1him.2",
+      "depends_on_id": "ircd-1him",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:09:55.713297Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "ircd-wieh.13",
+  "title": "Good: Signature verification before processing any peer message",
+  "description": "Lines 316-335: handlePeerMessage verifies the Ed25519 signature on every incoming message BEFORE processing the payload:\n\n1. Looks up peer's pubkey from discovery config\n2. Calls VerifyEnvelopeData to verify signature\n3. Only proceeds with message handling if signature valid\n\nThis is the correct order - authenticate first, then process. Combined with TLS for transport encryption and discovery config for pubkey distribution, this provides proper federation security.\n\nWorth defending: The signature check happens early (line 330-335) and rejects before any state mutation.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:17:08.24578Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:06:40.744389Z",
+  "closed_at": "2026-08-08T07:06:40.744389Z",
+  "close_reason": "Duplicate security boundary Good findings",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-wieh.13",
+      "depends_on_id": "ircd-wieh",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:17:08.262742Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "ircd-yn2r.14",
+  "title": "Good: SASL buffer has size limit to prevent memory exhaustion",
+  "description": "Lines 429-431: The SASL accumulation buffer is checked against 8192 byte limit:\n```go\nif len(c.sasl.Buffer) \u003e 8192 {\n    c.sasl = SASLSession{}\n    c.SendNumeric(ERR_SASLTOOLONG, \":SASL message too long\")\n}\n```\n\nThis prevents malicious clients from sending unbounded AUTHENTICATE data to exhaust server memory.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:42:54.766254Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:10:42.55751Z",
+  "closed_at": "2026-08-08T07:10:42.55751Z",
+  "close_reason": "Positive finding: validates SASL buffer limit, not actionable",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-yn2r.14",
+      "depends_on_id": "ircd-yn2r",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:42:54.789506Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

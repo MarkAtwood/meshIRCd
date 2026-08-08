@@ -1,0 +1,28 @@
+{
+  "id": "ircd-q2m8.10",
+  "title": "peer.go:67-69 callback fields lack thread-safety documentation",
+  "description": "Lines 67-69 define onMessage, onConnect, onDisconnect callbacks as struct fields. These are accessed from multiple goroutines but there's no documentation about when they can be safely set. Document either: (a) must be set before Connect() and not modified after, or (b) protect with mutex like other fields.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:37:20.532038Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:50:54.104738Z",
+  "closed_at": "2026-08-08T21:50:54.104738Z",
+  "close_reason": "P3 documentation: callback thread-safety",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-q2m8.10",
+      "depends_on_id": "ircd-q2m8",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:37:20.585988Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

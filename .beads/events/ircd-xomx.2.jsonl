@@ -1,0 +1,6 @@
+{"id":"019fe33c-9a2a-7d90-a1d8-512de3cba0ed","issue_id":"ircd-xomx.2","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:17:07.49889Z"}
+{"id":"019fe33c-9a2f-7bbf-8b0b-25591b512e64","issue_id":"ircd-xomx.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T21:17:07.50377Z"}
+{"id":"019fe33c-9a32-79c4-90ae-ead01dbdaf8b","issue_id":"ircd-xomx.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: crypto-security","created_at":"2026-08-08T21:17:07.50664Z"}
+{"id":"019fe33c-9a36-7612-b84d-3e5e1fab583e","issue_id":"ircd-xomx.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: side-channel","created_at":"2026-08-08T21:17:07.510399Z"}
+{"id":"019fe33c-9a3a-738e-8340-d2de259e976b","issue_id":"ircd-xomx.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:17:07.514249Z"}
+{"id":"019fe34c-1f26-7cd5-b9f3-59d1a8b358b5","issue_id":"ircd-xomx.2","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in convergence iteration 3: Changed to subtle.ConstantTimeCompare","created_at":"2026-08-08T21:34:04.582842Z"}

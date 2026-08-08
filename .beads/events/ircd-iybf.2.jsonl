@@ -1,0 +1,5 @@
+{"id":"019fe0b3-732c-72f9-9795-25e998285d3d","issue_id":"ircd-iybf.2","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T09:28:04.652196Z"}
+{"id":"019fe0b3-7331-71e4-bac7-f473b3c93ca6","issue_id":"ircd-iybf.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T09:28:04.657124Z"}
+{"id":"019fe0b3-7333-7dda-984d-4183c219974a","issue_id":"ircd-iybf.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: concurrency","created_at":"2026-08-08T09:28:04.659909Z"}
+{"id":"019fe0b3-7337-79c4-9361-c90dc9680f0c","issue_id":"ircd-iybf.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T09:28:04.66364Z"}
+{"id":"019fe0ba-32a9-7203-9dbe-02ef12ee0071","issue_id":"ircd-iybf.2","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in review round 2: Added c.mu.RLock when reading c.registered in sendLocalUsers","created_at":"2026-08-08T09:35:26.889133Z"}

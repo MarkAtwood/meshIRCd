@@ -1,0 +1,17 @@
+{
+  "id": "ircd-4a3p",
+  "title": "Review: IRCD ircv3.go HTTP client",
+  "description": "Review confidence: 5% chance of missed bug in HTTP client focus areas.\nLeast confident areas: None - the focused review scope (HTTP client changes) is small and well-structured.\nWould raise confidence if: End-to-end tests exercising the GitHub OAuth flow under cancellation.\n\nScope: ircv3.go HTTP client changes\nFocus areas reviewed:\n1. Shared client initialization - correct\n2. All HTTP calls using shared client - correct (with intentional fallback)\n3. Context cancellation wiring - correct\n4. Resource leaks (unclosed response bodies) - none found\n\nNo findings to file for the HTTP client focus areas.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:09:27.091939Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:10:37.069522Z",
+  "closed_at": "2026-08-08T20:10:37.069522Z",
+  "close_reason": "No findings for HTTP client focus areas in ircv3.go. All four focus areas (shared client initialization, HTTP calls using shared client, context cancellation wiring, resource leaks) pass review.",
+  "labels": [
+    "review"
+  ]
+}

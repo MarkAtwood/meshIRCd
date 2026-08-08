@@ -1,0 +1,29 @@
+{
+  "id": "ircd-3sgi.1",
+  "title": "Time format assumes UTC without conversion",
+  "description": "Location: chathistory.go:479\n\nThe time tag is formatted with a Z suffix indicating UTC:\n  \"time\": msg.Time.Format(\"2006-01-02T15:04:05.000Z\")\n\nBut msg.Time may be stored in local time. If so, the timestamp sent to clients will be incorrect. IRC chathistory spec requires UTC timestamps.\n\nFix: Either ensure msg.Time is always stored as UTC (msg.Time = time.Now().UTC()), or convert at format time (msg.Time.UTC().Format(...)).",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:45:51.304212Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:52:36.644668Z",
+  "closed_at": "2026-08-08T21:52:36.644668Z",
+  "close_reason": "Fixed in convergence iteration 4: time converted to UTC (same as ircd-jwsy.2)",
+  "labels": [
+    "correctness",
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-3sgi.1",
+      "depends_on_id": "ircd-3sgi",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:45:51.362548Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

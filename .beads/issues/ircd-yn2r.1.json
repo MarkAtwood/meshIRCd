@@ -1,0 +1,30 @@
+{
+  "id": "ircd-yn2r.1",
+  "title": "Password comparison uses timing-vulnerable string equality",
+  "description": "Line 507: `account.Password != password` uses direct string comparison which is timing-vulnerable. An attacker can measure response times to infer password characters.\n\n**Trigger:** Attacker sends multiple PLAIN auth attempts with varied passwords, measures response time differences.\n\n**Fix:** Use `subtle.ConstantTimeCompare()` from `crypto/subtle`. Even better: store hashed passwords and use proper password verification (bcrypt/argon2 with constant-time compare).",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:41:51.037461Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:33.137092Z",
+  "closed_at": "2026-08-08T07:04:33.137092Z",
+  "close_reason": "Duplicate of ircd-0vz7.2",
+  "labels": [
+    "correctness",
+    "crypto-security",
+    "side-channel",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-yn2r.1",
+      "depends_on_id": "ircd-yn2r",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:41:51.076918Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

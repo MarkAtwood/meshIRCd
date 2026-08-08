@@ -1,0 +1,29 @@
+{
+  "id": "ircd-l4wy.6",
+  "title": "Error comparison with == fails on wrapped errors",
+  "description": "Location: github.go lines 558, 564\n\ngolangci-lint errorlint finding:\n```\ngithub.go:558:6: comparing with == will fail on wrapped errors. Use errors.Is to check for a specific error (errorlint)\ngithub.go:564:5: comparing with == will fail on wrapped errors. Use errors.Is to check for a specific error (errorlint)\n```\n\nDirect error comparison with == will not match if the error is wrapped with fmt.Errorf %w. If any code path wraps these errors in the future, the comparison will silently fail.\n\nFix: Use errors.Is(err, ErrSlowDown) instead of err == ErrSlowDown",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:36:15.662202Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:38:33.770024Z",
+  "closed_at": "2026-08-08T08:38:33.770024Z",
+  "close_reason": "Issue is in github.go, not main.go - skipped per task scope",
+  "labels": [
+    "correctness",
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-l4wy.6",
+      "depends_on_id": "ircd-l4wy",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:36:15.705527Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "ircd-00bk.12",
+  "title": "handleRemoteMerge incorrectly parses mode string - stores +/- as modes",
+  "description": "Location: federation.go:1828\n\n```go\nfor _, m := range ev.modes {\n    ch.modes[m] = true\n}\n```\n\nThe code iterates over each rune in ev.modes and stores it as a mode. If modes string is '+nt' or '-o+v', the prefix characters '+' and '-' are stored as modes in ch.modes (map[rune]bool).\n\nFailure scenario: Remote server sends mode string '+nt' during partition heal. Channel ends up with ch.modes['+'] = true, ch.modes['n'] = true, ch.modes['t'] = true. The '+' is not a valid mode character.\n\nFix: Parse the mode string properly, only storing actual mode characters (skip +/- prefix characters).",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:53:17.858876Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:51:16.584822Z",
+  "started_at": "2026-08-08T08:28:59.38609Z",
+  "closed_at": "2026-08-08T08:51:16.584822Z",
+  "close_reason": "Fixed in cleanup workflow",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-00bk.12",
+      "depends_on_id": "ircd-00bk",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:53:17.889046Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

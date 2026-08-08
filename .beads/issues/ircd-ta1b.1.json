@@ -1,0 +1,28 @@
+{
+  "id": "ircd-ta1b.1",
+  "title": "extractHostname slices without verifying prefix match",
+  "description": "Location: s2s.go:736-739\n\nThe extractHostname function only checks if the URN is longer than the prefix, but does not verify the prefix actually matches before slicing:\n\n```go\nfunc extractHostname(urn string) string {\n    const prefix = \"urn:irc:server:\"\n    if len(urn) \u003e len(prefix) {\n        return urn[len(prefix):]\n    }\n    return urn\n}\n```\n\nWhat goes wrong: If passed a malformed URN like 'foo:bar:baz:hostname:data', it returns 'data' (position 15 onward) rather than the full string or an error. This could cause incorrect event IDs in NewEnvelope (line 724) if origin URN is malformed.\n\nFix: Use strings.HasPrefix before slicing, or return the full URN if prefix doesn't match.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:37:28.810635Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:44:55.012435Z",
+  "closed_at": "2026-08-08T09:44:55.012435Z",
+  "close_reason": "Fixed in review round 3: Added strings.HasPrefix check before slicing in extractHostname",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-ta1b.1",
+      "depends_on_id": "ircd-ta1b",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:37:28.865651Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

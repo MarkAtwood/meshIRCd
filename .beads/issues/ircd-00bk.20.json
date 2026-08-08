@@ -1,0 +1,28 @@
+{
+  "id": "ircd-00bk.20",
+  "title": "BroadcastUserOnline duplicates identity type issue",
+  "description": "Location: federation.go:1223-1229\n\nSame issue as BroadcastIdentityUpdate - the primary DID identity type is hardcoded to 'did:key':\n\n```go\n// Add primary DID identity (did:key or did:web from SASL auth)\nif did != \"\" {\n    identities = append(identities, map[string]string{\n        \"type\": \"did:key\", // Could be did:web too, but format as type prefix\n        \"id\":   did,\n    })\n}\n```\n\nSame failure scenario and fix as ircd-00bk.19.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:54:18.502015Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:06:07.231548Z",
+  "closed_at": "2026-08-08T07:06:07.231548Z",
+  "close_reason": "Duplicate of ircd-00bk.19",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-00bk.20",
+      "depends_on_id": "ircd-00bk",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:54:18.531819Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

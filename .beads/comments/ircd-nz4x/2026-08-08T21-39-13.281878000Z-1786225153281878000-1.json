@@ -1,0 +1,7 @@
+{
+  "id": "1786225153281878000-1",
+  "issue_id": "ircd-nz4x",
+  "author": "Mark Atwood",
+  "text": "Review confidence: 15% chance of missed bug.\n\nLeast confident areas:\n- Federation protocol edge cases (federation.go interactions not fully traced)\n- SASL EXTERNAL TLS client cert handling paths\n- Race conditions between readLoop exit and channel cleanup\n\nWould raise confidence if:\n- Ran with -race flag under load test\n- Reviewed federation.go and peer.go in same session\n- Had integration tests for channel lifecycle edge cases\n\nFindings summary:\n- P0: 1 (deadlock in removeChannel)\n- P1: 2 (channel zombie, JSON depth documentation)\n- P2: 3 (efficiency, algorithm, readability)\n- P3: 2 (positive findings)\n\nLanguage: Go\nMode: my-oss\nSupplements loaded: review-crypto.md (crypto deps detected)",
+  "created_at": "2026-08-08T21:39:13.281878Z"
+}

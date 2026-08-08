@@ -1,0 +1,4 @@
+{"id":"019fe31c-be48-7660-8886-5236893719c1","issue_id":"ircd-fyx9.1","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T20:42:19.592418Z"}
+{"id":"019fe31c-be4e-7c7b-9506-56f483836391","issue_id":"ircd-fyx9.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: go-idiom","created_at":"2026-08-08T20:42:19.598819Z"}
+{"id":"019fe31c-be52-7ca2-9d74-109e9be3347b","issue_id":"ircd-fyx9.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T20:42:19.602828Z"}
+{"id":"019fe327-8261-77fa-b8eb-946e3b350bd4","issue_id":"ircd-fyx9.1","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed: Changed error comparison to use errors.Is() in identity_test.go","created_at":"2026-08-08T20:54:05.153524Z"}

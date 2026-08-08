@@ -1,0 +1,28 @@
+{
+  "id": "ircd-4e2e.2",
+  "title": "github.go: sync.Once channel close pattern correct",
+  "description": "Lines 716-720 and 755-758 use sync.Once to prevent double-close panic on the Cancel channel. Both CancelAuth and CleanupExpired can race to close the same channel; the once guard makes this safe.\n\nThe GetPending copy (lines 727-744) intentionally shares the Cancel channel for signaling while keeping cancelOnce on the original - correct design.\n\nDefend against removal of the Once wrapper.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:40:10.766335Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:53:42.25269Z",
+  "closed_at": "2026-08-08T20:53:42.25269Z",
+  "close_reason": "Positive finding - no fix needed, good pattern acknowledged",
+  "labels": [
+    "review",
+    "go-idiom"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-4e2e.2",
+      "depends_on_id": "ircd-4e2e",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:40:10.811159Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

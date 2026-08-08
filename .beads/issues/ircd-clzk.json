@@ -1,0 +1,19 @@
+{
+  "id": "ircd-clzk",
+  "title": "Review: IRCD 2026-08-08",
+  "description": "Review of identity.go - identity/DID handling code.\n\n## Findings Summary\n- P0: 0\n- P1: 1 (path traversal in did:github)\n- P2: 1 (missing context in HTTP request)\n- P3: 1 (missing doc comments)\n\n## Review Confidence\nReview confidence: 15% chance of missed bug.\nLeast confident areas: W3C Data Integrity signing spec compliance, edge cases in base58 decode.\nWould raise confidence if: fuzz testing of ParseChallenge/DecodeBase58, comparison with reference implementation.\n\n## What Is Good\n- SSRF protection in isValidDIDWebHost is thorough\n- Proper size limits on remote fetches (DIDWebMaxSize)\n- HTTP timeouts properly configured\n- Error handling is consistent with wrapped errors\n- Crypto primitives use stdlib (ed25519.Verify is constant-time)\n- Challenge expiry check prevents replay attacks",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T07:23:21.691142Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:23:18.729529Z",
+  "started_at": "2026-08-08T07:23:21.789463Z",
+  "closed_at": "2026-08-08T08:23:18.729529Z",
+  "close_reason": "Stale claim, resetting",
+  "labels": [
+    "review"
+  ]
+}

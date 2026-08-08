@@ -1,0 +1,27 @@
+{
+  "id": "ircd-5tcv.10",
+  "title": "Good: Size limits on HTTP responses (lines 240, 331)",
+  "description": "io.LimitReader(resp.Body, MaxConfigSize) - Both Fetch and FetchMOTD limit response body size to 1MB to prevent memory DoS from malicious or misconfigured server. This is defensive coding against untrusted network input.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:46:22.848776Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:52:29.894329Z",
+  "closed_at": "2026-08-08T21:52:29.894329Z",
+  "close_reason": "P3 positive finding: size limits on HTTP",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-5tcv.10",
+      "depends_on_id": "ircd-5tcv",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:46:22.896571Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

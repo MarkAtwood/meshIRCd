@@ -1,0 +1,27 @@
+{
+  "id": "ircd-y5y5.4",
+  "title": "Good: Identity challenge rate limiting prevents abuse",
+  "description": "Lines 2669-2678 implement per-client rate limiting (10 seconds between challenges) for IDENTITY CHALLENGE. This prevents an attacker from exhausting server entropy by rapidly requesting challenges, and prevents memory exhaustion in the challenge store. The rate limit is enforced before any cryptographic operations.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:56:42.614845Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:10:29.552482Z",
+  "closed_at": "2026-08-08T22:10:29.552482Z",
+  "close_reason": "Fixed in convergence iteration 5: Positive finding - identity challenge rate limiting is correct",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-y5y5.4",
+      "depends_on_id": "ircd-y5y5",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:56:42.670359Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "ircd-yn2r.8",
+  "title": "pollGitHubAuth goroutine has no shutdown path on client disconnect",
+  "description": "Lines 740-806: The polling goroutine waits on `cancel` channel or ticker. If the client disconnects without sending AUTHENTICATE *, the goroutine may continue polling until the device code expires (typically 15 minutes).\n\n**Trigger:** User starts GITHUB auth, then closes their IRC client without aborting.\n\n**Missing:** No evidence that client disconnect handler calls `cancelGitHubAuth`. The goroutine has no context.Context to respect.\n\n**Fix:** \n1. Pass `context.Context` derived from client connection\n2. Ensure client disconnect handler calls `cancelGitHubAuth`\n3. Add timeout (e.g., 10 minutes max polling)",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:42:21.212023Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:46.038808Z",
+  "closed_at": "2026-08-08T07:04:46.038808Z",
+  "close_reason": "Duplicate of ircd-7de4.1",
+  "labels": [
+    "correctness",
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-yn2r.8",
+      "depends_on_id": "ircd-yn2r",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:42:21.243285Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

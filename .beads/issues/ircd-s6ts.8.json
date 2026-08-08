@@ -1,0 +1,27 @@
+{
+  "id": "ircd-s6ts.8",
+  "title": "discovery.go: Good defensive copying in GetMOTD and UpdateVector",
+  "description": "Lines 350-354 and 504-509 correctly return/store copies to prevent external mutation:\n\n```go\n// GetMOTD\nresult := make([]string, len(d.motd))\ncopy(result, d.motd)\n\n// UpdateVector\np.Vector = make(map[string]int64, len(v))\nfor k, val := range v {\n    p.Vector[k] = val\n}\n```\n\nWorth preserving if someone suggests \"optimizing\" by returning the internal slice/map directly.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:41:41.387842Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:51:46.06829Z",
+  "closed_at": "2026-08-08T21:51:46.06829Z",
+  "close_reason": "P3 positive finding: defensive copying",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-s6ts.8",
+      "depends_on_id": "ircd-s6ts",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:41:41.44029Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

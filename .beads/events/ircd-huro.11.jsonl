@@ -1,0 +1,4 @@
+{"id":"019fe01a-7cf3-7dea-8724-71601efecc5d","issue_id":"ircd-huro.11","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T06:41:00.147913Z"}
+{"id":"019fe01a-7cfb-74d2-9fa2-55ab82d622f0","issue_id":"ircd-huro.11","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: crypto-security","created_at":"2026-08-08T06:41:00.155316Z"}
+{"id":"019fe01a-7cfe-7cc1-bbef-bd74ccd0a016","issue_id":"ircd-huro.11","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T06:41:00.158836Z"}
+{"id":"019fe0a5-750a-7c83-a7b3-5a1e064a8d51","issue_id":"ircd-huro.11","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed: Changed Challenge timestamp from UnixNano to Unix seconds to reduce timing information leakage","created_at":"2026-08-08T09:12:47.62682Z"}

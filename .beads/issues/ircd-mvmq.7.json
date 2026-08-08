@@ -1,0 +1,30 @@
+{
+  "id": "ircd-mvmq.7",
+  "title": "Flood control parsing happens before rate limit check",
+  "description": "Lines 350-359: Message parsing (`ParseMessageWithTags`) happens BEFORE the flood control check:\n\n```go\nif parsed := ParseMessageWithTags(line); parsed != nil {\n    // ponytail: token bucket flood control, 5 msg/sec burst 10\n    now := time.Now()\n    c.floodTokens += now.Sub(c.floodLastTime).Seconds() * 5.0\n    ...\n    if c.floodTokens \u003c 1 {\n        continue // drop message - BUT PARSING ALREADY DONE\n    }\n```\n\nA malicious client sending rapid valid IRC lines can exhaust CPU on parsing even though messages are dropped. The rate limit should be checked BEFORE parsing to prevent this DoS vector.\n\nSuggested fix: Check token bucket before parsing, or at minimum before expensive operations.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:25:53.702477Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:05:02.381152Z",
+  "started_at": "2026-08-08T09:04:55.263075Z",
+  "closed_at": "2026-08-08T09:05:02.381152Z",
+  "close_reason": "Closed",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-mvmq.7",
+      "depends_on_id": "ircd-mvmq",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:25:53.723157Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

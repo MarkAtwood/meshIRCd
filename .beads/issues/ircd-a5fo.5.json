@@ -1,0 +1,29 @@
+{
+  "id": "ircd-a5fo.5",
+  "title": "Race condition: wrong mutex used for client.channels in evKick and WHOIS",
+  "description": "The Client struct documents that `channels` is protected by `c.mu`:\n\n```go\n// Fields protected by c.mu: nick, away, modes, lastActive, account, did, identity, channels, quit\n```\n\nHowever, two locations use the server's mutex instead:\n\n1. **evKick handler (main.go:1031-1033)**:\n   ```go\n   ch.server.mu.Lock()\n   delete(ev.target.channels, strings.ToLower(ch.name))\n   ch.server.mu.Unlock()\n   ```\n\n2. **handleWHOIS (main.go:2264-2269)**:\n   ```go\n   s.mu.RLock()\n   channelList := make([]*Channel, 0, len(target.channels))\n   for _, ch := range target.channels {\n       channelList = append(channelList, ch)\n   }\n   s.mu.RUnlock()\n   ```\n\n**Impact**: Data race when a client is kicked from a channel while another goroutine (e.g., WHOIS) reads their channel list. Could cause map corruption or panic.\n\n**Fix**: Replace `ch.server.mu` / `s.mu` with `ev.target.mu` / `target.mu` respectively.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:18:01.474282Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:24.018908Z",
+  "closed_at": "2026-08-08T07:04:24.018908Z",
+  "close_reason": "Duplicate of ircd-2mk1.1",
+  "labels": [
+    "correctness",
+    "race-condition",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-a5fo.5",
+      "depends_on_id": "ircd-a5fo",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:18:01.496571Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

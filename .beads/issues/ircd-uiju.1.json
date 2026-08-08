@@ -1,0 +1,30 @@
+{
+  "id": "ircd-uiju.1",
+  "title": "PLAIN password comparison not constant-time",
+  "description": "Location: ircv3.go:507\nThe password comparison `account.Password != password` is timing-attackable. A remote attacker can measure response times to incrementally guess passwords.\n\nTrigger: SASL PLAIN authentication with password guessing\nBad behavior: Timing side-channel leaks password bytes\n\nFix: Use `subtle.ConstantTimeCompare([]byte(account.Password), []byte(password)) != 1`",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:39:19.87829Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:33.098395Z",
+  "closed_at": "2026-08-08T07:04:33.098395Z",
+  "close_reason": "Duplicate of ircd-0vz7.2",
+  "labels": [
+    "correctness",
+    "crypto-security",
+    "side-channel",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-uiju.1",
+      "depends_on_id": "ircd-uiju",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:39:19.913741Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

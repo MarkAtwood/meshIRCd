@@ -1,0 +1,30 @@
+{
+  "id": "ircd-hrqv.4",
+  "title": "time.After in sendChanEventWithTimeout leaks timer until expiry",
+  "description": "Location: main.go:553\n\nfunc (ch *Channel) sendChanEventWithTimeout(ev chanEvent, timeout time.Duration) bool {\n    select {\n    case ch.events \u003c- ev:\n        return true\n    case \u003c-time.After(timeout):\n        ...\n    }\n}\n\ntime.After creates a Timer that is not garbage collected until it fires. If the channel send succeeds before the 5-second timeout, the timer goroutine continues running until expiry.\n\nFor a long-running server processing many LIST/WHOIS requests, this causes timer accumulation. The proper pattern is:\n\n    timer := time.NewTimer(timeout)\n    defer timer.Stop()\n    select {\n    case ch.events \u003c- ev:\n        return true\n    case \u003c-timer.C:\n        ...\n    }\n\nThis ensures the timer is stopped immediately when the function returns.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:21:30.197039Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:27:12.578403Z",
+  "started_at": "2026-08-08T07:22:05.429904Z",
+  "closed_at": "2026-08-08T07:27:12.578403Z",
+  "close_reason": "Closed",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-hrqv.4",
+      "depends_on_id": "ircd-hrqv",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:21:30.218704Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

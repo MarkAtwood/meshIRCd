@@ -1,0 +1,29 @@
+{
+  "id": "ircd-5x0o.5",
+  "title": "resolveDIDWeb function signature missing context parameter",
+  "description": "File: identity.go:285\n\n```go\nfunc resolveDIDWeb(did *DID) (*IdentityDocument, error) {\n```\n\n**Issue:** This function makes an outbound HTTP request but doesn't accept a context.Context parameter. This makes it impossible for callers to:\n1. Cancel in-flight requests during server shutdown\n2. Set per-request timeouts\n3. Pass tracing/telemetry context\n\nThe hardcoded 10-second timeout is inflexible.\n\n**Impact:** If federation verification hangs on a slow/unresponsive DID host, there's no way to abort early. On server shutdown, goroutines blocked on DID resolution will delay graceful termination.\n\n**Fix:** Add context parameter to resolveDIDWeb and ResolveDIDDocument:\n```go\nfunc resolveDIDWeb(ctx context.Context, did *DID) (*IdentityDocument, error) {\n    client := \u0026http.Client{Timeout: DIDWebFetchTimeout}\n    req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)\n    // ...\n}\n```",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:46:09.784583Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:54:09.576686Z",
+  "closed_at": "2026-08-08T20:54:09.576686Z",
+  "close_reason": "Fixed: Added context parameter to resolveDIDWeb and ResolveDIDDocument",
+  "labels": [
+    "risk",
+    "maintainer-burden",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-5x0o.5",
+      "depends_on_id": "ircd-5x0o",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:46:09.876315Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "ircd-yn2r.10",
+  "title": "Tag escape/unescape order is incorrect",
+  "description": "Lines 186-203: The unescape function processes `\\\\\\\\` last, but escape processes `\\\\` first. This is correct. However, the escape order means that if input contains a literal backslash-colon sequence, it becomes `\\\\\\\\\\\\\\:` (double-escaped).\n\nActually on closer inspection: escape does \\\\ -\u003e \\\\\\\\ first, then ; -\u003e \\\\:. So input \";\" becomes \"\\\\:\", input \"\\\\\" becomes \"\\\\\\\\\", and input \"\\\\;\" becomes \"\\\\\\\\\\\\:\". Unescape reverses: \"\\\\:\" -\u003e \";\", then \"\\\\\\\\\" -\u003e \"\\\\\". So \"\\\\\\\\\\\\:\" -\u003e \"\\\\\\\\;\" -\u003e \"\\\\;\" - correct!\n\nNo bug here. Withdrawing.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:42:31.426267Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T06:43:00.519498Z",
+  "closed_at": "2026-08-08T06:43:00.519498Z",
+  "close_reason": "wontfix",
+  "labels": [
+    "elegance",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-yn2r.10",
+      "depends_on_id": "ircd-yn2r",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:42:31.456596Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

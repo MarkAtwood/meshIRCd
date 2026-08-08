@@ -1,0 +1,28 @@
+{
+  "id": "ircd-eic0.7",
+  "title": "peer.go: duplicate code in Disconnect and handleDisconnect",
+  "description": "Lines 219-245 (Disconnect) and 411-437 (handleDisconnect) contain nearly identical cleanup logic:\n\n1. Check if already disconnected\n2. Close stopCh with select pattern\n3. Close conn\n4. Set state to Disconnected\n5. Call onDisconnect callback\n\nThe only difference is handleDisconnect passes an error to onDisconnect.\n\nFix: Extract common cleanup to a helper:\n  func (p *PeerConnection) doDisconnect(err error) {\n      // shared cleanup logic\n  }\n\nThen:\n  func (p *PeerConnection) Disconnect() { p.doDisconnect(nil) }\n  func (p *PeerConnection) handleDisconnect(err error) { p.doDisconnect(err) }\n\nThis also ensures the stopCh race fix (sync.Once) only needs to be implemented once.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:46:28.69931Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:52:12.035088Z",
+  "closed_at": "2026-08-08T21:52:12.035088Z",
+  "close_reason": "P2 style: duplicate disconnect code",
+  "labels": [
+    "elegance",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-eic0.7",
+      "depends_on_id": "ircd-eic0",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:46:28.747973Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

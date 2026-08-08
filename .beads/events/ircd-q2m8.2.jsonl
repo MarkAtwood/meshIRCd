@@ -1,0 +1,4 @@
+{"id":"019fe34e-9d2d-743d-9bbd-a64120449190","issue_id":"ircd-q2m8.2","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:36:47.917278Z"}
+{"id":"019fe34e-9d36-722e-b24c-0e3d3e606bf0","issue_id":"ircd-q2m8.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T21:36:47.926143Z"}
+{"id":"019fe34e-9d3a-7812-90de-45317b2fa300","issue_id":"ircd-q2m8.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:36:47.930529Z"}
+{"id":"019fe35b-7041-754b-9653-e53405483fe5","issue_id":"ircd-q2m8.2","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in convergence iteration 4: UpdateVector now deep copies map","created_at":"2026-08-08T21:50:48.385348Z"}

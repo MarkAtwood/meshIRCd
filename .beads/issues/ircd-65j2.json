@@ -1,0 +1,19 @@
+{
+  "id": "ircd-65j2",
+  "title": "Review: IRCD 2026-08-08",
+  "description": "Review of identity_test.go (round 3/3, iteration 1)\n\n**Language:** Go\n**Mode:** my-oss\n**Supplements loaded:** review-crypto.md (detected ed25519, sha256 usage in identity.go)\n\n## Summary\n\nidentity_test.go contains a well-structured table-driven test for the validateJSONDepth function. The test covers:\n- Empty and simple JSON objects\n- Nesting at exact limit and over limit\n- Array nesting  \n- Mixed object/array nesting\n- Brackets inside strings (should not count)\n- Escaped quotes in strings\n- Deep nesting attack vector\n\nAll tests pass. One linter finding (errorlint).\n\n## Findings by priority\n\n- P0 (must fix): 0\n- P1 (should fix): 0  \n- P2 (worth fixing): 1 (errorlint: use errors.Is)\n- P3 (polish): 0\n\n## Confidence calibration\n\nReview confidence: 5% chance of missed bug.\nLeast confident areas: None - this is a small, focused test file.\nWould raise confidence if: N/A - high confidence already.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:46:00.008319Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:11:27.058486Z",
+  "started_at": "2026-08-08T20:46:00.125094Z",
+  "closed_at": "2026-08-08T22:11:27.058486Z",
+  "close_reason": "Review epic complete",
+  "labels": [
+    "review"
+  ]
+}

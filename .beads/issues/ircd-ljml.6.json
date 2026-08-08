@@ -1,0 +1,28 @@
+{
+  "id": "ircd-ljml.6",
+  "title": "Unused function: Channel.memberCount()",
+  "description": "File: main.go line 541\n\n```go\nfunc (ch *Channel) memberCount() int {\n    return len(ch.members)\n}\n```\n\ngolangci-lint reports this function is unused. Either:\n1. Remove it (dead code)\n2. Use it where appropriate (e.g., in evListInfo handler which currently accesses ch.members directly)",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:26:38.201875Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:05:11.849642Z",
+  "closed_at": "2026-08-08T07:05:11.849642Z",
+  "close_reason": "Duplicate of ircd-5meb.2",
+  "labels": [
+    "readability",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-ljml.6",
+      "depends_on_id": "ircd-ljml",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:26:38.225232Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

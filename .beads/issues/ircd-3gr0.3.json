@@ -1,0 +1,29 @@
+{
+  "id": "ircd-3gr0.3",
+  "title": "Error comparison uses == instead of errors.Is for sentinel errors",
+  "description": "ircv3.go:753,757,762,768 and github.go:490 — Sentinel errors (ErrAuthorizationPending, ErrSlowDown, ErrExpiredToken, ErrAccessDenied) are compared using == which fails on wrapped errors.\n\nCurrently: `if err == ErrAuthorizationPending`\nShould be: `if errors.Is(err, ErrAuthorizationPending)`\n\ngolangci-lint errorlint confirms. If PollForToken ever wraps these errors (e.g., fmt.Errorf(\"%w\", ErrSlowDown)), comparisons silently fail, causing incorrect retry behavior or auth failures.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:40:10.448194Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:41.56536Z",
+  "closed_at": "2026-08-08T07:04:41.56536Z",
+  "close_reason": "Duplicate of ircd-00bk.27",
+  "labels": [
+    "correctness",
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-3gr0.3",
+      "depends_on_id": "ircd-3gr0",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:40:10.476622Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

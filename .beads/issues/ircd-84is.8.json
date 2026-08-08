@@ -1,0 +1,30 @@
+{
+  "id": "ircd-84is.8",
+  "title": "ValidateToken creates new HTTP client per call - no connection reuse",
+  "description": "\nLine 283-285: ValidateToken creates a new http.Client{} on every call.\n\nTrigger: Multiple ValidateToken calls (e.g., validating tokens for many users).\n\nResult: No TCP connection reuse; each call creates new connection, TLS handshake. Performance degradation under load. May hit connection limits.\n\nFix: Pass HTTP client as parameter (like ValidateTokenWithClient already does), or use a package-level client with connection pooling.\n",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:45:41.545251Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:05:02.107426Z",
+  "started_at": "2026-08-08T09:04:55.065496Z",
+  "closed_at": "2026-08-08T09:05:02.107426Z",
+  "close_reason": "Closed",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-84is.8",
+      "depends_on_id": "ircd-84is",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:45:41.572254Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

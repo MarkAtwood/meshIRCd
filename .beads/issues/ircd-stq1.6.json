@@ -1,0 +1,30 @@
+{
+  "id": "ircd-stq1.6",
+  "title": "GetRemoteUser iterates all users for every lookup",
+  "description": "**File:** federation.go:1519-1529\n\n**Code:**\n```go\nfunc (fm *FederationManager) GetRemoteUser(nick string) *RemoteUser {\n    fm.mu.RLock()\n    defer fm.mu.RUnlock()\n\n    for _, ru := range fm.remoteUsers {\n        if strings.EqualFold(ru.Nick, nick) {\n            return ru\n        }\n    }\n    return nil\n}\n```\n\n**Problem:** O(n) lookup on every call. `remoteUsers` is keyed by URN, but this function searches by nick.\n\n**Impact:** For N remote users, every PRIVMSG to a remote user, every nick collision check, and every WHO query does O(n) iteration. With 1000 remote users and 100 messages/sec, that is 100,000 comparisons/sec.\n\n**Fix:** Add a `remoteUsersByNick map[string]*RemoteUser` index (case-folded nick -\u003e user). Update in `handleUserOnline`, `handleUserOffline`, `handleNickChange`.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:49:20.344727Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:00:08.746624Z",
+  "started_at": "2026-08-08T19:40:23.437584Z",
+  "closed_at": "2026-08-08T20:00:08.746624Z",
+  "close_reason": "Replaced O(n) with O(1) map lookups",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-stq1.6",
+      "depends_on_id": "ircd-stq1",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:49:20.377075Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

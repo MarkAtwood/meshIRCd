@@ -1,0 +1,27 @@
+{
+  "id": "ircd-juww.8",
+  "title": "peer.go: Good - sync.Once for disconnect callback deduplication",
+  "description": "The disconnectOnce field (line 111) ensures onDisconnect fires exactly once per connection lifecycle, even when multiple goroutines race to handle disconnection.\n\nLocations: peer.go:111, peer.go:346-350, peer.go:556-561\n\nWorth defending: The writeLoop, readLoop, and keepaliveLoop all call handleDisconnect on error. Without sync.Once, the onDisconnect callback would fire 3 times. This is a correct use of sync.Once for coordinating concurrent shutdown.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:43:42.665966Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:47:38.095203Z",
+  "closed_at": "2026-08-08T08:47:38.095203Z",
+  "close_reason": "Acknowledged: sync.Once correctly coordinates concurrent shutdown",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-juww.8",
+      "depends_on_id": "ircd-juww",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:43:42.702658Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

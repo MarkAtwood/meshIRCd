@@ -1,0 +1,28 @@
+{
+  "id": "ircd-bgo5.5",
+  "title": "checkNickCollision returns inside RLock without corresponding unlock path",
+  "description": "In checkNickCollision (line 1122-1135):\n- Line 1122: fm.mu.RLock()\n- Line 1128-1130: Early return inside loop calls RUnlock before returning (correct)\n- Line 1132: RUnlock after loop (correct)\n- Line 1134: Another return after RUnlock (correct)\n\nWhile technically correct, this pattern is fragile. Adding new return paths inside the loop would require remembering to unlock.\n\n**Consider**: Using defer fm.mu.RUnlock() at the start, with the Compare result stored in a variable before unlock.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:40:30.389805Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:05:56.726602Z",
+  "closed_at": "2026-08-08T07:05:56.726602Z",
+  "close_reason": "Duplicate of ircd-00bk.10",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-bgo5.5",
+      "depends_on_id": "ircd-bgo5",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:40:30.411277Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

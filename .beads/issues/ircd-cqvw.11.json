@@ -1,0 +1,28 @@
+{
+  "id": "ircd-cqvw.11",
+  "title": "LabeledResponseTracker uses map with pointer keys - memory leak on client disconnect",
+  "description": "Location: ircv3.go:104-135\n\nLabeledResponseTracker stores labels keyed by *Client pointer:\n  labels map[*Client]string\n\nWhen a client disconnects, if ClearLabel is not explicitly called, the entry remains in the map, holding a reference to the Client struct and preventing garbage collection.\n\nTrigger: Clients connect, send labeled requests, disconnect without the server calling ClearLabel(c).\n\nImpact: Memory leak proportional to number of disconnected clients.\n\nFix: Either:\n1. Ensure ClearLabel is called on client disconnect (check the Client cleanup path)\n2. Use a client ID instead of pointer as the key\n3. Use a sync.Map with weak references (not available in Go stdlib)",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:21:31.079312Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:34:49.236912Z",
+  "closed_at": "2026-08-08T21:34:49.236912Z",
+  "close_reason": "Closed in convergence iteration 3: Cleanup on client disconnect handles this",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-cqvw.11",
+      "depends_on_id": "ircd-cqvw",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:21:31.128807Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

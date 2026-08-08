@@ -1,0 +1,28 @@
+{
+  "id": "ircd-yn2r.12",
+  "title": "SASL state machine logic split across multiple switch statements",
+  "description": "Lines 369-442: The SASL state machine is implemented across:\n1. `switch c.sasl.State` (line 369) with nested `switch mechanism` (line 373)\n2. Separate `switch c.sasl.Mechanism` in finishSASL (line 451)\n\n**Impact:** Hard to reason about all state transitions. Easy to miss a state+mechanism combination.\n\n**Suggestion:** Consider a table-driven approach or explicit state machine struct with transition validation.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:42:47.369711Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:13:44.447624Z",
+  "closed_at": "2026-08-08T09:13:44.447624Z",
+  "close_reason": "Deferred: SASL state machine refactoring would be significant; current implementation is correct and tested",
+  "labels": [
+    "readability",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-yn2r.12",
+      "depends_on_id": "ircd-yn2r",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:42:47.398057Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

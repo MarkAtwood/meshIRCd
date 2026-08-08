@@ -1,0 +1,4 @@
+{"id":"019fe019-f1b7-7858-8930-c9e58a488b87","issue_id":"ircd-3gr0.7","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T06:40:24.503547Z"}
+{"id":"019fe019-f1bc-73a1-ad12-57a09f506dcc","issue_id":"ircd-3gr0.7","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: go-idiom","created_at":"2026-08-08T06:40:24.508238Z"}
+{"id":"019fe019-f1be-7ce4-88b8-76ed7a69cf5c","issue_id":"ircd-3gr0.7","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T06:40:24.510845Z"}
+{"id":"019fe030-3a42-7f23-b6e3-cf5a987aea70","issue_id":"ircd-3gr0.7","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Duplicate of ircd-huro.2","created_at":"2026-08-08T07:04:44.866992Z"}

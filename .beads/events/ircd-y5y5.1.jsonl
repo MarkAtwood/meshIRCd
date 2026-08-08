@@ -1,0 +1,4 @@
+{"id":"019fe360-41b7-7d79-9af5-03b30c955387","issue_id":"ircd-y5y5.1","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:56:04.151884Z"}
+{"id":"019fe360-41be-7b6d-9639-5d7b12a75455","issue_id":"ircd-y5y5.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T21:56:04.15875Z"}
+{"id":"019fe360-41c2-787f-b02a-a8d2a32d2f67","issue_id":"ircd-y5y5.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:56:04.162558Z"}
+{"id":"019fe36d-6a93-704a-a3b0-4a253d680fdb","issue_id":"ircd-y5y5.1","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in convergence iteration 5: removeChannel now uses goroutine to avoid deadlock when called from channel event handler","created_at":"2026-08-08T22:10:26.579019Z"}

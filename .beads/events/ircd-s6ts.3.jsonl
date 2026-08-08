@@ -1,0 +1,4 @@
+{"id":"019fe352-c60b-783d-85e7-803ceaa491f2","issue_id":"ircd-s6ts.3","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:41:20.523541Z"}
+{"id":"019fe352-c613-7a54-9698-92178373f816","issue_id":"ircd-s6ts.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T21:41:20.531677Z"}
+{"id":"019fe352-c617-7ab6-83d6-e029851e0752","issue_id":"ircd-s6ts.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:41:20.535702Z"}
+{"id":"019fe35c-46e3-74d6-aae1-5311efcfab6b","issue_id":"ircd-s6ts.3","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"P2 acknowledged: goroutine leaks on shutdown","created_at":"2026-08-08T21:51:43.331317Z"}

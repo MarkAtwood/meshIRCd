@@ -1,0 +1,29 @@
+{
+  "id": "ircd-3gr0.13",
+  "title": "No rate limit on SASL authentication attempts allows brute-force",
+  "description": "**Location:** ircv3.go HandleAUTHENTICATE\n\n**Bug:** A client can send unlimited AUTHENTICATE commands with no rate limiting. After each failed auth (SASLFAIL), the client can immediately retry.\n\n**Impact:**\n- Password brute-forcing against PLAIN mechanism\n- Resource exhaustion (each OAUTHBEARER attempt validates against GitHub API)\n- Denial of service by flooding auth attempts\n\n**Evidence:** grep for rate/limit/throttle in ircv3.go returns no hits related to auth. There are 18 ERR_SASLFAIL responses but no delay or lockout.\n\n**Fix:** Track failed auth attempts per client, enforce delay after N failures, and/or implement temporary lockout.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:49:12.104541Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:05:21.09928Z",
+  "closed_at": "2026-08-08T07:05:21.09928Z",
+  "close_reason": "Duplicate of ircd-ujln.3",
+  "labels": [
+    "security",
+    "rate-limiting",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-3gr0.13",
+      "depends_on_id": "ircd-3gr0",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:49:12.141623Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{"id":"019fe340-0f02-7670-96ed-20e96370d58c","issue_id":"ircd-cqvw.5","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:20:54.018423Z"}
+{"id":"019fe340-0f09-7422-af05-9fffabe5327d","issue_id":"ircd-cqvw.5","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: crypto-security","created_at":"2026-08-08T21:20:54.025271Z"}
+{"id":"019fe340-0f0c-780e-b657-460c83cff08d","issue_id":"ircd-cqvw.5","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: logging","created_at":"2026-08-08T21:20:54.028528Z"}
+{"id":"019fe340-0f0f-70cf-9de7-19d6e45aeba0","issue_id":"ircd-cqvw.5","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:20:54.031053Z"}
+{"id":"019fe34c-b44d-7e11-a955-dcb63495da8a","issue_id":"ircd-cqvw.5","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Closed in convergence iteration 3: Audit logging is a feature request for future work","created_at":"2026-08-08T21:34:42.765923Z"}

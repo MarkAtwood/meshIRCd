@@ -1,0 +1,27 @@
+{
+  "id": "ircd-l4wy.19",
+  "title": "ircv3.go:450-457 - Good: SASL buffer size check before append",
+  "description": "Lines 450-457 check buffer size BEFORE appending, preventing memory DoS:\n```go\nc.mu.Lock()\nif len(c.sasl.Buffer)+len(param) \u003e 8192 {\n    c.sasl = SASLSession{}\n    c.mu.Unlock()\n    c.SendNumeric(ERR_SASLTOOLONG, \":SASL message too long\")\n    return\n}\n```\n\nThis prevents attackers from sending unbounded AUTHENTICATE chunks to exhaust memory. The 8KB limit is reasonable for SASL payloads.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:42:44.409051Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:44:27.274315Z",
+  "closed_at": "2026-08-08T08:44:27.274315Z",
+  "close_reason": "Positive finding - no fix needed, documents good pattern (SASL buffer size check before append)",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-l4wy.19",
+      "depends_on_id": "ircd-l4wy",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:42:44.44455Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "ircd-55ml.3",
+  "title": "federation.go:1244-1306 - handleNotice missing fromURN validation",
+  "description": "handleNotice at line 1244 does not validate fromURN format, unlike handleChannelMessage (line 1160) and handlePrivateMessage (line 1197) which both call validateUserURN on the from URN.\n\n```go\nfunc (fm *FederationManager) handleNotice(peer *PeerConnection, env *Envelope, raw map[string]interface{}) {\n    channelURN, _ := raw[\"channel\"].(string)\n    fromURN, _ := raw[\"from\"].(string)\n    // ...\n    // No validateUserURN(fromURN) call\n```\n\nFailure scenario: Malicious peer sends Notice with malformed fromURN (e.g., missing server component). The notice gets processed and delivered to local clients with a corrupt prefix, which could confuse IRC clients or enable spoofing.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:38:03.564443Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:44:44.750659Z",
+  "closed_at": "2026-08-08T09:44:44.750659Z",
+  "close_reason": "Fixed in review round 3: Added validateUserURN call for fromURN in handleNotice",
+  "labels": [
+    "correctness",
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-55ml.3",
+      "depends_on_id": "ircd-55ml",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:38:03.60873Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

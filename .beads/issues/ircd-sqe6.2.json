@@ -1,0 +1,28 @@
+{
+  "id": "ircd-sqe6.2",
+  "title": "peer.go:128 SetCaps takes ownership of caller's slice",
+  "description": "SetCaps at line 128 assigns the caller's slice directly: 'p.caps = caps'. If the caller modifies the slice after SetCaps returns, it modifies the peer's capabilities. This is the same pattern as UpdateVector (ircd-q2m8.2). Fix: copy the slice before assignment:\n\n  p.caps = make([]string, len(caps))\n  copy(p.caps, caps)",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:43:19.036914Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:51:37.453555Z",
+  "closed_at": "2026-08-08T21:51:37.453555Z",
+  "close_reason": "Fixed in convergence iteration 4: SetCaps now deep copies slice",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-sqe6.2",
+      "depends_on_id": "ircd-sqe6",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:43:19.089363Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

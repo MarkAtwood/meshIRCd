@@ -1,0 +1,5 @@
+{"id":"019fe08a-7e58-704a-80ed-3659f3d339a3","issue_id":"ircd-juww.4","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T08:43:20.53602Z"}
+{"id":"019fe08a-7e5d-71a1-9e6b-1f6de575090f","issue_id":"ircd-juww.4","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T08:43:20.541107Z"}
+{"id":"019fe08a-7e60-70c3-b97b-a055d4935c7f","issue_id":"ircd-juww.4","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: concurrency","created_at":"2026-08-08T08:43:20.544055Z"}
+{"id":"019fe08a-7e62-7da8-8ccd-9834f87d85ff","issue_id":"ircd-juww.4","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T08:43:20.546895Z"}
+{"id":"019fe08e-5ff6-7497-9599-0f72e6c742af","issue_id":"ircd-juww.4","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed: Added comment explaining Disconnect closes conn to unblock read","created_at":"2026-08-08T08:47:34.902302Z"}

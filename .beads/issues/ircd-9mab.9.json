@@ -1,0 +1,27 @@
+{
+  "id": "ircd-9mab.9",
+  "title": "Good: Origin ownership verification prevents spoofing",
+  "description": "federation.go:690-697, 1711-1719, 1929-1946\n\nThe code verifies that a server can only make claims about users it owns:\n\n```go\n// Verify the message origin owns this user (prevent server A from\n// announcing users homed on server B)\nif !fm.isUserOwnedByOrigin(userURN, env.Origin) {\n    log.Printf(\"federation: rejected UserOnline for %s from non-home server %s\", userURN, env.Origin)\n    fm.sendError(peer, ErrUnknownOrigin, \"cannot announce user on different server\", env.ID)\n    return\n}\n```\n\nThis defense-in-depth is applied consistently at:\n- handleUserOnline (line 690-697)\n- handleIdentityUpdate (line 1711-1719)  \n- processFullSyncUsers (line 1244-1249)\n\nThe `isUserOwnedByOrigin` function (line 1929-1946) correctly extracts server from both user URN and origin URN and compares them.\n\nThis prevents a malicious federated server from claiming to own users on other servers.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:35:55.577863Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:39:16.867112Z",
+  "closed_at": "2026-08-08T08:39:16.867112Z",
+  "close_reason": "Positive finding - no code change needed",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-9mab.9",
+      "depends_on_id": "ircd-9mab",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:35:55.611809Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

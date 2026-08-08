@@ -1,0 +1,28 @@
+{
+  "id": "ircd-z5fk.13",
+  "title": "extractChannelName does not validate URN format",
+  "description": "extractChannelName (line 1419) does minimal validation:\n\n```go\nfunc extractChannelName(urn string) string {\n    const prefix = \"urn:irc:channel:\"\n    if strings.HasPrefix(urn, prefix) {\n        return urn[len(prefix):]\n    }\n    return urn\n}\n```\n\nIf the URN doesn't have the expected prefix, it returns the entire URN as the channel name. Combined with line 684:\n```go\nch := fm.server.getOrCreateChannel(\"#\" + channelName)\n```\n\nA malformed URN like \"not-a-urn\" becomes channel \"#not-a-urn\".\nA URN like \"urn:irc:channel:\" (empty name) becomes channel \"#\".\n\nThis could:\n1. Create garbage channels that persist\n2. Allow channel name spoofing if URN validation differs between servers\n3. Cause issues with empty or special character channel names\n\nFix: validate URN structure and return an error for malformed URNs.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:26:35.813683Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:05:45.428698Z",
+  "closed_at": "2026-08-08T07:05:45.428698Z",
+  "close_reason": "Duplicate of ircd-00bk.14",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-z5fk.13",
+      "depends_on_id": "ircd-z5fk",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:26:35.83786Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

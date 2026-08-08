@@ -1,0 +1,19 @@
+{
+  "id": "ircd-uiju",
+  "title": "Review: IRCD OAuth/SASL 2026-08-07",
+  "description": "## Review Summary\n\n**Scope:** OAuth/SASL implementation in main.go, github.go, ircv3.go\n**Focus:** Correctness, error handling, race conditions, security\n\n### Findings by Priority\n- P0 (Must Fix): 2\n- P1 (Should Fix): 6\n- P2 (Worth Fixing): 7\n- P3 (Polish): 5\n\n### Critical Issues\n1. **PLAIN password timing attack** - use subtle.ConstantTimeCompare\n2. **Double-close panic** - GitHubCancel channel can be closed twice\n\n### Confidence Calibration\nReview confidence: 75% chance of missed bug.\nLeast confident areas:\n- Federation code interactions with SASL (not reviewed in depth)\n- identity.go verification logic (tangential to OAuth/SASL focus)\nWould raise confidence if:\n- Go race detector run on test suite\n- Fuzzing of SASL parser paths",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:38:56.694289Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:23:20.027042Z",
+  "started_at": "2026-08-08T06:38:56.788674Z",
+  "closed_at": "2026-08-08T08:23:20.027042Z",
+  "close_reason": "Stale claim, resetting",
+  "labels": [
+    "review"
+  ]
+}

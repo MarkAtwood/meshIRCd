@@ -1,0 +1,28 @@
+{
+  "id": "ircd-phhe.1",
+  "title": "github.go: double close panic on pending.Cancel channel",
+  "description": "File: github.go\nLines: 635-636, 669-670\n\nBoth CancelAuth() and CleanupExpired() can close the pending.Cancel channel:\n\n- CancelAuth (line 635): `close(pending.Cancel)`\n- CleanupExpired (line 669): `close(pending.Cancel)`\n\nRace scenario:\n1. CleanupExpired() runs on the 1-minute ticker\n2. While iterating, CancelAuth() is called for the same client (e.g., from PollAuth on terminal error)\n3. Both try to close the same channel -\u003e panic: close of closed channel\n\nFix: Use sync.Once to guard channel close, or track closure state with a boolean under the existing mutex.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:27:01.160507Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:35:15.922386Z",
+  "closed_at": "2026-08-08T09:35:15.922386Z",
+  "close_reason": "Fixed in review round 2: Added sync.Once to guard Cancel channel close, preventing double-close panic",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-phhe.1",
+      "depends_on_id": "ircd-phhe",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:27:01.206149Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

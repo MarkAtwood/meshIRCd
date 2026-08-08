@@ -1,0 +1,29 @@
+{
+  "id": "ircd-0vz7.3",
+  "title": "Error comparison with == instead of errors.Is",
+  "description": "ircv3.go:753,757,762,768 - Comparing errors with == instead of errors.Is(). If underlying code is modified to wrap these errors, the comparisons will silently fail. Example: 'if err == ErrAuthorizationPending' should be 'if errors.Is(err, ErrAuthorizationPending)'. Also flagged by errorlint.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:52:57.024065Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:41.529282Z",
+  "closed_at": "2026-08-08T07:04:41.529282Z",
+  "close_reason": "Duplicate of ircd-00bk.27",
+  "labels": [
+    "correctness",
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-0vz7.3",
+      "depends_on_id": "ircd-0vz7",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:52:57.053148Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

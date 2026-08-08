@@ -1,0 +1,30 @@
+{
+  "id": "ircd-uiju.13",
+  "title": "Challenge cleared before verification completes",
+  "description": "Location: main.go:2877-2878\n\nThe challenge is cleared before VerifyIdentityProof runs. This is CORRECT behavior for one-shot semantics and replay attack prevention.\n\nSuggestion: The existing comment is good; this is just noting the code is well-designed.\n\nThis is a duplicate of ircd-uiju.20 (filed as 'good' finding).",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:40:18.511174Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:05:15.225203Z",
+  "closed_at": "2026-08-08T07:05:15.225203Z",
+  "close_reason": "Duplicate of ircd-77au.1",
+  "labels": [
+    "correctness",
+    "crypto-security",
+    "review",
+    "opinion"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-uiju.13",
+      "depends_on_id": "ircd-uiju",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:40:18.543429Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

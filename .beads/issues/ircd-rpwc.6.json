@@ -1,0 +1,29 @@
+{
+  "id": "ircd-rpwc.6",
+  "title": "removeChannel potential deadlock on concurrent event send",
+  "description": "main.go:1247-1255 has a race window between deleting channel from map and sending evShutdown. If channel buffer is full (256 events), another goroutine with a stale channel reference could cause deadlock. Fix: use select with timeout for evShutdown send.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:17:09.763628Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:33:52.967101Z",
+  "closed_at": "2026-08-08T21:33:52.967101Z",
+  "close_reason": "Closed in convergence iteration 3: Existing non-blocking select pattern is sufficient",
+  "labels": [
+    "correctness",
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-rpwc.6",
+      "depends_on_id": "ircd-rpwc",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:17:09.817614Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

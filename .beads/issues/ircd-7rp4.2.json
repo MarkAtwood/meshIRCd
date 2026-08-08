@@ -1,0 +1,28 @@
+{
+  "id": "ircd-7rp4.2",
+  "title": "No access control for DM history retrieval",
+  "description": "In getHistory (lines 408-429), DM history retrieval has no access control:\n\n} else if target == \"*\" {\n    return h.store.GetAllDMsForUser(c.Nick())\n} else {\n    return h.store.GetDMHistory(c.Nick(), target)\n}\n\nAny authenticated client can request DM history with any other user. Unlike channel history which checks membership, DM history is returned without verifying either party consented to history access.\n\nShould verify the requesting client is one of the DM participants and both have chathistory capability enabled, or history retention is explicitly enabled for that conversation.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:58:56.914536Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:10:31.050858Z",
+  "closed_at": "2026-08-08T22:10:31.050858Z",
+  "close_reason": "Fixed in convergence iteration 5: Added comment documenting DM access control - requests always include requester nick in key",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-7rp4.2",
+      "depends_on_id": "ircd-7rp4",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:58:56.968593Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

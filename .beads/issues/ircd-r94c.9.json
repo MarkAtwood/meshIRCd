@@ -1,0 +1,29 @@
+{
+  "id": "ircd-r94c.9",
+  "title": "saveCache writes are not atomic",
+  "description": "discovery.go:275-293 — saveCache writes directly to the target file paths. If the process crashes mid-write, the cache files could be corrupted/truncated. Should use atomic write pattern: write to temp file, fsync, rename. This is especially important since LoadCached reads these files and validates them.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:19:35.832816Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:35:00.685896Z",
+  "closed_at": "2026-08-08T21:35:00.685896Z",
+  "close_reason": "Closed in convergence iteration 3: Atomic write pattern is a feature request for future",
+  "labels": [
+    "correctness",
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-r94c.9",
+      "depends_on_id": "ircd-r94c",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:19:35.888057Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "ircd-6vkn.11",
+  "title": "Cancel channel exposed as read-write allows double-close panic on misuse",
+  "description": "Location: github.go:563 (PendingDeviceAuth.Cancel field)\n\nIssue: The Cancel channel in PendingDeviceAuth is typed as chan struct{} (bidirectional) rather than \u003c-chan struct{} (receive-only). External code that receives a PendingDeviceAuth from GetPending() can close the channel directly, bypassing the cancelOnce sync.Once protection.\n\nIf external code closes Cancel directly, then CancelAuth() or CleanupExpired() later calls cancelOnce.Do(func() { close(pending.Cancel) }) - the Do runs (first invocation) and panics on double-close.\n\nImpact: Low in practice - the convention is receivers do not close channels, and the IRCv3Handler code only receives on Cancel to detect cancellation. But the API permits misuse.\n\nSuggested Fix: Change the return type in GetPending to expose Cancel as receive-only, or document the contract clearly in the field comment: read-only - do not close.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:02:11.132057Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:14:23.635292Z",
+  "closed_at": "2026-08-08T21:14:23.635292Z",
+  "close_reason": "Fixed in convergence iteration 2 - added comment documenting read-only contract for Cancel channel",
+  "labels": [
+    "elegance",
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-6vkn.11",
+      "depends_on_id": "ircd-6vkn",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:02:11.172869Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

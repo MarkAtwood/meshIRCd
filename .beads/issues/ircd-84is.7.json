@@ -1,0 +1,30 @@
+{
+  "id": "ircd-84is.7",
+  "title": "Rate limit state not shared between DeviceFlow and ValidateToken functions",
+  "description": "\nDeviceFlow has its own retryAfter field and rate limit tracking.\n\nValidateToken() and ValidateTokenWithClient() create new HTTP clients and have no rate limit state - they will hit rate limits repeatedly without backoff.\n\nTrigger: Rate limit hit during ValidateToken; subsequent calls immediately retry without respecting backoff.\n\nResult: Continued 429/403 responses; possible IP-level blocking by GitHub.\n\nFix: Either share a rate limit state across all GitHub API calls, or add rate limit tracking to ValidateToken functions.\n",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:45:38.301336Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:11:14.473083Z",
+  "started_at": "2026-08-08T20:34:43.383442Z",
+  "closed_at": "2026-08-08T22:11:14.473083Z",
+  "close_reason": "Fixed in final cleanup",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-84is.7",
+      "depends_on_id": "ircd-84is",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:45:38.349291Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "ircd-uyhm.6",
+  "title": "What's actually good in federation.go",
+  "description": "Patterns worth defending:\n\n1. **TOCTOU documentation (lines 745-748, 828-834):** Explicitly documents the race condition between local user check and fm.mu acquisition, explains why it's acceptable (brief window, harmless consequence). This is how races should be handled - acknowledged and reasoned about, not silently ignored.\n\n2. **Security trust model comments (lines 683-686, 1227-1234, 1702-1707):** Each handler that accepts identity claims documents why the data is trusted and what origin verification was done.\n\n3. **Copy-on-read in GetRemoteUser (lines 1806-1831):** Returns a defensive copy including the Identities map, preventing data races from concurrent mutations. The comment explains the rationale.\n\n4. **Shutdown coordination (lines 54-55, 239-249):** Uses sync.Once for idempotent Stop(), sync.WaitGroup to wait for pollLoop, stops ticker before closing peers. This is the correct shutdown pattern.\n\n5. **Memory exhaustion prevention (line 349, 1183-1186):** MaxSyncResponseEvents=10000 limits both sent and received sync events. SyncResponse handler truncates oversized event lists with a log warning.\n\n6. **Transient message filtering (lines 1203-1207):** SyncResponse handler explicitly filters out TypeSyncRequest/TypeSyncResponse/etc to prevent nested sync loops from malicious/buggy peers.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:44:05.561704Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:46:38.426875Z",
+  "closed_at": "2026-08-08T08:46:38.426875Z",
+  "close_reason": "Fixed in review-fix loop",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-uyhm.6",
+      "depends_on_id": "ircd-uyhm",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:44:05.593701Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

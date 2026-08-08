@@ -1,0 +1,28 @@
+{
+  "id": "ircd-a5fo.3",
+  "title": "Remove unused code: memberCount function and SASLInitiated state",
+  "description": "Two pieces of dead code identified:\n\n1. main.go:581 - func (*Channel).memberCount is unused\n   Remove the function entirely.\n\n2. ircv3.go:33 - SASLInitiated state is defined but never set or checked\n   The exhaustive linter flags the switch at line 321 for missing this case, but the state is never used.\n   Either implement the intended functionality or remove the dead enum value.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:16:35.452237Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:05:11.886335Z",
+  "closed_at": "2026-08-08T07:05:11.886335Z",
+  "close_reason": "Duplicate of ircd-5meb.2",
+  "labels": [
+    "dead-code",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-a5fo.3",
+      "depends_on_id": "ircd-a5fo",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:16:35.475982Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

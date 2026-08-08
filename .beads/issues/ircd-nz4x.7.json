@@ -1,0 +1,29 @@
+{
+  "id": "ircd-nz4x.7",
+  "title": "Identity JSON depth validation threshold is arbitrary",
+  "description": "In main.go line 36, `maxJSONDepth` is used (referenced at lines 2212, 2303, 2747) but the constant is defined elsewhere. The depth check via `validateJSONDepth()` prevents stack exhaustion during JSON unmarshal.\n\nHowever, the relationship between the depth limit and Go's stack size is not documented. A comment explaining why the chosen depth is safe (or a reference to how it was determined) would help future maintainers adjust it confidently if needed.\n\nThe defense-in-depth approach is good (size limit + depth limit), but the magic number needs documentation.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:38:51.746837Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:51:19.631997Z",
+  "closed_at": "2026-08-08T21:51:19.631997Z",
+  "close_reason": "P1 documentation: JSON depth threshold needs comment",
+  "labels": [
+    "risk",
+    "maintainer-burden",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-nz4x.7",
+      "depends_on_id": "ircd-nz4x",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:38:51.799815Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

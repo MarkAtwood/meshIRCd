@@ -1,0 +1,4 @@
+{"id":"019fe317-feb1-77bc-8360-b35ccea23b5f","issue_id":"ircd-s2op.1","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T20:37:08.401507Z"}
+{"id":"019fe317-feb9-7860-b2d9-e555d75c9fb0","issue_id":"ircd-s2op.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T20:37:08.409549Z"}
+{"id":"019fe317-fec0-7d79-9222-dce3fe4f7790","issue_id":"ircd-s2op.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T20:37:08.416883Z"}
+{"id":"019fe326-d321-72af-9ae3-8024ecd10a69","issue_id":"ircd-s2op.1","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed: Changed ch.server.mu to ev.target.mu in evKick handler to protect client.channels correctly","created_at":"2026-08-08T20:53:20.289176Z"}

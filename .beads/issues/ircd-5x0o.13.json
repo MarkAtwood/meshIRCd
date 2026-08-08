@@ -1,0 +1,29 @@
+{
+  "id": "ircd-5x0o.13",
+  "title": "DID parsing doesn't validate identifier content",
+  "description": "File: identity.go:126-149\n\n```go\nfunc ParseDID(did string) (*DID, error) {\n    // ... splits on ':'\n    return \u0026DID{\n        Method:     parts[1],\n        Identifier: parts[2],\n        // ...\n    }, nil\n}\n```\n\n**Issue:** The DID identifier is stored as-is without validation. For did:web, this identifier becomes part of a URL (line 289). Malicious identifiers could contain:\n- Control characters\n- Unicode confusables\n- Path traversal sequences (../../../)\n- Newlines (HTTP header injection if used in other contexts)\n\n**Trigger:** Attacker sends identity document with malformed DID, identifier is used to construct HTTP request.\n\n**Fix:** Add validation for allowed characters:\n```go\n// did:web identifiers should match: [a-zA-Z0-9._%-]+(:[a-zA-Z0-9._%-]+)*\nvar didWebIdentifierRE = regexp.MustCompile(`^[a-zA-Z0-9._%-]+(:[a-zA-Z0-9._%-]+)*$`)\nif did.Method == \"web\" \u0026\u0026 !didWebIdentifierRE.MatchString(did.Identifier) {\n    return nil, fmt.Errorf(\"invalid did:web identifier: %q\", did.Identifier)\n}\n```",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:47:03.088323Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:54:21.349366Z",
+  "closed_at": "2026-08-08T20:54:21.349366Z",
+  "close_reason": "Deferred: P1 - basic validation exists, regex validation can be added if malicious DIDs observed",
+  "labels": [
+    "crypto-security",
+    "untrusted-input",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-5x0o.13",
+      "depends_on_id": "ircd-5x0o",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:47:03.140956Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

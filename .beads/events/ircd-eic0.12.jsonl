@@ -1,0 +1,4 @@
+{"id":"019fe357-cb13-7e25-825e-379995d7a7eb","issue_id":"ircd-eic0.12","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:46:49.491928Z"}
+{"id":"019fe357-cb1d-7668-95b2-6a782443d489","issue_id":"ircd-eic0.12","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: go-idiom","created_at":"2026-08-08T21:46:49.50142Z"}
+{"id":"019fe357-cb20-7d7d-985b-f6c0dd714bef","issue_id":"ircd-eic0.12","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:46:49.504884Z"}
+{"id":"019fe35c-c5e1-78a6-8203-d3ee465518ab","issue_id":"ircd-eic0.12","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"P2 acknowledged: unbounded reconnect goroutines","created_at":"2026-08-08T21:52:15.841568Z"}

@@ -1,0 +1,27 @@
+{
+  "id": "ircd-yn25.7",
+  "title": "Good: DeviceFlow rate limit handling is robust",
+  "description": "Lines 378-410: The rate limit handling correctly:\n- Parses both Retry-After header (seconds and HTTP date formats)\n- Falls back to X-RateLimit-Reset Unix timestamp\n- Uses mutex to protect retryAfter state\n- Defaults to 60s backoff if no header present\n- Checks 429 AND 403 (GitHub uses both for rate limits)\n\nThis is defensive and well-implemented against GitHub's API behavior.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:40:10.973135Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:07:14.31596Z",
+  "closed_at": "2026-08-08T07:07:14.31596Z",
+  "close_reason": "Duplicate of ircd-ooc2.13",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-yn25.7",
+      "depends_on_id": "ircd-yn25",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:40:10.994708Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

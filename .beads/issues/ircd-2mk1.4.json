@@ -1,0 +1,30 @@
+{
+  "id": "ircd-2mk1.4",
+  "title": "Error handling: scanner errors silently discarded in readLoop",
+  "description": "Location: main.go:325-348. After scanner.Scan() returns false, scanner.Err() is never checked. If the connection closes due to an actual error (not EOF), the error is lost. Add: if err := scanner.Err(); err != nil { log.Printf(...) } after the for loop.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:16:16.421629Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:27:12.498692Z",
+  "started_at": "2026-08-08T07:22:05.24434Z",
+  "closed_at": "2026-08-08T07:27:12.498692Z",
+  "close_reason": "Closed",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-2mk1.4",
+      "depends_on_id": "ircd-2mk1",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:16:16.442419Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

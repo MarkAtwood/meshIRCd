@@ -1,0 +1,4 @@
+{"id":"019fe353-72cb-7d6d-a545-304669cd91f5","issue_id":"ircd-8osl.2","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:42:04.747881Z"}
+{"id":"019fe353-72d1-7efb-9577-6a8f921d38f0","issue_id":"ircd-8osl.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T21:42:04.753982Z"}
+{"id":"019fe353-72d6-729b-abb1-9b8db84ddc5c","issue_id":"ircd-8osl.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:42:04.758171Z"}
+{"id":"019fe35c-22a3-7465-af55-e2b7dafdec9b","issue_id":"ircd-8osl.2","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in convergence iteration 4: SASL buffer check for final chunk (same as ircd-kb6u.1)","created_at":"2026-08-08T21:51:34.051289Z"}

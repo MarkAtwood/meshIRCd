@@ -1,0 +1,4 @@
+{"id":"019fe01a-0f77-7753-aa03-0c560c5260fe","issue_id":"ircd-uiju.16","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T06:40:32.119481Z"}
+{"id":"019fe01a-0f7e-76f1-87f3-179a6ed3bcee","issue_id":"ircd-uiju.16","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: readability","created_at":"2026-08-08T06:40:32.126455Z"}
+{"id":"019fe01a-0f82-71e8-8d66-0a656bf4462f","issue_id":"ircd-uiju.16","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T06:40:32.130126Z"}
+{"id":"019fe0a5-fdb7-7e19-a050-95ca2ac15f01","issue_id":"ircd-uiju.16","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Already correct: pollGitHubAuth uses defer ticker.Stop() which handles all exit paths properly","created_at":"2026-08-08T09:13:22.615924Z"}

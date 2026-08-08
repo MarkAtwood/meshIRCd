@@ -1,0 +1,34 @@
+{
+  "id": "ircd-x21z.2",
+  "title": "SASL OAUTHBEARER mechanism",
+  "description": "RFC 7628 SASL OAUTHBEARER for users with existing GitHub tokens.\n\n**Flow:**\n1. AUTHENTICATE OAUTHBEARER\n2. Client sends: base64(n,,\\x01auth=Bearer \u003ctoken\u003e\\x01\\x01)\n3. Server validates token with GitHub API\n4. Success: 903 + set identity\n5. Failure: 904\n\n**Token validation:**\n- GET https://api.github.com/user\n- Authorization: Bearer \u003ctoken\u003e\n- Extract 'login' for nick, 'id' for stable identifier\n\n**Depends on:** ircd-x21z.1 (OAuth infrastructure)",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:15:09.912062Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T06:30:37.319843Z",
+  "started_at": "2026-08-08T06:27:35.434484Z",
+  "closed_at": "2026-08-08T06:30:37.319843Z",
+  "close_reason": "Closed",
+  "dependencies": [
+    {
+      "issue_id": "ircd-x21z.2",
+      "depends_on_id": "ircd-x21z",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:15:09.924505Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    },
+    {
+      "issue_id": "ircd-x21z.2",
+      "depends_on_id": "ircd-x21z.1",
+      "type": "blocks",
+      "created_at": "2026-08-08T06:15:43.984258Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

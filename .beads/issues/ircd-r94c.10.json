@@ -1,0 +1,28 @@
+{
+  "id": "ircd-r94c.10",
+  "title": "UpdateVector copies map by reference",
+  "description": "discovery.go:505-509 — UpdateVector assigns the passed map directly to p.Vector. If the caller modifies the map after calling UpdateVector, it affects the Peer's internal state. Should deep-copy: p.Vector = make(map[string]int64, len(v)); for k, val := range v { p.Vector[k] = val }.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:19:38.330668Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:35:01.813741Z",
+  "closed_at": "2026-08-08T21:35:01.813741Z",
+  "close_reason": "Fixed in convergence iteration 3: Added deep copy in UpdateVector",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-r94c.10",
+      "depends_on_id": "ircd-r94c",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:19:38.376828Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

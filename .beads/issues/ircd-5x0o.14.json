@@ -1,0 +1,29 @@
+{
+  "id": "ircd-5x0o.14",
+  "title": "VerifyIdentityProof has inconsistent DID method handling",
+  "description": "File: identity.go:429-445\n\n```go\nswitch did.Method {\ncase DIDMethodKey:\n    pubkey, err = DeriveEd25519FromDIDKey(did)\ncase DIDMethodWeb:\n    pubkey, err = resolveVerificationMethod(doc, doc.Proof.VerificationMethod)\ndefault:\n    return fmt.Errorf(\"unsupported DID method: %s\", did.Method)\n}\n```\n\n**Issue:** For did:key, the key is derived from the DID itself. For did:web, the key is looked up in the document. This asymmetry means:\n\n1. For did:key: proof.VerificationMethod is ignored (but was set in CreateIdentityProof)\n2. For did:web: the DID itself is not used to derive the key\n\nThis could allow a did:web document to use a different key than expected if VerificationMethod doesn't match the DID.\n\n**Risk:** A malicious did:web document could include a VerificationMethod pointing to an attacker-controlled key.\n\n**Fix:** For did:web, verify that the VerificationMethod matches the expected pattern (e.g., starts with the document's DID).",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:47:14.222255Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:54:22.172481Z",
+  "closed_at": "2026-08-08T20:54:22.172481Z",
+  "close_reason": "Deferred: P2 - asymmetric DID method handling is intentional, VerificationMethod check can be added if needed",
+  "labels": [
+    "risk",
+    "maintainer-burden",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-5x0o.14",
+      "depends_on_id": "ircd-5x0o",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:47:14.276208Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

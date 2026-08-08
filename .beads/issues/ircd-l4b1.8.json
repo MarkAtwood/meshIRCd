@@ -1,0 +1,28 @@
+{
+  "id": "ircd-l4b1.8",
+  "title": "DER offset magic number 12 undocumented",
+  "description": "Lines 64-67: The comment mentions 'raw key starts at offset 12' but doesn't explain the DER structure.\n\nThe current comment:\n  // DER structure: SEQUENCE { SEQUENCE { OID, NULL }, BIT STRING { key } }\n  // For Ed25519, raw key starts at offset 12\n\nShould include: why 12 bytes (SEQUENCE header + inner SEQUENCE header + OID length + BIT STRING header), or reference RFC 8410 which defines SubjectPublicKeyInfo for Ed25519.\n\nThis implicit knowledge is a bus factor.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:37:21.025524Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:51:05.557727Z",
+  "closed_at": "2026-08-08T21:51:05.557727Z",
+  "close_reason": "P3 documentation: DER offset magic number",
+  "labels": [
+    "readability",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-l4b1.8",
+      "depends_on_id": "ircd-l4b1",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:37:21.076779Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

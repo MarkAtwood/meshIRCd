@@ -1,0 +1,27 @@
+{
+  "id": "ircd-2ub0.3",
+  "title": "github.go: Well-structured rate limiting and mutex guards",
+  "description": "The rate limiting implementation correctly handles both Retry-After header and X-RateLimit-Reset, with clock skew protection (returns 1s minimum if computed duration is \u003c= 0). Mutex usage is consistent: DeviceFlow.mu guards retryAfter, GitHubOAuthManager.mu guards the pending map. CancelAuth is correctly idempotent - checks existence under lock, closes channel, deletes entry. GetPending returns a defensive copy to prevent data races. These patterns are worth preserving.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:17:01.775217Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:24:26.3024Z",
+  "closed_at": "2026-08-08T09:24:26.3024Z",
+  "close_reason": "Positive finding - no fix needed",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-2ub0.3",
+      "depends_on_id": "ircd-2ub0",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:17:01.815708Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

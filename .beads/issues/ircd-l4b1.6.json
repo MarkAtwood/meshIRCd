@@ -1,0 +1,28 @@
+{
+  "id": "ircd-l4b1.6",
+  "title": "Broadcast ignores write errors silently",
+  "description": "Line 610: Write errors are discarded with _, _. If a peer connection is broken, write will fail but no action is taken.\n\nThis could leave a stale 'Connected' state on a peer with a dead connection. Should either:\n- Check error and trigger reconnection or mark peer as disconnected\n- At minimum, log the failure for debugging\n\nNot P0 because broadcast is best-effort, but connection health tracking suffers.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:37:12.852793Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:51:04.308939Z",
+  "closed_at": "2026-08-08T21:51:04.308939Z",
+  "close_reason": "P2 acknowledged: Broadcast ignores write errors",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-l4b1.6",
+      "depends_on_id": "ircd-l4b1",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:37:12.903116Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

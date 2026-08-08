@@ -1,0 +1,4 @@
+{"id":"019fe00e-24be-7c6b-80f1-b160872c9eaf","issue_id":"ircd-z5fk.21","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T06:27:31.134815Z"}
+{"id":"019fe00e-24c4-76ba-9582-568b7ed6185f","issue_id":"ircd-z5fk.21","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: go-idiom","created_at":"2026-08-08T06:27:31.140442Z"}
+{"id":"019fe00e-24c7-7603-aed5-a639d3264e03","issue_id":"ircd-z5fk.21","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T06:27:31.143394Z"}
+{"id":"019fe032-6592-77fe-8997-9eff49aa60d0","issue_id":"ircd-z5fk.21","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Duplicate of ircd-00bk.18","created_at":"2026-08-08T07:07:07.026524Z"}

@@ -1,0 +1,19 @@
+{
+  "id": "ircd-s6ts",
+  "title": "Review: IRCD 2026-08-08 discovery.go",
+  "description": "Single-file review of discovery.go.\n\n**Summary:**\n- P1 (should fix): 2\n- P2 (worth fixing): 4\n- P3 (polish/positive): 2\n\n**Review confidence:** 15% chance of missed bug.\n\n**Least confident areas:**\n- Race conditions in SyncPeers (mutex held during iteration, but goroutines escape)\n- Interaction between LoadCached and concurrent Fetch calls\n\n**Would raise confidence if:**\n- Review of callers to understand context/cancellation requirements\n- Race detector testing (-race) on connection lifecycle",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:40:41.319001Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:11:28.598441Z",
+  "started_at": "2026-08-08T21:40:44.781166Z",
+  "closed_at": "2026-08-08T22:11:28.598441Z",
+  "close_reason": "Review epic complete",
+  "labels": [
+    "review"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "ircd-6vkn.6",
+  "title": "Close() error values unchecked in cleanup paths",
+  "description": "**Files:** main.go:1272, main.go:3125, discovery.go:224, discovery.go:314, discovery.go:442, discovery.go:491, peer.go:171, peer.go:244, peer.go:436\n\n**Issue:** Multiple Close() calls ignore the error return value. While Close errors on read-side resources are generally safe to ignore (data already consumed), Close errors on write-side resources can indicate data loss.\n\nPer Go review checklist: errcheck exclusions for Close in defer are acceptable when documented, but these are not in defers with explicit _ assignment.\n\n**Fix:** For critical write paths, check Close() error. For read paths and cleanup, use `_ = resource.Close()` to document intentional discard.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:56:12.768986Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:14:21.757121Z",
+  "closed_at": "2026-08-08T21:14:21.757121Z",
+  "close_reason": "Fixed in convergence iteration 2 - added explicit _ = discard for Close() calls",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-6vkn.6",
+      "depends_on_id": "ircd-6vkn",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:56:12.814028Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

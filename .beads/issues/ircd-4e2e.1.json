@@ -1,0 +1,28 @@
+{
+  "id": "ircd-4e2e.1",
+  "title": "github.go: RateLimitError type design worth preserving",
+  "description": "The RateLimitError type (lines 177-188) wraps ErrRateLimited sentinel while exposing RetryAfter duration. This lets callers use either:\n- errors.Is(err, ErrRateLimited) for simple rate-limit detection\n- errors.As(err, \u0026rlErr) to extract backoff duration\n\nDefend against \"simplification\" to a plain sentinel error - the duration field is essential for proper backoff.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:40:07.70708Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:53:41.622373Z",
+  "closed_at": "2026-08-08T20:53:41.622373Z",
+  "close_reason": "Positive finding - no fix needed, good pattern acknowledged",
+  "labels": [
+    "review",
+    "go-idiom"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-4e2e.1",
+      "depends_on_id": "ircd-4e2e",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:40:07.749079Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

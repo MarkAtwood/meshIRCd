@@ -1,0 +1,29 @@
+{
+  "id": "ircd-stq1.2",
+  "title": "Reconnect goroutines have no lifecycle tracking",
+  "description": "**File:** federation.go:286-290 (syncPeers) and 312 (handlePeerDisconnect)\n\n**Locations:**\n- Line 286-290: `go func(p *PeerConnection) { ... go p.ReconnectWithBackoff(...) }`\n- Line 312: `go peer.ReconnectWithBackoff(fm.tlsCert)`\n\n**Problem:** These goroutines are fire-and-forget with no WaitGroup, no context cancellation, and no shutdown check. If `Stop()` is called while reconnection is in backoff sleep, these goroutines will:\n1. Continue sleeping\n2. Attempt to connect after Stop() returned\n3. Access potentially-closed peer connections or nil pointers\n\n**Trigger:** Call `Stop()` during reconnection backoff (e.g., network partition causing reconnect loop, then operator restarts server).\n\n**Fix:** Pass a `context.Context` derived from server context to `ReconnectWithBackoff()`. Check `stopCh` or context before each reconnect attempt. Use WaitGroup to track outstanding reconnect goroutines.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:48:53.450831Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:05:32.87495Z",
+  "closed_at": "2026-08-08T07:05:32.87495Z",
+  "close_reason": "Duplicate of ircd-jz2k.1",
+  "labels": [
+    "correctness",
+    "goroutine-leak",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-stq1.2",
+      "depends_on_id": "ircd-stq1",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:48:53.486839Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

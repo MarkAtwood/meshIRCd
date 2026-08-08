@@ -1,0 +1,30 @@
+{
+  "id": "ircd-jz2k.4",
+  "title": "processFullSyncUsers acquires/releases lock per user - TOCTOU and inefficient",
+  "description": "Location: federation.go lines 1040-1053\n\nIn processFullSyncUsers, the lock is acquired and released for each user individually:\n\n```go\nfor _, u := range users {\n    // ... extract fields ...\n    \n    fm.mu.Lock()\n    fm.remoteUsers[userURN] = \u0026RemoteUser{...}\n    fm.mu.Unlock()\n}\n```\n\nProblems:\n1. Inefficient: N lock/unlock cycles for N users\n2. TOCTOU: Between processing user A and user B, another goroutine could modify remoteUsers, leading to inconsistent state\n3. No atomicity: If sync fails mid-way, partial state is committed\n\nThe similar pattern in handleNickChange (lines 669-678) at least does the delete+add atomically under one lock.\n\nFailure scenario: During full sync with 1000 users, a nick collision check runs between users 500 and 501, sees partial state, makes wrong decision.\n\nFix: Batch the entire sync under one lock acquisition, or use a separate staging map that replaces the live map atomically.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:46:01.175722Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:51:28.710276Z",
+  "started_at": "2026-08-08T08:33:36.919056Z",
+  "closed_at": "2026-08-08T08:51:28.710276Z",
+  "close_reason": "Fixed in cleanup workflow",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-jz2k.4",
+      "depends_on_id": "ircd-jz2k",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:46:01.202011Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

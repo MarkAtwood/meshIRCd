@@ -1,0 +1,28 @@
+{
+  "id": "ircd-wieh.9",
+  "title": "notifyRemoteQuit iterates all channels even if user is in none",
+  "description": "Lines 1116-1130: When a remote user quits, notifyRemoteQuit collects all channels and sends evRemoteQuit to every channel's event queue:\n```go\nfor _, ch := range chans {\n    ch.events \u003c- evRemoteQuit{...}\n}\n```\n\nEach channel then checks if the user is a member and discards the event if not (handleRemoteQuit at line 1564 just deletes from remoteMembers, which is a no-op if user wasn't a member).\n\nTrigger: Server with many channels, remote user was in only one\nBad behavior: O(channels) event sends instead of O(user's channels). On a large server this creates unnecessary channel event queue traffic.\n\nFix: Track which channels each remote user is in, only notify those channels.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:16:37.919231Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:05:23.851829Z",
+  "closed_at": "2026-08-08T07:05:23.851829Z",
+  "close_reason": "Duplicate of ircd-bgo5.8",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-wieh.9",
+      "depends_on_id": "ircd-wieh",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:16:37.951269Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

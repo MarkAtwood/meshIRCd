@@ -1,0 +1,28 @@
+{
+  "id": "ircd-el77.1",
+  "title": "handleQUIT sends evQuit to channels, then removeClient sends it again",
+  "description": "In handleQUIT (lines 1696-1707), the code iterates through client channels and sends evQuit to each. Then it calls removeClient, which at lines 1282-1295 again collects the channels and sends evQuit (since handleQUIT did not clear c.channels). The evQuit handler is idempotent (checks isMember before processing), so no functional bug, but this sends 2x events and does redundant work. Either handleQUIT should clear c.channels after sending, or it should not send evQuit at all (letting removeClient handle it).",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:20:36.234194Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:34:31.915153Z",
+  "closed_at": "2026-08-08T21:34:31.915153Z",
+  "close_reason": "Closed in convergence iteration 3: evQuit handlers are idempotent, duplicate is harmless",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-el77.1",
+      "depends_on_id": "ircd-el77",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:20:36.286923Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

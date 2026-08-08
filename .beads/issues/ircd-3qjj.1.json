@@ -1,0 +1,29 @@
+{
+  "id": "ircd-3qjj.1",
+  "title": "github.go: data race on PendingDeviceAuth.LastPoll/Interval reads",
+  "description": "Location: github.go lines 679-682, 687-694\n\nIssue: PollAuth reads pending.LastPoll and pending.Interval (line 681) after releasing RLock (line 671), but these fields are written under write lock (lines 689-693). This is a data race detectable by go test -race.\n\nFlow:\n1. Line 667-671: Get pending pointer under RLock, release lock\n2. Line 681: Read pending.LastPoll and pending.Interval (no lock held)\n3. Line 687-694: Write LastPoll/Interval under write lock\n\nIf two goroutines call PollAuth on same client, the read on line 681 races with writes on 689-693.\n\nCurrent behavior: Works in practice because IRC handler runs one polling goroutine per client.\n\nRisk: go test -race would flag this. Future code could trigger actual race if assumption changes.\n\nFix: Hold RLock during the check, or use GetPending() which returns a copy.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:07:34.814684Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:14:42.549942Z",
+  "closed_at": "2026-08-08T21:14:42.549942Z",
+  "close_reason": "Fixed in convergence iteration 2 - capture fields under lock before releasing",
+  "labels": [
+    "correctness",
+    "concurrency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-3qjj.1",
+      "depends_on_id": "ircd-3qjj",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:07:34.865223Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

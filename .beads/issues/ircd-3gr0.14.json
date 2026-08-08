@@ -1,0 +1,28 @@
+{
+  "id": "ircd-3gr0.14",
+  "title": "No timeout on SASL session allows state to hang forever",
+  "description": "**Location:** ircv3.go SASLSession handling\n\n**Bug:** If a client initiates SASL (e.g., selects PLAIN mechanism) but never sends the auth data, the sasl.State remains in SASLWaitingResponse forever. There is no timeout to clean up abandoned SASL sessions.\n\n**Impact:**\n- Client connection stays in limbo state\n- Resources allocated for SASL session never freed\n- For GitHub flow: even though the device code has an expiry, a client could start auth, never complete GitHub side, and never send \"*\" to abort\n\n**Fix:** Add a timer when entering SASLWaitingResponse or SASLGitHubPending. If no progress within N seconds, reset sasl state and send SASLABORTED.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:49:16.250173Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:06:54.645368Z",
+  "closed_at": "2026-08-08T09:06:54.645368Z",
+  "close_reason": "Closed",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-3gr0.14",
+      "depends_on_id": "ircd-3gr0",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:49:16.276659Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

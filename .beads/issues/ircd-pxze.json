@@ -1,0 +1,19 @@
+{
+  "id": "ircd-pxze",
+  "title": "Review: IRCD github.go 2026-08-08",
+  "description": "Review of github.go (GitHub OAuth device flow implementation).\n\nReview confidence: 15% chance of missed bug.\nLeast confident areas: Rate limit synchronization across GitHubClient and DeviceFlow when they share http.Client but have separate retryAfter state.\nWould raise confidence if: Integration tests exercising rate limit scenarios with multiple concurrent auth flows.\n\nFindings filed: 6 (1 P2 efficiency, 2 P3 efficiency/elegance, 3 P3 decisions/good)",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:45:04.98438Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:54:42.978141Z",
+  "started_at": "2026-08-08T20:45:09.330557Z",
+  "closed_at": "2026-08-08T20:54:42.978141Z",
+  "close_reason": "Fixed all actionable child issues",
+  "labels": [
+    "review"
+  ]
+}

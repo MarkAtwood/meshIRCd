@@ -1,0 +1,29 @@
+{
+  "id": "ircd-epw2.3",
+  "title": "ircv3.go:55 passwords stored in plaintext",
+  "description": "Account.Password is stored as plaintext string. The ponytail comment acknowledges this (see ircd-0vz7.13), but plaintext password storage is a P1 security issue that should be tracked.\n\nLocation: ircv3.go:55\nImpact: Password disclosure if database/memory is compromised\n\nFix: Use argon2id or bcrypt for password hashing. The ponytail reference ircd-0vz7.13 should be resolved.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:36:13.395975Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:38:42.624961Z",
+  "closed_at": "2026-08-08T08:38:42.624961Z",
+  "close_reason": "Acknowledged: already tracked via ponytail comment referencing ircd-0vz7.13",
+  "labels": [
+    "crypto-security",
+    "storage",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-epw2.3",
+      "depends_on_id": "ircd-epw2",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:36:13.431396Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

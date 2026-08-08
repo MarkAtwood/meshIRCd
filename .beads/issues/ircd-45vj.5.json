@@ -1,0 +1,28 @@
+{
+  "id": "ircd-45vj.5",
+  "title": "handleRemoteNickChange broadcasts incomplete prefix",
+  "description": "Line 1911: handleRemoteNickChange sends NICK message with prefix 'oldNick!unknown@unknown' instead of using the actual user's ident and host. The remote user is already updated in fm.remoteUsers by handleNickChange before this handler runs, so the full prefix should be available. The remote user should be looked up to construct the proper prefix.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T07:24:39.850682Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:07:12.035541Z",
+  "closed_at": "2026-08-08T09:07:12.035541Z",
+  "close_reason": "Closed",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-45vj.5",
+      "depends_on_id": "ircd-45vj",
+      "type": "parent-child",
+      "created_at": "2026-08-08T07:24:39.883942Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

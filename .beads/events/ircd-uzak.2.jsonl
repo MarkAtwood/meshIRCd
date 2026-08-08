@@ -1,0 +1,4 @@
+{"id":"019fe042-9565-79e7-8936-539de7af6034","issue_id":"ircd-uzak.2","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T07:24:47.845649Z"}
+{"id":"019fe042-956a-7dcf-8343-912108d815e7","issue_id":"ircd-uzak.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T07:24:47.850905Z"}
+{"id":"019fe042-956d-7ca6-9ff8-d80487166270","issue_id":"ircd-uzak.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T07:24:47.853829Z"}
+{"id":"019fe079-4396-7747-a00a-1b68abe9375a","issue_id":"ircd-uzak.2","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Duplicate of ircd-uiju.3 (SASL state race condition)","created_at":"2026-08-08T08:24:31.382478Z"}

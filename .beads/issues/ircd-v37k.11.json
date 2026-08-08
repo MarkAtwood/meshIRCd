@@ -1,0 +1,30 @@
+{
+  "id": "ircd-v37k.11",
+  "title": "Error handling: federation key errors logged but not actionable",
+  "description": "Location: main.go:3178-3195\n\nFederation key loading logs errors but continues silently:\n```go\nfedKeyData, err := os.ReadFile(fedKeyPath)\nif err != nil {\n    log.Printf(\"Federation key not found at %s; federation disabled\", fedKeyPath)\n} else {\n    block, _ := pem.Decode(fedKeyData)\n    if block == nil {\n        log.Printf(\"Federation key invalid PEM; federation disabled\")\n    } else {\n        key, err := x509.ParsePKCS8PrivateKey(block.Bytes)\n        if err != nil {\n            log.Printf(\"Federation key parse error: %v; federation disabled\", err)\n        }\n        // ...\n    }\n}\n```\n\nThe log messages say 'federation disabled' but:\n1. No instructions on how to fix\n2. No guidance on using --init to generate keys\n3. Server continues running, user may not notice federation is off\n\nRecommendation: Add 'run --init to generate' or similar actionable guidance.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:16:52.352769Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:05:01.102531Z",
+  "started_at": "2026-08-08T09:04:53.295873Z",
+  "closed_at": "2026-08-08T09:05:01.102531Z",
+  "close_reason": "Closed",
+  "labels": [
+    "readability",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-v37k.11",
+      "depends_on_id": "ircd-v37k",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:16:52.376788Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

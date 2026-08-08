@@ -1,0 +1,4 @@
+{"id":"019fe025-e764-7052-82bc-0cb01b5893d9","issue_id":"ircd-0vz7.10","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T06:53:28.292021Z"}
+{"id":"019fe025-e769-7c38-9cdd-7f24e5a3efe8","issue_id":"ircd-0vz7.10","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: readability","created_at":"2026-08-08T06:53:28.297802Z"}
+{"id":"019fe025-e76c-7484-8a35-efd052f95588","issue_id":"ircd-0vz7.10","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T06:53:28.300296Z"}
+{"id":"019fe0a5-b7eb-7320-affe-9216a3f3cc5b","issue_id":"ircd-0vz7.10","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Already fixed: FormatTags sorts keys for deterministic output","created_at":"2026-08-08T09:13:04.747206Z"}

@@ -1,0 +1,5 @@
+{"id":"019fe356-eb2d-7b94-9cd2-7704cebfd27b","issue_id":"ircd-5tcv.3","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:45:52.17376Z"}
+{"id":"019fe356-eb35-77eb-9269-8e0d1b1256b0","issue_id":"ircd-5tcv.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T21:45:52.181519Z"}
+{"id":"019fe356-eb39-7320-94ac-fdebafa37cad","issue_id":"ircd-5tcv.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: concurrency","created_at":"2026-08-08T21:45:52.185206Z"}
+{"id":"019fe356-eb3c-7b46-ac7d-3f558e84e5c7","issue_id":"ircd-5tcv.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:45:52.18874Z"}
+{"id":"019fe35c-eb83-7dcf-81da-611dd01950d6","issue_id":"ircd-5tcv.3","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"P1 acknowledged: SyncPeers goroutine tracking (same as ircd-l4b1.3)","created_at":"2026-08-08T21:52:25.475906Z"}

@@ -1,0 +1,29 @@
+{
+  "id": "ircd-3gr0.5",
+  "title": "SASL PLAIN password comparison vulnerable to timing attack",
+  "description": "ircv3.go:507 — Plaintext password comparison `account.Password != password` is vulnerable to timing side-channel attacks.\n\nComment notes 'ponytail: simple password check, production would use argon2/bcrypt' — but even with hashed passwords, the comparison should use subtle.ConstantTimeCompare to prevent timing attacks that leak password length/prefix.\n\nCurrent risk: Low (PLAIN auth is opt-in, most users use EXTERNAL/OAUTHBEARER), but worth fixing before production.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:40:17.957038Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:33.176185Z",
+  "closed_at": "2026-08-08T07:04:33.176185Z",
+  "close_reason": "Duplicate of ircd-0vz7.2",
+  "labels": [
+    "crypto-security",
+    "side-channel",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-3gr0.5",
+      "depends_on_id": "ircd-3gr0",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:40:17.981883Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "1786171840778978000-1",
+  "issue_id": "ircd-stq1",
+  "author": "Mark Atwood",
+  "text": "Review confidence: 25% chance of missed bug.\n\nLeast confident areas:\n- PeerConnection/PeerRegistry implementation (not reviewed - separate file)\n- Discovery fetch timeout/cancellation behavior\n- Interaction between fm.mu and server.mu under contention\n- ReconnectWithBackoff implementation details\n\nWould raise confidence if:\n- Reviewed peer.go and discovery.go for context handling\n- Added integration tests with shutdown during reconnect\n- Traced lock acquisition order across all files",
+  "created_at": "2026-08-08T06:50:40.778978Z"
+}

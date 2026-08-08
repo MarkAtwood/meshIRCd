@@ -1,0 +1,32 @@
+{
+  "id": "ircd-00bk.22",
+  "title": "No URN format validation on incoming federation messages",
+  "description": "Location: federation.go - multiple handlers (handleUserOnline line 607, handlePrivateMessage line 858, handleNickChange line 673, handleKick line 746, etc.)\n\nBug: URN strings received from peer servers are parsed by splitting on ':' without first validating they conform to the expected 'urn:irc:*' format.\n\nExample vulnerable code (line 607-609):\n```go\nparts := strings.Split(userURN, \":\")\nserver := \"\"\nif len(parts) \u003e= 4 {\n    server = parts[3]\n}\n```\n\nA malicious peer could send a URN like 'evil:payload:injection:victim.com:nick' which would extract 'victim.com' as the server field, potentially causing:\n- Incorrect server attribution\n- User-to-server ownership validation bypass (isUserOwnedByOrigin could be fooled)\n- Cross-server data contamination\n\nFix: Add a validateURN() helper that:\n1. Checks prefix is 'urn:irc:'\n2. Validates the expected number of parts for each URN type (user, channel, server)\n3. Returns error for malformed URNs\n\nCall validateURN() at the start of each handler before parsing.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:56:41.472657Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:51:16.724211Z",
+  "started_at": "2026-08-08T08:29:00.625568Z",
+  "closed_at": "2026-08-08T08:51:16.724211Z",
+  "close_reason": "Fixed in cleanup workflow",
+  "labels": [
+    "correctness",
+    "untrusted-input",
+    "federation",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-00bk.22",
+      "depends_on_id": "ircd-00bk",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:56:41.511671Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

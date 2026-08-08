@@ -1,0 +1,28 @@
+{
+  "id": "ircd-5tcv.12",
+  "title": "GitHub API token logged on cache save failure (line 266-267)",
+  "description": "fmt.Printf with warning message is near code path where token is in scope. While the current code does not log the token, the pattern of using fmt.Printf for errors in methods that hold secrets (d.token) is risky. A future edit could accidentally include token in error context. Consider structured logging with explicit safe-field whitelist, or at minimum ensure token is never in scope when Printf is called.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:46:33.029027Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:52:31.164079Z",
+  "closed_at": "2026-08-08T21:52:31.164079Z",
+  "close_reason": "P2 acknowledged: token logging risk",
+  "labels": [
+    "crypto-security",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-5tcv.12",
+      "depends_on_id": "ircd-5tcv",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:46:33.086775Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

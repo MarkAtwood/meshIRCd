@@ -1,0 +1,19 @@
+{
+  "id": "ircd-3ee0",
+  "title": "Review: identity.go 2025-08-08",
+  "description": "Review confidence: 10% chance of missed bug.\nLeast confident areas: CanonicalJSON function (defined in s2s.go, not reviewed), integration paths (how challenges are issued and validated end-to-end).\nWould raise confidence if: Full integration test of auth flow, review of CanonicalJSON implementation, static analysis coverage.\n\nRound 2 findings: 2 new bugs (1 P1 challenge bypass, 1 P2 document ID validation)\n\nSummary by priority:\n- P0: 1 (DNS rebinding SSRF)\n- P1: 3 (metadata check, redirect bypass, challenge timestamp bypass)\n- P2: 3 (multicodec handling, http.Client per call, document ID validation)  \n- P3: 3 (positive: JSON depth, Data Integrity, base58 codec)\n\nTotal: 10 findings (7 bugs, 3 positive decisions)",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:55:22.949213Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:14:31.485043Z",
+  "started_at": "2026-08-08T20:55:23.281352Z",
+  "closed_at": "2026-08-08T21:14:31.485043Z",
+  "close_reason": "Fixed in convergence iteration 2 - all child issues resolved",
+  "labels": [
+    "review"
+  ]
+}

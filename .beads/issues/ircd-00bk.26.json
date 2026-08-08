@@ -1,0 +1,31 @@
+{
+  "id": "ircd-00bk.26",
+  "title": "Tag value unescape order allows \\\\ + escape char to decode incorrectly",
+  "description": "In ircv3.go unescapeTagValue, the backslash unescape is done LAST but should be handled specially.\n\nLocation: ircv3.go:186-192\n\n```go\nfunc unescapeTagValue(s string) string {\n    s = strings.ReplaceAll(s, \"\\\\:\", \";\")\n    s = strings.ReplaceAll(s, \"\\\\s\", \" \")\n    s = strings.ReplaceAll(s, \"\\\\r\", \"\\r\")\n    s = strings.ReplaceAll(s, \"\\\\n\", \"\\n\")  // \u003c-- runs before \\\\\n    s = strings.ReplaceAll(s, \"\\\\\\\\\", \"\\\\\")\n    return s\n}\n```\n\nBug: Input `\\\\n` (escaped backslash + 'n') should decode to `\\n` (literal backslash + 'n'), but step 4 finds `\\n` inside `\\\\n` and converts it to backslash + LF (newline).\n\nExample: Value containing literal `\\n` (backslash-n, not newline):\n- Encoded: `\\\\n`\n- Current decode: `\\` + LF (wrong)\n- Expected: `\\` + 'n' (backslash followed by letter n)\n\nFix: Use placeholder approach:\n```go\nfunc unescapeTagValue(s string) string {\n    s = strings.ReplaceAll(s, \"\\\\\\\\\", \"\\x00\")\n    s = strings.ReplaceAll(s, \"\\\\:\", \";\")\n    s = strings.ReplaceAll(s, \"\\\\s\", \" \")\n    s = strings.ReplaceAll(s, \"\\\\r\", \"\\r\")\n    s = strings.ReplaceAll(s, \"\\\\n\", \"\\n\")\n    s = strings.ReplaceAll(s, \"\\x00\", \"\\\\\")\n    return s\n}\n```",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:57:24.963915Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:27:11.840327Z",
+  "started_at": "2026-08-08T07:13:02.374465Z",
+  "closed_at": "2026-08-08T07:27:11.840327Z",
+  "close_reason": "Closed",
+  "labels": [
+    "correctness",
+    "ircv3",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-00bk.26",
+      "depends_on_id": "ircd-00bk",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:57:25.001828Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

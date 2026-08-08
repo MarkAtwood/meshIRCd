@@ -1,0 +1,31 @@
+{
+  "id": "ircd-z5fk.2",
+  "title": "Data race: RemoteUser struct fields mutated while pointer is shared",
+  "description": "GetRemoteUser (line 1402) returns a pointer to the RemoteUser struct after releasing the RLock:\n\n```go\nfunc (fm *FederationManager) GetRemoteUser(nick string) *RemoteUser {\n    fm.mu.RLock()\n    defer fm.mu.RUnlock()\n    for _, ru := range fm.remoteUsers {\n        if strings.EqualFold(ru.Nick, nick) {\n            return ru  // Pointer escapes lock scope\n        }\n    }\n    return nil\n}\n```\n\nMultiple handlers mutate RemoteUser fields while holding the write lock (handleNickChange line 651-656, handleIdentityUpdate line 1347-1373). After GetRemoteUser returns, the caller can access these fields while another goroutine modifies them.\n\nLocations with mutable access:\n- handleNickChange: ru.Nick, ru.URN\n- handleIdentityUpdate: ru.Identity, ru.DID\n- handleUserOnline: initial population\n\nFix options:\n1. Return a copy of RemoteUser instead of a pointer\n2. Use per-user fine-grained locking\n3. Make RemoteUser fields atomic or read-only after creation",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:25:21.465229Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:51:16.24295Z",
+  "started_at": "2026-08-08T08:30:18.422425Z",
+  "closed_at": "2026-08-08T08:51:16.24295Z",
+  "close_reason": "Fixed in cleanup workflow",
+  "labels": [
+    "correctness",
+    "concurrency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-z5fk.2",
+      "depends_on_id": "ircd-z5fk",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:25:21.491618Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

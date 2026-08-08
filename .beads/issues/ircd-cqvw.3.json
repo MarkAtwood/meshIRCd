@@ -1,0 +1,28 @@
+{
+  "id": "ircd-cqvw.3",
+  "title": "Account auto-registration has check-then-act race",
+  "description": "Location: ircv3.go:414-426, authExternal()\n\n```go\naccount := h.accounts.GetByDID(did)\nif account == nil {\n    // Auto-register: create account with this DID\n    account = \u0026Account{\n        Name: c.Nick(),\n        DID:  did,\n    }\n    h.accounts.Register(account)\n}\n```\n\n**Trigger:** Two connections with the same DID (same TLS client cert) authenticate simultaneously.\n\n**Wrong behavior:** Both goroutines see `account == nil`, both create accounts with the same DID but potentially different Nick values. The second Register() overwrites the first in `byDID` map, but both may exist in `accounts` map under different names.\n\n**Result:** Inconsistent state - two account names pointing to same DID, or one DID mapped to wrong account name.\n\n**Fix:** Use a Register-or-get pattern with the lock held:\n```go\nfunc (s *AccountStore) RegisterOrGet(account *Account) *Account {\n    s.mu.Lock()\n    defer s.mu.Unlock()\n    if existing := s.byDID[account.DID]; existing != nil {\n        return existing\n    }\n    // ... register and return account\n}\n```",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:20:34.314558Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:34:42.387787Z",
+  "closed_at": "2026-08-08T21:34:42.387787Z",
+  "close_reason": "Fixed in convergence iteration 3: Added RegisterOrGet for atomic account registration",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-cqvw.3",
+      "depends_on_id": "ircd-cqvw",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:20:34.376116Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

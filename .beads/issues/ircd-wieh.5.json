@@ -1,0 +1,30 @@
+{
+  "id": "ircd-wieh.5",
+  "title": "handleNickChange updates remoteUsers map non-atomically, race with concurrent lookups",
+  "description": "Lines 649-658: handleNickChange performs delete + insert on the remoteUsers map while holding the lock, but the key changes from old URN to new URN. This is correct in isolation.\n\nHowever, line 644 calls checkNickCollision BEFORE acquiring the lock, and GetRemoteUser iterates the map to find users. If another goroutine is looking up the user by the old nick during the window between delete and insert, the lookup fails spuriously.\n\nMore critically: lines 649-658 hold fm.mu.Lock(), but line 661's notifyRemoteNickChange runs after the lock is released. If another nick change arrives for the same user before notifications complete, local clients may receive out-of-order NICK messages.\n\nTrigger: Rapid successive nick changes for the same remote user\nBad behavior: Spurious lookup failures, out-of-order nick change notifications to local clients",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:16:13.609962Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:45:49.987722Z",
+  "started_at": "2026-08-08T09:00:29.421823Z",
+  "closed_at": "2026-08-08T09:45:49.987722Z",
+  "close_reason": "Fixed in final cleanup round",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-wieh.5",
+      "depends_on_id": "ircd-wieh",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:16:13.630522Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "ircd-l4wy.7",
+  "title": "Unused functions should be removed",
+  "description": "Location: federation.go lines 1396, 1900\n\ngolangci-lint unused finding:\n```\nfederation.go:1396:30: func (*FederationManager).checkNickCollision is unused (unused)\nfederation.go:1900:6: func validateServerURN is unused (unused)\n```\n\nDead code increases maintenance burden and cognitive load. These functions should either be:\n1. Removed if truly unused\n2. Called from the appropriate places if they implement necessary functionality\n3. Kept with a TODO comment if planned for future use",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:36:18.284579Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:38:34.390132Z",
+  "closed_at": "2026-08-08T08:38:34.390132Z",
+  "close_reason": "Issue is in federation.go, not main.go - skipped per task scope",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-l4wy.7",
+      "depends_on_id": "ircd-l4wy",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:36:18.323726Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

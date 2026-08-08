@@ -1,0 +1,27 @@
+{
+  "id": "ircd-3qjj.2",
+  "title": "github.go: well-designed rate limit and cleanup patterns",
+  "description": "Several patterns in this code are worth preserving:\n\n1. sync.Once for Cancel channel close (lines 563-564, 717-719, 752-756) - Prevents double-close panic when CancelAuth and CleanupExpired race.\n\n2. RateLimitError type with Unwrap (lines 177-188) - Allows errors.As extraction of retry duration while still matching errors.Is(err, ErrRateLimited).\n\n3. GetPending returns defensive copy (lines 727-744) - Prevents data races on mutable fields while intentionally sharing the Cancel channel.\n\n4. Context-with-timeout for individual polls (lines 792-796) - Prevents hanging HTTP calls from blocking the overall flow.\n\n5. Connection pooling via shared GitHubClient (lines 29-53, 587-602) - Avoids TCP/TLS overhead per request.\n\nThese should be preserved if refactoring.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:07:58.058296Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:14:09.141581Z",
+  "closed_at": "2026-08-08T21:14:09.141581Z",
+  "close_reason": "Fixed in convergence iteration 2 - positive finding, no change needed",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-3qjj.2",
+      "depends_on_id": "ircd-3qjj",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:07:58.107762Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "ircd-l4b1.14",
+  "title": "Good: Deep copy in UpdateVector and GetMOTD",
+  "description": "Lines 504-510 and 345-355: Both methods correctly create deep copies to prevent callers from mutating internal state.\n\nUpdateVector copies input map into internal state.\nGetMOTD copies internal slice before returning.\n\nThis defensive copying is worth keeping - prevents subtle aliasing bugs.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:37:45.312386Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:51:08.95095Z",
+  "closed_at": "2026-08-08T21:51:08.95095Z",
+  "close_reason": "P3 positive finding: deep copy in UpdateVector and GetMOTD",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-l4b1.14",
+      "depends_on_id": "ircd-l4b1",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:37:45.356078Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

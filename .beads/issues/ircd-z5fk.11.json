@@ -1,0 +1,29 @@
+{
+  "id": "ircd-z5fk.11",
+  "title": "handleRemoteNickChange broadcasts malformed nick prefix",
+  "description": "handleRemoteNickChange (line 1678) constructs an IRC message with incomplete prefix:\n\n```go\nfunc handleRemoteNickChange(ch *Channel, ev evRemoteNickChange) {\n    msg := fmt.Sprintf(\":%s!unknown@unknown NICK %s\", ev.oldNick, ev.newNick)\n    for member := range ch.members {\n        member.Send(msg)\n    }\n}\n```\n\nThe prefix uses hardcoded \"unknown@unknown\" instead of the actual ident@host. This happens because evRemoteNickChange only carries oldNick/newNick strings, not the full RemoteUser.\n\nCompare to handleRemoteJoin which has the full RemoteUser and uses ev.user.Prefix().\n\nFix: pass RemoteUser in evRemoteNickChange, or look up the user by newNick after the nick change is applied.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:26:20.59097Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:05:22.022592Z",
+  "closed_at": "2026-08-08T07:05:22.022592Z",
+  "close_reason": "Duplicate of ircd-dntp.7",
+  "labels": [
+    "risk",
+    "maintainer-burden",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-z5fk.11",
+      "depends_on_id": "ircd-z5fk",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:26:20.616633Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

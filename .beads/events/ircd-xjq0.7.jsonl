@@ -1,0 +1,4 @@
+{"id":"019fe31d-5042-772b-96f1-33eba40f5385","issue_id":"ircd-xjq0.7","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T20:42:56.96247Z"}
+{"id":"019fe31d-5047-7436-bad9-2cfbfb27b7d3","issue_id":"ircd-xjq0.7","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T20:42:56.967276Z"}
+{"id":"019fe31d-504a-73c4-9566-c57794b84eea","issue_id":"ircd-xjq0.7","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T20:42:56.970247Z"}
+{"id":"019fe327-67ff-7af4-9565-87949125c4c6","issue_id":"ircd-xjq0.7","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Deferred: P1 - blocking send maintained for simplicity, timeout can be added if hangs observed","created_at":"2026-08-08T20:53:58.399719Z"}

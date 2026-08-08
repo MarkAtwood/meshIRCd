@@ -1,0 +1,29 @@
+{
+  "id": "ircd-cqvw.2",
+  "title": "Timing side-channel in SASL PLAIN password comparison",
+  "description": "Location: ircv3.go:443\n\n```go\nif account.Password != password {\n```\n\nPlain `!=` comparison on password strings leaks timing information. Attacker can measure response times to infer how many leading characters match.\n\n**Trigger:** Attacker attempts SASL PLAIN auth with guesses, measures response times.\n\n**Impact:** Enables timing-based password recovery attacks.\n\n**Fix:** Use `subtle.ConstantTimeCompare()` from `crypto/subtle`:\n```go\nif subtle.ConstantTimeCompare([]byte(account.Password), []byte(password)) != 1 {\n```\n\nNote: The code comment says \"ponytail: simple password check, production would use argon2/bcrypt\" but even with hashing, the hash comparison must be constant-time.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:20:27.933931Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:34:40.426496Z",
+  "closed_at": "2026-08-08T21:34:40.426496Z",
+  "close_reason": "Fixed in convergence iteration 3: Changed to subtle.ConstantTimeCompare",
+  "labels": [
+    "crypto-security",
+    "side-channel",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-cqvw.2",
+      "depends_on_id": "ircd-cqvw",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:20:27.988946Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

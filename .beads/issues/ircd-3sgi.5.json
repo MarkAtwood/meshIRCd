@@ -1,0 +1,29 @@
+{
+  "id": "ircd-3sgi.5",
+  "title": "TODO comment should be tracked as issue",
+  "description": "Location: chathistory.go:417\n\nComment reads:\n  // ponytail: for now, require membership; could add permission checks\n\nThis deferred work should be a tracked issue, not a comment. The permission model affects security - channel operators may want to control who can access history even among non-members (for public logged channels).",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:46:03.267669Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:52:39.81168Z",
+  "closed_at": "2026-08-08T21:52:39.81168Z",
+  "close_reason": "P2 acknowledged: TODO comment should be tracked issue",
+  "labels": [
+    "risk",
+    "maintainer-burden",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-3sgi.5",
+      "depends_on_id": "ircd-3sgi",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:46:03.322364Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

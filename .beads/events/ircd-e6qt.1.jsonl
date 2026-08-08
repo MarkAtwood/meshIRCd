@@ -1,0 +1,5 @@
+{"id":"019fe2e7-0d58-7105-801e-8f3b0dc8373f","issue_id":"ircd-e6qt.1","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T19:43:40.888068Z"}
+{"id":"019fe2e7-0d63-7d81-b45b-08c81704e63c","issue_id":"ircd-e6qt.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T19:43:40.899885Z"}
+{"id":"019fe2e7-0d69-792b-89f3-7d8381a4dc55","issue_id":"ircd-e6qt.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: concurrency","created_at":"2026-08-08T19:43:40.905601Z"}
+{"id":"019fe2e7-0d6f-782d-ac11-3bc9e8b44823","issue_id":"ircd-e6qt.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T19:43:40.911536Z"}
+{"id":"019fe2ea-66d7-7d07-be5a-e08fac9c8f44","issue_id":"ircd-e6qt.1","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in review round 1: added c.quit check in addWatch to prevent stale watchIndex entries","created_at":"2026-08-08T19:47:20.407854Z"}

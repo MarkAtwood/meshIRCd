@@ -1,0 +1,28 @@
+{
+  "id": "ircd-s2op.12",
+  "title": "Client.mu comment documents protected fields but list is incomplete",
+  "description": "Line 199: Comment says 'protects nick, away, modes, lastActive, account, did, identity, channels' but floodTokens and floodLastTime (lines 211-212) are also modified without the mutex. Either add them to the comment or document why they don't need protection (possibly acceptable data race for rate limiting).",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:37:43.329346Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:53:37.794984Z",
+  "closed_at": "2026-08-08T20:53:37.794984Z",
+  "close_reason": "Deferred: P3 documentation issue - comment can be updated to list all protected fields",
+  "labels": [
+    "readability",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-s2op.12",
+      "depends_on_id": "ircd-s2op",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:37:43.3711Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

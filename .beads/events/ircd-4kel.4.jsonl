@@ -1,0 +1,4 @@
+{"id":"019fe08a-3678-7a87-b4f5-a02e2c379db5","issue_id":"ircd-4kel.4","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T08:43:02.136691Z"}
+{"id":"019fe08a-367e-7999-a33b-43d2c32524fd","issue_id":"ircd-4kel.4","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: go-idiom","created_at":"2026-08-08T08:43:02.14263Z"}
+{"id":"019fe08a-3683-71ec-8ffc-bc73d923bedc","issue_id":"ircd-4kel.4","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T08:43:02.147127Z"}
+{"id":"019fe08b-8a7b-7700-8357-88ddefc3bb45","issue_id":"ircd-4kel.4","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in review-fix loop: added sync.WaitGroup so Stop() waits for goroutine shutdown","created_at":"2026-08-08T08:44:29.17946Z"}

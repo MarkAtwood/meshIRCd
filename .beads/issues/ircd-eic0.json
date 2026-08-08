@@ -1,0 +1,19 @@
+{
+  "id": "ircd-eic0",
+  "title": "Review: IRCD peer.go 2026-08-08",
+  "notes": "Review confidence: 20% chance of missed bug.\nLeast confident areas: \n- Interaction between readLoop/writeLoop/keepaliveLoop goroutine shutdown ordering\n- Whether the vector clock logic integrates correctly with calling code\n- Full protocol-level behavior (depends on Envelope, federation manager)\n\nWould raise confidence if:\n- Could run `go test -race` with actual connection tests\n- Could review federation.go to see how PeerConnection is used\n- Had protocol specification to verify message handling",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:44:55.751834Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:11:27.615014Z",
+  "started_at": "2026-08-08T21:44:55.870074Z",
+  "closed_at": "2026-08-08T22:11:27.615014Z",
+  "close_reason": "Review epic complete",
+  "labels": [
+    "review"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "ircd-72ay.4",
+  "title": "Potential deadlock: removeChannel blocks on events channel",
+  "description": "Lines 1240-1244 and 1269-1276 in removeChannel/removeChannelIfEmpty do a blocking send to ch.events then wait on \u003c-ch.done. If the channel's event buffer (256) is full, this blocks forever.\n\nThe channel goroutine processes events sequentially. If a flood of events fills the buffer before evShutdown can be received, removeChannel hangs permanently.\n\nTrigger: sustained high message rate to a channel, then last user quits - QUIT sends evQuit (non-blocking), but removeChannelIfEmpty tries blocking send of evShutdown.\n\nFix: use sendChanEventWithTimeout for evShutdown, or drain the events channel after sending shutdown signal.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:25:08.767117Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:51:23.091327Z",
+  "started_at": "2026-08-08T08:30:29.863833Z",
+  "closed_at": "2026-08-08T08:51:23.091327Z",
+  "close_reason": "Fixed in cleanup workflow",
+  "labels": [
+    "correctness",
+    "concurrency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-72ay.4",
+      "depends_on_id": "ircd-72ay",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:25:08.794387Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

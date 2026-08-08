@@ -1,0 +1,29 @@
+{
+  "id": "ircd-eohi.2",
+  "title": "Missing test case for maxDepth boundary conditions",
+  "description": "identity_test.go does not test boundary conditions for maxDepth parameter:\n\n1. maxDepth=0: Should '{}' pass or fail? Implementation: depth=1 \u003e 0, so it fails. No test verifies this.\n2. maxDepth=1: Minimal useful depth, not tested.\n3. Empty input '': depth never changes, returns nil. Should be tested to document expected behavior.\n\nWithout these tests, changes to the implementation could silently break edge cases.\n\nAdd test cases:\n{name: \"maxDepth zero\", json: `{}`, maxDepth: 0, wantErr: true},\n{name: \"maxDepth one\", json: `{}`, maxDepth: 1, wantErr: false},\n{name: \"empty input\", json: ``, maxDepth: 32, wantErr: false},",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:24:30.112182Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:35:18.0844Z",
+  "closed_at": "2026-08-08T21:35:18.0844Z",
+  "close_reason": "Closed in convergence iteration 3: Test coverage improvement is a feature request",
+  "labels": [
+    "test-coverage",
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-eohi.2",
+      "depends_on_id": "ircd-eohi",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:24:30.165306Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

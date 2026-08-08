@@ -1,0 +1,28 @@
+{
+  "id": "ircd-lhw1.3",
+  "title": "GitHub rate limit error lacks typed error for caller handling",
+  "description": "**File:** identity.go\n**Lines:** 600-603\n\n**Issue:** Rate limiting returns a plain error string:\n```go\nif resp.StatusCode == http.StatusTooManyRequests || resp.StatusCode == http.StatusForbidden {\n    retryAfter := resp.Header.Get(\"Retry-After\")\n    return nil, fmt.Errorf(\"github api rate limited (retry-after: %s)\", retryAfter)\n}\n```\n\n**What goes wrong:** Callers cannot programmatically detect rate limiting without string matching on error messages. This prevents proper backoff/retry logic.\n\n**Suggested fix:** Define a typed error:\n```go\ntype RateLimitError struct {\n    RetryAfter string\n}\n\nfunc (e *RateLimitError) Error() string {\n    return fmt.Sprintf(\"github api rate limited (retry-after: %s)\", e.RetryAfter)\n}\n```\n\nThen callers can use errors.As to detect and handle rate limiting appropriately.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:38:31.254974Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:45:12.298341Z",
+  "closed_at": "2026-08-08T09:45:12.298341Z",
+  "close_reason": "Fixed in review round 3: Added RateLimitError typed error for programmatic rate limit handling",
+  "labels": [
+    "elegance",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-lhw1.3",
+      "depends_on_id": "ircd-lhw1",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:38:31.295979Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

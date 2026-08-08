@@ -1,0 +1,28 @@
+{
+  "id": "ircd-7de4.6",
+  "title": "Device flow polling does not respect GitHub interval",
+  "description": "Location: main.go:2742-2743\n\nThe pollGitHubDeviceFlow function calls time.Sleep(pending.Interval) before each poll, but polling.Interval is set once at auth start and never updated on slow_down responses.\n\nIn the SASL path (ircv3.go:759), the interval IS increased on ErrSlowDown. But in this path, when ErrSlowDown is received (main.go:2751-2753), it just continues to the next iteration using the original interval.\n\nThis could cause unnecessary rate limiting from GitHub.\n\nFix: Update pending.Interval on ErrSlowDown:\n```go\nif errors.Is(err, ErrSlowDown) {\n    pending.Interval += 5 * time.Second\n    continue\n}\n```",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:40:03.948268Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:07:22.517243Z",
+  "closed_at": "2026-08-08T07:07:22.517243Z",
+  "close_reason": "Duplicate of ircd-uiju.10",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-7de4.6",
+      "depends_on_id": "ircd-7de4",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:40:03.97398Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

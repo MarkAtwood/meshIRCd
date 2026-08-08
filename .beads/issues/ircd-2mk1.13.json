@@ -1,0 +1,28 @@
+{
+  "id": "ircd-2mk1.13",
+  "title": "Correctness: removeChannel sends to events channel then waits on done",
+  "description": "Location: main.go:1243-1247. removeChannel sends evShutdown to ch.events, waits on ch.done, then closes ch.events. If the channel goroutine is blocked trying to send to a client (via broadcast), this could deadlock. The channel event buffer (256) mitigates this, but a fully saturated channel with slow clients could still block. Consider: timeout on shutdown wait.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:16:54.411197Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:05:09.880501Z",
+  "closed_at": "2026-08-08T07:05:09.880501Z",
+  "close_reason": "Duplicate of ircd-72ay.4",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-2mk1.13",
+      "depends_on_id": "ircd-2mk1",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:16:54.431136Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

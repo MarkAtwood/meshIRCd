@@ -1,0 +1,28 @@
+{
+  "id": "ircd-r8os.1",
+  "title": "MODE +o/+v on non-existent nick silently fails instead of sending ERR_NOSUCHNICK",
+  "description": "Location: main.go lines 825-830\n\nIn evMode handler, when setting +o or +v on a nick that doesn't exist (getClient returns nil), the code silently continues without sending any error:\n\n```go\ntarget := ch.server.getClient(params[paramIdx])\nparamIdx++\nif target == nil || !ch.isMember(target) {\n    if target != nil {\n        c.SendNumeric(ERR_USERNOTINCHANNEL, ...)\n    }\n    continue  // silent skip when target == nil\n}\n```\n\nPer RFC 2812, MODE +o nonexistent_nick should return ERR_NOSUCHNICK (401). Currently it returns nothing, confusing operators who mistype a nick.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:24:43.679504Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:35:14.385747Z",
+  "closed_at": "2026-08-08T21:35:14.385747Z",
+  "close_reason": "Fixed in convergence iteration 3: Added ERR_NOSUCHNICK for missing nick",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-r8os.1",
+      "depends_on_id": "ircd-r8os",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:24:43.727426Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

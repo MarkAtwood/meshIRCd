@@ -1,0 +1,29 @@
+{
+  "id": "ircd-9vk7.13",
+  "title": "resolveDIDWeb constructs malformed URL for IPv6 addresses",
+  "description": "Location: identity.go:388-399\n\nWhen a did:web host resolves to an IPv6 address (e.g., ipv6.example.com -\u003e 2001:db8::1), the URL is constructed incorrectly:\n\n```go\nurlHost := validatedIP  // \"2001:db8::1\"\nu := \u0026url.URL{\n    Scheme: \"https\",\n    Host:   urlHost,  // Missing brackets\n    Path:   path,\n}\n```\n\nThis produces `https://2001:db8::1/.well-known/did.json` instead of the RFC 3986-compliant `https://[2001:db8::1]/.well-known/did.json`.\n\n**What goes wrong:** Any did:web host that resolves to an IPv6 address will produce a malformed HTTP request, causing the fetch to fail or potentially be misrouted.\n\n**Fix:** Use net.JoinHostPort for IPv6 detection even without a port, or explicitly check for colons and add brackets:\n```go\nif strings.Contains(validatedIP, \":\") {\n    urlHost = \"[\" + validatedIP + \"]\"\n}\n```",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:42:43.205739Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:50:36.463638Z",
+  "closed_at": "2026-08-08T21:50:36.463638Z",
+  "close_reason": "Fixed in convergence iteration 4: IPv6 addresses bracketed in URL",
+  "labels": [
+    "correctness",
+    "crypto-security",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-9vk7.13",
+      "depends_on_id": "ircd-9vk7",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:42:43.259868Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

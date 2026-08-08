@@ -1,0 +1,30 @@
+{
+  "id": "ircd-5x0o.3",
+  "title": "resolveDIDWeb URL construction lacks proper escaping",
+  "description": "File: identity.go:286-302\n\n```go\nhost := did.Identifier\npath := \"/.well-known/did.json\"\nif strings.Contains(host, \":\") {\n    parts := strings.Split(host, \":\")\n    host = parts[0]\n    path = \"/\" + strings.Join(parts[1:], \"/\") + \"/did.json\"\n}\nhost = strings.ReplaceAll(host, \"%3A\", \":\")\nurl := \"https://\" + host + path\n```\n\n**Issue:** URL is constructed by string concatenation without proper escaping. A malicious DID identifier like `example.com/../../etc/passwd` or with URL-encoded chars could manipulate the path. The `%3A` replacement is incomplete - only handles one specific encoding.\n\n**Trigger:** Attacker-controlled DID document referencing a malicious did:web identifier.\n\n**Fix:** Use `url.Parse` or `url.URL{}` construction with proper path escaping:\n```go\nu := \u0026url.URL{\n    Scheme: \"https\",\n    Host:   host,\n    Path:   path,\n}\n```",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:45:57.496165Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:54:08.288419Z",
+  "closed_at": "2026-08-08T20:54:08.288419Z",
+  "close_reason": "Fixed: Used url.URL construction with proper path escaping in resolveDIDWeb",
+  "labels": [
+    "correctness",
+    "crypto-security",
+    "untrusted-input",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-5x0o.3",
+      "depends_on_id": "ircd-5x0o",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:45:57.549886Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "ircd-l4wy.17",
+  "title": "ircv3.go: race between pollGitHubAuth success and user abort",
+  "description": "Lines 833-857 in pollGitHubAuth: If a user sends 'AUTHENTICATE *' while the poll loop is processing a successful GitHub token validation, both paths can run concurrently:\n\n1. pollGitHubAuth: PollAuth returns token\n2. User sends AUTHENTICATE *\n3. HandleAUTHENTICATE: calls cancelGitHubAuth, zeros c.sasl, sends ERR_SASLABORTED\n4. pollGitHubAuth: ValidateToken succeeds, calls completeAuth\n5. completeAuth: sets c.account, sends RPL_LOGGEDIN, RPL_SASLSUCCESS\n\nClient sees ERR_SASLABORTED followed by RPL_SASLSUCCESS - confusing and potentially problematic for client state machines.\n\nThe cancel channel close doesn't interrupt in-flight HTTP calls (see related finding about context.Background()).\n\nFix: Check for cancellation before calling completeAuth:\n```go\nselect {\ncase \u003c-cancel:\n    return  // User cancelled, don't complete\ndefault:\n}\nh.completeAuth(c, account)\n```",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:42:31.295639Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:44:25.372535Z",
+  "closed_at": "2026-08-08T08:44:25.372535Z",
+  "close_reason": "Fixed: Added select check for cancellation before calling completeAuth",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-l4wy.17",
+      "depends_on_id": "ircd-l4wy",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:42:31.332692Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

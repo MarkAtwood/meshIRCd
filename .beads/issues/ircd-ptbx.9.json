@@ -1,0 +1,27 @@
+{
+  "id": "ircd-ptbx.9",
+  "title": "Canonical JSON implementation is correct and complete",
+  "description": "File: s2s.go:416-503\n\nThe canonical JSON implementation correctly handles:\n- Lexicographic key sorting (required for deterministic signatures)\n- Recursive canonicalization of nested maps and arrays\n- Removal of sig/sigAlg fields before signing\n- No whitespace between tokens\n\nThis is a non-trivial implementation that could easily have bugs. The recursive approach (canonicalizeMap -\u003e canonicalizeValue -\u003e canonicalizeMap) handles arbitrary nesting correctly.\n\nWorth defending if someone suggests using a library - this implementation is tailored to the S2S protocol needs and avoids external dependencies.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:16:45.464878Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:24:30.042232Z",
+  "closed_at": "2026-08-08T09:24:30.042232Z",
+  "close_reason": "Positive finding - no fix needed",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-ptbx.9",
+      "depends_on_id": "ircd-ptbx",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:16:45.496817Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

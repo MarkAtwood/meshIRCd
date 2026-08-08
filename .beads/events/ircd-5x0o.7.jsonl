@@ -1,0 +1,5 @@
+{"id":"019fe320-7820-71a9-97de-9f6a177eb2d1","issue_id":"ircd-5x0o.7","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T20:46:23.776109Z"}
+{"id":"019fe320-7824-7dee-a090-d125e19f265b","issue_id":"ircd-5x0o.7","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: crypto-security","created_at":"2026-08-08T20:46:23.780913Z"}
+{"id":"019fe320-7828-7cc1-ad02-c31195691edf","issue_id":"ircd-5x0o.7","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: algorithm","created_at":"2026-08-08T20:46:23.784836Z"}
+{"id":"019fe320-782c-7eb9-8aae-1cb4253fdbda","issue_id":"ircd-5x0o.7","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T20:46:23.788965Z"}
+{"id":"019fe327-a9bb-7c11-9bf3-cbac033080b5","issue_id":"ircd-5x0o.7","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Deferred: P2 - comment added noting this is simplified canonicalization, not full W3C compliance","created_at":"2026-08-08T20:54:15.227791Z"}

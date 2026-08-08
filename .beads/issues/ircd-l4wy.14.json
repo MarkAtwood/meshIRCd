@@ -1,0 +1,29 @@
+{
+  "id": "ircd-l4wy.14",
+  "title": "main.go: removeClient does not close conn on error path",
+  "description": "Line 1376 closes the connection:\n\n```go\nc.conn.Close()\n```\n\nThe error return value is not checked. While Close() errors are often ignored in cleanup, golangci-lint errcheck flags this.\n\nMore importantly, if removeClient is called while the client is still partially registered (e.g., during handleUSER password mismatch at line 1637-1639), the connection Close may race with ongoing read/write operations.\n\nThe Close() is called after close(c.send) which will cause writeLoop to exit, and after all channel quit events are sent. The read loop will detect the closed connection and exit. This ordering appears correct.\n\nRecommendation: Add explicit error check or suppress with comment explaining why ignored.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:41:50.355376Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:43:43.504605Z",
+  "closed_at": "2026-08-08T08:43:43.504605Z",
+  "close_reason": "Fixed in review-fix loop",
+  "labels": [
+    "correctness",
+    "noctx",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-l4wy.14",
+      "depends_on_id": "ircd-l4wy",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:41:50.391166Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

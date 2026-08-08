@@ -1,0 +1,30 @@
+{
+  "id": "ircd-2mk1.12",
+  "title": "Race: capNeg field read/written without consistent locking",
+  "description": "Location: main.go. c.capNeg is read at line 1566 (tryRegister) and written at lines 1404 and 1445 (handleCAP) without mutex protection. While currently safe (single read goroutine), the field sits alongside mutex-protected fields. Inconsistent pattern. Should use c.mu or document as goroutine-local.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:16:50.609002Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:51:22.621235Z",
+  "started_at": "2026-08-08T08:29:13.913424Z",
+  "closed_at": "2026-08-08T08:51:22.621235Z",
+  "close_reason": "Fixed in cleanup workflow",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-2mk1.12",
+      "depends_on_id": "ircd-2mk1",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:16:50.63072Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

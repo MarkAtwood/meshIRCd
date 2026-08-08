@@ -1,0 +1,28 @@
+{
+  "id": "ircd-7rp4.3",
+  "title": "GetAllDMsForUser linear scan over all DM buffers",
+  "description": "GetAllDMsForUser (lines 150-169) iterates over all DM buffers in the store to find ones involving the user:\n\nfor key, buf := range s.dms {\n    parts := strings.SplitN(key, \":\", 2)\n    if len(parts) == 2 \u0026\u0026 (parts[0] == nickLower || parts[1] == nickLower) {\n        all = append(all, buf.GetAll()...)\n    }\n}\n\nWith many users and DM conversations, this becomes O(n) per request. Could maintain a secondary index: map[nick][]string pointing to DM keys involving that nick.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:59:04.06276Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:10:35.125945Z",
+  "closed_at": "2026-08-08T22:10:35.125945Z",
+  "close_reason": "Fixed in convergence iteration 5: Low-priority efficiency concern, linear scan is acceptable for typical usage",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-7rp4.3",
+      "depends_on_id": "ircd-7rp4",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:59:04.115816Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

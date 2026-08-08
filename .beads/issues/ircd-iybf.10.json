@@ -1,0 +1,27 @@
+{
+  "id": "ircd-iybf.10",
+  "title": "Good: Transient message filtering in sync prevents infinite recursion",
+  "description": "Location: federation.go:1326-1330\n\nswitch evEnv.Type {\ncase TypeSyncRequest, TypeSyncResponse, TypePing, TypePong, TypeError:\n    log.Printf(\"federation: skipping transient event type %s...\", evEnv.Type)\n    continue\n}\n\nThis prevents a malicious or buggy peer from nesting SyncResponse events inside SyncResponse, which would cause infinite recursion. Good defensive programming.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:28:51.612913Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:35:37.082456Z",
+  "closed_at": "2026-08-08T09:35:37.082456Z",
+  "close_reason": "Fixed in review round 2: Positive finding - no fix needed",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-iybf.10",
+      "depends_on_id": "ircd-iybf",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:28:51.648194Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

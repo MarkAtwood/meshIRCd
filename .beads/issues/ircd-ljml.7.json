@@ -1,0 +1,27 @@
+{
+  "id": "ircd-ljml.7",
+  "title": "GOOD: Crypto implementation follows best practices",
+  "description": "The cryptographic implementation is solid:\n\n1. **Constant-time comparisons** (lines 1551, 2556): Password checks use `subtle.ConstantTimeCompare` to prevent timing attacks.\n\n2. **CSPRNG usage** (lines 2925, 2947): Key generation uses `crypto/rand`, the correct source for cryptographic randomness.\n\n3. **No secrets in logs**: Reviewed all log.Printf calls - none expose passwords, keys, or sensitive data.\n\n4. **Identity document size bounded** (line 2693): 16KB limit prevents memory exhaustion from malicious input.\n\n5. **Challenge rate limiting** (lines 2618-2625): IDENTITY CHALLENGE rate-limited to 1 per 10 seconds per client.\n\n6. **IP cloaking** (line 220): Client hostnames show server name, protecting user IP addresses.\n\n7. **TLS 1.2 minimum** (line 3117): Enforces modern TLS with `MinVersion: tls.VersionTLS12`.\n\nThis is worth defending if someone suggests \"simplifying\" the constant-time comparisons or removing rate limits.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:26:45.589513Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:10:43.902339Z",
+  "closed_at": "2026-08-08T07:10:43.902339Z",
+  "close_reason": "Positive finding: validates crypto best practices, not actionable",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-ljml.7",
+      "depends_on_id": "ircd-ljml",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:26:45.612782Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

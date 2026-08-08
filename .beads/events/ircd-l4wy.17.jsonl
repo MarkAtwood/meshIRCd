@@ -1,0 +1,4 @@
+{"id":"019fe089-be06-760a-8781-fadce432651f","issue_id":"ircd-l4wy.17","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T08:42:31.302396Z"}
+{"id":"019fe089-be0d-70a4-a15c-2f6d1810ee02","issue_id":"ircd-l4wy.17","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T08:42:31.309043Z"}
+{"id":"019fe089-be10-7979-aa4b-e0c933b855a5","issue_id":"ircd-l4wy.17","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T08:42:31.312621Z"}
+{"id":"019fe08b-7ba3-7386-b862-fd672ebbb233","issue_id":"ircd-l4wy.17","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed: Added select check for cancellation before calling completeAuth","created_at":"2026-08-08T08:44:25.379232Z"}

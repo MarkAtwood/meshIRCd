@@ -1,0 +1,5 @@
+{"id":"019fe357-049f-76e9-9c28-44660bf96a07","issue_id":"ircd-3sgi.3","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:45:58.687453Z"}
+{"id":"019fe357-04a6-7232-84f9-139a09da533a","issue_id":"ircd-3sgi.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: readability","created_at":"2026-08-08T21:45:58.694144Z"}
+{"id":"019fe357-04a8-782d-a677-c70d996ea071","issue_id":"ircd-3sgi.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: go-idiom","created_at":"2026-08-08T21:45:58.696536Z"}
+{"id":"019fe357-04ab-7849-ac21-14225f5ce30e","issue_id":"ircd-3sgi.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:45:58.699543Z"}
+{"id":"019fe35d-1e8b-7b04-a39f-00416c27c845","issue_id":"ircd-3sgi.3","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"P3 style: if-else chain to switch (same as ircd-jwsy.4)","created_at":"2026-08-08T21:52:38.539723Z"}

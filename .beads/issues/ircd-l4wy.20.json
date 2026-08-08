@@ -1,0 +1,29 @@
+{
+  "id": "ircd-l4wy.20",
+  "title": "peer.go: goroutine leak in ReconnectWithBackoff context-cancel goroutine",
+  "description": "**Location:** peer.go lines 610-614\n\n**Issue:** The goroutine spawned to cancel the context when stopCh closes is leaked when Connect() succeeds.\n\n```go\nctx, cancel := context.WithCancel(context.Background())\ngo func() {\n    \u003c-stopCh      // blocks here forever if connection succeeds\n    cancel()\n}()\n\nerr := p.Connect(ctx, ownCert)\ncancel() // This does NOT clean up the goroutine - it's blocked on stopCh, not ctx.Done()\n```\n\n**What goes wrong:** Every successful reconnection attempt leaves an orphaned goroutine blocked on stopCh. Over time with connection churn (peers disconnecting/reconnecting), goroutines accumulate until the federation manager stops. In a long-running server, this causes memory growth and eventual resource exhaustion.\n\n**Fix:** Use a done channel or make the goroutine select on both stopCh and a signal that Connect() has returned:\n\n```go\nctx, cancel := context.WithCancel(context.Background())\ndone := make(chan struct{})\ngo func() {\n    select {\n    case \u003c-stopCh:\n        cancel()\n    case \u003c-done:\n        // Connect returned, goroutine can exit\n    }\n}()\n\nerr := p.Connect(ctx, ownCert)\nclose(done)  // Signal goroutine to exit\ncancel()     // Clean up context\n```",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:49:31.700728Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:50:44.854177Z",
+  "closed_at": "2026-08-08T08:50:44.854177Z",
+  "close_reason": "Fixed in review-fix loop",
+  "labels": [
+    "correctness",
+    "concurrency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-l4wy.20",
+      "depends_on_id": "ircd-l4wy",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:49:31.74272Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "ircd-clzk.3",
+  "title": "identity.go:354 - did:github username not validated, path traversal possible",
+  "description": "resolveDIDGitHub concatenates username directly into URL without validation. A malicious identifier like 'did:github:../repos/foo/bar' causes path traversal to arbitrary GitHub API endpoints. Should validate username contains only valid GitHub username chars (alphanumeric and hyphen, not starting with hyphen, max 39 chars).",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T07:25:09.450676Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:24:00.805311Z",
+  "closed_at": "2026-08-08T08:24:00.805311Z",
+  "close_reason": "Duplicate of ircd-huro.7 (did:github path traversal)",
+  "labels": [
+    "correctness",
+    "crypto-security",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-clzk.3",
+      "depends_on_id": "ircd-clzk",
+      "type": "parent-child",
+      "created_at": "2026-08-08T07:25:09.490537Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

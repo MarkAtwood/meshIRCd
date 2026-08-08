@@ -1,0 +1,28 @@
+{
+  "id": "ircd-wieh.4",
+  "title": "handleSyncResponse recursively calls handlePeerMessage, risking stack overflow",
+  "description": "Lines 936-946: handleSyncResponse processes events from the sync response by calling handlePeerMessage for each one. If a malicious or buggy peer sends a SyncResponse event inside the events array, this creates recursive call: handlePeerMessage -\u003e handleSyncResponse -\u003e handlePeerMessage -\u003e ...\n\nTrigger: Peer sends SyncResponse containing nested SyncResponse events\nBad behavior: Stack overflow, server crash\n\nFix: Either skip SyncResponse events in the loop, or process events iteratively with an explicit queue:\n```go\n// Skip recursive event types\nif evEnv.Type == TypeSyncResponse || evEnv.Type == TypeSyncRequest {\n    continue\n}\n```",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:16:07.721533Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:50.513146Z",
+  "closed_at": "2026-08-08T07:04:50.513146Z",
+  "close_reason": "Duplicate of ircd-00bk.5",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-wieh.4",
+      "depends_on_id": "ircd-wieh",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:16:07.741444Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

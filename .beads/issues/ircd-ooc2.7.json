@@ -1,0 +1,29 @@
+{
+  "id": "ircd-ooc2.7",
+  "title": "ValidateToken creates new HTTP client on every call",
+  "description": "Location: github.go:282-285\n\nValidateToken creates a new http.Client for every validation call. This prevents connection pooling and adds overhead.\n\nFix: Accept *http.Client as a parameter (like ValidateTokenWithClient already does), or use a package-level client with appropriate timeouts.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:52:52.893245Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:05:04.816497Z",
+  "closed_at": "2026-08-08T07:05:04.816497Z",
+  "close_reason": "Duplicate of ircd-84is.8",
+  "labels": [
+    "efficiency",
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-ooc2.7",
+      "depends_on_id": "ircd-ooc2",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:52:52.927553Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

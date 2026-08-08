@@ -1,0 +1,27 @@
+{
+  "id": "ircd-nz4x.6",
+  "title": "Good: Constant-time comparison for password/OPER auth",
+  "description": "Password comparisons use `subtle.ConstantTimeCompare` (lines 1564, 2605) preventing timing attacks on server and operator passwords.\n\nThe challenge-based identity verification clears the challenge immediately after retrieval (line 2776) enforcing one-shot semantics and preventing replay attacks even if signature verification fails.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:38:43.574131Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:51:18.886758Z",
+  "closed_at": "2026-08-08T21:51:18.886758Z",
+  "close_reason": "P3 positive finding: constant-time password comparison",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-nz4x.6",
+      "depends_on_id": "ircd-nz4x",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:38:43.619635Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

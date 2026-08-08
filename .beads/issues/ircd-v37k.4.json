@@ -1,0 +1,28 @@
+{
+  "id": "ircd-v37k.4",
+  "title": "Race: removeChannel sends to ch.events after potential close",
+  "description": "Location: main.go:1240-1244 and 1271-1276\n\nBoth removeChannel() and removeChannelIfEmpty() have a race between close(ch.events) and other goroutines that may still be sending events:\n\n```go\n// Send shutdown event (blocking) and wait for goroutine acknowledgment\nch.events \u003c- evShutdown{}\n\u003c-ch.done\nclose(ch.events)\n```\n\nThe sequence is:\n1. Delete channel from s.channels map\n2. Send evShutdown (blocking)\n3. Wait for ch.done\n4. close(ch.events)\n\nBut between steps 1 and 4, other code (e.g., handleJOIN via getOrCreateChannel) could find the channel missing from s.channels, create a new one, and direct users there. Meanwhile, any event sends (via trySendChanEvent) to the OLD channel between step 3 and step 4 would panic on send-to-closed-channel.\n\nThe evJoin.handle at line 541-549 has a canonical check, but trySendChanEvent at line 480-488 does not check if the channel is shutting down.\n\nImpact: Panic from send on closed channel during channel lifecycle transitions.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:16:08.413863Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:05:09.917171Z",
+  "closed_at": "2026-08-08T07:05:09.917171Z",
+  "close_reason": "Duplicate of ircd-72ay.4",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-v37k.4",
+      "depends_on_id": "ircd-v37k",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:16:08.435661Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{"id":"019fe31d-3ce5-7ce8-b8fe-09ce60537dce","issue_id":"ircd-xjq0.6","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T20:42:52.005847Z"}
+{"id":"019fe31d-3cee-7000-9067-a4e08a003b4f","issue_id":"ircd-xjq0.6","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T20:42:52.014Z"}
+{"id":"019fe31d-3cf2-76ab-b646-4d539b386eea","issue_id":"ircd-xjq0.6","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T20:42:52.018438Z"}
+{"id":"019fe327-6619-7c02-bf48-18260787f060","issue_id":"ircd-xjq0.6","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Deferred: P0 - known limitation, silently dropping events when queue full is current design, backpressure can be added if state inconsistency is observed","created_at":"2026-08-08T20:53:57.913787Z"}

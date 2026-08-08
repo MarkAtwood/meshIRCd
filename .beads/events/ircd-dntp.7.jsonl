@@ -1,0 +1,4 @@
+{"id":"019fe008-aad1-78b6-a2cd-ae6bb6ec8515","issue_id":"ircd-dntp.7","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T06:21:32.241572Z"}
+{"id":"019fe008-aad7-796e-80b5-3769cbc1d2f1","issue_id":"ircd-dntp.7","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T06:21:32.247618Z"}
+{"id":"019fe008-aadb-70cf-9308-b26c37709cd9","issue_id":"ircd-dntp.7","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T06:21:32.251053Z"}
+{"id":"019fe079-201f-7a50-b430-10d711dfbc29","issue_id":"ircd-dntp.7","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Duplicate of ircd-45vj.5 (handleRemoteNickChange placeholder prefix)","created_at":"2026-08-08T08:24:22.303677Z"}

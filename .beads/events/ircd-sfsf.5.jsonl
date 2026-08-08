@@ -1,0 +1,5 @@
+{"id":"019fe31d-8845-7be6-8748-704e68172eb6","issue_id":"ircd-sfsf.5","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T20:43:11.301781Z"}
+{"id":"019fe31d-884a-7ad1-a886-79a887ab3989","issue_id":"ircd-sfsf.5","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: readability","created_at":"2026-08-08T20:43:11.306709Z"}
+{"id":"019fe31d-884d-7985-8a5c-b181ec37aef2","issue_id":"ircd-sfsf.5","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: go-idiom","created_at":"2026-08-08T20:43:11.309624Z"}
+{"id":"019fe31d-8850-7023-9f3c-04c95f909e31","issue_id":"ircd-sfsf.5","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T20:43:11.312009Z"}
+{"id":"019fe327-488f-7343-8855-10215df6b793","issue_id":"ircd-sfsf.5","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Deferred: P3 documentation issue - doc comments can be added later","created_at":"2026-08-08T20:53:50.351215Z"}

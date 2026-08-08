@@ -1,0 +1,28 @@
+{
+  "id": "ircd-oxtq.2",
+  "title": "matchMask if-else chain should be switch statement",
+  "description": "Location: main.go lines 2945-2963\n\nThe matchMask function uses an if-else chain that gocritic flags as convertible to a switch:\n\n```go\nfor si \u003c len(s) {\n    if mi \u003c len(mask) \u0026\u0026 (mask[mi] == '?' || mask[mi] == s[si]) {\n        mi++\n        si++\n    } else if mi \u003c len(mask) \u0026\u0026 mask[mi] == '*' {\n        starIdx = mi\n        matchIdx = si\n        mi++\n    } else if starIdx != -1 {\n        mi = starIdx + 1\n        matchIdx++\n        si = matchIdx\n    } else {\n        return false\n    }\n}\n```\n\nThis pattern is a standard glob-matching algorithm that benefits from the if-else structure for short-circuit evaluation. However, the linter flags it.\n\nNot a bug, but could be restructured for clarity if desired. Low priority style concern.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T22:00:06.992816Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:10:51.846655Z",
+  "closed_at": "2026-08-08T22:10:51.846655Z",
+  "close_reason": "Fixed in convergence iteration 5: matchMask if-else is standard glob-matching algorithm, leave as-is",
+  "labels": [
+    "readability",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-oxtq.2",
+      "depends_on_id": "ircd-oxtq",
+      "type": "parent-child",
+      "created_at": "2026-08-08T22:00:07.050199Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

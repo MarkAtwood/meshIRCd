@@ -1,0 +1,29 @@
+{
+  "id": "ircd-yslu.3",
+  "title": "ssrfSafeDialContext returns (nil, nil) when DNS lookup yields empty IP list",
+  "description": "Location: identity.go lines 392-422\n\nIssue: If net.DefaultResolver.LookupIP returns an empty IP slice with no error (edge case), both validation and connection loops are skipped, and the function returns (nil, nil). This violates Go error handling convention where err == nil implies valid conn.\n\nTrigger: DNS resolver edge case returning empty slice without error (unusual but possible with some resolver implementations or mocking in tests).\n\nImpact: Callers doing conn, err := dial(); if err != nil { ... }; conn.Write(...) would nil-pointer panic.\n\nFix: Add guard after DNS lookup: if len(ips) == 0 { return nil, fmt.Errorf(\"DNS lookup for %s returned no addresses\", host) }",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:17:16.006787Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:25:00.727908Z",
+  "closed_at": "2026-08-08T09:25:00.727908Z",
+  "close_reason": "Fixed in review round 1",
+  "labels": [
+    "correctness",
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-yslu.3",
+      "depends_on_id": "ircd-yslu",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:17:16.059668Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

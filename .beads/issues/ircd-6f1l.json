@@ -1,0 +1,18 @@
+{
+  "id": "ircd-6f1l",
+  "title": "Review: identity.go 2026-08-08",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:23:12.019953Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:35:13.730937Z",
+  "started_at": "2026-08-08T21:23:12.155714Z",
+  "closed_at": "2026-08-08T21:35:13.730937Z",
+  "close_reason": "Closed in convergence iteration 3: All child issues resolved",
+  "labels": [
+    "review"
+  ]
+}

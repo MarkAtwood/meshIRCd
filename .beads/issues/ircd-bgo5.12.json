@@ -1,0 +1,27 @@
+{
+  "id": "ircd-bgo5.12",
+  "title": "Good: Lamport clock + deduplication for event ordering",
+  "description": "The combination of LamportClock (line 345: fm.clock.Merge) and Deduplicator (line 339: fm.dedupe.IsDuplicate) provides a solid foundation for:\n1. Causal ordering of events\n2. Preventing duplicate processing of forwarded messages\n3. Delta sync based on vector clocks (line 414, 470)\n\nThis is textbook distributed systems design correctly applied.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:40:58.453869Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:06:38.598962Z",
+  "closed_at": "2026-08-08T07:06:38.598962Z",
+  "close_reason": "Duplicate Lamport clock Good findings",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-bgo5.12",
+      "depends_on_id": "ircd-bgo5",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:40:58.474991Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

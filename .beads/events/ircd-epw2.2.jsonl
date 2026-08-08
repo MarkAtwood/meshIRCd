@@ -1,0 +1,4 @@
+{"id":"019fe083-ecf3-7b5a-9e10-e2e6c709afe0","issue_id":"ircd-epw2.2","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T08:36:10.099744Z"}
+{"id":"019fe083-ecf9-7985-ab77-eeee13a871c1","issue_id":"ircd-epw2.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T08:36:10.105624Z"}
+{"id":"019fe083-ecfd-78c2-a6ae-2190c0e613ee","issue_id":"ircd-epw2.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T08:36:10.109575Z"}
+{"id":"019fe086-3c31-7ee4-a41e-022731948678","issue_id":"ircd-epw2.2","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed: close channel under lock to avoid race with concurrent struct zeroing","created_at":"2026-08-08T08:38:41.457977Z"}

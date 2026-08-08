@@ -1,0 +1,17 @@
+{
+  "id": "ircd-ujln",
+  "title": "Review: ircv3.go round 2 2026-08-07",
+  "description": "Review confidence: 85% chance of missed bug.\nLeast confident areas: Channel broadcast paths (BroadcastWithTags is dead code so untestable), interaction between SASL state machine and client lifecycle.\nWould raise confidence if: Integration tests covering SASL abort during GitHub flow, race detector run against SASL auth paths.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:44:36.128893Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:23:53.826394Z",
+  "closed_at": "2026-08-08T08:23:53.826394Z",
+  "close_reason": "Stale review epic, resetting",
+  "labels": [
+    "review"
+  ]
+}

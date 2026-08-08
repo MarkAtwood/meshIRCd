@@ -1,0 +1,27 @@
+{
+  "id": "ircd-rpwc.10",
+  "title": "Channel actor model correctly isolates state",
+  "description": "Channel goroutine (run()) with event queue (chan chanEvent) correctly isolates channel state. Event handlers run single-threaded in channel goroutine - no locks needed inside handlers. trySendChanEvent provides non-blocking send with drop logging. Good design.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:17:20.179052Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:33:55.472099Z",
+  "closed_at": "2026-08-08T21:33:55.472099Z",
+  "close_reason": "Closed in convergence iteration 3: Positive finding - no action needed",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-rpwc.10",
+      "depends_on_id": "ircd-rpwc",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:17:20.224393Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

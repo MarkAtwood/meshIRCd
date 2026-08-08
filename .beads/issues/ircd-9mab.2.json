@@ -1,0 +1,29 @@
+{
+  "id": "ircd-9mab.2",
+  "title": "sendSyncResponse unbounded event count",
+  "description": "federation.go:525-559\n\n`sendSyncResponse` iterates over all origins in the clock vector and collects events without any limit. While the receiving side has `MaxSyncResponseEvents = 10000` (line 1169), the sending side has no cap.\n\nWhat goes wrong:\n1. Memory exhaustion on the sender when collecting a large number of events\n2. The receiver truncates at 10000, so events beyond that are lost silently\n3. Network bandwidth waste sending events that will be truncated\n\nRecommend: Apply `MaxSyncResponseEvents` limit on the sending side as well, with deterministic selection (e.g., newest events from each origin, or round-robin).",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:35:18.393374Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:37:10.082604Z",
+  "closed_at": "2026-08-08T08:37:10.082604Z",
+  "close_reason": "Fixed in review-fix loop",
+  "labels": [
+    "correctness",
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-9mab.2",
+      "depends_on_id": "ircd-9mab",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:35:18.429967Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

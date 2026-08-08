@@ -1,0 +1,29 @@
+{
+  "id": "ircd-z5fk.5",
+  "title": "EventStore.prune() leaves stale entries in byOrigin map",
+  "description": "The prune() method at line 106 has an explicit TODO comment acknowledging incomplete cleanup:\n\n```go\n// Remove pruned events from indexes\nfor i := 0; i \u003c pruneIdx; i++ {\n    ev := s.events[i]\n    delete(s.byID, ev.ID)\n    // Note: byOrigin would need cleanup too in production\n}\n```\n\nThe byOrigin map (map[string][]*StoredEvent) retains references to pruned events. This causes:\n1. Memory leak: pruned StoredEvent structs never become garbage-collectable\n2. Stale data: GetEventsSince() may return pruned events from byOrigin\n\nFix: clean up byOrigin entries or rebuild the map during prune:\n```go\n// Rebuild byOrigin from remaining events\ns.byOrigin = make(map[string][]*StoredEvent)\nfor _, ev := range s.events {\n    s.byOrigin[ev.Origin] = append(s.byOrigin[ev.Origin], ev)\n}\n```",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:25:40.74957Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:26.145631Z",
+  "closed_at": "2026-08-08T07:04:26.145631Z",
+  "close_reason": "Duplicate of ircd-00bk.1",
+  "labels": [
+    "correctness",
+    "resource-leak",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-z5fk.5",
+      "depends_on_id": "ircd-z5fk",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:25:40.772908Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

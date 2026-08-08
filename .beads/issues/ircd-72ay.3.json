@@ -1,0 +1,29 @@
+{
+  "id": "ircd-72ay.3",
+  "title": "Data race: WHOIS reads target.channels under wrong mutex",
+  "description": "Lines 2242-2247 in handleWHOIS() read target.channels under s.mu.RLock(). Per the comment on line 195, c.channels is protected by c.mu, not the server mutex.\n\nTrigger: concurrent WHOIS and JOIN/PART/KICK for the same target - reads stale or partially-written map, potential panic on concurrent map read/write.\n\nFix: replace s.mu.RLock() with target.mu.RLock() around the channel list snapshot.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:25:03.656052Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:24.201406Z",
+  "closed_at": "2026-08-08T07:04:24.201406Z",
+  "close_reason": "Duplicate of ircd-2mk1.2",
+  "labels": [
+    "correctness",
+    "concurrency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-72ay.3",
+      "depends_on_id": "ircd-72ay",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:25:03.686779Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

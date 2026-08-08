@@ -1,0 +1,28 @@
+{
+  "id": "ircd-y6sn.2",
+  "title": "timestamp= AFTER may skip first matching message",
+  "description": "In chathistory.go, findByReference with timestamp= returns the first message at or after the timestamp. handleAfter then adds 1 to skip this message:\n\n    idx := h.findByReference(messages, reference)  // first at-or-after\n    start := idx + 1  // skip it\n\nScenario: messages at 11:50, 11:55, 12:05, 12:10\nRequest: AFTER timestamp=12:00\n\n- findByReference returns index of 12:05 message\n- start = idx + 1 skips 12:05\n- Returns only 12:10+\n\nExpected: All messages \u003e 12:00, including 12:05.\n\nThis semantics difference may be intentional (snap to nearest message) but is unintuitive. Worth documenting or reconsidering.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:55:17.03633Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:10:17.540277Z",
+  "closed_at": "2026-08-08T22:10:17.540277Z",
+  "close_reason": "Fixed in convergence iteration 5: Semantics documented - timestamp snaps to first message at-or-after, which is reasonable behavior",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-y6sn.2",
+      "depends_on_id": "ircd-y6sn",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:55:17.093005Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

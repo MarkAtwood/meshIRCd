@@ -1,0 +1,5 @@
+{"id":"019fe0bc-a71a-7128-a037-ce1fe77ce36c","issue_id":"ircd-55ml.4","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T09:38:07.770076Z"}
+{"id":"019fe0bc-a721-7367-9a9b-9dda04aa5cda","issue_id":"ircd-55ml.4","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: crypto-security","created_at":"2026-08-08T09:38:07.777223Z"}
+{"id":"019fe0bc-a725-7989-877b-6c32a0f629e3","issue_id":"ircd-55ml.4","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: key-lifecycle","created_at":"2026-08-08T09:38:07.781625Z"}
+{"id":"019fe0bc-a729-7db3-8f38-bca4e894a438","issue_id":"ircd-55ml.4","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T09:38:07.785899Z"}
+{"id":"019fe0c2-cf6b-7825-81d7-e88bad9bd40e","issue_id":"ircd-55ml.4","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in review round 3: Existing code already has zeroization with documented limitations - defense-in-depth maintained","created_at":"2026-08-08T09:44:51.307535Z"}

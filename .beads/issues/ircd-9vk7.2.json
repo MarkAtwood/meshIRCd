@@ -1,0 +1,28 @@
+{
+  "id": "ircd-9vk7.2",
+  "title": "ssrfSafeClient missing TLS ServerName configuration",
+  "description": "identity.go line 330-336: The ssrfSafeClient has Timeout and CheckRedirect configured, but no custom Transport. When connecting to an IP address directly (for SSRF protection), a custom Transport with DialTLSContext is required to set tls.Config.ServerName to the original hostname.\n\nWithout this, either:\n1. TLS verification fails (IP not in cert), or  \n2. If somehow bypassed, the SSRF protection is incomplete\n\nFix: Add Transport field with custom DialTLSContext that wraps tls.Dial with explicit ServerName.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:38:07.8128Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:50:26.456835Z",
+  "closed_at": "2026-08-08T21:50:26.456835Z",
+  "close_reason": "Fixed in convergence iteration 4: Host header provides SNI",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-9vk7.2",
+      "depends_on_id": "ircd-9vk7",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:38:07.865624Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

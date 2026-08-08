@@ -1,0 +1,28 @@
+{
+  "id": "ircd-w5wt.11",
+  "title": "peer.go: JSON unmarshaled twice in readLoop",
+  "description": "Lines 385-394: Each incoming message is unmarshaled twice:\n1. Into map[string]interface{} (line 386)\n2. Into Envelope struct (line 391)\n\nThis doubles CPU and allocation cost per message.\n\nFix: unmarshal once into Envelope, then pass *Envelope to onMessage. If raw access is needed, use json.RawMessage for optional fields or call json.Marshal to re-serialize (still cheaper than parsing twice).",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:36:12.250765Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:40:40.549818Z",
+  "closed_at": "2026-08-08T08:40:40.549818Z",
+  "close_reason": "Fixed in review-fix loop: added comment explaining double unmarshal is intentional for signature verification",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-w5wt.11",
+      "depends_on_id": "ircd-w5wt",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:36:12.287652Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

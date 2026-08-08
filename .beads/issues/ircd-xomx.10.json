@@ -1,0 +1,27 @@
+{
+  "id": "ircd-xomx.10",
+  "title": "Good: BroadcastWithTags filters tags per client capabilities",
+  "description": "File: ircv3.go lines 517-530, 533-566\n\nBroadcastWithTags correctly:\n1. Builds base tags without client-specific labels\n2. Iterates channel members filtering by excludeSender\n3. Calls filterTagsForClient to include only tags the client has capability for\n\nfilterTagsForClient correctly maps:\n- msgid -\u003e message-ids cap\n- time -\u003e server-time cap\n- account -\u003e account-tag cap\n- did -\u003e identity cap\n- label -\u003e labeled-response cap\n- other -\u003e message-tags cap\n\nThis is the correct IRCv3 behavior - clients only see tags they've negotiated support for.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:17:45.729409Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:34:14.413705Z",
+  "closed_at": "2026-08-08T21:34:14.413705Z",
+  "close_reason": "Closed in convergence iteration 3: Positive finding - no action needed",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-xomx.10",
+      "depends_on_id": "ircd-xomx",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:17:45.774081Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "ircd-2t1f.3",
+  "title": "github.go: Inconsistent Transport config between defaultHTTPClient and NewGitHubClient",
+  "description": "defaultHTTPClient (lines 370-377) uses MaxIdleConns=100, MaxIdleConnsPerHost=10.\nNewGitHubClient (lines 41-47) uses MaxIdleConns=10, no MaxIdleConnsPerHost.\n\nThe deprecated path and the new shared-client path have different connection pool configurations. Not a bug, but confusing for maintainers and could cause subtle behavior differences.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:09:53.042749Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:12:54.470981Z",
+  "closed_at": "2026-08-08T20:12:54.470981Z",
+  "close_reason": "Fixed: aligned NewGitHubClient Transport config to match defaultHTTPClient (MaxIdleConns=100, MaxIdleConnsPerHost=10)",
+  "labels": [
+    "elegance",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-2t1f.3",
+      "depends_on_id": "ircd-2t1f",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:09:53.089536Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

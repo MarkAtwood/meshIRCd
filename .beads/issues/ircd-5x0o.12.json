@@ -1,0 +1,28 @@
+{
+  "id": "ircd-5x0o.12",
+  "title": "IdentityDocument.Context uses interface{} - type assertion needed everywhere",
+  "description": "File: identity.go:83\n\n```go\ntype IdentityDocument struct {\n    Context     interface{}          `json:\"@context\"`\n    // ...\n}\n```\n\n**Issue:** @context can be a string or array of strings in JSON-LD. Using interface{} is correct for marshaling, but any code reading Context needs type assertions.\n\n**Observation:** Currently Context is only set (lines 271, 575) but never read. If future code needs to inspect it, consider:\n```go\nfunc (d *IdentityDocument) ContextStrings() []string {\n    switch v := d.Context.(type) {\n    case string:\n        return []string{v}\n    case []interface{}:\n        // ...\n    }\n}\n```\n\nMinor - no bug, just a future footgun.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:46:56.054379Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:54:20.325173Z",
+  "closed_at": "2026-08-08T20:54:20.325173Z",
+  "close_reason": "Deferred: P3 - interface{} is correct for JSON-LD @context, helper function can be added when needed",
+  "labels": [
+    "readability",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-5x0o.12",
+      "depends_on_id": "ircd-5x0o",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:46:56.102335Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

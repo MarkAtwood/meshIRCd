@@ -1,0 +1,29 @@
+{
+  "id": "ircd-dgc5.1",
+  "title": "Race: Client.Send can panic sending to closed channel",
+  "description": "In main.go, Client.Send() checks quit flag then sends to c.send channel without holding the lock during the send. If removeClient() runs concurrently, it can close c.send between the quit check and the actual send, causing a panic on send to closed channel.\n\nRace window:\n1. Send() reads quit=false, releases RLock\n2. removeClient() acquires Lock, sets quit=true, releases\n3. removeClient() calls closeSendChannel() which closes c.send\n4. Send() attempts c.send \u003c- line on closed channel → panic\n\nLocation: main.go lines 267-282 (Send method) and 1261-1308 (removeClient)\n\nFix: Either hold the lock during the send (blocking), use recover() to catch the panic, or restructure with a select that detects closed channel.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T22:02:45.180024Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:11:00.910498Z",
+  "closed_at": "2026-08-08T22:11:00.910498Z",
+  "close_reason": "Fixed in convergence iteration 5: Added defer/recover in Client.Send to handle race with channel close",
+  "labels": [
+    "correctness",
+    "race-condition",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-dgc5.1",
+      "depends_on_id": "ircd-dgc5",
+      "type": "parent-child",
+      "created_at": "2026-08-08T22:02:45.243767Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

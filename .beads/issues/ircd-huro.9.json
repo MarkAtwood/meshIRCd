@@ -1,0 +1,30 @@
+{
+  "id": "ircd-huro.9",
+  "title": "did:github not listed in VerifyIdentityProof switch - verification fails",
+  "description": "**File:** identity.go:470-485\n\n**Issue:** The switch statement for DID methods only handles `did:key` and `did:web`:\n```go\nswitch did.Method {\ncase DIDMethodKey:\n    pubkey, err = DeriveEd25519FromDIDKey(did)\ncase DIDMethodWeb:\n    pubkey, err = resolveVerificationMethod(doc, doc.Proof.VerificationMethod)\ndefault:\n    return fmt.Errorf(\"unsupported DID method: %s\", did.Method)\n}\n```\n\n**Failure scenario:** A user with `did:github:username` cannot verify their identity - the function returns \"unsupported DID method: github\" even though `resolveDIDGitHub()` exists.\n\n**Fix:** Add case for DIDMethodGitHub or document that GitHub DIDs are identity-only (no cryptographic verification).",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:40:43.95732Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:27:12.422067Z",
+  "started_at": "2026-08-08T07:14:54.004835Z",
+  "closed_at": "2026-08-08T07:27:12.422067Z",
+  "close_reason": "Closed",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-huro.9",
+      "depends_on_id": "ircd-huro",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:40:43.982785Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

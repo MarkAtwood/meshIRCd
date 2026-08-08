@@ -1,0 +1,28 @@
+{
+  "id": "ircd-vc7q.3",
+  "title": "resp.Body.Close error not checked",
+  "description": "File: identity.go:309\n\ndefer resp.Body.Close() ignores the error return. While typically harmless for reads, the Go errcheck linter flags this.\n\nFix: Either check and log the error, or document why it's ignored:\n```go\ndefer func() { _ = resp.Body.Close() }() // best-effort cleanup\n```\n\nOr if you want to be thorough:\n```go\ndefer func() {\n    if cerr := resp.Body.Close(); cerr != nil {\n        // log.Warn(...)\n    }\n}()\n```",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:37:37.508575Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:53:08.883462Z",
+  "closed_at": "2026-08-08T20:53:08.883462Z",
+  "close_reason": "Fixed: Changed defer resp.Body.Close() to defer func() { _ = resp.Body.Close() }() with comment",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-vc7q.3",
+      "depends_on_id": "ircd-vc7q",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:37:37.55568Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

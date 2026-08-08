@@ -1,0 +1,28 @@
+{
+  "id": "ircd-xjq0.5",
+  "title": "memberCount method is unused",
+  "description": "Line 524: func (ch *Channel) memberCount() int is unused (per golangci-lint). Dead code should be removed.\n\nIf it was intended for future use, it can be re-added when needed.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:42:22.138985Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:53:56.051639Z",
+  "closed_at": "2026-08-08T20:53:56.051639Z",
+  "close_reason": "Fixed: Removed unused memberCount function",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-xjq0.5",
+      "depends_on_id": "ircd-xjq0",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:42:22.189205Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

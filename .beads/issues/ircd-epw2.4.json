@@ -1,0 +1,28 @@
+{
+  "id": "ircd-epw2.4",
+  "title": "ircv3.go:790 hardcoded GitHub device flow polling interval",
+  "description": "The GitHub device flow polling starts with a hardcoded 5-second interval (line 790). GitHub's device code response includes an 'interval' field that must be respected. Hardcoding 5 seconds may violate GitHub's rate limits or the returned interval.\n\nLocation: ircv3.go:790\nTrigger: GitHub device flow auth\n\nFix: Pass the interval from PendingAuth to pollGitHubAuth and use it for the initial ticker. The ErrSlowDown handler at line 807 already handles dynamic adjustment but the initial value should come from the API response.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:36:17.106643Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:38:43.909994Z",
+  "closed_at": "2026-08-08T08:38:43.909994Z",
+  "close_reason": "Fixed: use pending.Interval from GitHub API response instead of hardcoded 5s",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-epw2.4",
+      "depends_on_id": "ircd-epw2",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:36:17.145607Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "ircd-ptbx.1",
+  "title": "GenerateNonce ignores CSPRNG errors",
+  "description": "File: s2s.go:727\n\n```go\nfunc GenerateNonce() string {\n    buf := make([]byte, 16)\n    _, _ = rand.Read(buf)  // error ignored\n    return base64.RawURLEncoding.EncodeToString(buf)\n}\n```\n\n**Failure scenario:** If crypto/rand.Read fails (e.g., entropy exhaustion, /dev/urandom unavailable), the nonce buffer remains zero-initialized. This produces predictable nonces, enabling replay attacks on Ping/Pong messages and potentially allowing an attacker to impersonate keepalive responses.\n\n**Fix:** Check the error and return it or panic if the CSPRNG is unavailable:\n```go\nfunc GenerateNonce() (string, error) {\n    buf := make([]byte, 16)\n    if _, err := rand.Read(buf); err != nil {\n        return \"\", fmt.Errorf(\"generate nonce: %w\", err)\n    }\n    return base64.RawURLEncoding.EncodeToString(buf), nil\n}\n```",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:15:53.347931Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:24:45.662286Z",
+  "closed_at": "2026-08-08T09:24:45.662286Z",
+  "close_reason": "Fixed in review round 1",
+  "labels": [
+    "correctness",
+    "crypto-security",
+    "rng",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-ptbx.1",
+      "depends_on_id": "ircd-ptbx",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:15:53.38775Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

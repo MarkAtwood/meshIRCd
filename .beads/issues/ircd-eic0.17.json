@@ -1,0 +1,28 @@
+{
+  "id": "ircd-eic0.17",
+  "title": "peer.go: HasCap uses linear search instead of map",
+  "description": "Lines 132-140: HasCap iterates through caps slice to find a capability:\n\n  for _, c := range p.caps {\n      if c == cap {\n          return true\n      }\n  }\n\nFor small cap lists this is fine, but if caps grow or HasCap is called frequently, a map[string]bool would be O(1) instead of O(n).\n\nPriority 3 because caps list is likely small (IRC CAP negotiation typically has \u003c20 capabilities).",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:47:08.512448Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:52:18.607601Z",
+  "closed_at": "2026-08-08T21:52:18.607601Z",
+  "close_reason": "P3 efficiency: HasCap linear search",
+  "labels": [
+    "elegance",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-eic0.17",
+      "depends_on_id": "ircd-eic0",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:47:08.567488Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "1786172287044508000-1",
+  "issue_id": "ircd-00bk",
+  "author": "Mark Atwood",
+  "text": "ircv3.go review complete.\n\nReview confidence: 15% chance of missed bug.\nLeast confident areas: SASL multi-chunk edge cases, GitHub device flow timeout handling.\nWould raise confidence if: Unit tests for SASL parsing edge cases, integration tests for the full authentication flow.\n\nFindings from ircv3.go review:\n- 2 P0 bugs (SASL buffer discard, tag unescape order)\n- 2 P1 bugs (errors.Is, missing switch case)\n- 2 P2 issues (error message leakage, channel concurrency)\n- 1 P3 opinion (timing side-channel in password compare)",
+  "created_at": "2026-08-08T06:58:07.044508Z"
+}

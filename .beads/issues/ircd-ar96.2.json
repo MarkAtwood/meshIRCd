@@ -1,0 +1,29 @@
+{
+  "id": "ircd-ar96.2",
+  "title": "resolveDIDWeb and resolveDIDGitHub lack SSRF protection",
+  "description": "identity.go:262 and :311 - URLs are constructed from user-provided DID identifiers without validation. A malicious DID like did:web:127.0.0.1 or did:web:169.254.169.254 could probe internal networks or cloud metadata endpoints.\n\n**Risk:** Server-Side Request Forgery (SSRF) allowing attackers to:\n- Scan internal networks\n- Access cloud metadata (AWS/GCP instance credentials)\n- Probe localhost services\n\n**Fix:** Validate that resolved hostnames are not:\n- Loopback addresses (127.0.0.0/8, ::1)\n- Link-local addresses (169.254.0.0/16, fe80::/10)\n- Private ranges (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16)\n- Known cloud metadata endpoints\n\nConsider using a dedicated HTTP client with a custom dialer that blocks these ranges, or use a library like safedialer.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:52:58.79233Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:53.719875Z",
+  "closed_at": "2026-08-08T07:04:53.719875Z",
+  "close_reason": "Duplicate of ircd-huro.1",
+  "labels": [
+    "correctness",
+    "crypto-security",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-ar96.2",
+      "depends_on_id": "ircd-ar96",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:52:58.831578Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

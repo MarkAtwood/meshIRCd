@@ -1,0 +1,28 @@
+{
+  "id": "ircd-eao8.3",
+  "title": "main.go: HTTP requests in pollGitHubDeviceFlow use context.Background() without timeout",
+  "description": "Lines 2848, 2907, 2932: HTTP calls (StartAuth, PollAuth, ValidateToken) use context.Background() which cannot be cancelled. While the polling loop checks a cancel channel between iterations, individual HTTP requests could hang indefinitely if the network is slow or the GitHub API is unresponsive. Should derive a context from the cancel channel or use context.WithTimeout to bound request duration.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:28:11.454969Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:35:24.322076Z",
+  "closed_at": "2026-08-08T09:35:24.322076Z",
+  "close_reason": "Fixed in review round 2: Added context.WithTimeout to HTTP requests in pollGitHubDeviceFlow",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-eao8.3",
+      "depends_on_id": "ircd-eao8",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:28:11.492441Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

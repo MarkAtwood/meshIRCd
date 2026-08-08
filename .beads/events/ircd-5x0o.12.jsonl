@@ -1,0 +1,4 @@
+{"id":"019fe320-f63d-79eb-b41f-399e54c732be","issue_id":"ircd-5x0o.12","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T20:46:56.06165Z"}
+{"id":"019fe320-f645-70b3-bcce-3b62695517f6","issue_id":"ircd-5x0o.12","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: readability","created_at":"2026-08-08T20:46:56.069046Z"}
+{"id":"019fe320-f648-712c-a1c6-308cf64c6826","issue_id":"ircd-5x0o.12","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T20:46:56.072077Z"}
+{"id":"019fe327-bdad-79b4-840b-c0fcedd9a5b2","issue_id":"ircd-5x0o.12","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Deferred: P3 - interface{} is correct for JSON-LD @context, helper function can be added when needed","created_at":"2026-08-08T20:54:20.333637Z"}

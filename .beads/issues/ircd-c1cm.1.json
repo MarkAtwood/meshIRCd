@@ -1,0 +1,29 @@
+{
+  "id": "ircd-c1cm.1",
+  "title": "Duplicate peer connections possible during reconnect",
+  "description": "In handlePeerDisconnect (line 369), the peer is removed from registry before spawning reconnectPeer. If syncPeers runs during the backoff period, it will create a new peer for the same hostname. When reconnectPeer succeeds, it calls fm.peers.Add(peer) adding a second peer. This causes duplicate connections to the same server.\n\nTrigger: peer disconnect during config poll interval -\u003e syncPeers creates new peer -\u003e old peer reconnects -\u003e both added to registry.\n\nFix: reconnectPeer should check if a peer already exists for hostname before re-adding, or use atomic swap.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:16:46.668586Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:24:43.200384Z",
+  "closed_at": "2026-08-08T09:24:43.200384Z",
+  "close_reason": "Fixed in review round 1",
+  "labels": [
+    "correctness",
+    "race-condition",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-c1cm.1",
+      "depends_on_id": "ircd-c1cm",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:16:46.713898Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

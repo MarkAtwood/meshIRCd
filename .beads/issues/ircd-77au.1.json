@@ -1,0 +1,31 @@
+{
+  "id": "ircd-77au.1",
+  "title": "Challenge not cleared on proof mismatch allows retry attacks",
+  "description": "**File:** main.go:2874-2882\n\n**Bug:** In handleMetadataSet(), if doc.Proof.Challenge does not match pendingChallenge, the function returns early WITHOUT clearing the challenge from the store.\n\n**Impact:** Attacker can retry indefinitely with different payloads within the 5-minute challenge window until they craft a valid proof, defeating the one-shot semantics.\n\n**Fix:** Clear the challenge BEFORE the comparison, or in all return paths:\n```go\n// Clear immediately on any attempt (one-shot)\ns.challenges.Clear(c)\n\nif doc.Proof == nil || doc.Proof.Challenge != pendingChallenge {\n    c.Send(...challenge mismatch...)\n    return\n}\n```",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:53:39.682229Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:27:12.155343Z",
+  "started_at": "2026-08-08T07:14:50.946062Z",
+  "closed_at": "2026-08-08T07:27:12.155343Z",
+  "close_reason": "Closed",
+  "labels": [
+    "correctness",
+    "security",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-77au.1",
+      "depends_on_id": "ircd-77au",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:53:39.719082Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "ircd-c1cm.8",
+  "title": "Good: Origin verification prevents cross-server identity spoofing",
+  "description": "isUserOwnedByOrigin() (lines 2029-2047) validates that messages about users come from their home server. Used in:\n\n- handleUserOnline (line 750): reject UserOnline from wrong origin\n- handleIdentityUpdate (line 1822): reject identity claims from wrong origin  \n- processFullSyncUsers (line 1364): reject sync users from wrong origin\n\nThis prevents server A from making identity claims about users homed on server B, which is the correct trust model for federated identity.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:17:13.244963Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:24:28.707132Z",
+  "closed_at": "2026-08-08T09:24:28.707132Z",
+  "close_reason": "Positive finding - no fix needed",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-c1cm.8",
+      "depends_on_id": "ircd-c1cm",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:17:13.275387Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

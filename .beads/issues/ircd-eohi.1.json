@@ -1,0 +1,29 @@
+{
+  "id": "ircd-eohi.1",
+  "title": "Missing test case for unbalanced closing brackets",
+  "description": "identity_test.go does not test the case of unbalanced closing brackets like '\"}}}' or just '}}}'.\n\nThe implementation at identity.go:79 decrements depth on every ']' or '}' without a floor check. Input like '}}' would drive depth to -2, then if followed by '{' depth becomes -1, and '{' makes depth=0 — but 0 \u003c maxDepth=32 so it passes even though the nesting structure is invalid.\n\nThis test gap means the implementation bug (ircd-4r9a.4) would not be caught by the test suite.\n\nAdd test case:\n{\n  name:     \"unbalanced closing brackets\",\n  json:     `}}{`,\n  maxDepth: 32,\n  wantErr:  true, // or false if we decide depth\u003c0 is acceptable\n}",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:24:26.514629Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:35:17.546586Z",
+  "closed_at": "2026-08-08T21:35:17.546586Z",
+  "close_reason": "Fixed in convergence iteration 3: validateJSONDepth now rejects unbalanced brackets",
+  "labels": [
+    "test-coverage",
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-eohi.1",
+      "depends_on_id": "ircd-eohi",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:24:26.563502Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

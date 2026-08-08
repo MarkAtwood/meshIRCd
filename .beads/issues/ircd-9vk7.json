@@ -1,0 +1,19 @@
+{
+  "id": "ircd-9vk7",
+  "title": "Review: IRCD 2026-08-08 identity.go",
+  "description": "Review of identity.go - DID/identity verification implementation.\n\n## Summary\n- P0: 1 (TLS verification broken in SSRF-safe did:web)\n- P1: 3 (missing TLS config, missing tests, verification method injection risk)  \n- P2: 2 (efficiency, readability)\n- P3: 5 (1 elegance suggestion, 4 positive findings)\n\nTotal: 11 findings (7 issues, 4 positive decisions)\n\n## Confidence Calibration\nReview confidence: 15% chance of missed bug.\nLeast confident areas:\n- W3C DID spec compliance (would need spec comparison)\n- Interaction with CanonicalJSON from s2s.go\n- Full attack surface of did:web path traversal in identifier\n\nWould raise confidence if:\n- Integration tests against real did:web endpoints\n- Security audit by DID/W3C spec expert\n- Fuzz testing of ParseDID and ParseChallenge",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:36:08.012336Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:11:27.265084Z",
+  "started_at": "2026-08-08T21:36:08.142308Z",
+  "closed_at": "2026-08-08T22:11:27.265084Z",
+  "close_reason": "Review epic complete",
+  "labels": [
+    "review"
+  ]
+}

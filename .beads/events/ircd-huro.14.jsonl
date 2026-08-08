@@ -1,0 +1,3 @@
+{"id":"019fe01a-b32a-7d46-9816-8d6ad706dc08","issue_id":"ircd-huro.14","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T06:41:14.02687Z"}
+{"id":"019fe01a-b331-7728-9075-cd84aa1acbc9","issue_id":"ircd-huro.14","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T06:41:14.033471Z"}
+{"id":"019fe035-8460-7ed0-873b-22f86ef2f7bc","issue_id":"ircd-huro.14","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Positive finding: validates constant-time lookup, not actionable","created_at":"2026-08-08T07:10:31.520972Z"}

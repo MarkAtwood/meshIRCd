@@ -1,0 +1,28 @@
+{
+  "id": "ircd-55ml.6",
+  "title": "federation.go:handleUserOnline/processFullSyncUsers - nick format not validated",
+  "description": "handleUserOnline (line 755) and processFullSyncUsers (line 1393) accept remote users without validating that the nick field conforms to IRC nick format. Only handleNickChange (line 913) calls isValidNick.\n\n```go\n// In handleUserOnline, line 770-773:\nnick, _ := userMap[\"nick\"].(string)\n// No isValidNick(nick) check\n```\n\nWhile validateUserURN checks URN structure, it doesn't validate the nick component against IRC nick rules.\n\nFailure scenario: Malicious peer sends UserOnline with nick containing control characters, spaces, or excessive length. Remote user is accepted and added to remoteUsers. When the user joins a channel, local clients receive JOIN with malformed nick prefix, potentially causing IRC client parsing errors or display issues.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:39:13.46245Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:44:52.011901Z",
+  "closed_at": "2026-08-08T09:44:52.011901Z",
+  "close_reason": "Fixed in review round 3: Added isValidNick checks in handleUserOnline and processFullSyncUsers",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-55ml.6",
+      "depends_on_id": "ircd-55ml",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:39:13.505412Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

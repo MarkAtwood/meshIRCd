@@ -1,0 +1,28 @@
+{
+  "id": "ircd-hg9s.2",
+  "title": "s2s.go: Comment claims deep copy but Payload copy is shallow",
+  "description": "Location: s2s.go lines 551-562\n\nComment says \"Create deep copy without sig fields\" but the Payload map copy is shallow - nested maps/slices are shared references:\n\n```go\n// Create deep copy without sig fields for verification.\n// The Payload map is explicitly copied to prevent the original envelope\n// from being mutated if CanonicalJSON is later optimized...\nenvCopy.Payload = make(map[string]interface{}, len(env.Payload))\nfor k, v := range env.Payload {\n    envCopy.Payload[k] = v  // shallow: nested structures shared\n}\n```\n\nWhat goes wrong: Currently nothing - CanonicalJSON marshals without mutating. But if someone optimizes CanonicalJSON per the comment, nested values could be mutated through the shared reference.\n\nFix: Either make the copy truly deep, or update comment to say \"shallow copy of Payload map\" and document the CanonicalJSON invariant that must be maintained.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:28:23.141922Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:35:42.520971Z",
+  "closed_at": "2026-08-08T09:35:42.520971Z",
+  "close_reason": "Fixed in review round 2: Updated comment to say 'shallow copy' instead of 'deep copy'",
+  "labels": [
+    "readability",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-hg9s.2",
+      "depends_on_id": "ircd-hg9s",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:28:23.185344Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

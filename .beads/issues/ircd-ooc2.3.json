@@ -1,0 +1,28 @@
+{
+  "id": "ircd-ooc2.3",
+  "title": "HTTP requests cannot be cancelled (missing context)",
+  "description": "Location: github.go:156, 218, 287, 335\n\nInitiateDeviceFlow, PollForToken, and ValidateToken use http.NewRequest without context. Requests block for the full 30-second timeout even if the client disconnects or auth is cancelled.\n\nTrigger: User disconnects during GitHub auth, server keeps polling for 30 seconds before the cancel channel is checked.\n\nBad behavior: Wasted resources, delayed cleanup, potential goroutine accumulation under load.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:52:35.016549Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:44.784093Z",
+  "closed_at": "2026-08-08T07:04:44.784093Z",
+  "close_reason": "Duplicate of ircd-huro.2",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-ooc2.3",
+      "depends_on_id": "ircd-ooc2",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:52:35.04496Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

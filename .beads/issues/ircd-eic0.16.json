@@ -1,0 +1,29 @@
+{
+  "id": "ircd-eic0.16",
+  "title": "peer.go: callback fields not protected against nil/race",
+  "description": "Lines 67-69: Callback fields are exported or accessible without synchronization:\n\n  onMessage func(*PeerConnection, *Envelope, map[string]interface{})\n  onConnect func(*PeerConnection)\n  onDisconnect func(*PeerConnection, error)\n\nThese are read in goroutines (readLoop, Connect, Disconnect) but there is no mutex protection or documented contract for when they can be set. If caller sets callback after Connect() but before first message, there is a race.\n\nFix: Either document that callbacks must be set before Connect, or protect reads with p.mu.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:47:05.257554Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:52:18.405094Z",
+  "closed_at": "2026-08-08T21:52:18.405094Z",
+  "close_reason": "P2 acknowledged: callback fields not protected",
+  "labels": [
+    "risk",
+    "maintainer-burden",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-eic0.16",
+      "depends_on_id": "ircd-eic0",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:47:05.317609Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{"id":"019fe363-12f2-7db7-a8f7-2bc2f9a7b5df","issue_id":"ircd-9g32.2","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:59:08.7869Z"}
+{"id":"019fe363-12f8-79d7-8d23-80280a019407","issue_id":"ircd-9g32.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T21:59:08.792645Z"}
+{"id":"019fe363-12fb-7999-9a1e-6b496f12f9b8","issue_id":"ircd-9g32.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: concurrency","created_at":"2026-08-08T21:59:08.795629Z"}
+{"id":"019fe363-1300-7be6-b747-d30f8fbea559","issue_id":"ircd-9g32.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:59:08.80078Z"}
+{"id":"019fe36d-a4c5-7061-a927-2b10f9ddd3f1","issue_id":"ircd-9g32.2","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in convergence iteration 5: Added comment documenting c.caps is immutable after CAP negotiation","created_at":"2026-08-08T22:10:41.477025Z"}

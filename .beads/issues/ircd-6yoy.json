@@ -1,0 +1,18 @@
+{
+  "id": "ircd-6yoy",
+  "title": "Review: IRCD 2026-08-08",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:15:09.17545Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:45:49.400003Z",
+  "started_at": "2026-08-08T09:15:17.850218Z",
+  "closed_at": "2026-08-08T09:45:49.400003Z",
+  "close_reason": "Fixed in final cleanup round",
+  "labels": [
+    "review"
+  ]
+}

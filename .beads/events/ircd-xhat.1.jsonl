@@ -1,0 +1,6 @@
+{"id":"019fe333-0bc4-79fa-adb9-ee32846f7a43","issue_id":"ircd-xhat.1","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:06:41.220655Z"}
+{"id":"019fe333-0bcb-7841-859e-552acc7393e3","issue_id":"ircd-xhat.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T21:06:41.227541Z"}
+{"id":"019fe333-0bce-7b6d-8da9-b9397d174243","issue_id":"ircd-xhat.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: crypto-security","created_at":"2026-08-08T21:06:41.230762Z"}
+{"id":"019fe333-0bd4-7046-a1c9-e4fb83eceebd","issue_id":"ircd-xhat.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: ssrf","created_at":"2026-08-08T21:06:41.236018Z"}
+{"id":"019fe333-0bd8-7659-8082-bda4bc11f95b","issue_id":"ircd-xhat.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:06:41.240416Z"}
+{"id":"019fe33a-6781-7c11-9424-f90923df6dd2","issue_id":"ircd-xhat.1","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in convergence iteration 2 - used IP pinning to prevent DNS rebinding TOCTOU","created_at":"2026-08-08T21:14:43.457792Z"}

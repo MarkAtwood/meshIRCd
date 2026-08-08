@@ -1,0 +1,7 @@
+{
+  "id": "1786225671266180000-1",
+  "issue_id": "ircd-ntbo",
+  "author": "Mark Atwood",
+  "text": "Review confidence: 15% chance of missed bug.\n\nLeast confident areas:\n- validateJSONDepth edge cases (unicode escapes like \\u0022 not fully tested)\n- Base58 decoding correctness on edge cases (leading zeros)\n- CanonicalJSON implementation (in s2s.go, not reviewed)\n\nWould raise confidence if:\n- Run with comprehensive test vectors from W3C DID test suite\n- Fuzz testing on JSON depth validator and Base58 codec\n- Code coverage analysis on identity verification paths",
+  "created_at": "2026-08-08T21:47:51.26618Z"
+}

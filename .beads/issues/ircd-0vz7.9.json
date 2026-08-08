@@ -1,0 +1,28 @@
+{
+  "id": "ircd-0vz7.9",
+  "title": "ExtractDIDFromTLSCert redundant PKIX roundtrip",
+  "description": "ircv3.go:246-255 - When cert.PublicKey is not ed25519.PublicKey, code marshals to PKIX then parses back to check if it's Ed25519. This is redundant: if the type assertion at line 241 failed, the key is definitively not ed25519.PublicKey. The PKIX roundtrip cannot convert a non-Ed25519 key to Ed25519. Remove this dead code path.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:53:25.856969Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:13:05.619417Z",
+  "closed_at": "2026-08-08T09:13:05.619417Z",
+  "close_reason": "Already fixed: ExtractDIDFromTLSCert directly checks for ed25519.PublicKey, no PKIX roundtrip",
+  "labels": [
+    "elegance",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-0vz7.9",
+      "depends_on_id": "ircd-0vz7",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:53:25.88579Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "ircd-oqbd.7",
+  "title": "Good: HTTP timeout and size limits on external fetches",
+  "description": "The identity.go code demonstrates good security practices for external requests:\n\n1. **HTTP timeout**: Line 262-263 in identity.go\n```go\nclient := \u0026http.Client{Timeout: DIDWebFetchTimeout}  // 10 seconds\n```\n\n2. **Response size limit**: Lines 274-279\n```go\nbody, err := io.ReadAll(io.LimitReader(resp.Body, DIDWebMaxSize+1))\nif len(body) \u003e DIDWebMaxSize {\n    return nil, fmt.Errorf(\"did:web document too large (max %d bytes)\", DIDWebMaxSize)\n}\n```\n\n3. **Identity doc size limit**: Lines 2690-2693 in main.go\n```go\nif len(value) \u003e maxIdentitySize {  // 16KB\n    return error\n}\n```\n\nThis defense-in-depth approach prevents:\n- Hanging connections from slow/unresponsive servers\n- Memory exhaustion from oversized responses\n- DoS via large identity documents\n\nWorth defending if someone suggests removing these 'unnecessary' checks.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:22:53.882978Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:06:30.941936Z",
+  "closed_at": "2026-08-08T07:06:30.941936Z",
+  "close_reason": "Duplicate of ircd-ar96.11",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-oqbd.7",
+      "depends_on_id": "ircd-oqbd",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:22:53.900473Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

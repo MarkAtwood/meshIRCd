@@ -1,0 +1,27 @@
+{
+  "id": "ircd-3ee0.8",
+  "title": "Base58 codec uses precomputed index for O(1) lookup",
+  "description": "Location: identity.go:172-178\n\nThe base58Index map is computed once at package init via an IIFE, avoiding repeated map construction on each DecodeBase58 call. This is the correct pattern for static lookup tables in Go.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:57:05.495443Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:14:02.766336Z",
+  "closed_at": "2026-08-08T21:14:02.766336Z",
+  "close_reason": "Fixed in convergence iteration 2 - positive finding, no change needed",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-3ee0.8",
+      "depends_on_id": "ircd-3ee0",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:57:05.536065Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

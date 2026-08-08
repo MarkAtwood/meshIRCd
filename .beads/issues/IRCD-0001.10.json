@@ -2,13 +2,15 @@
   "id": "IRCD-0001.10",
   "title": "GOOD: Mode output coalescing is RFC-compliant and efficient",
   "description": "In handleChannelMode (lines 1168-1183), the code coalesces consecutive mode changes into minimal output:\n\nInstead of: MODE #chan +o +v +o nick1 nick2 nick3\nProduces:   MODE #chan +ovo nick1 nick2 nick3\n\nThe algorithm tracks currentDir and only emits +/- when direction changes. This matches how production IRC servers behave and reduces message size.\n\nFile: /Volumes/Attic/Desktop/Projects/Tasks/ircd/main.go\nLines: 1168-1183",
-  "status": "open",
+  "status": "closed",
   "priority": 3,
   "issue_type": "decision",
   "owner": "me@mark.atwood.name",
   "created_at": "2026-08-05T20:28:56.290904Z",
   "created_by": "Mark Atwood",
-  "updated_at": "2026-08-05T20:28:56.290904Z",
+  "updated_at": "2026-08-08T06:28:36.497277Z",
+  "closed_at": "2026-08-08T06:28:36.497277Z",
+  "close_reason": "Documented positive pattern, no fix needed",
   "labels": [
     "review"
   ],

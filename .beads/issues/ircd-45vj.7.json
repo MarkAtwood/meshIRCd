@@ -1,0 +1,27 @@
+{
+  "id": "ircd-45vj.7",
+  "title": "Good: Atomic collision detection in handleUserOnline",
+  "description": "Lines 648-688: handleUserOnline performs nick collision checks atomically under fm.mu.Lock(), preventing TOCTOU races. The comparison using (seq, origin) tuple for deterministic conflict resolution is sound. This is the correct pattern that handleNickChange should follow.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T07:24:45.157064Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:23:55.19304Z",
+  "closed_at": "2026-08-08T08:23:55.19304Z",
+  "close_reason": "Won't fix: positive finding, not a bug",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-45vj.7",
+      "depends_on_id": "ircd-45vj",
+      "type": "parent-child",
+      "created_at": "2026-08-08T07:24:45.184899Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

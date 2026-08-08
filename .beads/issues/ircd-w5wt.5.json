@@ -1,0 +1,28 @@
+{
+  "id": "ircd-w5wt.5",
+  "title": "peer.go: InsecureSkipVerify bypasses certificate chain validation",
+  "description": "Line 210: TLS config sets InsecureSkipVerify: true with comment 'We verify pubkey manually'. While verifyPeerCert does constant-time pubkey comparison (good), InsecureSkipVerify also disables:\n- Certificate expiry checking\n- Certificate chain validation\n- CRL/OCSP revocation checking\n\nIf the peer's key is compromised, there's no way to revoke it via standard TLS mechanisms.\n\nConsider: custom VerifyPeerCertificate callback instead of InsecureSkipVerify, which allows custom pubkey pinning while preserving other checks.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:35:43.807608Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:40:33.019399Z",
+  "closed_at": "2026-08-08T08:40:33.019399Z",
+  "close_reason": "Fixed in review-fix loop: added VerifyPeerCertificate callback with expiry checking",
+  "labels": [
+    "crypto-security",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-w5wt.5",
+      "depends_on_id": "ircd-w5wt",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:35:43.844272Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

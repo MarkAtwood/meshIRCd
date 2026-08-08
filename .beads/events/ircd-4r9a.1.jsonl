@@ -1,0 +1,5 @@
+{"id":"019fe33c-1c57-7680-a013-e762fe7cfed9","issue_id":"ircd-4r9a.1","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:16:35.287426Z"}
+{"id":"019fe33c-1c60-7163-8680-c6bff8501e84","issue_id":"ircd-4r9a.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T21:16:35.296092Z"}
+{"id":"019fe33c-1c63-7c58-900d-b88bfab477b1","issue_id":"ircd-4r9a.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: crypto-security","created_at":"2026-08-08T21:16:35.29981Z"}
+{"id":"019fe33c-1c66-7d46-af1b-782de54fcca2","issue_id":"ircd-4r9a.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:16:35.302871Z"}
+{"id":"019fe34b-b6d0-7aec-b8e4-7a77d2d8a396","issue_id":"ircd-4r9a.1","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in convergence iteration 3: Added validation that verification method belongs to document for did:web","created_at":"2026-08-08T21:33:37.872717Z"}

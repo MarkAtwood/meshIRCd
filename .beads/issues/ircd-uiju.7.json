@@ -1,0 +1,28 @@
+{
+  "id": "ircd-uiju.7",
+  "title": "Missing context cancellation for HTTP requests",
+  "description": "Locations: github.go:156, 218, 287, 335\n\nAll HTTP requests use http.NewRequest without context. When a client disconnects during authentication, the HTTP request continues running until timeout.\n\nTrigger: Client disconnects while GitHub API request in flight\nBad behavior: Orphaned HTTP requests consume resources; slow leak under disconnect churn\n\nFix: Use http.NewRequestWithContext, pass context tied to client lifecycle",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:39:49.772227Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:44.82452Z",
+  "closed_at": "2026-08-08T07:04:44.82452Z",
+  "close_reason": "Duplicate of ircd-huro.2",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-uiju.7",
+      "depends_on_id": "ircd-uiju",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:39:49.799463Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

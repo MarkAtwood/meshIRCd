@@ -1,0 +1,27 @@
+{
+  "id": "ircd-yslu.6",
+  "title": "Replay protection order is correct (verify before mark)",
+  "description": "Location: identity.go lines 783-787\n\nWhat is good: The challenge is marked as used AFTER signature verification succeeds. This prevents a DoS attack where an attacker submits garbage signatures for valid challenges to exhaust them before the legitimate user can authenticate. Only valid signatures consume challenges.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:17:24.781283Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:24:30.775235Z",
+  "closed_at": "2026-08-08T09:24:30.775235Z",
+  "close_reason": "Positive finding - no fix needed",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-yslu.6",
+      "depends_on_id": "ircd-yslu",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:17:24.812875Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{"id":"019fe08a-4362-7e3c-8b2f-6a59f133c530","issue_id":"ircd-juww.2","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T08:43:05.442934Z"}
+{"id":"019fe08a-436a-785c-9df1-32dc32170ae9","issue_id":"ircd-juww.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: elegance","created_at":"2026-08-08T08:43:05.450548Z"}
+{"id":"019fe08a-436e-7bdf-8806-e21506cb3674","issue_id":"ircd-juww.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T08:43:05.454778Z"}
+{"id":"019fe08e-58ce-7488-a462-93b2d01681af","issue_id":"ircd-juww.2","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed: Removed duplicate verifyPeerCert, VerifyPeerCertificate callback is sufficient","created_at":"2026-08-08T08:47:33.070298Z"}

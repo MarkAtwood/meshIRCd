@@ -1,0 +1,4 @@
+{"id":"019fe35f-7324-70cf-833a-95396f5ff880","issue_id":"ircd-cbey.10","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:55:11.268054Z"}
+{"id":"019fe35f-732c-75ff-8fa7-cddfb3bac9de","issue_id":"ircd-cbey.10","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: go-idiom","created_at":"2026-08-08T21:55:11.276393Z"}
+{"id":"019fe35f-732e-7d00-9dd3-93cb9c69ef00","issue_id":"ircd-cbey.10","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:55:11.278852Z"}
+{"id":"019fe36d-1128-77ef-bfb0-e09b478a5146","issue_id":"ircd-cbey.10","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in convergence iteration 5: Low-priority, map is init-only and safe for concurrent reads","created_at":"2026-08-08T22:10:03.688521Z"}

@@ -1,0 +1,19 @@
+{
+  "id": "ircd-sw8v",
+  "title": "Review: github.go HTTP client 2026-08-08",
+  "description": "Review confidence: 5% chance of missed bug in HTTP client handling.\nLeast confident areas: None - the HTTP patterns are standard and well-implemented.\nWould raise confidence if: Integration tests covering cancellation and timeout paths.\n\nFindings: 0 - The HTTP client changes are correctly implemented:\n- Shared client properly initialized with connection pooling\n- All HTTP calls use the shared client via dependency injection\n- Context cancellation wired via NewRequestWithContext\n- All response bodies closed via defer with documented error discard",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:14:09.313903Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:14:54.04529Z",
+  "started_at": "2026-08-08T20:14:09.433951Z",
+  "closed_at": "2026-08-08T20:14:54.04529Z",
+  "close_reason": "Closed",
+  "labels": [
+    "review"
+  ]
+}

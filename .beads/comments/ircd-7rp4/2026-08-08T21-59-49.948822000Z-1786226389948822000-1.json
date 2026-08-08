@@ -1,0 +1,7 @@
+{
+  "id": "1786226389948822000-1",
+  "issue_id": "ircd-7rp4",
+  "author": "Mark Atwood",
+  "text": "Review confidence: 15% chance of missed bug.\nLeast confident areas: \n- DM access control policy (might be intentional for this IRC server's use case)\n- Interaction with other files (Server, Client, Channel types) - cannot verify cross-file invariants\nWould raise confidence if: able to run full golangci-lint on package (blocked by single-file review), and verify IRC CHATHISTORY spec compliance for edge cases.",
+  "created_at": "2026-08-08T21:59:49.948822Z"
+}

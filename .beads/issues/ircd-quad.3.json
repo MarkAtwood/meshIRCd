@@ -1,0 +1,27 @@
+{
+  "id": "ircd-quad.3",
+  "title": "Good: constant-time password comparison",
+  "description": "File: ircv3.go:456\n\nUses subtle.ConstantTimeCompare for password verification, preventing timing attacks. Correct pattern even while passwords are still plaintext.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:46:12.899285Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:52:03.566003Z",
+  "closed_at": "2026-08-08T21:52:03.566003Z",
+  "close_reason": "P3 positive finding: constant-time password comparison",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-quad.3",
+      "depends_on_id": "ircd-quad",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:46:12.941366Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

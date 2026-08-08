@@ -1,0 +1,4 @@
+{"id":"019fe320-82c3-740f-a998-1c03081f2641","issue_id":"ircd-pxze.1","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T20:46:26.499267Z"}
+{"id":"019fe320-82c8-740f-95a5-146324c103f0","issue_id":"ircd-pxze.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: efficiency","created_at":"2026-08-08T20:46:26.504266Z"}
+{"id":"019fe320-82cb-703a-9086-88bc8884e39e","issue_id":"ircd-pxze.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T20:46:26.507016Z"}
+{"id":"019fe327-f83c-7416-a9af-7a60fad6555a","issue_id":"ircd-pxze.1","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Deferred: P3 - double parsing is defensive and acceptable for non-hot-path code","created_at":"2026-08-08T20:54:35.324269Z"}

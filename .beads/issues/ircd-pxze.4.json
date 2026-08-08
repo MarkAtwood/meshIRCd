@@ -1,0 +1,27 @@
+{
+  "id": "ircd-pxze.4",
+  "title": "Correct double-close prevention with sync.Once",
+  "description": "Locations: github.go:564, 716-722, 751-758\n\nThe Cancel channel double-close prevention pattern is correctly implemented:\n\n```go\ntype PendingDeviceAuth struct {\n    Cancel     chan struct{} // closed to signal auth cancellation\n    cancelOnce sync.Once     // ensures Cancel is closed exactly once\n}\n```\n\nBoth CancelAuth and CleanupExpired can race to close the same channel:\n\n```go\npending.cancelOnce.Do(func() {\n    close(pending.Cancel)\n})\n```\n\nWorth defending: Someone might suggest removing sync.Once and \"just checking if closed first\", but that creates a TOCTOU race. The sync.Once pattern is the correct solution.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:46:41.998756Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:54:40.967713Z",
+  "closed_at": "2026-08-08T20:54:40.967713Z",
+  "close_reason": "Positive finding - no fix needed, good pattern acknowledged",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-pxze.4",
+      "depends_on_id": "ircd-pxze",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:46:42.052549Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "ircd-5x0o.6",
+  "title": "validateJSONDepth is well-implemented defense-in-depth",
+  "description": "File: identity.go:49-79\n\nThe validateJSONDepth function is a good example of defense-in-depth:\n- Prevents stack exhaustion from deeply nested JSON in DID documents\n- Correctly handles string escaping (doesn't count brackets inside strings)\n- Runs before json.Unmarshal, stopping the attack at the gate\n- Clear constant (maxJSONDepth = 32) with explanatory comment\n\nWorth defending if someone suggests removing it as premature optimization.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:46:13.177971Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:54:10.077575Z",
+  "closed_at": "2026-08-08T20:54:10.077575Z",
+  "close_reason": "Positive finding - no fix needed, good pattern acknowledged",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-5x0o.6",
+      "depends_on_id": "ircd-5x0o",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:46:13.222263Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

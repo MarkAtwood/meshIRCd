@@ -1,0 +1,19 @@
+{
+  "id": "ircd-3gr0",
+  "title": "Review: ircv3.go OAuth/SASL 2026-08-07",
+  "description": "Review: ircv3.go OAuth/SASL 2026-08-07 (Round 2)\n\nScope: /Volumes/Attic/Desktop/Projects/IRCD/ircv3.go (with related code in github.go)\nFocus areas: OAuth/SASL correctness, error handling, race conditions, security\nRound 2 focus: goroutine lifecycle, context cancellation, rate limiting, lock discipline\n\n## Findings Summary (After Round 2)\n\n- P0 (must fix): 2 bugs\n- P1 (should fix): 5 issues\n- P2 (worth fixing): 6 issues\n- P3 (polish/positive): 3 items\n\n## Round 2 New Findings\n\n- ircd-3gr0.11: Double-close race in cancelGitHubAuth (P1)\n- ircd-3gr0.12: LabeledResponseTracker memory leak on disconnect (P2)\n- ircd-3gr0.13: No rate limit on SASL auth attempts (P2)\n- ircd-3gr0.14: No timeout on SASL sessions (P2)\n- ircd-3gr0.15: finishSASL resets c.sasl without mutex (P1)\n- ircd-3gr0.16: BroadcastWithTags dead code (P3)\n\n## Confidence Calibration (Round 2)\n\nReview confidence: 10% chance of missed bug in ircv3.go.\n\nLeast confident areas:\n- Integration between ircv3.go and github.go (OAuth flow completeness)\n- Multi-line SASL data accumulation edge cases\n- Interaction between SASL timeout (if added) and GitHub device flow expiry\n\nWould raise confidence if:\n- Race detector run during auth flow tests\n- Integration test for disconnect-during-GitHub-auth scenario\n- Fuzz testing on IRCv3 tag parsing",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:38:59.605192Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:23:17.494399Z",
+  "started_at": "2026-08-08T06:38:59.694442Z",
+  "closed_at": "2026-08-08T08:23:17.494399Z",
+  "close_reason": "Stale claim, resetting",
+  "labels": [
+    "review"
+  ]
+}

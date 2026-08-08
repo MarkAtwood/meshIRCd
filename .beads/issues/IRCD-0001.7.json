@@ -2,13 +2,15 @@
   "id": "IRCD-0001.7",
   "title": "GOOD: Clean IRC message parsing",
   "description": "The parseMessage function (lines 120-151) correctly handles IRC wire format:\n- Prefix extraction with leading colon\n- Trailing parameter with ' :' separator\n- Command normalization to uppercase\n- Proper nil returns for malformed input\n\nThe implementation is minimal and correct. It handles the three IRC message forms (prefix+cmd+params, cmd+params, cmd+trailing) without over-engineering.\n\nFile: /Volumes/Attic/Desktop/Projects/Tasks/ircd/main.go\nLines: 120-151",
-  "status": "open",
+  "status": "closed",
   "priority": 3,
   "issue_type": "decision",
   "owner": "me@mark.atwood.name",
   "created_at": "2026-08-05T20:28:49.351234Z",
   "created_by": "Mark Atwood",
-  "updated_at": "2026-08-05T20:28:49.351234Z",
+  "updated_at": "2026-08-08T06:28:36.457574Z",
+  "closed_at": "2026-08-08T06:28:36.457574Z",
+  "close_reason": "Documented positive pattern, no fix needed",
   "labels": [
     "review"
   ],

@@ -1,0 +1,29 @@
+{
+  "id": "ircd-kyu4.1",
+  "title": "SaveGitHubOAuthConfig uses non-atomic write pattern",
+  "description": "**File:** github.go:844\n\n**Issue:** `SaveGitHubOAuthConfig` uses `os.WriteFile` directly instead of the atomic write pattern (write temp, fsync, rename) specified in go-review.md for persistent state.\n\n**Code:**\n```go\nif err := os.WriteFile(configPath, data, 0600); err != nil {\n    return fmt.Errorf(\"failed to write config: %w\", err)\n}\n```\n\n**Failure scenario:** If write fails mid-way (disk full, process killed, power loss), the config file could be truncated or corrupted. User would lose GitHub OAuth configuration and need to reconfigure.\n\n**Fix:** Use atomic rename pattern:\n1. Write to temp file in same directory\n2. Call fsync on temp file\n3. Rename temp to target\n4. Clean up temp on error",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:25:33.939049Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:35:19.361324Z",
+  "closed_at": "2026-08-08T21:35:19.361324Z",
+  "close_reason": "Closed in convergence iteration 3: Atomic write pattern is a feature request for future",
+  "labels": [
+    "correctness",
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-kyu4.1",
+      "depends_on_id": "ircd-kyu4",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:25:33.997117Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

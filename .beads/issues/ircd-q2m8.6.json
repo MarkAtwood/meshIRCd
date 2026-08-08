@@ -1,0 +1,28 @@
+{
+  "id": "ircd-q2m8.6",
+  "title": "peer.go:294-296 append allocates on every write",
+  "description": "Line 295: `conn.Write(append(data, '\\n'))` allocates a new slice on every write to append the newline. For a connection sending many messages, this adds GC pressure. Consider pre-allocating a write buffer with the newline included, or using bufio.Writer with WriteByte.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:37:01.970791Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:50:50.925447Z",
+  "closed_at": "2026-08-08T21:50:50.925447Z",
+  "close_reason": "P2 efficiency: append allocation on write",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-q2m8.6",
+      "depends_on_id": "ircd-q2m8",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:37:02.020486Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

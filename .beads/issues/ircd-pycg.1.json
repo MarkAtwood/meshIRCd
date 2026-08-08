@@ -1,0 +1,29 @@
+{
+  "id": "ircd-pycg.1",
+  "title": "main.go: Server/network name not validated, can produce malformed IRC messages",
+  "description": "Location: main.go lines 1586-1587, 3139-3145\n\n```go\nc.SendNumeric(RPL_ISUPPORT, \"... NETWORK=\"+s.network+\" CHATHISTORY=500 ...\")\n```\n\ns.name and s.network are set from environment variables or flags without validation. If they contain spaces or IRC-special characters:\n\n1. ISUPPORT (line 1587): NETWORK=My Network becomes two tokens, breaking parsing\n2. RPL_MYINFO (line 1585): Server name used before trailing param, spaces break message format\n3. SendNumeric (line 297): Server name used as message prefix, spaces make prefix invalid\n\nTrigger: Set MESHIRCD_NETWORK=\"My Network\" or MESHIRCD_HOSTNAME=\"my server\"\nResult: Malformed IRC protocol messages, clients may parse incorrectly or disconnect\n\nFix: Validate s.name and s.network at startup - reject or sanitize values with spaces, colons, or newlines.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:42:32.734568Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:51:51.026675Z",
+  "closed_at": "2026-08-08T21:51:51.026675Z",
+  "close_reason": "P1 acknowledged: server/network name validation needed",
+  "labels": [
+    "correctness",
+    "risk",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-pycg.1",
+      "depends_on_id": "ircd-pycg",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:42:32.794809Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

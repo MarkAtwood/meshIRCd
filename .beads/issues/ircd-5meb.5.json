@@ -1,0 +1,31 @@
+{
+  "id": "ircd-5meb.5",
+  "title": "main.go:973-975: server.mu lock contention with channel actor",
+  "description": "In evKick.handle() at line 973, the code acquires server.mu to modify the victim's channels map:\n\nch.server.mu.Lock()\ndelete(ev.target.channels, strings.ToLower(ch.name))\nch.server.mu.Unlock()\n\nThis is inconsistent with the rest of the codebase where c.mu (client mutex) protects c.channels. Using server.mu here creates a potential deadlock scenario if any code path holds server.mu while sending to a channel's event queue, and that channel's goroutine tries to acquire server.mu.\n\nFix: Use c.mu.Lock() on ev.target instead of ch.server.mu.Lock().",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:52:30.919086Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:51:22.943836Z",
+  "started_at": "2026-08-08T08:30:28.580241Z",
+  "closed_at": "2026-08-08T08:51:22.943836Z",
+  "close_reason": "Fixed in cleanup workflow",
+  "labels": [
+    "correctness",
+    "race-condition",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-5meb.5",
+      "depends_on_id": "ircd-5meb",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:52:30.953517Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

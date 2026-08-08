@@ -1,0 +1,30 @@
+{
+  "id": "ircd-3gr0.16",
+  "title": "Dead code: BroadcastWithTags is defined but never called",
+  "description": "**Location:** ircv3.go lines 617-630\n\n**Finding:** `BroadcastWithTags` is defined but never called anywhere in the codebase.\n\n**Evidence:**\n```\n$ grep -n \"BroadcastWithTags\" ircv3.go\n617:// BroadcastWithTags sends a message to all channel members...\n618:func (h *IRCv3Handler) BroadcastWithTags(...)\n```\n\nNo other references exist. Either:\n1. This is dead code that should be removed\n2. It was planned for future use but never integrated\n\n**Note:** If called from outside the channel's event loop, it would have a race condition on ch.members iteration. The channel uses an event-driven model where ch.members should only be accessed from ch.run().\n\n**Recommendation:** Remove if not needed, or if needed, route through the channel's event system.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:49:35.090918Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:12:42.41256Z",
+  "started_at": "2026-08-08T09:12:31.996199Z",
+  "closed_at": "2026-08-08T09:12:42.41256Z",
+  "close_reason": "Fixed: Removed dead code BroadcastWithTags function from ircv3.go",
+  "labels": [
+    "elegance",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-3gr0.16",
+      "depends_on_id": "ircd-3gr0",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:49:35.121581Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

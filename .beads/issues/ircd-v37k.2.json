@@ -1,0 +1,28 @@
+{
+  "id": "ircd-v37k.2",
+  "title": "Race: WHOIS accesses target.channels under wrong lock",
+  "description": "Location: main.go:2241-2247\n\nhandleWHOIS() accesses target.channels under s.mu.RLock() but Client.channels is protected by c.mu:\n\n```go\ns.mu.RLock()\nchannelList := make([]*Channel, 0, len(target.channels))\nfor _, ch := range target.channels {\n    channelList = append(channelList, ch)\n}\ns.mu.RUnlock()\n```\n\nShould be:\n```go\ntarget.mu.RLock()\nchannelList := make([]*Channel, 0, len(target.channels))\nfor _, ch := range target.channels {\n    channelList = append(channelList, ch)\n}\ntarget.mu.RUnlock()\n```\n\nTrigger: WHOIS command while target client is joining/parting channels. \n\nImpact: Concurrent map read/write panic or corrupted channel list.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:15:52.052532Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:24.334341Z",
+  "closed_at": "2026-08-08T07:04:24.334341Z",
+  "close_reason": "Duplicate of ircd-2mk1.2",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-v37k.2",
+      "depends_on_id": "ircd-v37k",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:15:52.082563Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

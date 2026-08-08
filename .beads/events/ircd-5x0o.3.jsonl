@@ -1,0 +1,6 @@
+{"id":"019fe320-117f-7680-9bfd-a2a1b3c393ce","issue_id":"ircd-5x0o.3","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T20:45:57.503426Z"}
+{"id":"019fe320-1186-7280-9852-88aab0fee9f8","issue_id":"ircd-5x0o.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T20:45:57.510164Z"}
+{"id":"019fe320-1189-7845-b05c-689b50ad8984","issue_id":"ircd-5x0o.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: crypto-security","created_at":"2026-08-08T20:45:57.513542Z"}
+{"id":"019fe320-118c-7845-a924-27632e4708bf","issue_id":"ircd-5x0o.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: untrusted-input","created_at":"2026-08-08T20:45:57.516542Z"}
+{"id":"019fe320-118f-7ad5-857b-79a2ab5933ec","issue_id":"ircd-5x0o.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T20:45:57.51971Z"}
+{"id":"019fe327-8ee1-7cbd-8288-1c0db52fddd5","issue_id":"ircd-5x0o.3","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed: Used url.URL construction with proper path escaping in resolveDIDWeb","created_at":"2026-08-08T20:54:08.353835Z"}

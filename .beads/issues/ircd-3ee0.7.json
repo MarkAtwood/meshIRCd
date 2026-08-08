@@ -1,0 +1,27 @@
+{
+  "id": "ircd-3ee0.7",
+  "title": "W3C Data Integrity signing input correctly implemented",
+  "description": "Location: identity.go:586-627\n\nThe dataIntegritySigningInput function correctly implements the W3C Data Integrity spec: signingInput = hash(canonicalize(proof_options)) || hash(canonicalize(document)). The proof options exclude proofValue as required, the document copy excludes the proof, and SHA-256 is used for both hashes before concatenation. This follows the spec correctly and is worth defending if someone suggests simplifying it.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:56:59.978988Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:14:01.600306Z",
+  "closed_at": "2026-08-08T21:14:01.600306Z",
+  "close_reason": "Fixed in convergence iteration 2 - positive finding, no change needed",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-3ee0.7",
+      "depends_on_id": "ircd-3ee0",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:57:00.021673Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

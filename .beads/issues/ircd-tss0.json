@@ -1,0 +1,19 @@
+{
+  "id": "ircd-tss0",
+  "title": "Review: identity.go 2026-08-08",
+  "description": "Review confidence: 15% chance of missed bug.\nLeast confident areas: W3C Data Integrity signing input computation (dataIntegritySigningInput), CanonicalJSON dependency in s2s.go not reviewed.\nWould raise confidence if: Cross-file review of s2s.go CanonicalJSON implementation, and comparison against W3C Data Integrity test vectors.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:27:02.39648Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:35:50.643306Z",
+  "started_at": "2026-08-08T09:28:02.318999Z",
+  "closed_at": "2026-08-08T09:35:50.643306Z",
+  "close_reason": "Fixed in review round 2: All child issues closed",
+  "labels": [
+    "review"
+  ]
+}

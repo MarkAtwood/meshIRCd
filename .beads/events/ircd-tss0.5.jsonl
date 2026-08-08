@@ -1,0 +1,4 @@
+{"id":"019fe0b3-5d15-7d1b-9f96-a7a32eda2caf","issue_id":"ircd-tss0.5","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T09:27:58.99786Z"}
+{"id":"019fe0b3-5d1a-7de2-83bb-65b36286df39","issue_id":"ircd-tss0.5","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: go-idiom","created_at":"2026-08-08T09:27:59.002911Z"}
+{"id":"019fe0b3-5d1e-70fa-9d56-63dec06903bf","issue_id":"ircd-tss0.5","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T09:27:59.006065Z"}
+{"id":"019fe0ba-8ca1-715f-8b10-7ab8b635d87b","issue_id":"ircd-tss0.5","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in review round 2: Replaced map with [256]int array for O(1) lookup","created_at":"2026-08-08T09:35:49.92109Z"}

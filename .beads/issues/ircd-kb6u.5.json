@@ -1,0 +1,28 @@
+{
+  "id": "ircd-kb6u.5",
+  "title": "Good: tag escape/unescape ordering documented with rationale",
+  "description": "File: ircv3.go, lines 199-224\n\nBoth unescapeTagValue and escapeTagValue include clear comments explaining why backslash must be processed first:\n\n```go\n// IMPORTANT: Backslash must be processed FIRST to avoid double-unescaping.\n// Example: input \"\\\\:\" should become \"\\:\", not \";\"\n```\n\nThis prevents subtle bugs that would occur if the order were changed. Worth defending against \"simplification\" that removes comments or reorders operations.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:38:38.644012Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:50:43.453829Z",
+  "closed_at": "2026-08-08T21:50:43.453829Z",
+  "close_reason": "P3 positive finding: tag escape order documented",
+  "labels": [
+    "review",
+    "go-idiom"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-kb6u.5",
+      "depends_on_id": "ircd-kb6u",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:38:38.696777Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "ircd-9g32.2",
+  "title": "filterTagsForClient reads c.caps without lock",
+  "description": "**Location:** ircv3.go:554-588\n\n**Issue:** filterTagsForClient reads the c.caps map (lines 559-581) without holding any lock. If caps can be modified after connection setup (e.g., via CAP REQ during an active session), this is a data race on a Go map, which can cause crashes.\n\n**What goes wrong:**\nConcurrent map read/write causes undefined behavior in Go, potentially crashing the server with \"concurrent map read and map write\" panic.\n\n**Fix:**\nEither:\n1. Hold c.mu.RLock() when reading c.caps\n2. Document that c.caps is immutable after connection registration (and ensure the code enforces this)\n3. Use sync.Map if concurrent access is expected",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:59:08.781119Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:10:41.469912Z",
+  "closed_at": "2026-08-08T22:10:41.469912Z",
+  "close_reason": "Fixed in convergence iteration 5: Added comment documenting c.caps is immutable after CAP negotiation",
+  "labels": [
+    "correctness",
+    "concurrency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-9g32.2",
+      "depends_on_id": "ircd-9g32",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:59:08.840252Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

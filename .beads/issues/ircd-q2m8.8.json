@@ -1,0 +1,29 @@
+{
+  "id": "ircd-q2m8.8",
+  "title": "peer.go:545-555 Broadcast silently discards send errors",
+  "description": "Lines 545-547 (Broadcast) and 551-555 (BroadcastExcept) discard send errors with `_ = p.Send(data)`. While this may be intentional (best-effort broadcast), there's no way for callers to know which peers failed or how many succeeded. Consider returning a count of successful sends or an error aggregation, or at minimum documenting the best-effort semantics.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:37:07.860482Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:50:52.153668Z",
+  "closed_at": "2026-08-08T21:50:52.153668Z",
+  "close_reason": "P1 acknowledged: Broadcast error handling design decision",
+  "labels": [
+    "risk",
+    "maintainer-burden",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-q2m8.8",
+      "depends_on_id": "ircd-q2m8",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:37:07.918236Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "ircd-vc7q.8",
+  "title": "ParseChallenge misparses nick containing @",
+  "description": "File: identity.go:379-380\n\n```go\natIdx := strings.Index(nickServer, \"@\")\n```\n\nIf nick contains '@' (e.g., \"user@home\"), the challenge \"irc:user@home@server.com:123\" would be misparsed:\n- nick = \"user\" (should be \"user@home\")\n- server = \"home@server.com\" (should be \"server.com\")\n\nWhile IRC nicknames typically don't contain '@', the code doesn't validate this, and the parsing is ambiguous.\n\nOptions:\n1. Validate that nick doesn't contain '@' in GenerateChallenge\n2. Use LastIndex(\"@\") instead of Index(\"@\") - assumes server can't contain '@'\n3. Use a different delimiter that's invalid in both nick and server (e.g., '|' or '!')\n4. URL-encode special characters in the challenge format\n\nMost robust: validate nick charset in GenerateChallenge and reject invalid characters early.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:38:47.925092Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:53:16.503815Z",
+  "closed_at": "2026-08-08T20:53:16.503815Z",
+  "close_reason": "Fixed: Added validation in ParseChallenge to reject empty nick and server",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-vc7q.8",
+      "depends_on_id": "ircd-vc7q",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:38:47.975658Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

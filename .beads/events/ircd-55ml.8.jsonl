@@ -1,0 +1,3 @@
+{"id":"019fe0be-49ba-7f1f-a321-e644c356db8a","issue_id":"ircd-55ml.8","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T09:39:54.938991Z"}
+{"id":"019fe0be-49bf-7a02-9c55-15a7ccf4e5f6","issue_id":"ircd-55ml.8","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T09:39:54.943657Z"}
+{"id":"019fe0c2-dc2d-756e-8670-53f34cb66fe8","issue_id":"ircd-55ml.8","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Positive finding - no fix needed, documenting good DoS protections and defensive coding patterns","created_at":"2026-08-08T09:44:54.573356Z"}

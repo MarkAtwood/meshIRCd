@@ -1,0 +1,28 @@
+{
+  "id": "ircd-7de4.4",
+  "title": "Error responses may leak sensitive response bodies",
+  "description": "Location: github.go:177-178, github.go:317-318\n\nOn unexpected HTTP status codes, the full response body is included in error messages:\n```go\nreturn nil, fmt.Errorf(\"unexpected status %d: %s\", resp.StatusCode, string(body))\n```\n\nIf GitHub returns error details containing request information or tokens (e.g. in a redirect or debug response), this could leak to IRC clients via the NOTICE message in pollGitHubDeviceFlow.\n\nFix: Log the full body at debug level, return only a sanitized message to callers:\n```go\nlog.Printf(\"github API error %d: %s\", resp.StatusCode, string(body))\nreturn nil, fmt.Errorf(\"unexpected status %d from GitHub\", resp.StatusCode)\n```",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:39:55.355895Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:24:39.83956Z",
+  "closed_at": "2026-08-08T08:24:39.83956Z",
+  "close_reason": "Duplicate of ircd-uiju.5 (error messages leaking sensitive data)",
+  "labels": [
+    "error-handling",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-7de4.4",
+      "depends_on_id": "ircd-7de4",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:39:55.385984Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

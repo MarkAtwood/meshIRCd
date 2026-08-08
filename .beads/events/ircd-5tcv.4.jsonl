@@ -1,0 +1,4 @@
+{"id":"019fe356-faf5-7c6f-9346-e89939d8603c","issue_id":"ircd-5tcv.4","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:45:56.213816Z"}
+{"id":"019fe356-fafa-7dc7-8b14-b2b9b7f9c845","issue_id":"ircd-5tcv.4","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T21:45:56.218903Z"}
+{"id":"019fe356-fafd-7cbd-a7b7-601ba688dcc3","issue_id":"ircd-5tcv.4","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:45:56.221835Z"}
+{"id":"019fe35c-ee22-7061-adbf-e1ba7f57f07a","issue_id":"ircd-5tcv.4","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"P2 acknowledged: Broadcast ignores errors (same as ircd-l4b1.6)","created_at":"2026-08-08T21:52:26.146025Z"}

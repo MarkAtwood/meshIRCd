@@ -1,0 +1,28 @@
+{
+  "id": "ircd-yn25.5",
+  "title": "escapeJSON function may be unused or reinvents json.Marshal unsafely",
+  "description": "Lines 546-569: Custom escapeJSON function implements JSON string escaping manually. Issues:\n\n1. Function doesn't appear to be called anywhere in github.go - possibly dead code\n2. Manual escaping is error-prone vs. using json.Marshal\n3. Doesn't handle Unicode characters \u003e U+FFFF (would need surrogate pairs)\n4. Doesn't escape U+2028/U+2029 line separators which can break JS parsers\n\nIf this is used for serializing tokens or user data, edge cases could cause malformed JSON.\n\nFix: Either delete if unused, or replace with json.Marshal for safety, or document why manual escaping is required.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:40:02.305866Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:05:20.734785Z",
+  "closed_at": "2026-08-08T07:05:20.734785Z",
+  "close_reason": "Duplicate of ircd-84is.5",
+  "labels": [
+    "security",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-yn25.5",
+      "depends_on_id": "ircd-yn25",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:40:02.333846Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

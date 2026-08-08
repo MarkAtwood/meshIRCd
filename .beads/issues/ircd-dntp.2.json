@@ -1,0 +1,28 @@
+{
+  "id": "ircd-dntp.2",
+  "title": "handleRemoteMerge mode parsing iterates over rune not mode flags",
+  "description": "Lines 1697-1700: for _, m := range ev.modes treats the mode string as runes. If modes is '+kl' this iterates '+', 'k', 'l' - treating '+' as a mode. Mode strings with parameters like '+kl secret 50' will corrupt ch.modes map with garbage keys (' ', 's', 'e', etc). Should parse the mode string properly, extracting only the flag characters after '+' or '-'.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:20:10.660515Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:59.232158Z",
+  "closed_at": "2026-08-08T07:04:59.232158Z",
+  "close_reason": "Duplicate of ircd-00bk.12",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-dntp.2",
+      "depends_on_id": "ircd-dntp",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:20:10.68726Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "ircd-9mab.4",
+  "title": "handleRemoteMerge parses modes inefficiently",
+  "description": "federation.go:2203-2210\n\nThe mode parsing loop iterates character by character without validation:\n```go\nfor _, m := range ev.modes {\n    switch m {\n    case '+':\n        adding = true\n    case '-':\n        adding = false\n    default:\n        ch.modes[m] = adding\n    }\n}\n```\n\nWhat goes wrong:\n1. No validation that `m` is a valid mode character (could store arbitrary runes like emoji in the modes map)\n2. If `ev.modes` contains invalid UTF-8, range iteration may produce replacement characters\n\nRecommend: Validate mode characters are ASCII letters before storing.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:35:26.2091Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:38:14.831839Z",
+  "closed_at": "2026-08-08T08:38:14.831839Z",
+  "close_reason": "Fixed in review-fix loop",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-9mab.4",
+      "depends_on_id": "ircd-9mab",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:35:26.241146Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

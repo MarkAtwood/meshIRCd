@@ -1,0 +1,7 @@
+{
+  "id": "1786224290190469000-1",
+  "issue_id": "ircd-eohi",
+  "author": "Mark Atwood",
+  "text": "Review confidence: 15% chance of missed bug.\nLeast confident areas: None - this is a small, simple test file (90 lines, single function test).\nWould raise confidence if: Integration with actual identity processing paths was tested.\n\nSummary:\n- P0: 0 findings\n- P1: 0 findings  \n- P2: 1 finding (test coverage)\n- P3: 1 finding (test coverage)\n\nTotal: 2 findings filed. No correctness bugs in the test code itself - issues are test coverage gaps that would allow implementation bugs to go undetected.",
+  "created_at": "2026-08-08T21:24:50.190469Z"
+}

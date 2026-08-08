@@ -1,0 +1,31 @@
+{
+  "id": "ircd-v37k.7",
+  "title": "Security: Identity doc size checked after JSON parsing",
+  "description": "Location: main.go:2707-2714\n\nThe size check happens before JSON parsing, which is correct:\n```go\nif len(value) \u003e maxIdentitySize {\n    c.Send(...)\n    return\n}\n```\n\nHowever, the JSON is then parsed at line 2714. A malicious client could send a 16KB document with deeply nested structures or many small objects, which could cause disproportionate memory allocation during json.Unmarshal.\n\nWhile 16KB is relatively small, consider using a json.Decoder with a limit on nesting depth or object count for defense in depth.\n\nCurrent risk is LOW due to the 16KB cap, but worth noting for hardening.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:16:27.202403Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:45:49.916369Z",
+  "started_at": "2026-08-08T09:00:29.312594Z",
+  "closed_at": "2026-08-08T09:45:49.916369Z",
+  "close_reason": "Fixed in final cleanup round",
+  "labels": [
+    "crypto-security",
+    "untrusted-input",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-v37k.7",
+      "depends_on_id": "ircd-v37k",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:16:27.228965Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

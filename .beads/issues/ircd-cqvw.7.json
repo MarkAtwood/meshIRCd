@@ -1,0 +1,28 @@
+{
+  "id": "ircd-cqvw.7",
+  "title": "Account.Password field comment says hashed but comparison is plaintext",
+  "description": "Location: ircv3.go:49 and line 443\n\nLine 49 comment: Password string // hashed password for PLAIN (optional)\nLine 443 comparison: if account.Password != password { ... }\n\nThe comment claims the password is hashed, but the comparison is done directly against the plaintext password from SASL PLAIN. Either:\n1. The comment is wrong (password is stored plaintext), or\n2. There is a missing hashing step before comparison\n\nThe ponytail comment at line 442 suggests this is intentional for now, but the field comment is misleading.\n\nFix: Either hash the incoming password before comparison, or update the comment to say plaintext password.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:21:04.02881Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:34:43.802728Z",
+  "closed_at": "2026-08-08T21:34:43.802728Z",
+  "close_reason": "Fixed in convergence iteration 3: Updated comment to say plaintext",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-cqvw.7",
+      "depends_on_id": "ircd-cqvw",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:21:04.079166Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

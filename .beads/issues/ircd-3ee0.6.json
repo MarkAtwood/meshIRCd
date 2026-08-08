@@ -1,0 +1,27 @@
+{
+  "id": "ircd-3ee0.6",
+  "title": "Well-designed JSON depth validation prevents stack exhaustion",
+  "description": "Location: identity.go:50-83\n\nThe validateJSONDepth function is a good defensive measure against stack exhaustion attacks via deeply nested JSON. It scans the raw bytes before parsing, correctly handles escape sequences and string boundaries, and uses a reasonable depth limit (32). This is a pattern worth preserving - it prevents DoS via malicious did:web documents without requiring a custom JSON parser.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:56:56.460502Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:14:00.9043Z",
+  "closed_at": "2026-08-08T21:14:00.9043Z",
+  "close_reason": "Fixed in convergence iteration 2 - positive finding, no change needed",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-3ee0.6",
+      "depends_on_id": "ircd-3ee0",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:56:56.506946Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

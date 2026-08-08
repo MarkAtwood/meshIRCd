@@ -1,0 +1,4 @@
+{"id":"019fe084-19b5-7e11-aec1-7a28e5a94134","issue_id":"ircd-epw2.5","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T08:36:21.557923Z"}
+{"id":"019fe084-19ba-7a6b-ab37-38452a4a559f","issue_id":"ircd-epw2.5","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: elegance","created_at":"2026-08-08T08:36:21.562684Z"}
+{"id":"019fe084-19bd-76e1-ab21-f1b89c69e348","issue_id":"ircd-epw2.5","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T08:36:21.565453Z"}
+{"id":"019fe086-4841-7d71-8f28-ed965a6f929a","issue_id":"ircd-epw2.5","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed: removed dead code path (marshal/parse round-trip was pointless)","created_at":"2026-08-08T08:38:44.545881Z"}

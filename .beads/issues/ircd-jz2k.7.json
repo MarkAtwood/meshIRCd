@@ -1,0 +1,28 @@
+{
+  "id": "ircd-jz2k.7",
+  "title": "sendLocalUsers broadcasts to specific peer but uses global Broadcast internally",
+  "description": "Location: federation.go lines 506-519\n\nsendLocalUsers is called when a peer connects to send our local users:\n\nfunc (fm *FederationManager) sendLocalUsers(peer *PeerConnection) {\n    // ... collect clients ...\n    for _, c := range clients {\n        fm.BroadcastUserOnline(c)  // \u003c-- This broadcasts to ALL peers\n    }\n}\n\nBut BroadcastUserOnline (line 1187) calls broadcastEnvelope which broadcasts to ALL peers via fm.peers.Broadcast(). This means:\n1. When peer A connects, we broadcast all users to ALL peers including B, C, D\n2. Peers B, C, D already have this information - wasteful\n3. Creates amplification: every new peer connection triggers O(users * peers) messages\n\nFailure scenario: 10 servers federated, 1000 local users each. One server restarts. On reconnect to each of 9 peers, it broadcasts 1000 UserOnline messages to ALL 9 peers. Result: 81,000 redundant messages.\n\nFix: Add sendUserOnlineToPeer(peer, client) method that sends only to the connecting peer.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:46:29.695023Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:55.467566Z",
+  "closed_at": "2026-08-08T07:04:55.467566Z",
+  "close_reason": "Duplicate of ircd-00bk.21",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-jz2k.7",
+      "depends_on_id": "ircd-jz2k",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:46:29.725001Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

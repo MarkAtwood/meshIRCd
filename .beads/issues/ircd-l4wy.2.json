@@ -1,0 +1,28 @@
+{
+  "id": "ircd-l4wy.2",
+  "title": "Goroutine leak in removeChannel on shutdown timeout",
+  "description": "Location: main.go lines 1305-1323\n\nIn removeChannel(), if sendChanEventWithTimeout fails (returns false), the code logs a warning but still blocks on \u003c-ch.done. However, ch.done only closes when run() exits, and run() only exits when:\n1. evShutdown is processed (but we failed to send it)\n2. ch.events is closed (but close happens AFTER \u003c-ch.done)\n\nThis creates a deadlock: the goroutine waits on ch.done, but ch.done won't close because the shutdown event never arrived and events channel isn't closed yet.\n\nFix: If timeout occurs, close ch.events first to force run() to exit:\n```go\ngo func() {\n    if !ch.sendChanEventWithTimeout(evShutdown{}, 5*time.Second) {\n        log.Printf(\"warning: timeout sending shutdown to channel %s, forcing close\", ch.name)\n        close(ch.events)  // Force run() to exit\n    }\n    \u003c-ch.done\n    // Only close events if not already closed above\n}()\n```",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:35:59.772652Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:38:30.616171Z",
+  "closed_at": "2026-08-08T08:38:30.616171Z",
+  "close_reason": "Fixed in review-fix loop: Close events channel on timeout to prevent goroutine leak",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-l4wy.2",
+      "depends_on_id": "ircd-l4wy",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:35:59.805189Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

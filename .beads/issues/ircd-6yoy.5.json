@@ -1,0 +1,28 @@
+{
+  "id": "ircd-6yoy.5",
+  "title": "Unused functions: getClientLabel, filterTagsForClient",
+  "description": "File: ircv3.go:143, ircv3.go:703\n\ngetClientLabel and filterTagsForClient are defined but never called. Dead code should be removed.\n\ngolangci-lint reports:\n- ircv3.go:143:6: func getClientLabel is unused (unused)\n- ircv3.go:703:24: func (*IRCv3Handler).filterTagsForClient is unused (unused)",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:16:21.432049Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:24:38.284698Z",
+  "closed_at": "2026-08-08T09:24:38.284698Z",
+  "close_reason": "Fixed in review round 1",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-6yoy.5",
+      "depends_on_id": "ircd-6yoy",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:16:21.475722Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

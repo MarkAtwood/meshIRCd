@@ -1,0 +1,4 @@
+{"id":"019fe08a-a876-754b-9c51-4e309343ad62","issue_id":"ircd-juww.6","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T08:43:31.318347Z"}
+{"id":"019fe08a-a87c-7e53-9382-bc2cde4aeb30","issue_id":"ircd-juww.6","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: efficiency","created_at":"2026-08-08T08:43:31.324939Z"}
+{"id":"019fe08a-a880-7bc3-9906-d19f5b26e228","issue_id":"ircd-juww.6","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T08:43:31.328771Z"}
+{"id":"019fe08e-675f-7d46-810c-37fd6475d362","issue_id":"ircd-juww.6","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed: Added performance tradeoff comment documenting intentional 2x parse","created_at":"2026-08-08T08:47:36.79987Z"}

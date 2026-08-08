@@ -1,0 +1,28 @@
+{
+  "id": "ircd-px62.3",
+  "title": "FormatTags iteration order is non-deterministic",
+  "description": "**Location**: ircv3.go:221-228\n\n**Issue**: `FormatTags` iterates over a map, so tag order in output varies between calls. While IRC clients must accept tags in any order (per spec), non-deterministic output:\n1. Makes debugging harder (logs differ between runs)\n2. Complicates test assertions\n\n**Impact**: Low - correctness is not affected.\n\n**Fix**: Sort keys before formatting:\n\n```go\nkeys := make([]string, 0, len(tags))\nfor k := range tags {\n    keys = append(keys, k)\n}\nsort.Strings(keys)\nfor _, k := range keys {\n    v := tags[k]\n    // ...\n}\n```",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:46:56.854522Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:50:53.884479Z",
+  "closed_at": "2026-08-08T08:50:53.884479Z",
+  "close_reason": "Fixed in review-fix loop",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-px62.3",
+      "depends_on_id": "ircd-px62",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:46:56.893066Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

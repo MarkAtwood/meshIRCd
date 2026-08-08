@@ -1,0 +1,28 @@
+{
+  "id": "ircd-9vk7.4",
+  "title": "DecodeBase58 allocates new big.Int per iteration",
+  "description": "identity.go line 209: Inside the decode loop, valBig.SetInt64(val) is called, but the multiplication bi.Mul(bi, base) also allocates internally.\n\nConsider using big.Int's in-place methods more carefully or switching to a byte-by-byte algorithm that avoids big.Int entirely for small inputs.\n\nLower priority since base58 decoding is not in a hot path (called once per DID resolution).",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:38:20.801816Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:50:28.349618Z",
+  "closed_at": "2026-08-08T21:50:28.349618Z",
+  "close_reason": "Acknowledged in convergence iteration 4: P2 efficiency, not in hot path",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-9vk7.4",
+      "depends_on_id": "ircd-9vk7",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:38:20.852022Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

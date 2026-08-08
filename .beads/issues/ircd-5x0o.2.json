@@ -1,0 +1,28 @@
+{
+  "id": "ircd-5x0o.2",
+  "title": "DecodeBase58 rebuilds index map on every call",
+  "description": "File: identity.go:176-179\n\n```go\nindex := make(map[rune]int64)\nfor i, c := range Base58Alphabet {\n    index[c] = int64(i)\n}\n```\n\n**Issue:** Every call to DecodeBase58 allocates a new map and populates it with 58 entries. This is unnecessary work since the alphabet is constant.\n\n**Fix:** Move to package-level initialization:\n```go\nvar base58Index = func() map[rune]int64 {\n    m := make(map[rune]int64, 58)\n    for i, c := range Base58Alphabet {\n        m[c] = int64(i)\n    }\n    return m\n}()\n```",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:45:52.177291Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:54:08.107113Z",
+  "closed_at": "2026-08-08T20:54:08.107113Z",
+  "close_reason": "Fixed: Moved base58Index to package-level initialization",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-5x0o.2",
+      "depends_on_id": "ircd-5x0o",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:45:52.228054Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

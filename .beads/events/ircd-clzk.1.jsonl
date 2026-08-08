@@ -1,0 +1,5 @@
+{"id":"019fe041-b9c9-7864-9b07-fab99d723a75","issue_id":"ircd-clzk.1","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T07:23:51.625551Z"}
+{"id":"019fe041-b9cd-7dcb-b7e7-07307533cbfb","issue_id":"ircd-clzk.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: go-idiom","created_at":"2026-08-08T07:23:51.629904Z"}
+{"id":"019fe041-b9d0-7be6-9503-14cf7391a92c","issue_id":"ircd-clzk.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: noctx","created_at":"2026-08-08T07:23:51.63278Z"}
+{"id":"019fe041-b9d2-7b6d-898d-6aa4e19dc359","issue_id":"ircd-clzk.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T07:23:51.63475Z"}
+{"id":"019fe078-f46a-756a-911d-eddf57ddb6a8","issue_id":"ircd-clzk.1","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Duplicate of ircd-huro.2 (HTTP request without context in identity.go)","created_at":"2026-08-08T08:24:11.114356Z"}

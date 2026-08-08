@@ -1,0 +1,28 @@
+{
+  "id": "ircd-s2op.10",
+  "title": "notifyWatchers iterates all clients for each online/offline event",
+  "description": "Lines 1571-1609: notifyWatchers copies all clients from s.clients map, then iterates through each checking their monitor/watch lists. O(N*M) where N is total clients and M is average watch list size. Could maintain reverse index (watched nick -\u003e watchers) for O(1) lookup. Not urgent unless server expects thousands of clients.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:37:37.648014Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:53:33.144566Z",
+  "closed_at": "2026-08-08T20:53:33.144566Z",
+  "close_reason": "Deferred: P2 efficiency issue - acceptable for current scale, reverse index optimization can be added when needed",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-s2op.10",
+      "depends_on_id": "ircd-s2op",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:37:37.692951Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

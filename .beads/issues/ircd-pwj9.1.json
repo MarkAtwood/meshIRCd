@@ -1,0 +1,29 @@
+{
+  "id": "ircd-pwj9.1",
+  "title": "ircv3.go: c.sasl not reset after successful GitHub device flow auth",
+  "description": "**Location:** pollGitHubAuth lines 903-918\n\n**Issue:** After successful GitHub device flow authentication, pollGitHubAuth calls completeAuth directly (line 917) without resetting c.sasl. The comment at line 651 says 'c.sasl is reset by finishSASL's defer' but pollGitHubAuth bypasses finishSASL entirely.\n\n**Consequence:** c.sasl.State remains SASLGitHubPending and c.sasl.GitHubCancel contains a closed channel after successful auth. While subsequent auth attempts correctly return SASLALREADY (due to c.account check at line 369-375), the stale state is a consistency bug that could confuse any code inspecting sasl.State.\n\n**Fix:** Add sasl reset before completeAuth in pollGitHubAuth success path:\n```go\nc.mu.Lock()\nc.sasl = SASLSession{}\nc.mu.Unlock()\nh.completeAuth(c, account)\n```",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:39:02.91144Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:44:40.563499Z",
+  "closed_at": "2026-08-08T09:44:40.563499Z",
+  "close_reason": "Fixed in review round 3: Reset c.sasl before completeAuth in pollGitHubAuth",
+  "labels": [
+    "correctness",
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-pwj9.1",
+      "depends_on_id": "ircd-pwj9",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:39:02.962236Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

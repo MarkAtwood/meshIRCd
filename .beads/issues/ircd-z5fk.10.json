@@ -1,0 +1,30 @@
+{
+  "id": "ircd-z5fk.10",
+  "title": "EventStore.Store appends without pre-allocation",
+  "description": "EventStore.Store (line 85) appends to slices without pre-allocation:\n\n```go\ns.events = append(s.events, event)\n// ...\ns.byOrigin[origin] = append(s.byOrigin[origin], event)\n```\n\nFor a high-volume federation with maxCount=100000 events:\n1. s.events will reallocate O(log n) times during growth\n2. Each byOrigin slice reallocates independently\n\nThe initial capacity at line 76 helps events:\n```go\nevents: make([]*StoredEvent, 0, 10000),\n```\n\nBut byOrigin slices start at default capacity (0).\n\nMinor efficiency gain: pre-allocate byOrigin slices based on expected events per origin, or use a ring buffer instead of slice+prune.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:26:18.249028Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:05:01.950688Z",
+  "started_at": "2026-08-08T09:04:54.183186Z",
+  "closed_at": "2026-08-08T09:05:01.950688Z",
+  "close_reason": "Closed",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-z5fk.10",
+      "depends_on_id": "ircd-z5fk",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:26:18.274963Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

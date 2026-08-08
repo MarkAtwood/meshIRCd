@@ -1,0 +1,5 @@
+{"id":"019fe01c-12b1-7b71-b3dc-60b0027d20b5","issue_id":"ircd-00bk.6","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T06:42:44.017751Z"}
+{"id":"019fe01c-12b8-7802-8c41-517ef6ad0b3b","issue_id":"ircd-00bk.6","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: crypto-security","created_at":"2026-08-08T06:42:44.024525Z"}
+{"id":"019fe01c-12bc-77b4-a033-7af02f0f2630","issue_id":"ircd-00bk.6","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: key-lifecycle","created_at":"2026-08-08T06:42:44.028505Z"}
+{"id":"019fe01c-12bf-7864-a0e0-3132a126b059","issue_id":"ircd-00bk.6","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T06:42:44.03155Z"}
+{"id":"019fe270-0b8d-7d65-8533-567a79ada00f","issue_id":"ircd-00bk.6","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Not in threat envelope - hobbyist IRC, no side-channel attackers","created_at":"2026-08-08T17:33:41.645879Z"}

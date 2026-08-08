@@ -1,0 +1,4 @@
+{"id":"019fe088-de8b-749f-ad57-fddb316fc114","issue_id":"ircd-l4wy.10","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T08:41:34.091303Z"}
+{"id":"019fe088-de91-7367-92f2-80971d9f8ad5","issue_id":"ircd-l4wy.10","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T08:41:34.097224Z"}
+{"id":"019fe088-de95-76b6-b8f5-19d0f277595e","issue_id":"ircd-l4wy.10","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T08:41:34.10144Z"}
+{"id":"019fe08b-75f1-7cdc-9855-c735bc722fd5","issue_id":"ircd-l4wy.10","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed: Added defer h.githubOAuth.CancelAuth(c) to clean up pending auth on all exit paths","created_at":"2026-08-08T08:44:23.921843Z"}

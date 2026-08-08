@@ -1,0 +1,28 @@
+{
+  "id": "ircd-f09h.3",
+  "title": "github.go: path construction uses string concatenation instead of filepath.Join",
+  "description": "Lines 47 and 630 construct file paths with string concatenation:\n- Line 47: configPath := dataDir + \"/github-oauth.json\"\n- Line 630: configPath := dataDir + \"/github-oauth.json\"\n\nShould use filepath.Join(dataDir, \"github-oauth.json\").\n\nTrigger: Running on Windows where path separators are backslashes.\nFailure: Path may be malformed on Windows (e.g., \"C:\\data/github-oauth.json\").",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:35:29.821865Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:37:16.769105Z",
+  "closed_at": "2026-08-08T08:37:16.769105Z",
+  "close_reason": "Fixed in review-fix loop",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-f09h.3",
+      "depends_on_id": "ircd-f09h",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:35:29.857995Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

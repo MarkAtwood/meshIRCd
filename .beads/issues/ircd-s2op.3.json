@@ -1,0 +1,28 @@
+{
+  "id": "ircd-s2op.3",
+  "title": "fmt.Sscanf return value not checked for channel limit parsing",
+  "description": "Line 862: fmt.Sscanf(params[paramIdx], \"%d\", \u0026limit) discards return value. Malformed input like 'abc' silently leaves limit=0 (or whatever the variable held before), which bypasses the limit\u003e0 check at line 865 and sets ch.limit=0. Should check n, err := fmt.Sscanf and reject if n != 1.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:37:13.419032Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:53:27.967276Z",
+  "closed_at": "2026-08-08T20:53:27.967276Z",
+  "close_reason": "Fixed: Replaced fmt.Sscanf with strconv.Atoi and error check for channel limit parsing",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-s2op.3",
+      "depends_on_id": "ircd-s2op",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:37:13.463468Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

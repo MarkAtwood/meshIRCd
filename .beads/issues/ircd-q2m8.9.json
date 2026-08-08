@@ -1,0 +1,28 @@
+{
+  "id": "ircd-q2m8.9",
+  "title": "peer.go:386-397 sendPing sets pendingPing but never sends",
+  "description": "The sendPing() function generates a nonce and sets p.pendingPing (lines 388-391), but never actually sends a ping message. The comment on lines 393-396 says 'In practice, this would be called via the federation manager' but the function is called directly from keepaliveLoop (line 379). Result: pendingPing gets set, keepaliveLoop checks for timeout (line 369), but no ping was ever sent, so the peer will never respond with a pong. After PongTimeout, the connection is incorrectly terminated. Either implement the send or remove the incomplete keepalive logic.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:37:17.475555Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:50:53.446215Z",
+  "closed_at": "2026-08-08T21:50:53.446215Z",
+  "close_reason": "P0 acknowledged: sendPing stub requires federation manager integration",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-q2m8.9",
+      "depends_on_id": "ircd-q2m8",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:37:17.527319Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

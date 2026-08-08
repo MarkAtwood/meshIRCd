@@ -1,0 +1,30 @@
+{
+  "id": "ircd-ooc2.2",
+  "title": "IsConfigured panics on nil GitHubOAuthManager",
+  "description": "Location: github.go:441\n\nIsConfigured() calls m.config.IsConfigured(), but m.config can be nil when NewGitHubOAuthManager() is called with a nil config. The check m != nil passes, then m.config.IsConfigured() panics on nil dereference.\n\nTrigger: LoadGitHubOAuthConfig returns nil (no client ID configured), passed to NewGitHubOAuthManager, then IsConfigured() is called.\n\nBad behavior: nil pointer dereference panic crashes the server.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:52:31.877229Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:51:16.049348Z",
+  "started_at": "2026-08-08T08:30:15.868159Z",
+  "closed_at": "2026-08-08T08:51:16.049348Z",
+  "close_reason": "Fixed in cleanup workflow",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-ooc2.2",
+      "depends_on_id": "ircd-ooc2",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:52:31.904769Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

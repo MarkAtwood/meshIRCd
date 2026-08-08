@@ -1,0 +1,28 @@
+{
+  "id": "ircd-lhw1.1",
+  "title": "CreateDIDKey panics on invalid input instead of returning error",
+  "description": "**File:** identity.go\n**Lines:** 1020-1028\n\n**Issue:** CreateDIDKey panics when pubkey has wrong length:\n```go\nfunc CreateDIDKey(pubkey ed25519.PublicKey) string {\n    if len(pubkey) != ed25519.PublicKeySize {\n        panic(fmt.Sprintf(\"CreateDIDKey: invalid Ed25519 public key length: got %d, want %d\", len(pubkey), ed25519.PublicKeySize))\n    }\n```\n\n**What goes wrong:** If any caller passes a malformed key (empty slice, truncated bytes, wrong type converted to []byte), the server crashes. While documented as \"caller error\", production code should return errors rather than panic, especially at API boundaries where input may come from untrusted sources or buggy callers.\n\n**Suggested fix:** Return (string, error) instead of panicking:\n```go\nfunc CreateDIDKey(pubkey ed25519.PublicKey) (string, error) {\n    if len(pubkey) != ed25519.PublicKeySize {\n        return \"\", fmt.Errorf(\"invalid Ed25519 public key length: got %d, want %d\", len(pubkey), ed25519.PublicKeySize)\n    }\n    ...\n    return \"did:key:z\" + EncodeBase58(data), nil\n}\n```",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:38:23.534637Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:45:10.424875Z",
+  "closed_at": "2026-08-08T09:45:10.424875Z",
+  "close_reason": "Fixed in review round 3: Changed CreateDIDKey to return (string, error) instead of panicking",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-lhw1.1",
+      "depends_on_id": "ircd-lhw1",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:38:23.577877Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

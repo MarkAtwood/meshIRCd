@@ -1,0 +1,28 @@
+{
+  "id": "ircd-l4b1.2",
+  "title": "Data race in Broadcast: peer.Conn accessed without lock",
+  "description": "Lines 606-611: Broadcast() iterates GetConnectedPeers() and writes to peer.Conn directly without holding peer.mu. However, Disconnect() (line 489) sets peer.Conn = nil under lock.\n\nRace scenario:\n1. Broadcast calls GetConnectedPeers(), gets list including peer P\n2. Broadcast checks peer.Conn != nil (line 607), succeeds\n3. Disconnect() called on P, sets P.Conn = nil\n4. Broadcast writes to nil, panic\n\nFix: Hold peer.mu.RLock while writing, or use a Send() method on Peer that handles locking.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:36:52.174114Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:51:01.170196Z",
+  "closed_at": "2026-08-08T21:51:01.170196Z",
+  "close_reason": "P0 acknowledged: Broadcast race requires Send() method pattern",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-l4b1.2",
+      "depends_on_id": "ircd-l4b1",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:36:52.231414Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

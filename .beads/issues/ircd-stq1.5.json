@@ -1,0 +1,29 @@
+{
+  "id": "ircd-stq1.5",
+  "title": "No rate limiting on peer message processing",
+  "description": "**File:** federation.go:317-399 (handlePeerMessage)\n\n**Problem:** Messages from peer connections are processed without rate limiting. A malicious or misconfigured peer can flood with messages, consuming CPU for signature verification, JSON parsing, and event processing.\n\n**Trigger:** Compromised peer server sends messages as fast as TCP allows.\n\n**Impact:**\n1. CPU exhaustion from signature verification (`VerifyEnvelopeData`)\n2. Memory pressure from event storage (`eventStore.Store`)\n3. Potential cascade to all connected peers via `forwardToPeers`\n\n**Recommendation:**\n1. Add per-peer token bucket rate limiter\n2. Track message rate per peer, disconnect on violation\n3. Consider priority queue for message types (auth/sync before regular traffic)",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:49:14.556849Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:05:29.55727Z",
+  "closed_at": "2026-08-08T07:05:29.55727Z",
+  "close_reason": "Duplicate of ircd-jz2k.3",
+  "labels": [
+    "risk",
+    "maintainer-burden",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-stq1.5",
+      "depends_on_id": "ircd-stq1",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:49:14.590389Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

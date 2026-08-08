@@ -1,0 +1,28 @@
+{
+  "id": "ircd-oxtq.1",
+  "title": "MODE +l silently fails on missing/invalid limit parameter",
+  "description": "Location: main.go lines 882-897\n\nWhen a user sets channel mode +l (user limit), if the parameter is missing or non-numeric, the mode change is silently ignored:\n\n```go\ncase 'l':\n    if add {\n        if paramIdx \u003e= len(params) {\n            continue  // silent skip - no error sent\n        }\n        limit, err := strconv.Atoi(params[paramIdx])\n        paramIdx++\n        if err != nil {\n            continue // malformed limit, skip - no error sent\n        }\n        ...\n    }\n```\n\nFailure scenario: User sends `MODE #channel +l abc` or `MODE #channel +l` (no param). No error is returned, user thinks mode was set.\n\nShould send ERR_NEEDMOREPARAMS or a FAIL response when the limit parameter is missing or invalid.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T22:00:02.53641Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:10:50.547716Z",
+  "closed_at": "2026-08-08T22:10:50.547716Z",
+  "close_reason": "Fixed in convergence iteration 5: MODE +l now sends error on missing/invalid limit parameter",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-oxtq.1",
+      "depends_on_id": "ircd-oxtq",
+      "type": "parent-child",
+      "created_at": "2026-08-08T22:00:02.588797Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

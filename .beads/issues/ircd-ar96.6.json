@@ -1,0 +1,28 @@
+{
+  "id": "ircd-ar96.6",
+  "title": "VerifyIdentityProof only supports did:key and did:web methods",
+  "description": "identity.go:470-485 - The switch statement for getting the public key only handles DIDMethodKey and DIDMethodWeb:\n\n```go\nswitch did.Method {\ncase DIDMethodKey:\n    pubkey, err = DeriveEd25519FromDIDKey(did)\ncase DIDMethodWeb:\n    pubkey, err = resolveVerificationMethod(doc, doc.Proof.VerificationMethod)\ndefault:\n    return fmt.Errorf(\"unsupported DID method: %s\", did.Method)\n}\n```\n\nBut ResolveDIDDocument also supports DIDMethodGitHub. Users might expect did:github identities to be verifiable, but they'll get 'unsupported DID method' error.\n\n**Fix:** Either add did:github support (if GitHub keys are obtainable) or document clearly that did:github is for identity linking only, not cryptographic verification.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:53:18.842864Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:54.951851Z",
+  "closed_at": "2026-08-08T07:04:54.951851Z",
+  "close_reason": "Duplicate of ircd-huro.9",
+  "labels": [
+    "readability",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-ar96.6",
+      "depends_on_id": "ircd-ar96",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:53:18.870613Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

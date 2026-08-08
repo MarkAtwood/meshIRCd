@@ -1,0 +1,29 @@
+{
+  "id": "ircd-rpwc.3",
+  "title": "HTTP/TLS requests missing context for cancellation/timeout",
+  "description": "Four locations use non-context methods, preventing cancellation/timeout:\n\n1. discovery.go:202: `http.NewRequest(\"GET\", d.url, nil)` - should use `http.NewRequestWithContext`\n2. discovery.go:300: `http.NewRequest(\"GET\", motdURL, nil)` - should use `http.NewRequestWithContext`\n3. discovery.go:435: `tls.Dial(\"tcp\", addr, config)` - should use `tls.Dialer.DialContext`\n4. peer.go:163: `tls.Dial(\"tcp\", addr, config)` - should use `tls.Dialer.DialContext`\n\n**Failure scenario:** Slow or unresponsive remote servers hang the caller indefinitely. During shutdown, connections cannot be cancelled cleanly.\n\n**Fix:** Add context parameters to these functions and use context-aware methods.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:16:50.288599Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:33:50.39034Z",
+  "closed_at": "2026-08-08T21:33:50.39034Z",
+  "close_reason": "Closed in convergence iteration 3: Not fixing - requires broader refactoring with context propagation",
+  "labels": [
+    "correctness",
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-rpwc.3",
+      "depends_on_id": "ircd-rpwc",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:16:50.334588Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

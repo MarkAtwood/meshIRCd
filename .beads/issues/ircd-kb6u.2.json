@@ -1,0 +1,29 @@
+{
+  "id": "ircd-kb6u.2",
+  "title": "SASLInitiated state defined but never set or reached",
+  "description": "File: ircv3.go, line 33\n\nThe SASLInitiated state constant is defined in the SASLState enum (line 33) and handled in the switch (lines 357-360), but no code path ever sets this state. The state machine transitions:\n- SASLNone -\u003e SASLWaitingResponse (lines 341, 345)\n- SASLWaitingResponse -\u003e reset or SASLCompleted\n- SASLCompleted stays\n\nThe SASLInitiated branch is dead code - possibly left over from a refactor or reserved for future use.\n\nImpact: Minor - dead code bloat, potential confusion for maintainers.\n\nFix: Either remove SASLInitiated and its handler, or document it as reserved for future use.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:37:53.699077Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:50:41.987017Z",
+  "closed_at": "2026-08-08T21:50:41.987017Z",
+  "close_reason": "P3 dead code: SASLInitiated state unused",
+  "labels": [
+    "elegance",
+    "dead-code",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-kb6u.2",
+      "depends_on_id": "ircd-kb6u",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:37:53.758249Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

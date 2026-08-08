@@ -1,0 +1,19 @@
+{
+  "id": "ircd-pycg",
+  "title": "Review: IRCD 2026-08-08",
+  "description": "Review confidence: 70% chance of missed bug.\nLeast confident areas: Federation protocol handling (peer.go), SASL edge cases.\nWould raise confidence if: Full test coverage for protocol parsing, fuzz testing for IRC message parser.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:42:21.465261Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:11:28.30886Z",
+  "started_at": "2026-08-08T21:42:51.910546Z",
+  "closed_at": "2026-08-08T22:11:28.30886Z",
+  "close_reason": "Review epic complete",
+  "labels": [
+    "review"
+  ]
+}

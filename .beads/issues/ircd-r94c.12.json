@@ -1,0 +1,27 @@
+{
+  "id": "ircd-r94c.12",
+  "title": "Good: ETag-based conditional fetching",
+  "description": "discovery.go:196-210,226-234 — Properly implements HTTP conditional GET with If-None-Match header and handles 304 Not Modified. This is the correct pattern for polling a remote resource efficiently.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:19:42.333591Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:35:03.11959Z",
+  "closed_at": "2026-08-08T21:35:03.11959Z",
+  "close_reason": "Closed in convergence iteration 3: Positive finding - no action needed",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-r94c.12",
+      "depends_on_id": "ircd-r94c",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:19:42.380565Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

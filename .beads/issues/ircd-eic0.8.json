@@ -1,0 +1,29 @@
+{
+  "id": "ircd-eic0.8",
+  "title": "peer.go: TLS cert pubkey cast assumes Ed25519",
+  "description": "Lines 204-208: verifyPeerCert assumes the peer cert public key is Ed25519. If peer presents non-Ed25519 cert, connection fails with error: peer certificate is not Ed25519. This is correct behavior but confusing UX when combined with InsecureSkipVerify:true at line 162. Consider documenting the expected key type requirement more prominently.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:46:33.831345Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:52:13.299249Z",
+  "closed_at": "2026-08-08T21:52:13.299249Z",
+  "close_reason": "P1 acknowledged: TLS cert type assertion (same as ircd-l4b1.5)",
+  "labels": [
+    "correctness",
+    "crypto-security",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-eic0.8",
+      "depends_on_id": "ircd-eic0",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:46:33.914746Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "ircd-2mk1.16",
+  "title": "Crypto: rand.Read error not checked in guest nick generation",
+  "description": "**Location:** main.go:1228-1229\n\n**Code:**\n```go\nvar buf [4]byte\nrand.Read(buf[:])\n```\n\n**Problem:** The error return from `crypto/rand.Read` is discarded. While this is extremely rare to fail on modern systems, the crypto review checklist requires all RNG errors to be handled. If rand.Read fails, `buf` contains uninitialized memory, and the \"random\" guest nick would be predictable or collide.\n\n**What goes wrong:** In the unlikely event of RNG failure (system entropy exhaustion, kernel bug), guest nicks become predictable, potentially allowing an attacker to predict and squat the guest nick before the victim gets it.\n\n**Fix:**\n```go\nvar buf [4]byte\nif _, err := rand.Read(buf[:]); err != nil {\n    log.Printf(\"crypto/rand failed: %v\", err)\n    // Fallback to timestamp-based uniqueness\n    guestNick = fmt.Sprintf(\"_%x\", time.Now().UnixNano()\u00260xFFFFFFFF)\n    if s.clients[strings.ToLower(guestNick)] == nil {\n        break\n    }\n    continue\n}\n```\n\n**Severity:** P1 - crypto hygiene violation per review-crypto.md.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:47:12.411297Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:51:22.667073Z",
+  "started_at": "2026-08-08T08:29:14.685582Z",
+  "closed_at": "2026-08-08T08:51:22.667073Z",
+  "close_reason": "Fixed in cleanup workflow",
+  "labels": [
+    "crypto-security",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-2mk1.16",
+      "depends_on_id": "ircd-2mk1",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:47:12.44348Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

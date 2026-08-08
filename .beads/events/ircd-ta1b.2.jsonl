@@ -1,0 +1,4 @@
+{"id":"019fe0bc-20b9-705d-8f9b-4f6ddc114dc3","issue_id":"ircd-ta1b.2","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T09:37:33.369024Z"}
+{"id":"019fe0bc-20c0-76f9-b0e3-99105427cb50","issue_id":"ircd-ta1b.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T09:37:33.376457Z"}
+{"id":"019fe0bc-20c4-71ff-bca4-6be92fc7c69e","issue_id":"ircd-ta1b.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T09:37:33.380132Z"}
+{"id":"019fe0c2-f0e8-7a19-9100-ed495fac9201","issue_id":"ircd-ta1b.2","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in review round 3: Documented limitation - practical impact is low (285M years at 1000 events/sec)","created_at":"2026-08-08T09:44:59.880662Z"}

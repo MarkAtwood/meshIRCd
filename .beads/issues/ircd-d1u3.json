@@ -1,0 +1,18 @@
+{
+  "id": "ircd-d1u3",
+  "title": "Review: IRCD peer.go 2026-08-08",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:57:55.530435Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:59:03.8005Z",
+  "started_at": "2026-08-08T21:57:55.677578Z",
+  "closed_at": "2026-08-08T21:59:03.8005Z",
+  "close_reason": "duplicate of ircd-e9uh",
+  "labels": [
+    "review"
+  ]
+}

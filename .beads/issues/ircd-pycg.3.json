@@ -1,0 +1,29 @@
+{
+  "id": "ircd-pycg.3",
+  "title": "peer.go:164 tls.Dial without context breaks cancellation",
+  "description": "Location: peer.go line 164\n\n```go\nconn, err := tls.Dial(\"tcp\", addr, config)\n```\n\nThis call cannot be cancelled via context. If the remote peer is slow or unresponsive, the goroutine blocks indefinitely.\n\nNote: Existing issue ircd-l4b1.1 covers discovery.go instances (lines 204, 302, 444). This peer.go instance is not covered.\n\nFix: Use `(\u0026tls.Dialer{...}).DialContext(ctx, ...)` with appropriate timeout context.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:42:42.749443Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:51:52.915922Z",
+  "closed_at": "2026-08-08T21:51:52.915922Z",
+  "close_reason": "P1 acknowledged: tls.Dial without context",
+  "labels": [
+    "correctness",
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-pycg.3",
+      "depends_on_id": "ircd-pycg",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:42:42.800807Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

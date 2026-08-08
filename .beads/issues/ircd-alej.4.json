@@ -1,0 +1,29 @@
+{
+  "id": "ircd-alej.4",
+  "title": "DecodeBase58 unbounded memory allocation from malicious input",
+  "description": "DecodeBase58 (line 184) has no upper bound on input length. A malicious base58 string of extreme length could cause excessive memory allocation:\n```go\nsize := len(data)*138/100 + 1\nbuf := make([]byte, size)\n```\n\nFor DID:key identifiers, the expected length is ~50 chars (Ed25519 multicodec). A 1GB input would allocate ~1.4GB buffer.\n\nLocation: identity.go:184-225\n\nFix: Add length validation at entry:\n```go\nif len(s) \u003e 128 { // Ed25519 key is ~50 chars, 128 is generous\n    return nil, errors.New(\"base58 input too long\")\n}\n```",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:35:46.754889Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:39:25.268287Z",
+  "closed_at": "2026-08-08T08:39:25.268287Z",
+  "close_reason": "Fixed in review-fix loop: added 128 char length limit in DecodeBase58",
+  "labels": [
+    "correctness",
+    "untrusted-input",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-alej.4",
+      "depends_on_id": "ircd-alej",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:35:46.790336Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

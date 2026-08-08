@@ -1,0 +1,5 @@
+{"id":"019fe33d-3506-7854-8d7a-6a765dc1f050","issue_id":"ircd-4r9a.9","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:17:47.142547Z"}
+{"id":"019fe33d-350b-79cb-bd04-db31cca05ee9","issue_id":"ircd-4r9a.9","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T21:17:47.147643Z"}
+{"id":"019fe33d-350f-7309-bf4a-6b41bd1b2f69","issue_id":"ircd-4r9a.9","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: crypto-security","created_at":"2026-08-08T21:17:47.151199Z"}
+{"id":"019fe33d-3512-7b1b-9bb2-dfd6b22a66a0","issue_id":"ircd-4r9a.9","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:17:47.154728Z"}
+{"id":"019fe34b-cb91-7042-9b98-8dbb423343c5","issue_id":"ircd-4r9a.9","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in convergence iteration 3: Added verificationMethod parameter to CreateIdentityProof","created_at":"2026-08-08T21:33:43.185018Z"}

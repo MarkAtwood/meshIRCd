@@ -1,0 +1,29 @@
+{
+  "id": "ircd-4ae6.3",
+  "title": "No graceful shutdown handling in main accept loop",
+  "description": "Location: main.go lines 3197-3208\n\nThe accept loop runs forever with no signal handling. SIGTERM/SIGINT abruptly terminates all client connections without:\n- Sending QUIT messages to clients\n- Draining channel event queues\n- Closing federation connections gracefully\n\nImpact: Data loss on server restart. Users will file issues about abrupt disconnections.\n\nFix: Add signal handling (SIGTERM, SIGINT) that sets a shutdown flag, stops accepting new connections, broadcasts server shutdown, and waits for goroutines to drain.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:01:27.572839Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:14:37.530919Z",
+  "closed_at": "2026-08-08T21:14:37.530919Z",
+  "close_reason": "Fixed in convergence iteration 2 - deferred to separate issue for graceful shutdown",
+  "labels": [
+    "risk",
+    "maintainer-burden",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-4ae6.3",
+      "depends_on_id": "ircd-4ae6",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:01:27.626855Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

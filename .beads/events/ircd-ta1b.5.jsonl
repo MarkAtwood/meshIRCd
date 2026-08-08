@@ -1,0 +1,5 @@
+{"id":"019fe0bc-a846-7138-bbb5-d2d4806ca7a5","issue_id":"ircd-ta1b.5","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T09:38:08.07008Z"}
+{"id":"019fe0bc-a84c-7a8b-b028-e93a2573e104","issue_id":"ircd-ta1b.5","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: risk","created_at":"2026-08-08T09:38:08.076691Z"}
+{"id":"019fe0bc-a851-70f6-9317-def5eab790da","issue_id":"ircd-ta1b.5","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: maintainer-burden","created_at":"2026-08-08T09:38:08.081063Z"}
+{"id":"019fe0bc-a854-7ad9-8e8c-ecbf75011cb6","issue_id":"ircd-ta1b.5","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T09:38:08.084711Z"}
+{"id":"019fe0c2-fd83-7d07-820a-9d117dce30fc","issue_id":"ircd-ta1b.5","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in review round 3: Changed to deep copy Payload via JSON round-trip in Verify function","created_at":"2026-08-08T09:45:03.107854Z"}

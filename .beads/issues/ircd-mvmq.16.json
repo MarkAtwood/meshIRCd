@@ -1,0 +1,27 @@
+{
+  "id": "ircd-mvmq.16",
+  "title": "Good: Graceful shutdown with context cancellation and WaitGroup",
+  "description": "Lines 3233-3283 implement proper graceful shutdown:\n1. Signal handler catches SIGINT/SIGTERM\n2. Context cancellation signals all goroutines\n3. Listener closed to stop new connections\n4. WaitGroup tracks client goroutines\n5. Timeout prevents infinite hang\n\nThis is the correct pattern for Go servers and handles edge cases like clients that don't disconnect cleanly.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:26:36.731139Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:10:32.523293Z",
+  "closed_at": "2026-08-08T07:10:32.523293Z",
+  "close_reason": "Positive finding: validates graceful shutdown, not actionable",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-mvmq.16",
+      "depends_on_id": "ircd-mvmq",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:26:36.752414Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

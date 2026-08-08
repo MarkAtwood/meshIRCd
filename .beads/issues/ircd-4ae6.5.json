@@ -1,0 +1,28 @@
+{
+  "id": "ircd-4ae6.5",
+  "title": "removeChannel can deadlock if channel goroutine panics",
+  "description": "Location: main.go lines 1221-1229\n\nremoveChannel sends evShutdown{} to the channel, then waits on \u003c-ch.done. If the channel's run() goroutine panics before executing close(ch.done) (line 469), the caller blocks forever.\n\nTrigger: Any panic in a channel event handler (e.g., nil pointer in evMessage.handle) causes the server to hang when trying to remove that channel.\n\nFix: Add recover() in Channel.run() that ensures done is closed, or use a select with timeout when waiting for ch.done.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:01:42.564324Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:14:39.43033Z",
+  "closed_at": "2026-08-08T21:14:39.43033Z",
+  "close_reason": "Fixed in convergence iteration 2 - added recover() in Channel.run()",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-4ae6.5",
+      "depends_on_id": "ircd-4ae6",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:01:42.641549Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

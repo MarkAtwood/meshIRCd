@@ -1,0 +1,31 @@
+{
+  "id": "ircd-00bk.8",
+  "title": "Stop() does not wait for pollLoop goroutine - race on peers.Close()",
+  "description": "federation.go:212-218 - Stop() closes stopCh then immediately calls fm.peers.Close(). But pollLoop() goroutine may still be mid-execution and could call fm.syncPeers() or access peers after Close().\n\nNo sync.WaitGroup or similar mechanism ensures pollLoop has exited before peers.Close().\n\nTrigger: Stop() called while pollLoop is between select and peer operation.\nFailure: Race condition; potential panic; use-after-close on peer connections.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:43:04.262436Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:51:16.485644Z",
+  "started_at": "2026-08-08T08:28:58.503302Z",
+  "closed_at": "2026-08-08T08:51:16.485644Z",
+  "close_reason": "Fixed in cleanup workflow",
+  "labels": [
+    "correctness",
+    "race-condition",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-00bk.8",
+      "depends_on_id": "ircd-00bk",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:43:04.295316Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

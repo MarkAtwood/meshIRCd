@@ -1,0 +1,29 @@
+{
+  "id": "ircd-9vk7.3",
+  "title": "No test coverage for did:web HTTPS resolution",
+  "description": "identity.go resolveDIDWeb: Security-critical code path (SSRF protection, TLS handling, DNS rebinding prevention) has no test coverage. The TLS verification issue would have been caught by any integration test against a real HTTPS endpoint.\n\nAdd tests that:\n1. Mock a did:web server and verify resolution works\n2. Verify SSRF protection rejects internal IPs  \n3. Verify DNS rebinding protection (multiple IPs with mixed public/private)\n4. Verify TLS certificate is validated against original hostname",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:38:13.289931Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:50:27.721706Z",
+  "closed_at": "2026-08-08T21:50:27.721706Z",
+  "close_reason": "Acknowledged in convergence iteration 4: test coverage enhancement",
+  "labels": [
+    "risk",
+    "maintainer-burden",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-9vk7.3",
+      "depends_on_id": "ircd-9vk7",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:38:13.345552Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{"id":"019fe083-bb9a-7ed4-9b69-5e931641f82c","issue_id":"ircd-w5wt.8","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T08:35:57.466972Z"}
+{"id":"019fe083-bba0-7305-b768-04dae465ad23","issue_id":"ircd-w5wt.8","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: readability","created_at":"2026-08-08T08:35:57.472198Z"}
+{"id":"019fe083-bba4-71a9-8dfe-c01c35a8b2f4","issue_id":"ircd-w5wt.8","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T08:35:57.47611Z"}
+{"id":"019fe088-01ca-780e-85e3-1e54d37965ce","issue_id":"ircd-w5wt.8","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in review-fix loop: added PeerSendBufferSize, PeerRateLimitRate, PeerRateLimitBurst constants","created_at":"2026-08-08T08:40:37.578528Z"}

@@ -1,0 +1,28 @@
+{
+  "id": "ircd-6vkn.7",
+  "title": "Redundant nil check before len()",
+  "description": "**File:** discovery.go:88\n\n**Issue:** Code reads:\n```go\nif nc.Servers == nil || len(nc.Servers) == 0 {\n```\n\nIn Go, `len(nil)` for maps is defined as 0, so the nil check is redundant.\n\n**Fix:** Simplify to `if len(nc.Servers) == 0 {`",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:56:15.058877Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:14:22.390995Z",
+  "closed_at": "2026-08-08T21:14:22.390995Z",
+  "close_reason": "Fixed in convergence iteration 2 - removed redundant nil check before len()",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-6vkn.7",
+      "depends_on_id": "ircd-6vkn",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:56:15.11045Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "ircd-w5wt.8",
+  "title": "peer.go: magic numbers for channel buffer and rate limiter",
+  "description": "Lines 119, 121, 201:\n- sendCh buffer size 256 (line 119, 201)\n- Rate limiter 100 msg/sec, burst 200 (line 121)\n\nThese should be named constants with documentation explaining the rationale:\n  const (\n      // SendBufferSize is the max queued messages per peer before Send blocks/fails\n      SendBufferSize = 256\n      // RateLimitRate is messages per second allowed from a peer\n      RateLimitRate = 100.0\n      // RateLimitBurst is the max burst of messages before rate limiting kicks in\n      RateLimitBurst = 200.0\n  )",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:35:57.461916Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:40:37.571703Z",
+  "closed_at": "2026-08-08T08:40:37.571703Z",
+  "close_reason": "Fixed in review-fix loop: added PeerSendBufferSize, PeerRateLimitRate, PeerRateLimitBurst constants",
+  "labels": [
+    "readability",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-w5wt.8",
+      "depends_on_id": "ircd-w5wt",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:35:57.497062Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

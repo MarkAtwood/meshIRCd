@@ -1,0 +1,4 @@
+{"id":"019fe34e-d418-7a12-af64-e95bfc0bb359","issue_id":"ircd-q2m8.6","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:37:01.97666Z"}
+{"id":"019fe34e-d420-768b-a169-89c392b07c30","issue_id":"ircd-q2m8.6","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: efficiency","created_at":"2026-08-08T21:37:01.984429Z"}
+{"id":"019fe34e-d424-7115-9c08-a79457810ed1","issue_id":"ircd-q2m8.6","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:37:01.988071Z"}
+{"id":"019fe35b-7a32-7ab2-b15a-5acbd04c60b7","issue_id":"ircd-q2m8.6","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"P2 efficiency: append allocation on write","created_at":"2026-08-08T21:50:50.930701Z"}

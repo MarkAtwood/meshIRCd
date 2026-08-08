@@ -1,0 +1,27 @@
+{
+  "id": "ircd-px62.6",
+  "title": "Good: constant-time password comparison prevents timing attacks",
+  "description": "Location: ircv3.go:547\n\nPassword comparison uses subtle.ConstantTimeCompare() from crypto/subtle, which prevents timing side-channel attacks that could leak password length or content. This is worth defending if someone suggests simplifying to ==.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:48:15.512781Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:50:55.155034Z",
+  "closed_at": "2026-08-08T08:50:55.155034Z",
+  "close_reason": "Fixed in review-fix loop",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-px62.6",
+      "depends_on_id": "ircd-px62",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:48:15.549057Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

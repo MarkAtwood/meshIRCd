@@ -1,0 +1,26 @@
+{
+  "id": "ircd-x21z.1",
+  "title": "GitHub OAuth infrastructure",
+  "description": "Shared infrastructure for all three GitHub auth mechanisms.\n\n**Components:**\n- Config: client ID, client secret (flags + env vars)\n- Device flow client: initiate, poll, timeout handling\n- Token validation: call GitHub API to verify token and extract username\n- Rate limit handling for GitHub API\n\n**Config sources (precedence):**\n1. --github-client-id, --github-client-secret flags\n2. MESHIRCD_GITHUB_CLIENT_ID, MESHIRCD_GITHUB_CLIENT_SECRET env vars\n3. /data/github-oauth.json file (for containerized deployments)\n\n**Device flow endpoints:**\n- POST https://github.com/login/device/code (initiate)\n- POST https://github.com/login/oauth/access_token (poll)\n\n**Token validation:**\n- GET https://api.github.com/user with Authorization: Bearer \u003ctoken\u003e\n- Extract 'login' field as GitHub username\n\n**Implementation notes:**\n- Use stdlib net/http, no external deps\n- Respect Retry-After headers\n- Device flow poll interval: 5s (GitHub default)\n- Device flow timeout: 15 minutes (GitHub max)",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:15:02.419452Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T06:27:21.088757Z",
+  "started_at": "2026-08-08T06:25:53.653111Z",
+  "closed_at": "2026-08-08T06:27:21.088757Z",
+  "close_reason": "Closed",
+  "dependencies": [
+    {
+      "issue_id": "ircd-x21z.1",
+      "depends_on_id": "ircd-x21z",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:15:02.432529Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

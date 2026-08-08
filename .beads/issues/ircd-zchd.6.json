@@ -1,0 +1,27 @@
+{
+  "id": "ircd-zchd.6",
+  "title": "Good: Replay protection marks challenge used only after signature verification",
+  "description": "File: identity.go, Lines 756-759\n\nWorth defending: The replay protection in VerifyIdentityProofWithTracker marks the challenge as used ONLY after successful signature verification:\n\n1. Parse and validate challenge format and expiry\n2. Verify cryptographic signature\n3. THEN mark challenge as used\n\nThis ordering prevents DoS attacks where an attacker submits garbage signatures to exhaust valid challenges. If marking happened before verification, an attacker could invalidate legitimate challenges without knowing the private key.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:42:55.23073Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:45:09.215804Z",
+  "closed_at": "2026-08-08T08:45:09.215804Z",
+  "close_reason": "Positive finding - no fix needed, replay protection ordering is correct",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-zchd.6",
+      "depends_on_id": "ircd-zchd",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:42:55.262081Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

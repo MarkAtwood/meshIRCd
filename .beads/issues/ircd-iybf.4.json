@@ -1,0 +1,28 @@
+{
+  "id": "ircd-iybf.4",
+  "title": "EventStore.Store silently drops oversized events without returning error",
+  "description": "Location: federation.go:94-98\n\nfunc (s *EventStore) Store(...) {\n    if len(data) \u003e MaxEventSize {\n        log.Printf(...)\n        return  // \u003c-- silent drop, no error returned\n    }\n\nThe function signature is 'func Store(...) {}' with no return value, so callers cannot know storage was skipped.\n\nTrigger: Peer sends event larger than 64KB.\n\nConsequence: Caller (handlePeerMessage at line 468) believes event was stored. On delta sync, peers requesting this event will not receive it. Silent data loss in sync protocol.\n\nFix: Return error from Store, let caller decide to log/continue.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:28:14.048001Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:35:28.769209Z",
+  "closed_at": "2026-08-08T09:35:28.769209Z",
+  "close_reason": "Fixed in review round 2: Changed EventStore.Store to return error for oversized events",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-iybf.4",
+      "depends_on_id": "ircd-iybf",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:28:14.09183Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

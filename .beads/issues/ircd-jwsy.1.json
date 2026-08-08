@@ -1,0 +1,28 @@
+{
+  "id": "ircd-jwsy.1",
+  "title": "chathistory.go: findByReference returns len(messages) instead of -1 for timestamp past all messages",
+  "description": "File: chathistory.go, lines 443-456\n\nfindByReference returns len(messages) when a timestamp reference is past all stored messages, but callers check for -1 to detect 'not found'. This causes incorrect behavior:\n\n- handleAround with future timestamp will return messages from end of buffer instead of empty batch\n- handleBetween with one future timestamp endpoint will include/exclude wrong messages\n\nTrigger: CHATHISTORY AROUND #channel timestamp=2099-01-01T00:00:00Z 10\nExpected: empty batch (no messages around that time)\nActual: returns last few messages in buffer\n\nFix: return -1 instead of len(messages) at line 455",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:37:17.133302Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:51:24.396518Z",
+  "closed_at": "2026-08-08T21:51:24.396518Z",
+  "close_reason": "Fixed in convergence iteration 4: findByReference returns -1 for past-end timestamp",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-jwsy.1",
+      "depends_on_id": "ircd-jwsy",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:37:17.190589Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

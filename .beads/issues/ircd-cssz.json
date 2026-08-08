@@ -1,0 +1,16 @@
+{
+  "id": "ircd-cssz",
+  "title": "Review: IRCD 2026-08-07",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:51:29.992558Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:23:53.710254Z",
+  "closed_at": "2026-08-08T08:23:53.710254Z",
+  "close_reason": "Stale review epic, resetting",
+  "labels": [
+    "review"
+  ]
+}

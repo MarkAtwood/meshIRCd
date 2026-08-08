@@ -1,0 +1,5 @@
+{"id":"019fe333-5ad5-7261-8196-8b3e36ea4e0b","issue_id":"ircd-xhat.4","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:07:01.461156Z"}
+{"id":"019fe333-5ada-7412-8656-4a255062828e","issue_id":"ircd-xhat.4","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T21:07:01.466267Z"}
+{"id":"019fe333-5add-7088-a724-c35f5468e233","issue_id":"ircd-xhat.4","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: crypto-security","created_at":"2026-08-08T21:07:01.469035Z"}
+{"id":"019fe333-5ae1-77fe-a4d4-4bd287e212b2","issue_id":"ircd-xhat.4","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:07:01.473525Z"}
+{"id":"019fe33a-82c1-7b3b-8d8e-9e6f8640d25a","issue_id":"ircd-xhat.4","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in convergence iteration 2 - requires multicodec prefix, rejects keys without","created_at":"2026-08-08T21:14:50.433736Z"}

@@ -1,0 +1,28 @@
+{
+  "id": "ircd-px62.4",
+  "title": "Account registration has TOCTOU race condition",
+  "description": "**Location**: ircv3.go:519-528, 573-582, 858-867\n\n**Issue**: The get-then-register pattern in `authExternal`, `authOAuthBearer`, and `pollGitHubAuth` has a time-of-check-to-time-of-use (TOCTOU) race condition:\n\n```go\naccount := h.accounts.GetByDID(did)  // Check\nif account == nil {\n    account = \u0026Account{...}\n    h.accounts.Register(account)      // Use\n}\n```\n\nBetween GetByDID returning nil and Register completing, another goroutine could register the same DID. This causes:\n1. The first account to be silently overwritten\n2. Inconsistency between `accounts` and `byDID` maps if names differ\n\n**Trigger**: Two clients authenticate with the same DID (e.g., same TLS cert or GitHub user) simultaneously.\n\n**Fix**: Add GetOrCreate atomic operation to AccountStore:\n\n```go\nfunc (s *AccountStore) GetOrRegister(account *Account) (*Account, bool) {\n    s.mu.Lock()\n    defer s.mu.Unlock()\n    if existing := s.accounts[strings.ToLower(account.Name)]; existing != nil {\n        return existing, false\n    }\n    if account.DID != \"\" {\n        if existing := s.byDID[account.DID]; existing != nil {\n            return existing, false\n        }\n    }\n    s.accounts[strings.ToLower(account.Name)] = account\n    if account.DID != \"\" {\n        s.byDID[account.DID] = account\n    }\n    return account, true\n}\n```",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:47:30.183933Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:50:54.51756Z",
+  "closed_at": "2026-08-08T08:50:54.51756Z",
+  "close_reason": "Fixed in review-fix loop",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-px62.4",
+      "depends_on_id": "ircd-px62",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:47:30.225371Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

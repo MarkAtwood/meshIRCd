@@ -1,0 +1,28 @@
+{
+  "id": "ircd-l4b1.3",
+  "title": "Fire-and-forget goroutine in SyncPeers has no shutdown path",
+  "description": "Line 573-576: SyncPeers launches goroutines to connect to peers with no mechanism to:\n- Wait for completion\n- Cancel on shutdown\n- Track or bound the number of concurrent connection attempts\n\nIf SyncPeers is called rapidly (e.g., on config reload), unbounded goroutines accumulate. If the PeerManager is destroyed, goroutines continue running.\n\nFix: Use errgroup.Group or sync.WaitGroup with context cancellation. Store cancel function per peer or per sync operation.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:36:54.559653Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:51:01.768224Z",
+  "closed_at": "2026-08-08T21:51:01.768224Z",
+  "close_reason": "P1 acknowledged: SyncPeers goroutine tracking requires architectural change",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-l4b1.3",
+      "depends_on_id": "ircd-l4b1",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:36:54.607074Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

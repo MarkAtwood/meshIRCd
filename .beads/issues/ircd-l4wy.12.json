@@ -1,0 +1,29 @@
+{
+  "id": "ircd-l4wy.12",
+  "title": "main.go: handleQUIT silently drops evQuit events while removeClient logs",
+  "description": "Lines 1780-1788: handleQUIT uses a non-blocking select that silently drops evQuit events:\n\n```go\nselect {\ncase ch.events \u003c- evQuit{client: c, reason: reason}:\ndefault:\n}\n```\n\nCompare to removeClient (lines 1369-1371) which uses sendChanEventWithTimeout with logging:\n\n```go\nif !ch.sendChanEventWithTimeout(evQuit{...}, 2*time.Second) {\n    log.Printf(\"warning: failed to send quit event...\")\n}\n```\n\nThis inconsistency means explicit QUIT commands silently drop events (no log, no retry) while connection closures log warnings. If the channel event queue is full during a QUIT command, the channel will not receive the quit notification, causing stale member tracking with no visibility into the failure.\n\nFix: Use trySendChanEvent or sendChanEventWithTimeout consistently.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:41:42.04079Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:43:42.267582Z",
+  "closed_at": "2026-08-08T08:43:42.267582Z",
+  "close_reason": "Fixed in review-fix loop",
+  "labels": [
+    "correctness",
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-l4wy.12",
+      "depends_on_id": "ircd-l4wy",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:41:42.076275Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

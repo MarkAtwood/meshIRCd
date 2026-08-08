@@ -1,0 +1,28 @@
+{
+  "id": "ircd-oqbd.1",
+  "title": "SASLInitiated state never handled in AUTHENTICATE switch",
+  "description": "Line 321 in ircv3.go has a switch on c.sasl.State that handles SASLNone, SASLWaitingResponse, and SASLCompleted, but does not handle SASLInitiated.\n\nSASLState is defined as:\n- SASLNone = 0\n- SASLInitiated = 1  \n- SASLWaitingResponse = 2\n- SASLCompleted = 3\n\nIf State somehow becomes SASLInitiated, the switch falls through silently with no action taken. Either:\n1. SASLInitiated is dead code that should be removed, or\n2. There's a missing case that should handle it\n\nThe exhaustive linter catches this: 'missing cases in switch of type main.SASLState: main.SASLInitiated'\n\nLocation: ircv3.go:321",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:21:33.490162Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:25.716027Z",
+  "closed_at": "2026-08-08T07:04:25.716027Z",
+  "close_reason": "Duplicate of ircd-0vz7.1",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-oqbd.1",
+      "depends_on_id": "ircd-oqbd",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:21:33.511155Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{"id":"019fe0b3-6651-7981-85ba-b9d0187d5f9f","issue_id":"ircd-iybf.1","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T09:28:01.361623Z"}
+{"id":"019fe0b3-6659-75d0-beb4-d2f7e307e903","issue_id":"ircd-iybf.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T09:28:01.369381Z"}
+{"id":"019fe0b3-665c-7c4c-a72f-13faef9b5bb8","issue_id":"ircd-iybf.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T09:28:01.372806Z"}
+{"id":"019fe0ba-2e4f-72a7-86cd-1914cf29148a","issue_id":"ircd-iybf.1","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in review round 2: Added notifyRemoteQuit call for evicted user to clean up channel remoteMembers","created_at":"2026-08-08T09:35:25.775174Z"}

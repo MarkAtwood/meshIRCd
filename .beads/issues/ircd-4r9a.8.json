@@ -1,0 +1,27 @@
+{
+  "id": "ircd-4r9a.8",
+  "title": "Good: SSRF protection is thorough and defense-in-depth",
+  "description": "File: identity.go:293-420\n\nWhat is actually good:\n\n1. isPrivateIP checks all private ranges: loopback, link-local, RFC1918, RFC4193, cloud metadata\n2. SSRF protection validates ALL resolved IPs, not just the first\n3. DNS rebinding mitigation: uses validated IP directly for connection\n4. Redirect blocking prevents redirect-to-internal attacks\n5. Response size limiting prevents memory exhaustion\n6. JSON depth validation prevents stack exhaustion\n7. Document ID validation (line 414-417) prevents cross-document substitution at the did:web level\n\nThis is well-designed security code that should be preserved as-is.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:17:37.362735Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:33:42.52938Z",
+  "closed_at": "2026-08-08T21:33:42.52938Z",
+  "close_reason": "Closed in convergence iteration 3: Positive finding - no action needed",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-4r9a.8",
+      "depends_on_id": "ircd-4r9a",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:17:37.404236Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

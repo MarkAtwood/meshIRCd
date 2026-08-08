@@ -1,0 +1,27 @@
+{
+  "id": "ircd-yn25.8",
+  "title": "Good: Token never logged or exposed in error messages",
+  "description": "The access token is handled securely throughout:\n- PollForToken returns the token directly, never logs it\n- ValidateToken passes token only to Authorization header\n- Error messages include status codes and response bodies but never the token\n- SaveGitHubOAuthConfig uses 0600 permissions for the config file\n\nNo secret leakage paths found in the code.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:40:13.687191Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:10:41.634568Z",
+  "closed_at": "2026-08-08T07:10:41.634568Z",
+  "close_reason": "Positive finding: validates secure token handling, not actionable",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-yn25.8",
+      "depends_on_id": "ircd-yn25",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:40:13.704814Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

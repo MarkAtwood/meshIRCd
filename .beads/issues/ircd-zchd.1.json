@@ -1,0 +1,28 @@
+{
+  "id": "ircd-zchd.1",
+  "title": "UsedChallengeTracker cleanup only triggers at exact map size multiples of 100",
+  "description": "**File:** identity.go\n\n**Location:** Lines 68-75\n\n**Issue:** The amortized cleanup in MarkUsed uses `len(t.used)%100 == 0` which only triggers when map size is exactly 100, 200, 300, etc. \n\n**What goes wrong:**\nIf entries expire but new challenges arrive at a rate that never hits exact multiples of 100, expired entries accumulate indefinitely. Example: map reaches 150 entries, 50 expire, new entries bring it to 130, 80 expire, new entries bring it to 110... cleanup never triggers.\n\n**Mitigating factor:** CleanExpired() exists for explicit cleanup, but nothing calls it automatically.\n\n**Fix options:**\n1. Use `len(t.used) \u003e= 100 \u0026\u0026 len(t.used)%100 == 0` to ensure cleanup at thresholds\n2. Use `len(t.used) \u003e 0 \u0026\u0026 len(t.used)%100 \u003c 10` for more frequent cleanup\n3. Track last cleanup time and trigger when stale",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:42:24.341716Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:45:05.212786Z",
+  "closed_at": "2026-08-08T08:45:05.212786Z",
+  "close_reason": "Fixed: changed cleanup trigger from map size modulo to insertion counter for reliable amortized cleanup",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-zchd.1",
+      "depends_on_id": "ircd-zchd",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:42:24.381208Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

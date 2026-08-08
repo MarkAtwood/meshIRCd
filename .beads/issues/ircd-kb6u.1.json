@@ -1,0 +1,29 @@
+{
+  "id": "ircd-kb6u.1",
+  "title": "SASL final chunk not size-checked: total data can exceed 8192 byte limit",
+  "description": "File: ircv3.go, lines 377-392\n\nThe SASL buffer accumulation checks the 8192-byte limit only for 400-byte continuation chunks (line 378-383). The final chunk (any size != 400) bypasses this check entirely.\n\nTrigger: Accumulate 8000 bytes via twenty 400-byte chunks (passes all checks), then send a 399-byte final chunk. Total = 8399 bytes, exceeds 8192 limit.\n\nImpact: Memory amplification DoS - clients can send arbitrarily large SASL payloads by keeping continuation chunks just under the limit then finishing with an oversized final chunk.\n\nFix: Check `len(c.sasl.Buffer) + len(param) \u003e 8192` before line 391 as well, not just inside the 400-byte branch.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:37:49.255808Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:50:41.37318Z",
+  "closed_at": "2026-08-08T21:50:41.37318Z",
+  "close_reason": "Fixed in convergence iteration 4: size check added for final SASL chunk",
+  "labels": [
+    "correctness",
+    "security",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-kb6u.1",
+      "depends_on_id": "ircd-kb6u",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:37:49.309861Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

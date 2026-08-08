@@ -1,0 +1,4 @@
+{"id":"019fe083-affc-7825-bcc8-4efe7aadbe95","issue_id":"ircd-l4wy.1","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T08:35:54.492534Z"}
+{"id":"019fe083-b002-78f8-bffd-16fbc2e2b09d","issue_id":"ircd-l4wy.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T08:35:54.498588Z"}
+{"id":"019fe083-b006-75ad-b1e9-03d6f666cf52","issue_id":"ircd-l4wy.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T08:35:54.502372Z"}
+{"id":"019fe086-0d31-760e-8668-8144353ddd5b","issue_id":"ircd-l4wy.1","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in review-fix loop: Copy monitor list before calling s.getClient to avoid lock ordering violation","created_at":"2026-08-08T08:38:29.425397Z"}

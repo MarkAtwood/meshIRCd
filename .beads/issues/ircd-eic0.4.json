@@ -1,0 +1,28 @@
+{
+  "id": "ircd-eic0.4",
+  "title": "peer.go: unchecked error on conn.Close",
+  "description": "Lines 235 and 427: p.conn.Close() errors are ignored without comment.\n\n  p.conn.Close()  // Line 235 in Disconnect\n  p.conn.Close()  // Line 427 in handleDisconnect\n\nGolangci-lint errcheck flagged both. Best practice: add comment explaining intent:\n  _ = p.conn.Close() // best-effort cleanup\n\nThis documents that the ignore is intentional, not accidental.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:46:06.075797Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:52:10.180468Z",
+  "closed_at": "2026-08-08T21:52:10.180468Z",
+  "close_reason": "P2 style: unchecked error on conn.Close",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-eic0.4",
+      "depends_on_id": "ircd-eic0",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:46:06.130704Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

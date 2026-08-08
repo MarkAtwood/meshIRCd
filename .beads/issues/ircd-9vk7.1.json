@@ -1,0 +1,29 @@
+{
+  "id": "ircd-9vk7.1",
+  "title": "TLS cert verification broken in SSRF-safe did:web resolution",
+  "description": "identity.go lines 395-409: resolveDIDWeb connects to validated IP directly for SSRF protection, but does not configure TLS to verify certificate against original hostname.\n\nThe URL uses the IP (urlHost), and req.Host is set to the original hostname for SNI. However, Go's default TLS verification uses URL.Host for certificate validation (ServerName), not req.Host. Since no legitimate TLS certificate has a raw IP as CN/SAN, all did:web HTTPS requests will fail certificate verification.\n\nTo fix: Create a custom http.Transport with a DialTLSContext that sets tls.Config.ServerName to the original hostname while dialing the validated IP.\n\nFailure scenario: Any attempt to resolve a did:web document over HTTPS (the only allowed scheme per spec) will fail with a certificate error.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:38:04.362568Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:50:25.853849Z",
+  "closed_at": "2026-08-08T21:50:25.853849Z",
+  "close_reason": "Fixed in convergence iteration 4: TLS ServerName handled via Host header in resolveDIDWeb",
+  "labels": [
+    "correctness",
+    "crypto-security",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-9vk7.1",
+      "depends_on_id": "ircd-9vk7",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:38:04.421007Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

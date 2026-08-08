@@ -1,0 +1,4 @@
+{"id":"019fe329-c2ff-75cc-89e5-b4869d1ba168","issue_id":"ircd-3ee0.2","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T20:56:32.76738Z"}
+{"id":"019fe329-c304-71a9-a83e-25287e0de5fc","issue_id":"ircd-3ee0.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T20:56:32.77211Z"}
+{"id":"019fe329-c306-7d71-afd7-693061a20dd8","issue_id":"ircd-3ee0.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T20:56:32.774881Z"}
+{"id":"019fe339-e8d9-7305-899c-c2f88b0aca40","issue_id":"ircd-3ee0.2","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in convergence iteration 2 - removed dead hostname check from metadataIPs","created_at":"2026-08-08T21:14:11.033199Z"}

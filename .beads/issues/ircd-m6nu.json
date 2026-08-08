@@ -1,0 +1,18 @@
+{
+  "id": "ircd-m6nu",
+  "title": "Review: IRCD 2026-08-08 identity.go",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T22:01:38.774916Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:03:55.220955Z",
+  "started_at": "2026-08-08T22:01:38.896494Z",
+  "closed_at": "2026-08-08T22:03:55.220955Z",
+  "close_reason": "No issues found in identity.go review",
+  "labels": [
+    "review"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "1786172033224445000-1",
+  "issue_id": "ircd-ooc2",
+  "author": "Mark Atwood",
+  "text": "Review confidence: 15% chance of missed bug.\n\nLeast confident areas:\n- Integration with pollGitHubAuth goroutine lifecycle (complex async flow)\n- Error propagation paths through multiple HTTP calls\n- Token validation in edge cases (expired, revoked, rate-limited simultaneously)\n\nWould raise confidence if:\n- Had integration tests with mock GitHub API\n- Could trace actual OAuth flows end-to-end\n- Reviewed concurrent access patterns with race detector under load",
+  "created_at": "2026-08-08T06:53:53.224445Z"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "ircd-y6sn.3",
+  "title": "chathistory.go:409 if-else chain should be switch",
+  "description": "Lines 409-428 use if-else chain for target type detection:\n\n    if isValidChannel(target) {\n        ...\n    } else if target == \"*\" {\n        ...\n    } else {\n        ...\n    }\n\ngocritic suggests rewriting as switch statement for clarity.\n\nThis is also flagged by golangci-lint: ifElseChain: rewrite if-else to switch statement (gocritic)",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:55:20.435783Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:10:22.610699Z",
+  "closed_at": "2026-08-08T22:10:22.610699Z",
+  "close_reason": "Fixed in convergence iteration 5: Converted if-else chain to switch statement in getHistory",
+  "labels": [
+    "elegance",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-y6sn.3",
+      "depends_on_id": "ircd-y6sn",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:55:20.488944Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

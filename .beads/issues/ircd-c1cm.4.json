@@ -1,0 +1,28 @@
+{
+  "id": "ircd-c1cm.4",
+  "title": "notifyRemoteQuit broadcasts to all channels, not just memberships",
+  "description": "Lines 1541-1555: notifyRemoteQuit sends evRemoteQuit to ALL channels, relying on the handler to check membership:\n\n```go\nfor _, ch := range chans {\n    if !ch.sendChanEventWithTimeout(evRemoteQuit{...}, 5*time.Second) {\n```\n\nFor servers with many channels, this is O(channels) per quit. If remote users tracked which channels they're in, this could be O(memberships) which is typically much smaller.\n\nCurrent approach is correct but inefficient for large deployments.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:16:57.256122Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:24:44.467136Z",
+  "closed_at": "2026-08-08T09:24:44.467136Z",
+  "close_reason": "Fixed in review round 1",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-c1cm.4",
+      "depends_on_id": "ircd-c1cm",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:16:57.299262Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

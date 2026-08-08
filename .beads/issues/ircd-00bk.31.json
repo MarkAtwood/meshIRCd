@@ -1,0 +1,29 @@
+{
+  "id": "ircd-00bk.31",
+  "title": "BroadcastWithTags accesses ch.members outside event queue",
+  "description": "BroadcastWithTags in ircv3.go:617-629 iterates ch.members directly. Channel uses event-queue serialization - all ch.members access should go through event handlers in run(). If called from outside the event loop this is a data race. Currently appears unused.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:57:54.964221Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:05:00.518385Z",
+  "closed_at": "2026-08-08T07:05:00.518385Z",
+  "close_reason": "Duplicate of ircd-0vz7.6",
+  "labels": [
+    "risk",
+    "api-contract",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-00bk.31",
+      "depends_on_id": "ircd-00bk",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:57:55.005806Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

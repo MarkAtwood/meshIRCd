@@ -1,0 +1,27 @@
+{
+  "id": "ircd-i0ak.3",
+  "title": "[Good] main.go security patterns",
+  "description": "Several security patterns are correctly implemented and worth preserving:\n\n1. **Constant-time comparison** (lines 1680, 2739): Uses crypto/subtle.ConstantTimeCompare for password and oper password checks - prevents timing attacks.\n\n2. **Flood control** (lines 339-351): Token bucket implementation with 5 msg/sec refill, 10 token burst. Applied BEFORE parsing to prevent CPU exhaustion DoS.\n\n3. **Rate limiting** (lines 2800-2809, 2988-3004): IDENTITY CHALLENGE and METADATA SET have explicit rate limits to prevent abuse.\n\n4. **Size limits** (line 3035): Identity documents limited to 16KB to prevent memory exhaustion.\n\n5. **Atomic writes** (lines 3300-3401): runInit uses temp file + rename pattern for safe key generation.\n\n6. **Lock discipline**: Comments explain lock ordering (e.g., line 2569 'Release c.mu before calling s.getClient to avoid lock ordering violation').\n\n7. **Password clearing** (line 1690): defer clears c.pass after registration attempt.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:18:02.766063Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:24:26.780009Z",
+  "closed_at": "2026-08-08T09:24:26.780009Z",
+  "close_reason": "Positive finding - no fix needed",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-i0ak.3",
+      "depends_on_id": "ircd-i0ak",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:18:02.801305Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

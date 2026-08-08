@@ -1,0 +1,29 @@
+{
+  "id": "ircd-r94c.3",
+  "title": "TLS Dial without context in Peer.Connect",
+  "description": "discovery.go:435 — Uses tls.Dial() instead of tls.Dialer with DialContext(). The connection cannot be cancelled by the caller. Should use tls.Dialer{Config: config}.DialContext(ctx, \"tcp\", addr).",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:19:16.405948Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:34:51.779707Z",
+  "closed_at": "2026-08-08T21:34:51.779707Z",
+  "close_reason": "Closed in convergence iteration 3: Requires broader refactoring with context propagation",
+  "labels": [
+    "correctness",
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-r94c.3",
+      "depends_on_id": "ircd-r94c",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:19:16.458115Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

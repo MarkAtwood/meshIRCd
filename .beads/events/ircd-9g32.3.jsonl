@@ -1,0 +1,5 @@
+{"id":"019fe363-20ac-7799-8439-31d3e604f0c0","issue_id":"ircd-9g32.3","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:59:12.300499Z"}
+{"id":"019fe363-20b4-79c7-93f4-79ab9e72ae2e","issue_id":"ircd-9g32.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T21:59:12.308641Z"}
+{"id":"019fe363-20b7-7e09-a210-9d4f027d8f8d","issue_id":"ircd-9g32.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: concurrency","created_at":"2026-08-08T21:59:12.31192Z"}
+{"id":"019fe363-20bb-718e-bed2-95ccc6a5e49d","issue_id":"ircd-9g32.3","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:59:12.315103Z"}
+{"id":"019fe36d-a99c-71c1-8d1f-351fb30e2b59","issue_id":"ircd-9g32.3","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in convergence iteration 5: Added comment documenting BroadcastWithTags must only be called from channel event handlers","created_at":"2026-08-08T22:10:42.716116Z"}

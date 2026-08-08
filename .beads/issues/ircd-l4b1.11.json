@@ -1,0 +1,28 @@
+{
+  "id": "ircd-l4b1.11",
+  "title": "saveCache is not atomic - partial writes possible",
+  "description": "Lines 277-295: saveCache writes three files (config, etag, fetched) sequentially without atomic rename pattern.\n\nIf process crashes or is killed between writes:\n- Config file updated but etag stale -\u003e conditional fetch fails, re-downloads unnecessarily\n- Config updated but fetched timestamp missing -\u003e cache appears stale\n\nPer go-review.md: 'Writes to persistent state use atomic pattern: write temp file, fsync, rename'\n\nFix: Write all three files atomically, or at least the main config file. The metadata files (etag, fetched) are less critical.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:37:36.331689Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:51:07.4716Z",
+  "closed_at": "2026-08-08T21:51:07.4716Z",
+  "close_reason": "P2 acknowledged: saveCache not atomic",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-l4b1.11",
+      "depends_on_id": "ircd-l4b1",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:37:36.3864Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

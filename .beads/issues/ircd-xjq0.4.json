@@ -1,0 +1,28 @@
+{
+  "id": "ircd-xjq0.4",
+  "title": "fmt.Sscanf return values ignored, malformed input silently fails",
+  "description": "Two locations ignore fmt.Sscanf return values:\n\n1. Line 862: fmt.Sscanf(params[paramIdx], \"%d\", \u0026limit) - if the limit param is not a valid integer, limit remains 0 and the code proceeds with limit=0, which may not be the intended behavior.\n\n2. Line 2990: fmt.Sscanf(portStr, \"%d\", \u0026port) - if portStr is malformed, port keeps its default value of 6697. This is benign but the ignored return masks parsing errors.\n\nFix: Check return value, log warning or return error on parse failure.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:42:20.329593Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:53:55.421133Z",
+  "closed_at": "2026-08-08T20:53:55.421133Z",
+  "close_reason": "Fixed: Replaced fmt.Sscanf with strconv.Atoi for channel limit and port parsing",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-xjq0.4",
+      "depends_on_id": "ircd-xjq0",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:42:20.378857Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

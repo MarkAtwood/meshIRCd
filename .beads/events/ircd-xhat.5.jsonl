@@ -1,0 +1,6 @@
+{"id":"019fe333-8004-70f2-a94f-1db64b7df512","issue_id":"ircd-xhat.5","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:07:10.980063Z"}
+{"id":"019fe333-800d-7b1f-957c-fda0503c598b","issue_id":"ircd-xhat.5","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T21:07:10.989729Z"}
+{"id":"019fe333-8012-7186-a895-4e2cc64477f7","issue_id":"ircd-xhat.5","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: crypto-security","created_at":"2026-08-08T21:07:10.9941Z"}
+{"id":"019fe333-8015-7904-bdf5-3523dc50a660","issue_id":"ircd-xhat.5","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: ssrf","created_at":"2026-08-08T21:07:10.997591Z"}
+{"id":"019fe333-8019-7562-a4d9-0edc3aef7bee","issue_id":"ircd-xhat.5","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:07:11.001353Z"}
+{"id":"019fe33a-83b5-7641-bdda-ec53e618b26b","issue_id":"ircd-xhat.5","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in convergence iteration 2 - ssrfSafeClient blocks all redirects","created_at":"2026-08-08T21:14:50.677411Z"}

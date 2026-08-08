@@ -1,0 +1,27 @@
+{
+  "id": "ircd-y5y5.3",
+  "title": "Good: Token bucket flood control with silent drop",
+  "description": "Lines 323-333 implement token bucket flood control (5 msg/sec, burst 10) that silently drops excess messages rather than disconnecting. This is the correct approach for IRC - it rate-limits misbehaving clients without kicking legitimate users who occasionally burst, and the silence prevents flood amplification attacks where an attacker could cause the server to send many 'too fast' error messages.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:56:40.812855Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:10:28.315532Z",
+  "closed_at": "2026-08-08T22:10:28.315532Z",
+  "close_reason": "Fixed in convergence iteration 5: Positive finding - token bucket flood control is correct",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-y5y5.3",
+      "depends_on_id": "ircd-y5y5",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:56:40.859911Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "ircd-cbey.5",
+  "title": "Good: far-future timestamp rejection in challenge validation",
+  "description": "The Challenge.IsValid function rejects both expired challenges AND far-future timestamps.\n\nLocation: identity.go:515-521\n\nThe 30-second clock skew tolerance for future timestamps prevents:\n1. Attackers pre-generating challenges that never expire\n2. Clock drift issues from causing immediate rejection\n\nComment at line 519-520 explains the rationale clearly. This is subtle security behavior done correctly with good documentation.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:54:43.533702Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:09:59.274588Z",
+  "closed_at": "2026-08-08T22:09:59.274588Z",
+  "close_reason": "Fixed in convergence iteration 5: Positive finding - far-future timestamp rejection is correct",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-cbey.5",
+      "depends_on_id": "ircd-cbey",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:54:43.582782Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

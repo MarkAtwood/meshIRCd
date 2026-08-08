@@ -1,0 +1,28 @@
+{
+  "id": "ircd-2ub0.2",
+  "title": "Unused Cancel channel in PendingDeviceAuth",
+  "description": "PendingDeviceAuth.Cancel (line 498) is created in StartAuth and closed in CancelAuth/CleanupExpired, but no goroutine ever listens on it. The comment says 'cancel channel for polling goroutine' but there is no polling goroutine - PollAuth is called synchronously by the caller, not spawned internally. Either remove the unused channel or implement the async polling it was designed for.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:16:21.561003Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:24:35.177102Z",
+  "closed_at": "2026-08-08T09:24:35.177102Z",
+  "close_reason": "Fixed in review round 1",
+  "labels": [
+    "elegance",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-2ub0.2",
+      "depends_on_id": "ircd-2ub0",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:16:21.596678Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

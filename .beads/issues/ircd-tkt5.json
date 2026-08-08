@@ -1,0 +1,19 @@
+{
+  "id": "ircd-tkt5",
+  "title": "Review: federation.go map indexes 2026-08-08",
+  "description": "Review of map-based indexes in federation.go (round 2/3).\n\nFocus areas:\n1. Map initialization in constructors - VERIFIED CORRECT\n2. Add/remove path index consistency - VERIFIED CORRECT  \n3. Locking for concurrent access - VERIFIED CORRECT\n4. Nil map panics - VERIFIED NONE POSSIBLE\n\nFindings: 2\n- ircd-tkt5.1 (P2 efficiency): O(n) iteration when O(1) index available\n- ircd-tkt5.2 (P2 bug): Stale identities persistence in handleIdentityUpdate\n\n---\nReview confidence: 10% chance of missed bug in map index handling.\nLeast confident areas: EventStore.prune byOrigin slice manipulation (complex but appears correct).\nWould raise confidence if: Integration tests covering nick collision and identity update edge cases.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T19:49:41.736138Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:11:28.745847Z",
+  "started_at": "2026-08-08T19:49:50.956172Z",
+  "closed_at": "2026-08-08T22:11:28.745847Z",
+  "close_reason": "Review epic complete",
+  "labels": [
+    "review"
+  ]
+}

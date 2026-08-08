@@ -1,0 +1,28 @@
+{
+  "id": "ircd-4ae6.1",
+  "title": "TOCTOU race in handleAWAY: awayMsg captured after lock release",
+  "description": "Location: main.go lines 2283-2311\n\nAfter releasing c.mu.Unlock() at line 2293, the code calls c.Away() at line 2304 which re-acquires the lock. Between the unlock and Away() call, another goroutine could modify c.away.\n\nTrigger: Client A sends AWAY while Client B is in the same channel. If B's AWAY handler unlocks and another thread modifies A's away status before B reads it, B broadcasts stale data.\n\nFix: Capture awayMsg while still holding the lock at line 2293, before the Unlock().",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:01:23.543521Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:14:33.461823Z",
+  "closed_at": "2026-08-08T21:14:33.461823Z",
+  "close_reason": "Fixed in convergence iteration 2 - capture awayMsg before releasing lock",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-4ae6.1",
+      "depends_on_id": "ircd-4ae6",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:01:23.58953Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

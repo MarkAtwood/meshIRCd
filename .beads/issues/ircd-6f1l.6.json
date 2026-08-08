@@ -1,0 +1,27 @@
+{
+  "id": "ircd-6f1l.6",
+  "title": "Challenge timestamp validation handles clock skew and replay correctly",
+  "description": "File: identity.go\nLines: 487-493\n\nThe IsValid() method properly handles edge cases:\n- Rejects expired challenges (age \u003e= ChallengeValidity = 5 minutes)\n- Allows 30-second clock skew tolerance for slightly-future challenges\n- Rejects far-future challenges (age \u003c -30s, i.e., more than 30s in future)\n\nThe far-future check prevents an attacker from pre-generating challenges with timestamps years ahead that would otherwise never expire. Combined with the nick@server binding in the challenge string, this creates a solid anti-replay design.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:26:00.739125Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:35:13.033381Z",
+  "closed_at": "2026-08-08T21:35:13.033381Z",
+  "close_reason": "Closed in convergence iteration 3: Positive finding - no action needed",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-6f1l.6",
+      "depends_on_id": "ircd-6f1l",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:26:00.790269Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

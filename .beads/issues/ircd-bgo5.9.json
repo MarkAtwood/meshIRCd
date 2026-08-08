@@ -1,0 +1,28 @@
+{
+  "id": "ircd-bgo5.9",
+  "title": "handleRemoteMerge treats mode string as individual rune flags",
+  "description": "In handleRemoteMerge (line 1827-1829):\n```go\nfor _, m := range ev.modes {\n    ch.modes[m] = true\n}\n```\n\nThis iterates over the mode string as runes, treating each character as a mode flag. But IRC modes can have arguments (e.g., '+k secret', '+l 100'). This code would interpret 's', 'e', 'c', 'r', 'e', 't' as individual modes for '+k secret'.\n\n**Fix**: Parse the mode string properly using the existing mode parsing logic, or only store simple flag modes.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:40:48.431494Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:59.273282Z",
+  "closed_at": "2026-08-08T07:04:59.273282Z",
+  "close_reason": "Duplicate of ircd-00bk.12",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-bgo5.9",
+      "depends_on_id": "ircd-bgo5",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:40:48.456054Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

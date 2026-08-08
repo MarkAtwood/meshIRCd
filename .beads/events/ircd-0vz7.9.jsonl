@@ -1,0 +1,4 @@
+{"id":"019fe025-dde6-7b5a-98cb-00f5b677319a","issue_id":"ircd-0vz7.9","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T06:53:25.862745Z"}
+{"id":"019fe025-ddeb-72ce-b48a-1b29322c4687","issue_id":"ircd-0vz7.9","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: elegance","created_at":"2026-08-08T06:53:25.867184Z"}
+{"id":"019fe025-ddee-7432-aa40-07d16d9ae3b4","issue_id":"ircd-0vz7.9","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T06:53:25.870275Z"}
+{"id":"019fe0a5-bb5c-70ab-b849-c6700d02f6e5","issue_id":"ircd-0vz7.9","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Already fixed: ExtractDIDFromTLSCert directly checks for ed25519.PublicKey, no PKIX roundtrip","created_at":"2026-08-08T09:13:05.628044Z"}

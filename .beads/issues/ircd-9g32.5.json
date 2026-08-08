@@ -1,0 +1,27 @@
+{
+  "id": "ircd-9g32.5",
+  "title": "Well-done: Constant-time password comparison",
+  "description": "**Location:** ircv3.go:464\n\nPassword comparison uses subtle.ConstantTimeCompare() to prevent timing attacks. This is the correct approach for comparing secrets.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T22:00:05.992184Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:10:46.766421Z",
+  "closed_at": "2026-08-08T22:10:46.766421Z",
+  "close_reason": "Fixed in convergence iteration 5: Positive finding - constant-time password comparison is correct",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-9g32.5",
+      "depends_on_id": "ircd-9g32",
+      "type": "parent-child",
+      "created_at": "2026-08-08T22:00:06.047682Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

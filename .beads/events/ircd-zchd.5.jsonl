@@ -1,0 +1,3 @@
+{"id":"019fe08a-0e2f-7d07-a3b6-c3071ac009a6","issue_id":"ircd-zchd.5","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T08:42:51.823855Z"}
+{"id":"019fe08a-0e35-7985-a394-9727960646ef","issue_id":"ircd-zchd.5","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T08:42:51.829625Z"}
+{"id":"019fe08c-264f-7259-a641-3995b45c3884","issue_id":"ircd-zchd.5","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Positive finding - no fix needed, code correctly implements SSRF protection","created_at":"2026-08-08T08:45:09.071154Z"}

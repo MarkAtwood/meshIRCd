@@ -1,0 +1,5 @@
+{"id":"019fe33c-3121-76d2-92c0-9feafff05d22","issue_id":"ircd-4r9a.2","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:16:40.609447Z"}
+{"id":"019fe33c-3128-7ebd-af37-3226ae81b72b","issue_id":"ircd-4r9a.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: crypto-security","created_at":"2026-08-08T21:16:40.616966Z"}
+{"id":"019fe33c-312c-7606-ab97-a862f77cf2db","issue_id":"ircd-4r9a.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: side-channel","created_at":"2026-08-08T21:16:40.620396Z"}
+{"id":"019fe33c-3130-76ca-a076-b0a6491f9037","issue_id":"ircd-4r9a.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:16:40.624446Z"}
+{"id":"019fe34b-b832-737a-985a-01586f39a4ff","issue_id":"ircd-4r9a.2","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in convergence iteration 3: Changed to subtle.ConstantTimeCompare","created_at":"2026-08-08T21:33:38.226228Z"}

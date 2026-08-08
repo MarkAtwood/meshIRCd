@@ -1,0 +1,29 @@
+{
+  "id": "ircd-hrqv.1",
+  "title": "Missing SASLInitiated case in AUTHENTICATE switch",
+  "description": "Location: ircv3.go:321\n\nThe SASLState enum defines 4 values (SASLNone, SASLInitiated, SASLWaitingResponse, SASLCompleted) but the switch in HandleAUTHENTICATE only handles 3 cases - missing SASLInitiated.\n\nIf c.sasl.State == SASLInitiated (which appears unused but is a defined state), the AUTHENTICATE command silently falls through with no action.\n\nEither:\n1. Remove SASLInitiated from the enum if unused\n2. Add explicit handling for SASLInitiated\n3. Add a default case that returns an error\n\nDetected by: golangci-lint exhaustive",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:21:15.059383Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:04:25.677993Z",
+  "closed_at": "2026-08-08T07:04:25.677993Z",
+  "close_reason": "Duplicate of ircd-0vz7.1",
+  "labels": [
+    "correctness",
+    "exhaustive",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-hrqv.1",
+      "depends_on_id": "ircd-hrqv",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:21:15.085277Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

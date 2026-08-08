@@ -1,0 +1,4 @@
+{"id":"019fe083-e911-7386-92b7-f3161a83da0d","issue_id":"ircd-l4wy.4","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T08:36:09.105232Z"}
+{"id":"019fe083-e916-7e6b-93cc-22f806a3e053","issue_id":"ircd-l4wy.4","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: go-idiom","created_at":"2026-08-08T08:36:09.110946Z"}
+{"id":"019fe083-e919-7b5e-9781-46ba862a764f","issue_id":"ircd-l4wy.4","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T08:36:09.113745Z"}
+{"id":"019fe086-1a97-75ad-b130-d15bf91da964","issue_id":"ircd-l4wy.4","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Issue is in discovery.go, not main.go - skipped per task scope","created_at":"2026-08-08T08:38:32.855373Z"}

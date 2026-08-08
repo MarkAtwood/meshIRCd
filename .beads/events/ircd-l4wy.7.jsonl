@@ -1,0 +1,4 @@
+{"id":"019fe084-0cf3-7da8-b63f-03e3ab523a3a","issue_id":"ircd-l4wy.7","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T08:36:18.291896Z"}
+{"id":"019fe084-0cfa-7e7b-a63a-38d1f72fd101","issue_id":"ircd-l4wy.7","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: go-idiom","created_at":"2026-08-08T08:36:18.29895Z"}
+{"id":"019fe084-0cfe-7b5e-9eab-b1bd47e1d412","issue_id":"ircd-l4wy.7","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T08:36:18.302746Z"}
+{"id":"019fe086-209d-757e-8b63-93d5d6c57776","issue_id":"ircd-l4wy.7","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Issue is in federation.go, not main.go - skipped per task scope","created_at":"2026-08-08T08:38:34.397361Z"}

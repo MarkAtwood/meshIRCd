@@ -1,0 +1,28 @@
+{
+  "id": "ircd-xjq0.1",
+  "title": "evKick.handle uses wrong mutex to protect client.channels map",
+  "description": "Line 969-971: evKick.handle uses ch.server.mu.Lock() to delete from ev.target.channels, but the Client.channels map is documented as protected by c.mu (line 199). All other code paths use c.mu.Lock() to modify this map (e.g., line 574 in evJoin.handle, line 635 in evPart.handle). Using the wrong mutex means concurrent access to the channels map is not actually synchronized, which can cause map corruption.\n\nTrigger: KICK happening concurrently with JOIN/PART/QUIT involving the same target client.\nEffect: Map read/write race, potential panic or data corruption.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:42:09.709695Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:53:52.386843Z",
+  "closed_at": "2026-08-08T20:53:52.386843Z",
+  "close_reason": "Fixed: Changed ch.server.mu to ev.target.mu in evKick handler",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-xjq0.1",
+      "depends_on_id": "ircd-xjq0",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:42:09.74659Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

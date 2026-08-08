@@ -1,0 +1,28 @@
+{
+  "id": "ircd-y8br.1",
+  "title": "Add test for escaped backslash followed by structural character",
+  "description": "File: identity_test.go\n\nThe validateJSONDepth test suite tests escaped quotes (\\\") but not escaped backslashes (\\\\) followed by structural characters like { or [.\n\nMissing test case:\n```go\n{\n    name:     \"escaped backslash before bracket\",\n    json:     `{\"a\": \"\\\\{\"}`,\n    maxDepth: 32,\n    wantErr:  false,\n}\n```\n\nThe implementation is correct, but this is a security-relevant edge case worth explicit coverage. If the escape logic had a bug, \\\\{ could incorrectly increment depth, causing legitimate JSON to be rejected.\n\nFailure scenario: A regression in escape handling could cause valid JSON like {\"path\": \"C:\\\\{data}\"} to be rejected as too deep.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:58:07.597707Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:14:32.854462Z",
+  "closed_at": "2026-08-08T21:14:32.854462Z",
+  "close_reason": "Fixed in convergence iteration 2 - added escaped backslash test case",
+  "labels": [
+    "test-coverage",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-y8br.1",
+      "depends_on_id": "ircd-y8br",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:58:07.649643Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

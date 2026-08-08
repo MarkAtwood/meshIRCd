@@ -1,0 +1,7 @@
+{
+  "id": "1786225438067971000-1",
+  "issue_id": "ircd-sqe6",
+  "author": "Mark Atwood",
+  "text": "Review confidence: 20% chance of missed bug.\n\nLeast confident areas:\n- Interaction between Connect()/Disconnect() goroutine lifecycle - complex state machine\n- Protocol-level correctness of ping/pong handling (requires context from other files)\n\nWould raise confidence if:\n- Integration tests exercising reconnect scenarios exist\n- Race detector tests covering concurrent Connect/Disconnect\n\nIteration 4, round 2/3. Previous rounds caught most correctness issues. This round found 2 new issues:\n- P2: Backoff overflow after 64 reconnects\n- P2: SetCaps ownership (same pattern as UpdateVector)",
+  "created_at": "2026-08-08T21:43:58.067971Z"
+}

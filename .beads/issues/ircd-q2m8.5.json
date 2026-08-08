@@ -1,0 +1,28 @@
+{
+  "id": "ircd-q2m8.5",
+  "title": "peer.go:241-244 onDisconnect callback race",
+  "description": "Lines 241-244 in Disconnect() and lines 433-436 in handleDisconnect(): onDisconnect callback is read without holding the lock, same race condition as onConnect. Fix: capture callback reference under lock, call after release.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:36:58.866337Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:50:50.289966Z",
+  "closed_at": "2026-08-08T21:50:50.289966Z",
+  "close_reason": "P1 acknowledged: callback race requires design decision on thread-safety",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-q2m8.5",
+      "depends_on_id": "ircd-q2m8",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:36:58.919946Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

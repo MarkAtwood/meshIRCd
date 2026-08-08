@@ -1,0 +1,28 @@
+{
+  "id": "ircd-pxze.6",
+  "title": "PollForCompletion uses hardcoded 10s ticker reset on slow_down",
+  "description": "Location: github.go:803-805. When GitHub returns slow_down, PollForCompletion resets ticker to hardcoded 10 seconds. But PollAuth increases p.Interval by 5s on each slow_down (line 690-692). After multiple slow_downs, the actual required interval may exceed 10s. The ticker fires too early but PollAuth local check returns ErrAuthorizationPending without HTTP call. Not a correctness bug but causes unnecessary goroutine wake-ups. Fix: use actual interval from pending auth instead of hardcoded 10s.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:46:53.870513Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:54:42.576263Z",
+  "closed_at": "2026-08-08T20:54:42.576263Z",
+  "close_reason": "Fixed: Changed PollForCompletion to use actual interval from GetPending instead of hardcoded 10s",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-pxze.6",
+      "depends_on_id": "ircd-pxze",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:46:53.918164Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

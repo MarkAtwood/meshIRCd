@@ -1,0 +1,28 @@
+{
+  "id": "ircd-stq1.12",
+  "title": "Private key stored in struct field without zeroization",
+  "description": "File: federation.go:39\n\nThe FederationManager struct stores privKey ed25519.PrivateKey directly. When FederationManager is garbage collected, the key material is not zeroized.\n\nImpact: Key material may persist in memory longer than necessary, potentially recoverable via memory dump.\n\nRecommendation: While Go does not have a built-in Zeroize trait like Rust, consider wrapping in a type with a Close method that zeros the slice before dropping, or document that callers must manage key lifecycle.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:50:23.354975Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:05:55.008594Z",
+  "closed_at": "2026-08-08T07:05:55.008594Z",
+  "close_reason": "Duplicate of ircd-00bk.6",
+  "labels": [
+    "crypto-security",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-stq1.12",
+      "depends_on_id": "ircd-stq1",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:50:23.376677Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

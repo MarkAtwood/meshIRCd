@@ -1,0 +1,28 @@
+{
+  "id": "ircd-oqbd.4",
+  "title": "TLS config uses defaults without explicit cipher suite preferences",
+  "description": "Line 3115-3119 in main.go configures TLS:\n```go\nconfig := \u0026tls.Config{\n    Certificates: []tls.Certificate{cert},\n    MinVersion:   tls.VersionTLS12,\n    ClientAuth:   tls.RequestClientCert,\n}\n```\n\nWhile Go's defaults are generally secure, production IRC servers should consider:\n1. Explicit CipherSuites to prefer AEAD ciphers (ChaCha20-Poly1305, AES-GCM)\n2. CurvePreferences for ECDHE (X25519, P-256)\n3. SessionTicketsDisabled or explicit SessionTicketKey management\n4. PreferServerCipherSuites deprecated in Go 1.18+ but worth noting\n\nThe current config relies on Go runtime version for security posture. Explicit config makes security audits clearer and ensures consistency across Go versions.\n\nNot a vulnerability, but a defense-in-depth improvement per crypto review guidelines.\n\nLocation: main.go:3115-3119",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:21:58.711086Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:06:06.233586Z",
+  "closed_at": "2026-08-08T07:06:06.233586Z",
+  "close_reason": "Duplicate of ircd-2mk1.11",
+  "labels": [
+    "crypto-security",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-oqbd.4",
+      "depends_on_id": "ircd-oqbd",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:21:58.731494Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

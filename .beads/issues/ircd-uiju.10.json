@@ -1,0 +1,28 @@
+{
+  "id": "ircd-uiju.10",
+  "title": "Device flow interval field race",
+  "description": "Location: github.go:491-494\n\nWhen ErrSlowDown is received, the interval is updated on the pending struct:\n```go\npending.Interval += 5 * time.Second\n```\n\nBut pending is retrieved via RLock (line 469) and the mutation happens after releasing that lock. Another goroutine could be reading pending.Interval simultaneously.\n\nTrigger: Multiple slow_down responses in quick succession\nBad behavior: Data race on Interval field\n\nFix: Use atomic operations or hold write lock during modification",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:40:03.303147Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:08:42.742055Z",
+  "closed_at": "2026-08-08T09:08:42.742055Z",
+  "close_reason": "Closed",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-uiju.10",
+      "depends_on_id": "ircd-uiju",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:40:03.329125Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

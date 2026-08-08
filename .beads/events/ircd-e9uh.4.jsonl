@@ -1,0 +1,4 @@
+{"id":"019fe35e-9aa1-7aaa-b676-b5fd2cdcbe6a","issue_id":"ircd-e9uh.4","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T21:54:15.841699Z"}
+{"id":"019fe35e-9aa9-709c-92f4-a6e5f43cda86","issue_id":"ircd-e9uh.4","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: efficiency","created_at":"2026-08-08T21:54:15.84904Z"}
+{"id":"019fe35e-9aae-796e-a48e-c6168c6fe6ee","issue_id":"ircd-e9uh.4","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T21:54:15.854618Z"}
+{"id":"019fe36d-30b4-7728-b74a-b90215fbdab6","issue_id":"ircd-e9uh.4","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in convergence iteration 5: Low-priority efficiency concern, double unmarshal is acceptable for extensibility","created_at":"2026-08-08T22:10:11.76447Z"}

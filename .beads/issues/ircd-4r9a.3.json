@@ -1,0 +1,29 @@
+{
+  "id": "ircd-4r9a.3",
+  "title": "Missing signature length validation before ed25519.Verify",
+  "description": "File: identity.go:549-565\n\nIssue: The decoded signature is passed directly to ed25519.Verify without validating its length. Ed25519 signatures must be exactly 64 bytes.\n\nRisk: While Go ed25519.Verify may handle incorrect lengths gracefully (returning false), explicit validation provides defense-in-depth and clearer error messages.\n\nFix: Add length check after decoding:\n  if len(sig) != ed25519.SignatureSize {\n      return fmt.Errorf(\"invalid signature length: got %d, want %d\", len(sig), ed25519.SignatureSize)\n  }",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:16:50.263997Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:33:38.743051Z",
+  "closed_at": "2026-08-08T21:33:38.743051Z",
+  "close_reason": "Fixed in convergence iteration 3: Added signature length validation",
+  "labels": [
+    "correctness",
+    "untrusted-input",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-4r9a.3",
+      "depends_on_id": "ircd-4r9a",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:16:50.319452Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

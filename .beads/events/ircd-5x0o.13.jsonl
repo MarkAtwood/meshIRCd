@@ -1,0 +1,5 @@
+{"id":"019fe321-11b7-776e-858e-690a1c58f533","issue_id":"ircd-5x0o.13","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T20:47:03.095487Z"}
+{"id":"019fe321-11be-7845-b836-d4a7d6e9b089","issue_id":"ircd-5x0o.13","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: crypto-security","created_at":"2026-08-08T20:47:03.102543Z"}
+{"id":"019fe321-11c1-7a6b-8d7a-287daf2b8dd5","issue_id":"ircd-5x0o.13","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: untrusted-input","created_at":"2026-08-08T20:47:03.105684Z"}
+{"id":"019fe321-11c5-72ca-9c44-d3ef23b9dbca","issue_id":"ircd-5x0o.13","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T20:47:03.109184Z"}
+{"id":"019fe327-c1af-7403-b3b7-949f1b0a69ff","issue_id":"ircd-5x0o.13","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Deferred: P1 - basic validation exists, regex validation can be added if malicious DIDs observed","created_at":"2026-08-08T20:54:21.359264Z"}

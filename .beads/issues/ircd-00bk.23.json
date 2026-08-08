@@ -1,0 +1,31 @@
+{
+  "id": "ircd-00bk.23",
+  "title": "handleNickChange creates new URN with unvalidated nick - could corrupt URN format",
+  "description": "Location: federation.go lines 661, 673-675\n\nBug: In handleNickChange, the newNick is extracted from the raw message without validation, then used to create a new URN:\n\n```go\nnewNick, _ := raw[\"newNick\"].(string)\n// ...\nnewURN := MakeUserURN(ru.Server, newNick)\n```\n\nIf newNick contains ':' characters (e.g., 'evil:nick'), the resulting URN would be malformed:\n- Expected: urn:irc:user:server:newnick\n- Actual: urn:irc:user:server:evil:nick (extra parts)\n\nThis malformed URN stored in remoteUsers map would cause parsing issues elsewhere.\n\nImpact: Malicious peer could inject specially crafted nicks to corrupt internal data structures.\n\nFix: Validate newNick matches IRC nick format (no colons, spaces, or other special characters) before accepting the nick change.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:56:48.768649Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:27:13.134942Z",
+  "started_at": "2026-08-08T07:22:19.870532Z",
+  "closed_at": "2026-08-08T07:27:13.134942Z",
+  "close_reason": "Closed",
+  "labels": [
+    "correctness",
+    "federation",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-00bk.23",
+      "depends_on_id": "ircd-00bk",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:56:48.802449Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

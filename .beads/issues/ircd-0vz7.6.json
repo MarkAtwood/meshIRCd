@@ -1,0 +1,28 @@
+{
+  "id": "ircd-0vz7.6",
+  "title": "BroadcastWithTags iterates channel members without lock",
+  "description": "ircv3.go:624-629 - BroadcastWithTags iterates over ch.members without holding any lock. If channel membership changes during iteration (JOIN/PART/QUIT), could cause map concurrent iteration panic or missed/double delivery. Verify Channel's concurrency model handles this, or snapshot members under lock before iterating.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:53:08.790293Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:24:01.034598Z",
+  "closed_at": "2026-08-08T08:24:01.034598Z",
+  "close_reason": "Won't fix: BroadcastWithTags is dead code per ircd-3gr0.16",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-0vz7.6",
+      "depends_on_id": "ircd-0vz7",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:53:08.824148Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

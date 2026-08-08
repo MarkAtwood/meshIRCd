@@ -1,0 +1,28 @@
+{
+  "id": "ircd-nreg.5",
+  "title": "No read timeout on client connections",
+  "description": "Location: main.go:306-332 (readLoop)\n\nThe writeLoop sets a 30-second write deadline:\n```go\n_ = c.conn.SetWriteDeadline(time.Now().Add(30 * time.Second))\n```\n\nBut readLoop never sets a read deadline. A client that connects but never sends data (or stops sending) keeps the connection open indefinitely. Combined with no ping timeout, this allows connection exhaustion attacks.\n\nIRC servers typically:\n1. Set a read deadline that resets on each received line\n2. Send PING and expect PONG within timeout\n3. Close idle connections after ~240 seconds\n\nAdd read deadline handling or implement PING keepalives.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:45:53.470619Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:54:33.223259Z",
+  "closed_at": "2026-08-08T20:54:33.223259Z",
+  "close_reason": "Deferred: P2 - read timeout can be added if idle connection exhaustion observed",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-nreg.5",
+      "depends_on_id": "ircd-nreg",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:45:53.518253Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

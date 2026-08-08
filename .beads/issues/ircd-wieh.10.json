@@ -1,0 +1,29 @@
+{
+  "id": "ircd-wieh.10",
+  "title": "Private message text logged or stored in event store, potential plaintext leakage",
+  "description": "Line 350-351: handlePeerMessage stores event data for non-transient events:\n```go\ndata, _ := json.Marshal(raw)\nfm.eventStore.Store(env.ID, env.Seq, env.Origin, data)\n```\n\nThis includes TypeChannelMessage, TypePrivateMessage, TypeNotice at line 347 switch. The event store keeps these for EventRetention duration (likely hours/days).\n\nWhile not keys/secrets, private message content persisted to memory and potentially dumped in crash logs violates user privacy expectations for IRC private messages.\n\nNote: Federation inherently requires message forwarding, but local storage duration should be minimized for transient message types.\n\nTrigger: Any private message sent\nBad behavior: Message content persisted longer than necessary for sync\n\nConsider: Adding TypePrivateMessage to the transient list at line 347, or storing only metadata (from/to/timestamp) without text.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:16:49.032664Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:07:53.771989Z",
+  "closed_at": "2026-08-08T09:07:53.771989Z",
+  "close_reason": "Closed",
+  "labels": [
+    "crypto-security",
+    "logging",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-wieh.10",
+      "depends_on_id": "ircd-wieh",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:16:49.053475Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

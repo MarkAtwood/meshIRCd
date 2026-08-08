@@ -1,0 +1,27 @@
+{
+  "id": "ircd-2t1f.4",
+  "title": "github.go: HTTP client patterns are well implemented",
+  "description": "The HTTP client changes address the focal review points correctly:\n\n1. **Shared client properly initialized**: GitHubClient wraps a properly configured http.Client with timeout and transport settings (lines 38-50).\n\n2. **All HTTP calls use context-aware methods**: All four HTTP-making functions use http.NewRequestWithContext, enabling cancellation (lines 213, 295, 396, 451).\n\n3. **Response bodies consistently closed**: All four HTTP call sites use defer with the correct pattern (lines 225, 307, 410, 465).\n\n4. **Connection pooling architecture**: NewDeviceFlowWithClient and NewGitHubOAuthManagerWithClient enable a single shared client for the entire OAuth flow.\n\nWorth defending if someone suggests 'simplifying' by removing the shared client pattern.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:10:01.772944Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:12:54.817886Z",
+  "closed_at": "2026-08-08T20:12:54.817886Z",
+  "close_reason": "Acknowledged: positive finding confirming HTTP client patterns are well implemented",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-2t1f.4",
+      "depends_on_id": "ircd-2t1f",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:10:01.820978Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

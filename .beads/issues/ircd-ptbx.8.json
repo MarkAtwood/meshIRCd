@@ -1,0 +1,28 @@
+{
+  "id": "ircd-ptbx.8",
+  "title": "Exported types lack doc comments",
+  "description": "File: s2s.go\n\nMultiple exported types lack the standard Go doc comment starting with the type name:\n\n- `LamportClock` (line 327) - no doc comment\n- `Deduplicator` (line 611) - no doc comment  \n- `seenEntry` (line 605) - unexported, but used in exported Deduplicator\n- Many message types (Hello, Ping, Pong, UserOnline, etc.) have minimal one-line comments\n\n**Impact:** Users of this package (internal or external) cannot rely on godoc to understand the types.\n\n**Fix:** Add doc comments following Go conventions:\n```go\n// LamportClock tracks logical time for event ordering across\n// federated servers. It maintains both a local sequence counter\n// and a vector clock of the last-seen sequence from each origin.\ntype LamportClock struct {\n```",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:16:41.399105Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:24:52.298638Z",
+  "closed_at": "2026-08-08T09:24:52.298638Z",
+  "close_reason": "Fixed in review round 1",
+  "labels": [
+    "readability",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-ptbx.8",
+      "depends_on_id": "ircd-ptbx",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:16:41.442607Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

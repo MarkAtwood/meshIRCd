@@ -1,0 +1,28 @@
+{
+  "id": "ircd-l4b1.5",
+  "title": "verifyPeerCert type assertion fails for ECDSA certs",
+  "description": "Line 471: cert.PublicKey.(ed25519.PublicKey) will fail type assertion for any server using ECDSA or RSA TLS certificates.\n\nThe code comment on line 441 says 'We verify pubkey manually' but standard TLS servers use ECDSA/RSA for TLS handshake. The expected Ed25519 pubkey in servers.json appears to be a federation signing key, not the TLS key.\n\nCurrent behavior: verifyPeerCert returns 'peer certificate is not Ed25519' for any standard TLS server.\n\nIf this is intentional (servers must use Ed25519 TLS certs), document this requirement. If federation uses dual-key (ECDSA for TLS, Ed25519 for signing), the verification logic needs to be different.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:37:06.019363Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:51:03.694115Z",
+  "closed_at": "2026-08-08T21:51:03.694115Z",
+  "close_reason": "P1 acknowledged: verifyPeerCert expects Ed25519, documented",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-l4b1.5",
+      "depends_on_id": "ircd-l4b1",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:37:06.067117Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

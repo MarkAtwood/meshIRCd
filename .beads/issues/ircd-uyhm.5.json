@@ -1,0 +1,28 @@
+{
+  "id": "ircd-uyhm.5",
+  "title": "Channel remoteMembers key not updated on nick change - stale entries accumulate",
+  "description": "When a remote user changes their nick, the FederationManager updates the user's URN in remoteUsers (lines 860-864) and notifies channels via evRemoteNickChange. However, handleRemoteNickChange (lines 2173-2190) only broadcasts the NICK message to local members - it does NOT update the key in ch.remoteMembers.\n\n**Consequence:**\n1. User 'alice' on server.example joins #channel\n2. Channel stores remoteMembers['urn:irc:user:server.example:alice'] = \u0026RemoteUser\n3. Alice changes nick to 'bob', URN becomes '...server.example:bob'\n4. FederationManager updates ru.URN and the map key\n5. Channel's remoteMembers still has key '...alice' (pointer's URN field is updated but map key is not)\n6. When 'bob' parts, evRemotePart has URN '...bob'\n7. delete(ch.remoteMembers, '...bob') finds nothing - stale key '...alice' remains\n\n**Impact:**\n- remoteMembers accumulates stale entries over time (memory leak)\n- NAMES/WHO responses may show duplicate or ghost users\n- Membership count is wrong\n\n**Fix:** handleRemoteNickChange should update the remoteMembers map key:\n```go\nfunc handleRemoteNickChange(ch *Channel, ev evRemoteNickChange) {\n    // Find user by new nick (pointer already updated)\n    for urn, ru := range ch.remoteMembers {\n        if strings.EqualFold(ru.Nick, ev.newNick) {\n            // Update map key if URN changed\n            if ru.URN != urn {\n                delete(ch.remoteMembers, urn)\n                ch.remoteMembers[ru.URN] = ru\n            }\n            break\n        }\n    }\n    // ... rest of function\n}\n```\n\nLocation: federation.go:2173-2190",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:43:25.08254Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:46:38.281551Z",
+  "closed_at": "2026-08-08T08:46:38.281551Z",
+  "close_reason": "Fixed in review-fix loop",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-uyhm.5",
+      "depends_on_id": "ircd-uyhm",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:43:25.115983Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

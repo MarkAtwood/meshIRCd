@@ -1,0 +1,28 @@
+{
+  "id": "ircd-e9uh.1",
+  "title": "sendPing() is a stub that never sends pings - keepalive will timeout all connections",
+  "description": "peer.go:393-404: sendPing() sets pendingPing and lastPing but never actually sends a ping envelope. The comment says 'For now, mark that a ping is expected' but keepaliveLoop() at line 375-379 checks if pendingPing is set and time exceeded PongTimeout, causing handleDisconnect(). This means every connection will timeout after PongTimeout because no pong can ever arrive for a ping that was never sent. Trigger: any peer connection lasting longer than PongTimeout.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:54:06.903004Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:10:09.852948Z",
+  "closed_at": "2026-08-08T22:10:09.852948Z",
+  "close_reason": "Fixed in convergence iteration 5: sendPing now actually sends ping envelope to peer",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-e9uh.1",
+      "depends_on_id": "ircd-e9uh",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:54:06.970677Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

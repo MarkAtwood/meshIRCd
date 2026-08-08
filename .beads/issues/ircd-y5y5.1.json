@@ -1,0 +1,28 @@
+{
+  "id": "ircd-y5y5.1",
+  "title": "removeChannel called from channel goroutine causes deadlock",
+  "description": "In evPart.handle (line 668), evQuit.handle (line 686), and evKick.handle (line 1009), when len(ch.members) == 0, removeChannel(ch) is called directly from within the channel's goroutine. removeChannel blocks on \u003c-ch.done, but ch.done is only closed when ch.run() exits. Since we're inside ch.run() processing an event, the handler cannot return until removeChannel completes, but removeChannel cannot complete until ch.run() exits. Guaranteed deadlock when last member leaves any channel.\n\nTrigger: Any channel with one member where that member parts, quits, or is kicked.\n\nNote: This was previously filed as ircd-nz4x.1 and marked closed, but the blocking pattern remains in current code.",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:56:04.146581Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:10:26.572687Z",
+  "closed_at": "2026-08-08T22:10:26.572687Z",
+  "close_reason": "Fixed in convergence iteration 5: removeChannel now uses goroutine to avoid deadlock when called from channel event handler",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-y5y5.1",
+      "depends_on_id": "ircd-y5y5",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:56:04.202513Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

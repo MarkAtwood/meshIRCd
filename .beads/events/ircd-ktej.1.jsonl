@@ -1,0 +1,5 @@
+{"id":"019fe0b3-cfcf-7d6d-934b-4a48ecf627b2","issue_id":"ircd-ktej.1","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T09:28:28.367881Z"}
+{"id":"019fe0b3-cfd8-72f5-9bc8-2b28d3932a14","issue_id":"ircd-ktej.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: crypto-security","created_at":"2026-08-08T09:28:28.376195Z"}
+{"id":"019fe0b3-cfdc-734f-ac9a-328ac8959656","issue_id":"ircd-ktej.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: side-channel","created_at":"2026-08-08T09:28:28.380217Z"}
+{"id":"019fe0b3-cfe0-71b5-8d98-41ad02971bf0","issue_id":"ircd-ktej.1","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T09:28:28.384112Z"}
+{"id":"019fe0ba-0e6b-7812-ba76-23d7f3ac1919","issue_id":"ircd-ktej.1","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in review round 2: Added dummy hash computation to equalize timing for missing accounts","created_at":"2026-08-08T09:35:17.61153Z"}

@@ -1,0 +1,28 @@
+{
+  "id": "ircd-uiju.4",
+  "title": "Device flow polling races with client disconnect",
+  "description": "Location: main.go:2727-2792 (pollGitHubDeviceFlow)\n\nThe polling loop calls manager.GetPending(c) to get pending state, then accesses pending.ExpiresAt, pending.Interval. If the client disconnects between these calls, GetPending returns nil on the next iteration but the client pointer c may be invalid (connection closed, memory reused).\n\nAdditionally, c.SendFrom() is called after the client may have disconnected, which could panic or write to a closed connection.\n\nTrigger: Client disconnects during GitHub device flow polling\nBad behavior: nil pointer dereference or write to closed channel/connection\n\nFix: Check c.quit before each operation, or pass done channel to terminate loop",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:39:32.918903Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:05:02.482086Z",
+  "closed_at": "2026-08-08T07:05:02.482086Z",
+  "close_reason": "Duplicate of ircd-uiju.3",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-uiju.4",
+      "depends_on_id": "ircd-uiju",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:39:32.943753Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "ircd-tss0.5",
+  "title": "base58Index could use [256]int64 array instead of map",
+  "description": "File: identity.go:204-210\n\n```go\nvar base58Index = func() map[rune]int64 {\n    m := make(map[rune]int64, 58)\n    for i, c := range Base58Alphabet {\n        m[c] = int64(i)\n    }\n    return m\n}()\n```\n\nSince Base58Alphabet is ASCII-only (all bytes \u003c 128), a fixed [256]int64 array with -1 for invalid positions would be:\n1. Faster (array index vs map lookup)\n2. More cache-friendly\n3. No allocation per lookup\n\nThis is micro-optimization territory and DecodeBase58 is not in a hot path (called once per proof verification), so this is low priority. But if this code ever needs to handle high-throughput verification, the array approach is straightforward.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T09:27:58.992523Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:35:49.915719Z",
+  "closed_at": "2026-08-08T09:35:49.915719Z",
+  "close_reason": "Fixed in review round 2: Replaced map with [256]int array for O(1) lookup",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-tss0.5",
+      "depends_on_id": "ircd-tss0",
+      "type": "parent-child",
+      "created_at": "2026-08-08T09:27:59.0296Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

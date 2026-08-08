@@ -1,0 +1,28 @@
+{
+  "id": "ircd-y6sn.1",
+  "title": "handleAround returns limit+1 messages (off-by-one)",
+  "description": "In chathistory.go lines 345-358, handleAround calculates:\n- halfBefore = limit / 2\n- halfAfter = limit - halfBefore\n- end = idx + halfAfter + 1\n\nFor limit=10, idx=7: halfBefore=5, halfAfter=5, start=2, end=13\nResult: messages[2:13] = 11 messages, not 10.\n\nThe +1 includes the reference message but makes total count exceed limit.\nPer IRCv3 CHATHISTORY spec, AROUND should return up to limit messages centered on reference.\n\nFix: Subtract 1 from limit before splitting, or adjust end calculation.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:55:13.03436Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:10:16.219569Z",
+  "closed_at": "2026-08-08T22:10:16.219569Z",
+  "close_reason": "Fixed in convergence iteration 5: Fixed handleAround off-by-one by distributing limit-1 around reference message",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-y6sn.1",
+      "depends_on_id": "ircd-y6sn",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:55:13.088841Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "ircd-wieh.11",
+  "title": "URN parsing repeated inline instead of using helper functions",
+  "description": "URN parsing pattern appears repeatedly with varying degrees of safety:\n\n- Lines 587-591: `parts := strings.Split(userURN, \":\")` with len check for \u003e= 4\n- Lines 838-841: Same pattern for toURN with len check for \u003e= 5  \n- Lines 998-1002: Same pattern again\n- Lines 1433-1446: isUserOwnedByOrigin has proper len checks\n- Lines 1590-1597: Inline parsing without the helper\n\nThe extractChannelName helper at lines 1420-1427 shows the right pattern exists for channels.\n\nRisk: Inconsistent validation, copy-paste errors. Some places check len \u003e= 4, others \u003e= 5.\n\nFix: Add helper functions:\n```go\nfunc parseUserURN(urn string) (server, nick string, ok bool)\nfunc parseServerURN(urn string) (server string, ok bool)\n```",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:16:55.488864Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:08:00.461406Z",
+  "closed_at": "2026-08-08T09:08:00.461406Z",
+  "close_reason": "Closed",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-wieh.11",
+      "depends_on_id": "ircd-wieh",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:16:55.51275Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

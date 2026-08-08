@@ -1,0 +1,31 @@
+{
+  "id": "ircd-huro.2",
+  "title": "HTTP requests lack context.Context - cannot be cancelled",
+  "description": "**File:** identity.go:265-268, 315-324\n\n**Issue:** resolveDIDWeb() and resolveDIDGitHub() create HTTP clients with fixed 10s timeout but don't accept or propagate context.Context:\n```go\nclient := \u0026http.Client{Timeout: DIDWebFetchTimeout}\nresp, err := client.Get(url)  // No context\n```\n\n**Failure scenario:** \n1. Server shutdown requested while DID resolution in progress - request continues for up to 10s before timeout\n2. Caller wants shorter timeout - impossible to override\n3. Request tracing/correlation - no context to carry trace IDs\n\n**Fix:** Add `ctx context.Context` parameter to ResolveDIDDocument and all resolver functions. Use `http.NewRequestWithContext()`.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:40:05.341371Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:51:28.476403Z",
+  "started_at": "2026-08-08T08:30:32.524362Z",
+  "closed_at": "2026-08-08T08:51:28.476403Z",
+  "close_reason": "Fixed in cleanup workflow",
+  "labels": [
+    "correctness",
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-huro.2",
+      "depends_on_id": "ircd-huro",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:40:05.368981Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

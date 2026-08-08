@@ -1,0 +1,28 @@
+{
+  "id": "ircd-w5wt.9",
+  "title": "peer.go: sendPing is incomplete - doesn't actually send anything",
+  "description": "Lines 435-446: sendPing sets lastPing and pendingPing with a nonce, but the function body ends with a comment saying 'For now, mark that a ping is expected' and never actually sends the ping message.\n\nkeepaliveLoop (line 428) calls sendPing expecting pings to be sent, but they aren't. This means:\n- Peers will timeout waiting for pongs that never come\n- The ping/pong keepalive mechanism is broken\n\nFix: complete the sendPing implementation or remove the keepalive mechanism if not yet ready.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:36:01.812263Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:40:38.834109Z",
+  "closed_at": "2026-08-08T08:40:38.834109Z",
+  "close_reason": "Fixed in review-fix loop: added onSendPing callback, sendPing returns early if no callback",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-w5wt.9",
+      "depends_on_id": "ircd-w5wt",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:36:01.843038Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

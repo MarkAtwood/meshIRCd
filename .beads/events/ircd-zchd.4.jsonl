@@ -1,0 +1,4 @@
+{"id":"019fe089-fc41-7101-8afc-b2c169f7c1c1","issue_id":"ircd-zchd.4","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T08:42:47.233066Z"}
+{"id":"019fe089-fc47-7abe-a387-3c220ddcece2","issue_id":"ircd-zchd.4","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: efficiency","created_at":"2026-08-08T08:42:47.239704Z"}
+{"id":"019fe089-fc4a-7612-b088-937bbd1943f6","issue_id":"ircd-zchd.4","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T08:42:47.242398Z"}
+{"id":"019fe08c-2135-7d69-b6a1-498e4ae7bd0a","issue_id":"ircd-zchd.4","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed: ssrfSafeDialContext now tries all resolved IPs in sequence","created_at":"2026-08-08T08:45:07.76588Z"}

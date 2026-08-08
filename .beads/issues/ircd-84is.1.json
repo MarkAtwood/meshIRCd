@@ -1,0 +1,30 @@
+{
+  "id": "ircd-84is.1",
+  "title": "Race: PollAuth modifies pending.LastPoll and pending.Interval without holding lock",
+  "description": "\nIn PollAuth (line 487-491), after releasing RLock, the code modifies:\n- pending.LastPoll = time.Now() (line 488)\n- pending.Interval += 5 * time.Second (line 492)\n\nBut the PendingDeviceAuth struct is shared and no lock is held during mutation.\n\nTrigger: Two concurrent PollAuth calls for the same client (possible if IRC server has multiple goroutines handling the same client commands).\n\nResult: Data race on pending.LastPoll and pending.Interval fields.\n\nFix: Hold write lock during mutation, or use atomic operations, or copy the pending struct.\n",
+  "status": "closed",
+  "priority": 0,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:45:07.145639Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:27:12.235355Z",
+  "started_at": "2026-08-08T07:14:52.194131Z",
+  "closed_at": "2026-08-08T07:27:12.235355Z",
+  "close_reason": "Closed",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-84is.1",
+      "depends_on_id": "ircd-84is",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:45:07.166634Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "ircd-wjir.1",
+  "title": "removeClient does not clear pending identity challenge - memory leak",
+  "description": "**File:** main.go\n**Lines:** 1262-1305\n\n**Issue:** When a client disconnects (removeClient), their pending identity challenge in s.challenges is not cleared. The ChallengeStore uses *Client as map key, so the disconnected Client struct is kept alive until the challenge expires (5 minutes) or a sweep happens (when map \u003e 100 entries).\n\n**Impact:**\n- Bounded memory leak: each disconnected client with pending challenge holds ~1KB+ until expiry\n- Under normal load, bounded to 100 entries max due to sweep\n- Under attack (many clients requesting challenges then disconnecting), could temporarily hold up to 100 clients worth of memory\n\n**Fix:**\nAdd to removeClient before closing connection:\n```go\ns.challenges.Clear(c)\n```",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:46:35.962262Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:52:40.328072Z",
+  "closed_at": "2026-08-08T21:52:40.328072Z",
+  "close_reason": "Fixed in convergence iteration 4: challenge store cleared on removeClient",
+  "labels": [
+    "correctness",
+    "memory",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-wjir.1",
+      "depends_on_id": "ircd-wjir",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:46:36.013451Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "ircd-mvmq.18",
+  "title": "Good: Client hostname cloaking by default",
+  "description": "Lines 228-229 in `newClient`:\n\n```go\n// Cloak all users with server name - no IP exposure\nhostname:   server.name,\n```\n\nAll clients get the server name as their hostname instead of their real IP. This is a privacy-by-default design that prevents IP exposure through WHOIS/WHO commands.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:26:43.592883Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:10:38.306256Z",
+  "closed_at": "2026-08-08T07:10:38.306256Z",
+  "close_reason": "Positive finding: validates hostname cloaking, not actionable",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-mvmq.18",
+      "depends_on_id": "ircd-mvmq",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:26:43.612642Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

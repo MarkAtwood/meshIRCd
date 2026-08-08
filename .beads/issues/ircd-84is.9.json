@@ -1,0 +1,27 @@
+{
+  "id": "ircd-84is.9",
+  "title": "Good: Proper error wrapping with %w throughout",
+  "description": "\nAll error returns use fmt.Errorf with %w for error wrapping (lines 147, 158, 166, etc.).\n\nThis allows callers to use errors.Is/errors.As for error matching while preserving context chain.\n\nConsistent and idiomatic Go error handling.\n",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:45:43.97761Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:06:50.799961Z",
+  "closed_at": "2026-08-08T07:06:50.799961Z",
+  "close_reason": "Duplicate of ircd-3gr0.9",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-84is.9",
+      "depends_on_id": "ircd-84is",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:45:44.00553Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

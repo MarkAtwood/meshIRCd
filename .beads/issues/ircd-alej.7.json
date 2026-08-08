@@ -1,0 +1,28 @@
+{
+  "id": "ircd-alej.7",
+  "title": "Global globalChallengeTracker prevents testing and multi-instance",
+  "description": "The globalChallengeTracker (line 95) is a package-level variable:\n```go\nvar globalChallengeTracker = NewUsedChallengeTracker()\n```\n\nThis makes testing difficult (can't inject a mock) and prevents running multiple server instances in one process with isolated challenge tracking.\n\nLocation: identity.go:95\n\nFix: Pass the tracker as a parameter to VerifyIdentityProof, or use a constructor pattern where the tracker is part of a larger identity verification service struct.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:36:02.016898Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:39:28.467829Z",
+  "closed_at": "2026-08-08T08:39:28.467829Z",
+  "close_reason": "Fixed in review-fix loop: added VerifyIdentityProofWithTracker for injection",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-alej.7",
+      "depends_on_id": "ircd-alej",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:36:02.055825Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "ircd-eic0.10",
+  "title": "peer.go: comment says Log but no logging happens",
+  "description": "Line 338: Comment says 'Log and skip malformed messages' but code only skips, no logging occurs. Either add logging or fix comment to match reality.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:46:39.596853Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:52:14.571555Z",
+  "closed_at": "2026-08-08T21:52:14.571555Z",
+  "close_reason": "P3 documentation: Log comment mismatch",
+  "labels": [
+    "readability",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-eic0.10",
+      "depends_on_id": "ircd-eic0",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:46:39.661135Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

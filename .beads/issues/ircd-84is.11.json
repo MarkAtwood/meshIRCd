@@ -1,0 +1,27 @@
+{
+  "id": "ircd-84is.11",
+  "title": "Good: Parses both Retry-After and X-RateLimit-Reset headers",
+  "description": "\nparseRetryAfter (lines 390-410) handles:\n1. Retry-After as seconds\n2. Retry-After as HTTP date\n3. X-RateLimit-Reset as Unix timestamp\n\nThis covers all GitHub rate limit response formats.\n",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:45:53.364183Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:10:29.459526Z",
+  "closed_at": "2026-08-08T07:10:29.459526Z",
+  "close_reason": "Positive finding: validates rate limit header handling, not actionable",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-84is.11",
+      "depends_on_id": "ircd-84is",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:45:53.388872Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

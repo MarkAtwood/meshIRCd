@@ -1,0 +1,4 @@
+{"id":"019fe364-5425-75bc-88d2-2aed0cd22ef0","issue_id":"ircd-oxtq.5","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T22:00:31.013376Z"}
+{"id":"019fe364-542d-7c7f-8edd-af74f586f33c","issue_id":"ircd-oxtq.5","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T22:00:31.021819Z"}
+{"id":"019fe364-5431-7dde-88b0-4381c9821229","issue_id":"ircd-oxtq.5","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: crypto-security","created_at":"2026-08-08T22:00:31.025909Z"}
+{"id":"019fe36d-d48d-7027-b503-cc88f0af7ec4","issue_id":"ircd-oxtq.5","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in convergence iteration 5: Positive finding - constant-time password comparison is correct","created_at":"2026-08-08T22:10:53.70901Z"}

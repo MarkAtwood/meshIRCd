@@ -1,0 +1,27 @@
+{
+  "id": "ircd-ppjx.6",
+  "title": "Rate limiting logic is thorough and correct",
+  "description": "File: github.go, lines 388-410\n\nparseRetryAfter() handles multiple rate limit header formats:\n1. Retry-After as seconds\n2. Retry-After as HTTP date\n3. X-RateLimit-Reset as Unix timestamp\n\nThis handles GitHub varying rate limit responses correctly. The 60-second default fallback in handleRateLimit() is also appropriate. Worth defending if someone suggests simplifying to just one header format.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T07:25:13.401232Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:23:55.307402Z",
+  "closed_at": "2026-08-08T08:23:55.307402Z",
+  "close_reason": "Won't fix: positive finding, not a bug",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-ppjx.6",
+      "depends_on_id": "ircd-ppjx",
+      "type": "parent-child",
+      "created_at": "2026-08-08T07:25:13.430969Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

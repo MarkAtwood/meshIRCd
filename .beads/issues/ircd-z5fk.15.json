@@ -1,0 +1,28 @@
+{
+  "id": "ircd-z5fk.15",
+  "title": "isUserOwnedByOrigin comment says 'server A making claims about users on server B' but logic is unclear",
+  "description": "isUserOwnedByOrigin (line 1429) extracts server names from URNs but the string manipulation is fragile:\n\n```go\n// User URN format: urn:irc:user:\u003cserver\u003e:\u003cnick\u003e\nuserParts := strings.Split(userURN, \":\")\nif len(userParts) \u003c 4 {\n    return false\n}\nuserServer := userParts[3]\n```\n\nThe comment says format is urn:irc:user:\u003cserver\u003e:\u003cnick\u003e (5 parts), but the code checks for \u003c 4 parts. This means:\n- \"urn:irc:user:server\" (4 parts, no nick) passes validation\n- The server field at index 3 would be correct for 5-part URNs\n\nThe code works, but the validation is minimal. A clearer approach:\n```go\nif len(userParts) != 5 || userParts[0] != \"urn\" || userParts[1] != \"irc\" || userParts[2] != \"user\" {\n    return false\n}\n```",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:26:46.135492Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T09:13:47.06725Z",
+  "closed_at": "2026-08-08T09:13:47.06725Z",
+  "close_reason": "Already fixed: isUserOwnedByOrigin has proper validation with validateUserURN called before this function",
+  "labels": [
+    "readability",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-z5fk.15",
+      "depends_on_id": "ircd-z5fk",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:26:46.156506Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

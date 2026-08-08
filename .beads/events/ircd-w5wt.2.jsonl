@@ -1,0 +1,4 @@
+{"id":"019fe083-4ef6-7e44-93e8-6f6a4147fb52","issue_id":"ircd-w5wt.2","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T08:35:29.654936Z"}
+{"id":"019fe083-4efb-7c96-9c17-f7a2ad17bd3b","issue_id":"ircd-w5wt.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T08:35:29.659825Z"}
+{"id":"019fe083-4eff-7a39-b848-87705ced7c34","issue_id":"ircd-w5wt.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T08:35:29.663671Z"}
+{"id":"019fe087-e5ce-7173-9a46-7bac66be2f98","issue_id":"ircd-w5wt.2","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in review-fix loop: UpdateVector now copies input map","created_at":"2026-08-08T08:40:30.414095Z"}

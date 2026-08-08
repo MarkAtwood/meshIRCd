@@ -1,0 +1,19 @@
+{
+  "id": "ircd-lqcv",
+  "title": "Review: IRCD chathistory.go 2026-08-08",
+  "description": "Review of chathistory.go (iteration 5, round 3/3)\n\n**Summary:**\n- 1 P1 bug: handleAround returns limit+1 messages (off-by-one in count calculation)\n- 1 P3 style: if-else chain should be switch\n\n**Review confidence:** 15% chance of missed bug.\n**Least confident areas:** IRC chathistory spec compliance beyond AROUND (BEFORE/AFTER/BETWEEN edge cases with timestamps)\n**Would raise confidence if:** Reviewed IRC chathistory spec in detail, added unit tests for boundary cases",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "epic",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T22:01:35.464979Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:11:27.961423Z",
+  "started_at": "2026-08-08T22:01:45.778542Z",
+  "closed_at": "2026-08-08T22:11:27.961423Z",
+  "close_reason": "Review epic complete",
+  "labels": [
+    "review"
+  ]
+}

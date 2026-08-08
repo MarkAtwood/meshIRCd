@@ -1,0 +1,30 @@
+{
+  "id": "ircd-77au.3",
+  "title": "GitHub API error response body not size-limited",
+  "description": "**File:** identity.go:333-334\n\n**Bug:** In resolveDIDGitHub(), on non-200 status, the error body is read without LimitReader:\n```go\nif resp.StatusCode != http.StatusOK {\n    body, _ := io.ReadAll(resp.Body)  // No limit!\n    return nil, fmt.Errorf(\"github api error %d: %s\", resp.StatusCode, string(body))\n}\n```\n\n**Impact:** A malicious or misbehaving GitHub API proxy could return a huge error body, causing memory exhaustion.\n\n**Fix:** Use LimitReader consistently:\n```go\nbody, _ := io.ReadAll(io.LimitReader(resp.Body, 4096))\n```",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:53:50.483403Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:51:23.189354Z",
+  "started_at": "2026-08-08T08:30:31.132902Z",
+  "closed_at": "2026-08-08T08:51:23.189354Z",
+  "close_reason": "Fixed in cleanup workflow",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-77au.3",
+      "depends_on_id": "ircd-77au",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:53:50.515254Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

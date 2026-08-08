@@ -1,0 +1,28 @@
+{
+  "id": "ircd-pxze.1",
+  "title": "Double JSON parsing in PollForToken for validation",
+  "description": "Location: github.go:344-347\n\nPollForToken parses the response body twice:\n\n1. First into a raw map to check if valid JSON (lines 344-347)\n2. Then into TokenErrorResponse (line 351)\n3. Then into TokenResponse (line 374)\n\n```go\nvar raw map[string]interface{}\nif err := json.Unmarshal(body, \u0026raw); err != nil {\n    return \"\", fmt.Errorf(\"invalid JSON response from GitHub: %w\", err)\n}\n```\n\nThe raw map parse is defensive but unnecessary. Could simplify to:\n- Try parsing as TokenErrorResponse\n- If error field empty, parse as TokenResponse\n- If TokenResponse.AccessToken empty, return error\n\nThe current approach is clearer (explicit JSON validation step) but allocates an extra map. Acceptable trade-off for non-hot-path code.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:46:26.494057Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T20:54:35.319198Z",
+  "closed_at": "2026-08-08T20:54:35.319198Z",
+  "close_reason": "Deferred: P3 - double parsing is defensive and acceptable for non-hot-path code",
+  "labels": [
+    "efficiency",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-pxze.1",
+      "depends_on_id": "ircd-pxze",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:46:26.536438Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

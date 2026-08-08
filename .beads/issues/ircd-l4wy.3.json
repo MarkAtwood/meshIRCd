@@ -1,0 +1,29 @@
+{
+  "id": "ircd-l4wy.3",
+  "title": "recover() masks race condition in Client.Send()",
+  "description": "Location: main.go lines 275-288\n\nThe Send() method uses recover() to catch panic from sending on a closed channel. The comment acknowledges this masks a race between the quit check and channel close.\n\nWhile this works, it's not idiomatic Go. The proper fix is either:\n1. Use a sync.Cond or dedicated done channel to coordinate shutdown\n2. Hold the mutex during the send operation (may impact performance)\n3. Use select with a done channel\n\nThe current code silently swallows the panic, making debugging harder if the race occurs. It also means the error path is exercised in production but not in tests.\n\nPer go-review.md: \"Goroutines have clear ownership and shutdown path — no fire-and-forget\"",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T08:36:04.955939Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T08:38:31.25796Z",
+  "closed_at": "2026-08-08T08:38:31.25796Z",
+  "close_reason": "Fixed in review-fix loop: Hold RLock during send to prevent race instead of using recover()",
+  "labels": [
+    "correctness",
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-l4wy.3",
+      "depends_on_id": "ircd-l4wy",
+      "type": "parent-child",
+      "created_at": "2026-08-08T08:36:04.994748Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "ircd-s6ts.4",
+  "title": "discovery.go:300 MOTD URL derivation is fragile",
+  "description": "Line 300 derives the MOTD URL:\n\n```go\nmotdURL := strings.TrimSuffix(d.url, \"servers.json\") + \"motd.txt\"\n```\n\n**What goes wrong:**\n1. If d.url is \"https://example.com/config/servers.json?token=abc\", TrimSuffix does nothing (query string)\n2. If d.url is \"https://example.com/SERVERS.JSON\", TrimSuffix does nothing (case mismatch)\n3. If d.url is \"https://example.com/v1/servers.json/\", TrimSuffix removes trailing slash, appends \"motd.txt\" to \"servers.json\"\n\n**Fix:** Use url.Parse and path manipulation, or document that d.url must be a clean path ending with \"servers.json\".",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T21:41:24.761992Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:51:43.990405Z",
+  "closed_at": "2026-08-08T21:51:43.990405Z",
+  "close_reason": "P2 acknowledged: MOTD URL derivation is fragile",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-s6ts.4",
+      "depends_on_id": "ircd-s6ts",
+      "type": "parent-child",
+      "created_at": "2026-08-08T21:41:24.831503Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

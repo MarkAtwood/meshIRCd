@@ -1,0 +1,28 @@
+{
+  "id": "ircd-ooc2.10",
+  "title": "Use fmt.Fprintf instead of WriteString(fmt.Sprintf())",
+  "description": "Location: github.go:562\n\nUses buf.WriteString(fmt.Sprintf()) when fmt.Fprintf(\u0026buf, ...) is more efficient - avoids intermediate string allocation.\n\nFix: Replace buf.WriteString(fmt.Sprintf(`\\u%04x`, r)) with fmt.Fprintf(\u0026buf, `\\u%04x`, r)",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T06:52:59.093569Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T07:07:07.466124Z",
+  "closed_at": "2026-08-08T07:07:07.466124Z",
+  "close_reason": "Duplicate of ircd-hrqv.5",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-ooc2.10",
+      "depends_on_id": "ircd-ooc2",
+      "type": "parent-child",
+      "created_at": "2026-08-08T06:52:59.127829Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

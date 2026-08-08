@@ -1,0 +1,7 @@
+{
+  "id": "1786224113494669000-1",
+  "issue_id": "ircd-cqvw",
+  "author": "Mark Atwood",
+  "text": "Review confidence: 15% chance of missed bug.\n\nLeast confident areas:\n- Integration with Client/Server types defined elsewhere (could not verify full context)\n- Channel broadcast behavior (BroadcastWithTags iterates members without seeing member access patterns)\n\nWould raise confidence if:\n- Could run full linter suite (typecheck fails due to missing types from other files)\n- Could see how IRCv3Handler is integrated with main server loop\n- Had test coverage data\n\nSummary by label:\n- correctness: 2 P0, 2 P1\n- crypto-security: 2 (side-channel + missing audit logs)\n- elegance: 1 (dead code)\n- go-idiom: 1 (misleading comment)\n- readability: 1 (unused state)\n- review (positive): 1 (good capability filtering)\n- efficiency: 1 (potential memory leak)",
+  "created_at": "2026-08-08T21:21:53.494669Z"
+}

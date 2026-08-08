@@ -1,0 +1,27 @@
+{
+  "id": "ircd-s6rx.2",
+  "title": "watchIndex implementation is correctly synchronized",
+  "description": "The watchIndex (map[string]map[*Client]bool) for MONITOR/WATCH O(1) notification lookup is well-designed:\n\nINITIALIZATION:\n- Line 1244: Outer map initialized in newServer()\n- Lines 1385-1386: Inner map lazy-initialized under s.mu.Lock()\n\nADD/REMOVE PATHS (all update index correctly):\n- addWatch() lines 1371-1389: Adds to index under s.mu.Lock(), includes quit check to avoid stale entries\n- removeWatch() lines 1393-1403: Removes from index under s.mu.Lock(), cleans empty inner maps\n- clearWatches() lines 1409-1420: Bulk removal under s.mu.Lock()\n\nCLEANUP ON DISCONNECT:\n- removeClient() lines 1488-1494: Collects watched nicks from c.monitor and c.watch, then calls clearWatches()\n\nLOCK ORDERING DISCIPLINE:\n- Comments at lines 2750-2751 document awareness of lock ordering\n- Code releases c.mu before taking s.mu (lines 2688-2692, 2849-2852)\n- getWatchers() releases s.mu before callers take c.mu\n\nRACE HANDLING:\n- addWatch() checks c.quit before adding (lines 1375-1379) to minimize stale entries\n- Comment acknowledges TOCTOU window is acceptable since removeClient() cleans up\n\nThis is a good example of correct concurrent map management in Go.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T19:50:12.035751Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T19:54:21.166941Z",
+  "closed_at": "2026-08-08T19:54:21.166941Z",
+  "close_reason": "Fixed in review round 2",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-s6rx.2",
+      "depends_on_id": "ircd-s6rx",
+      "type": "parent-child",
+      "created_at": "2026-08-08T19:50:12.079435Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

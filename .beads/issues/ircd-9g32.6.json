@@ -1,0 +1,27 @@
+{
+  "id": "ircd-9g32.6",
+  "title": "Well-done: Tag escape ordering documented and correct",
+  "description": "**Location:** ircv3.go:199-211, 213-224\n\nThe comments on unescapeTagValue and escapeTagValue correctly explain the critical ordering requirement (backslash must be processed first to avoid double-escaping/unescaping). This documents a non-obvious correctness constraint that would otherwise be a common bug.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T22:00:08.910268Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:10:48.04496Z",
+  "closed_at": "2026-08-08T22:10:48.04496Z",
+  "close_reason": "Fixed in convergence iteration 5: Positive finding - tag escape ordering is documented and correct",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-9g32.6",
+      "depends_on_id": "ircd-9g32",
+      "type": "parent-child",
+      "created_at": "2026-08-08T22:00:08.964706Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

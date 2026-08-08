@@ -1,0 +1,28 @@
+{
+  "id": "ircd-6vkn.4",
+  "title": "SASL state machine missing SASLInitiated case",
+  "description": "**File:** ircv3.go:321\n\n**Issue:** The switch on c.sasl.State is missing the SASLInitiated case. If a client is in SASLInitiated state when this switch is evaluated, it falls through to the default/no-op.\n\n**Trigger:** Malformed SASL flow where client sends unexpected message while in SASLInitiated state.\n\n**Fix:** Add explicit case for SASLInitiated with appropriate handling (likely an error response).",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T20:56:04.420229Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T21:14:19.903596Z",
+  "closed_at": "2026-08-08T21:14:19.903596Z",
+  "close_reason": "Fixed in convergence iteration 2 - added SASLInitiated case in switch",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "ircd-6vkn.4",
+      "depends_on_id": "ircd-6vkn",
+      "type": "parent-child",
+      "created_at": "2026-08-08T20:56:04.4718Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{"id":"019fe321-6e98-75cc-892e-85cc3342c3cc","issue_id":"ircd-5x0o.16","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T20:47:26.872381Z"}
+{"id":"019fe321-6ea0-704a-b885-dbaef9fe0759","issue_id":"ircd-5x0o.16","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: correctness","created_at":"2026-08-08T20:47:26.88002Z"}
+{"id":"019fe321-6ea4-71c9-ba49-d1f0c9c89a75","issue_id":"ircd-5x0o.16","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T20:47:26.884117Z"}
+{"id":"019fe327-d720-7318-8ed6-d47252459ee6","issue_id":"ircd-5x0o.16","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed: Changed CreateDIDKey to use explicit copy instead of append to prevent slice corruption","created_at":"2026-08-08T20:54:26.848204Z"}

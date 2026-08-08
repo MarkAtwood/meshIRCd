@@ -1,0 +1,4 @@
+{"id":"019fe0b3-bb6d-7115-b02d-ed7c40468a0f","issue_id":"ircd-hg9s.2","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-08-08T09:28:23.149072Z"}
+{"id":"019fe0b3-bb74-78aa-843f-a50c8632bab1","issue_id":"ircd-hg9s.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: readability","created_at":"2026-08-08T09:28:23.156569Z"}
+{"id":"019fe0b3-bb77-7ed8-89b0-5a254b757f2c","issue_id":"ircd-hg9s.2","event_type":"label_added","actor":"Mark Atwood","comment":"Added label: review","created_at":"2026-08-08T09:28:23.159973Z"}
+{"id":"019fe0ba-6fc0-7572-8610-7accbd143826","issue_id":"ircd-hg9s.2","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"Fixed in review round 2: Updated comment to say 'shallow copy' instead of 'deep copy'","created_at":"2026-08-08T09:35:42.528357Z"}
