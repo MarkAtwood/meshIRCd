@@ -1,0 +1,26 @@
+{
+  "id": "IRCD-0001.3",
+  "title": "matchMask uses non-obvious wildcard algorithm without comment",
+  "description": "The matchMask function (lines 1629-1657) implements glob-style wildcard matching with * and ? characters. The algorithm uses a backtracking approach with starIdx/matchIdx tracking, which is correct and O(n*m) worst-case but linear in practice.\n\nWithout a brief comment explaining the algorithm, readers must trace through to verify correctness. The starIdx/matchIdx pattern is a known technique but not self-documenting.\n\nFile: /Volumes/Attic/Desktop/Projects/Tasks/ircd/main.go\nLines: 1629-1657\n\nSuggested: Add a one-line comment:\n```go\n// matchMask implements IRC wildcard matching (* = any sequence, ? = any char).\n// Uses backtracking: when * is encountered, remember position and retry on mismatch.\n```",
+  "status": "open",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-05T20:28:42.547814Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-05T20:28:42.547814Z",
+  "labels": [
+    "readability",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "IRCD-0001.3",
+      "depends_on_id": "IRCD-0001",
+      "type": "parent-child",
+      "created_at": "2026-08-05T20:28:42.572253Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

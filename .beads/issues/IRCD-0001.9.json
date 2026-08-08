@@ -1,0 +1,25 @@
+{
+  "id": "IRCD-0001.9",
+  "title": "GOOD: Consistent lock discipline avoids deadlocks",
+  "description": "The codebase consistently follows a pattern of releasing locks before calling methods that take their own locks. Examples:\n\n- handleNICK (lines 594-599): releases s.mu.Unlock before iterating c.channels and calling ch.Broadcast\n- removeClient (lines 395-409): copies channel list under c.mu.RLock, then iterates with ch.mu.Lock per channel\n- handleChannelMode (lines 1072-1079): releases ch.mu before calling ch.IsMember, then reacquires\n\nThis discipline prevents ABBA deadlocks between Client.mu, Channel.mu, and Server.mu. The pattern is applied uniformly across the codebase.\n\nFile: /Volumes/Attic/Desktop/Projects/Tasks/ircd/main.go",
+  "status": "open",
+  "priority": 3,
+  "issue_type": "decision",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-05T20:28:53.202824Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-05T20:28:53.202824Z",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "IRCD-0001.9",
+      "depends_on_id": "IRCD-0001",
+      "type": "parent-child",
+      "created_at": "2026-08-05T20:28:53.22125Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

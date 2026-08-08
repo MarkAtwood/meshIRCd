@@ -1,0 +1,26 @@
+{
+  "id": "IRCD-0001.21",
+  "title": "TOCTOU: handleChannelMode drops lock during IsMember check",
+  "description": "In handleChannelMode (lines 1073-1079), when processing +o/-o/+v/-v modes, the code:\n1. Holds ch.mu.Lock\n2. Unlocks ch.mu (line 1073)  \n3. Calls ch.IsMember(target) which acquires its own lock (line 1074)\n4. Re-locks ch.mu (line 1079)\n\nDuring this window, the target could PART the channel. The subsequent ch.members[target] access returns empty string, which is benign. However, if target re-joins during the window, they get mode applied when they shouldn't (timing-dependent privilege escalation).\n\nTrigger: Carefully timed PART during MODE processing. Hard to hit accidentally but exploitable.\n\nFix: Keep ch.mu held and inline the member check: _, isMember := ch.members[target]; if !isMember { ... }",
+  "status": "open",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-05T20:29:52.674883Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-05T20:29:52.674883Z",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "IRCD-0001.21",
+      "depends_on_id": "IRCD-0001",
+      "type": "parent-child",
+      "created_at": "2026-08-05T20:29:52.702806Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

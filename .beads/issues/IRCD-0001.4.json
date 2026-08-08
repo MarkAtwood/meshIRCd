@@ -1,0 +1,26 @@
+{
+  "id": "IRCD-0001.4",
+  "title": "ircd: unchecked errors flagged by errcheck",
+  "description": "golangci-lint errcheck found 4 unchecked errors:\n- Line 239: c.conn.SetWriteDeadline return value ignored\n- Line 412: c.conn.Close return value ignored  \n- Line 1138: fmt.Sscanf return value ignored (could silently fail to parse limit)\n- Line 1686: listener.Close return value ignored\n\nThe SetWriteDeadline and Sscanf cases are most concerning - silent failures could cause subtle bugs.",
+  "status": "open",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-05T20:28:44.429204Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-05T20:28:44.429204Z",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "IRCD-0001.4",
+      "depends_on_id": "IRCD-0001",
+      "type": "parent-child",
+      "created_at": "2026-08-05T20:28:44.45591Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

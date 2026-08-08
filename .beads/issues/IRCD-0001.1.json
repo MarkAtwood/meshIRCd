@@ -1,0 +1,26 @@
+{
+  "id": "IRCD-0001.1",
+  "title": "Password stored in realname field is confusing",
+  "description": "In handlePASS (line 556), the password is temporarily stored in c.realname until handleUSER retrieves it (line 618). This works but violates field semantics — a dedicated pendingPassword field or a registration-state struct would be cleaner. The hack has no explanatory comment, forcing readers to trace the flow to understand why realname is assigned twice.\n\nFile: /Volumes/Attic/Desktop/Projects/Tasks/ircd/main.go\nLines: 553-557, 617-621\n\nSuggested fix: Add a pendingPass field to Client, or at minimum add a comment at line 556:\n```go\nc.realname = msg.Params[0] // temporarily store password; handleUSER reads and clears it\n```",
+  "status": "open",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-05T20:28:34.18474Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-05T20:28:34.18474Z",
+  "labels": [
+    "elegance",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "IRCD-0001.1",
+      "depends_on_id": "IRCD-0001",
+      "type": "parent-child",
+      "created_at": "2026-08-05T20:28:34.211892Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

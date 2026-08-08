@@ -1,0 +1,28 @@
+{
+  "id": "IRCD-0001.6",
+  "title": "ircd: data races in handleWHO and handleWHOIS",
+  "description": "handleWHO (lines 1386-1399) and handleWHOIS (lines 1461-1471) read client fields without holding the client's mutex:\n\nIn handleWHO:\n- member.away, member.user, member.hostname, member.nick, member.realname all read without lock\n\nIn handleWHOIS:\n- target.modes['o'] read without lock (line 1461)\n- target.away read without lock (line 1465)\n- target.lastActive and target.signon read without lock (line 1469)\n\nThese are concurrent reads while other goroutines may write (e.g., handleAWAY modifies away field, user input updates lastActive). Under race detector or heavy load, this is UB.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-05T20:28:48.034879Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-05T20:32:03.510817Z",
+  "closed_at": "2026-08-05T20:32:03.510817Z",
+  "close_reason": "Duplicate of IRCD-0001.19 (P0 version)",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "IRCD-0001.6",
+      "depends_on_id": "IRCD-0001",
+      "type": "parent-child",
+      "created_at": "2026-08-05T20:28:48.058728Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

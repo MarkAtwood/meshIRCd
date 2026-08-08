@@ -1,0 +1,28 @@
+{
+  "id": "IRCD-0001.13",
+  "title": "ircd: handleAWAY reads c.away after releasing lock",
+  "description": "In handleAWAY (lines 1475-1502):\n\nc.mu.Lock()\nc.away = msg.Trailing()\nc.mu.Unlock()\nc.SendNumeric(RPL_NOWAWAY, \":You have been marked as being away\")\n\n// notify channels if they have away-notify cap (IRCv3)\nawayMsg := fmt.Sprintf(\":%s AWAY :%s\", c.Prefix(), c.away)  // \u003c-- c.away read without lock\n\nThe c.away field is read at line 1491 without holding c.mu, but it was just set. Another goroutine could theoretically modify it between the unlock and this read. The fix is to capture the value before unlocking, or move the fmt.Sprintf inside the critical section.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-05T20:29:03.122459Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-05T20:32:11.258294Z",
+  "closed_at": "2026-08-05T20:32:11.258294Z",
+  "close_reason": "Duplicate of IRCD-0001.18 (P0 severity is correct - data race)",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "IRCD-0001.13",
+      "depends_on_id": "IRCD-0001",
+      "type": "parent-child",
+      "created_at": "2026-08-05T20:29:03.147034Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

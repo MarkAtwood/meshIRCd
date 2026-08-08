@@ -1,0 +1,26 @@
+{
+  "id": "IRCD-0001.14",
+  "title": "handleQUIT panic: send on closed channel",
+  "description": "In handleQUIT (line 690), c.Send() is called after iterating channels but before removeClient. If the connection breaks and removeClient runs first from readLoop's defer, it closes c.send (line 411). Then handleQUIT's c.Send() panics on send to closed channel.\n\nTrigger: Client connection breaks (network drop, timeout) while concurrently their QUIT command is being processed.\n\nFix: Check c.quit before sending, or restructure so removeClient is called first with the quit message embedded.",
+  "status": "open",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-05T20:29:04.626826Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-05T20:29:04.626826Z",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "IRCD-0001.14",
+      "depends_on_id": "IRCD-0001",
+      "type": "parent-child",
+      "created_at": "2026-08-05T20:29:04.649559Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

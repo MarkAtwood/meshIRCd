@@ -1,0 +1,28 @@
+{
+  "id": "IRCD-0001.23",
+  "title": "removeClient can Broadcast after closing c.send",
+  "description": "In removeClient (lines 403-412), the quit message is broadcast to channels (line 408), then close(c.send) is called (line 411). The broadcast iterates ch.members and calls c.Send() on each member.\n\nIf the disconnecting client is in those channels, they're still in ch.members at that point (removed from c.channels but not from ch.members until ch.mu.Lock() on line 405). Wait, no - the broadcast excludes c: ch.Broadcast(quitMsg, c).\n\nActually, let me re-check: the issue is the order of operations. The send channel close happens AFTER the broadcast finishes, so that's fine.\n\nNever mind, ignore this one - I misread the flow. The broadcast completes before close(c.send).",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-05T20:30:37.434244Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-05T20:30:48.193105Z",
+  "closed_at": "2026-08-05T20:30:48.193105Z",
+  "close_reason": "False positive - broadcast completes before channel close in removeClient. The real issue is already captured in IRCD-0001.14 (handleQUIT sending before checking if channel is closed).",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "IRCD-0001.23",
+      "depends_on_id": "IRCD-0001",
+      "type": "parent-child",
+      "created_at": "2026-08-05T20:30:37.453902Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

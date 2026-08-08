@@ -1,0 +1,26 @@
+{
+  "id": "IRCD-0001.8",
+  "title": "ircd: handleChannelMode uses fragile unlock/relock pattern",
+  "description": "handleChannelMode (lines 1057-1165) has complex lock juggling:\n\n1. Acquires ch.mu.Lock() at line 1057\n2. For 'o','v' modes: unlocks, calls ch.IsMember() which takes RLock, then relocks\n3. For 'b' mode: unlocks, takes RLock for iteration, unlocks, sends numeric, relocks\n\nThe unlock-then-relock pattern between lines 1073-1079 creates a window where another goroutine could modify state. Same issue at lines 1096-1106.\n\nThis is not a data race per se (locks are used), but the pattern is error-prone and could lead to TOCTOU bugs if logic changes. Consider extracting the member check or ban list into local copies before releasing the lock.",
+  "status": "open",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-05T20:28:53.140934Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-05T20:28:53.140934Z",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "IRCD-0001.8",
+      "depends_on_id": "IRCD-0001",
+      "type": "parent-child",
+      "created_at": "2026-08-05T20:28:53.162902Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

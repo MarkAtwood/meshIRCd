@@ -1,0 +1,26 @@
+{
+  "id": "IRCD-0001.11",
+  "title": "ircd: no graceful shutdown for goroutines",
+  "description": "readLoop and writeLoop goroutines (lines 223-244) have no shutdown mechanism:\n\n1. No context.Context passed to control lifetime\n2. main() runs an infinite accept loop with no signal handling\n3. writeLoop only exits when the send channel closes (line 238)\n4. readLoop only exits on connection error\n\nFor production use:\n- Add signal handler (SIGTERM/SIGINT) to main\n- Use context with cancellation propagated to goroutines  \n- Set read deadline or use conn.SetDeadline to unblock blocked reads on shutdown\n- Consider sync.WaitGroup to wait for goroutines before exiting",
+  "status": "open",
+  "priority": 2,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-05T20:28:57.022016Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-05T20:28:57.022016Z",
+  "labels": [
+    "go-idiom",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "IRCD-0001.11",
+      "depends_on_id": "IRCD-0001",
+      "type": "parent-child",
+      "created_at": "2026-08-05T20:28:57.044679Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

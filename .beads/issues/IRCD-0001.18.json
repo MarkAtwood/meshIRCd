@@ -1,0 +1,26 @@
+{
+  "id": "IRCD-0001.18",
+  "title": "Race: handleAWAY reads c.away after releasing lock",
+  "description": "In handleAWAY (lines 1484-1491), c.away is set under c.mu.Lock(), then the lock is released, then c.away is read again on line 1490 to build awayMsg. Another goroutine calling handleAWAY concurrently could modify c.away between the unlock and the read.\n\nTrigger: Client rapidly toggles AWAY status from multiple connections (if nick collision allowed) or via protocol pipelining.\n\nFix: Build awayMsg while still holding the lock, or capture the value into a local before unlocking.",
+  "status": "open",
+  "priority": 0,
+  "issue_type": "bug",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-05T20:29:26.683882Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-05T20:32:11.158866Z",
+  "labels": [
+    "correctness",
+    "review"
+  ],
+  "dependencies": [
+    {
+      "issue_id": "IRCD-0001.18",
+      "depends_on_id": "IRCD-0001",
+      "type": "parent-child",
+      "created_at": "2026-08-05T20:29:26.709299Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}
