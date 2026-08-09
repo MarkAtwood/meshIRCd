@@ -1,0 +1,12 @@
+{
+  "id": "ircd-ydru",
+  "title": "tailircd: zero-config IRC for Tailscale",
+  "description": "Stripped-down IRC daemon that uses Tailscale for everything: transport (WireGuard), identity (Tailscale user), discovery (MagicDNS). No certs, no passwords, no config. If you're on the tailnet, you're authenticated.\n\nTarget: 500-line fork of MeshIRCd that rips out 80% of complexity.\n\nUser experience:\n```\ntailscale serve --bg 6697\nirssi -c myserver.tailnet.ts.net\n# you're alice because tailscale says you are\n```",
+  "status": "open",
+  "priority": 3,
+  "issue_type": "feature",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T22:45:57.082204Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:45:57.082204Z"
+}

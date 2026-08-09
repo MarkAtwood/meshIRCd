@@ -1,0 +1,22 @@
+{
+  "id": "ircd-ydru.1",
+  "title": "Tailscale identity extraction",
+  "description": "Extract Tailscale identity from incoming connections.\n\nOptions:\n1. `tailscale whois \u003cip\u003e` - get user info for peer IP\n2. Tailscale LocalAPI (/localapi/v0/whois?addr=...)\n3. tsnet library - native Go Tailscale integration\n\nReturns: username, tailnet name, node info.\nNick = username, did:tailscale:user@tailnet.ts.net",
+  "status": "open",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T22:46:05.184705Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:46:05.184705Z",
+  "dependencies": [
+    {
+      "issue_id": "ircd-ydru.1",
+      "depends_on_id": "ircd-ydru",
+      "type": "parent-child",
+      "created_at": "2026-08-08T22:46:05.232366Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

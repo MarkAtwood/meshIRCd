@@ -1,0 +1,22 @@
+{
+  "id": "ircd-ydru.4",
+  "title": "Strip SASL/DID complexity",
+  "description": "Remove:\n- SASL EXTERNAL, PLAIN, OAUTHBEARER, GITHUB\n- github.go (OAuth device flow)\n- identity.go DID verification (did:key, did:web, did:github)\n\nReplace with: connection arrives → tailscale whois → set nick and +r.\n\nUser is authenticated by being on the tailnet. No passwords, no tokens, no proofs.",
+  "status": "open",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T22:46:27.545652Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:46:27.545652Z",
+  "dependencies": [
+    {
+      "issue_id": "ircd-ydru.4",
+      "depends_on_id": "ircd-ydru",
+      "type": "parent-child",
+      "created_at": "2026-08-08T22:46:27.593696Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

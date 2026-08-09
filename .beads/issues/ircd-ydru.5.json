@@ -1,0 +1,22 @@
+{
+  "id": "ircd-ydru.5",
+  "title": "Auto-nick from Tailscale username",
+  "description": "On connect:\n1. Get peer IP\n2. Call tailscale whois or tsnet WhoIs()\n3. Extract UserProfile.LoginName (e.g. alice@github)\n4. Set nick to username part (alice)\n5. Set +r automatically\n6. Ignore any NICK/USER from client pre-registration\n\nNick collisions within tailnet are impossible - Tailscale usernames are unique per tailnet.",
+  "status": "open",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T22:46:33.97406Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:46:33.97406Z",
+  "dependencies": [
+    {
+      "issue_id": "ircd-ydru.5",
+      "depends_on_id": "ircd-ydru",
+      "type": "parent-child",
+      "created_at": "2026-08-08T22:46:34.031174Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

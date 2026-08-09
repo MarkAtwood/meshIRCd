@@ -1,0 +1,22 @@
+{
+  "id": "ircd-ydru.3",
+  "title": "Strip federation and discovery",
+  "description": "Remove from MeshIRCd:\n- federation.go (S2S protocol, Lamport clocks, event signing)\n- discovery.go (GitHub servers.json polling)\n- peer.go (peer connection management)\n- s2s.go (server linking)\n\ntailircd is single-server-per-tailnet initially. Federation can come later via Tailscale node sharing or funnel.",
+  "status": "open",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T22:46:18.641297Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:46:18.641297Z",
+  "dependencies": [
+    {
+      "issue_id": "ircd-ydru.3",
+      "depends_on_id": "ircd-ydru",
+      "type": "parent-child",
+      "created_at": "2026-08-08T22:46:18.726115Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

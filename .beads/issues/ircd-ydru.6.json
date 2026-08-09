@@ -1,0 +1,22 @@
+{
+  "id": "ircd-ydru.6",
+  "title": "Zero-config defaults",
+  "description": "Sensible defaults, no flags required:\n- Hostname: from tsnet (auto-registered)\n- Network name: tailnet name\n- No TLS config (Tailscale handles encryption)\n- No password, no oper password\n- Chathistory: in-memory, last 1000 per channel\n- MOTD: auto-generated from tailnet info\n\n```bash\n./tailircd  # that's it\n```",
+  "status": "open",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "me@mark.atwood.name",
+  "created_at": "2026-08-08T22:46:42.033191Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-08-08T22:46:42.033191Z",
+  "dependencies": [
+    {
+      "issue_id": "ircd-ydru.6",
+      "depends_on_id": "ircd-ydru",
+      "type": "parent-child",
+      "created_at": "2026-08-08T22:46:42.088756Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}
