@@ -296,6 +296,46 @@ meshircd --tor-client-addr=127.0.0.1:6698 --onion --tor-control=127.0.0.1:9051 .
 
 Point the hidden service at this port. Users connect normally (NICK/USER), pick their own nick. No identity verification available, so no `+r` mode — but otherwise standard IRC.
 
+## OIDC Authentication
+
+Authenticate via any OIDC provider (Azure AD, Okta, Keycloak, university IdPs, etc).
+
+```bash
+meshircd \
+  --oidc-issuer=https://login.microsoftonline.com/tenant/v2.0 \
+  --oidc-client-id=your-client-id \
+  --oidc-client-secret=your-secret \
+  ...
+```
+
+Or via environment variables:
+```bash
+OIDC_ISSUER=https://... OIDC_CLIENT_ID=... OIDC_CLIENT_SECRET=... meshircd
+```
+
+### Client Usage
+
+```
+/CAP REQ :sasl
+/AUTHENTICATE OIDC
+```
+
+Server sends a verification URL. Visit it, log in with your institution, and you're authenticated.
+
+### Nick Format
+
+Authenticated users get `username_oidc` nick with `+r` mode.
+
+### Internet2 / InCommon
+
+For university authentication:
+1. Register an OIDC client with your institution's IdP
+2. Request `openid profile email` scopes
+3. Enable device flow (if supported)
+4. Configure meshircd with issuer URL and client credentials
+
+Many universities support OIDC via Shibboleth 4+, Azure AD, or Google Workspace.
+
 ## SSH Transport
 
 Connect via SSH instead of TLS. Identity verified against GitHub SSH keys.

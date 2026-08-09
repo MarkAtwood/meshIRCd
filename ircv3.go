@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"crypto/ed25519"
 	"crypto/subtle"
 	"crypto/tls"
@@ -361,13 +362,24 @@ func (h *IRCv3Handler) HandleAUTHENTICATE(c *Client, msg *Message) {
 			c.sasl.State = SASLWaitingResponse
 			c.sasl.Mechanism = mechanism
 			c.Send(fmt.Sprintf(":%s AUTHENTICATE +", h.server.name))
+		case "OIDC":
+			if !OIDCEnabled() {
+				c.SendNumeric(ERR_SASLFAIL, ":OIDC not configured on this server")
+				return
+			}
+			// Start device flow in background
+			go h.authOIDCDeviceFlow(c)
 		case "*":
 			// Abort SASL
 			c.sasl = SASLSession{}
 			c.SendNumeric(ERR_SASLABORTED, ":SASL authentication aborted")
 		default:
 			c.SendNumeric(ERR_SASLFAIL, fmt.Sprintf(":SASL mechanism %s not supported", mechanism))
-			c.SendNumeric(RPL_SASLMECHS, "EXTERNAL,PLAIN :are available SASL mechanisms")
+			mechs := "EXTERNAL,PLAIN"
+			if OIDCEnabled() {
+				mechs += ",OIDC"
+			}
+			c.SendNumeric(RPL_SASLMECHS, mechs+" :are available SASL mechanisms")
 		}
 
 	case SASLInitiated:
@@ -493,6 +505,70 @@ func (h *IRCv3Handler) completeAuth(c *Client, account *Account) {
 	c.did = account.DID
 	c.sasl.State = SASLCompleted
 	c.mu.Unlock()
+
+	c.SendNumeric(RPL_LOGGEDIN, fmt.Sprintf("%s %s :You are now logged in as %s", c.Prefix(), account.Name, account.Name))
+	c.SendNumeric(RPL_SASLSUCCESS, ":SASL authentication successful")
+}
+
+// authOIDCDeviceFlow handles OIDC device flow authentication
+func (h *IRCv3Handler) authOIDCDeviceFlow(c *Client) {
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Minute)
+	defer cancel()
+
+	// Start device flow
+	deviceResp, err := oidcProvider.StartDeviceFlow(ctx)
+	if err != nil {
+		c.SendNumeric(ERR_SASLFAIL, fmt.Sprintf(":OIDC error: %v", err))
+		c.sasl = SASLSession{}
+		return
+	}
+
+	// Send verification URL to user
+	verifyURL := deviceResp.VerificationURIComplete
+	if verifyURL == "" {
+		verifyURL = deviceResp.VerificationURI
+	}
+	c.Send(fmt.Sprintf(":%s NOTICE %s :Visit %s", h.server.name, c.Nick(), verifyURL))
+	if deviceResp.UserCode != "" {
+		c.Send(fmt.Sprintf(":%s NOTICE %s :Enter code: %s", h.server.name, c.Nick(), deviceResp.UserCode))
+	}
+	c.Send(fmt.Sprintf(":%s NOTICE %s :Waiting for authentication...", h.server.name, c.Nick()))
+
+	// Poll for token
+	tokenResp, err := oidcProvider.PollForToken(ctx, deviceResp.DeviceCode, deviceResp.Interval)
+	if err != nil {
+		c.SendNumeric(ERR_SASLFAIL, fmt.Sprintf(":OIDC authentication failed: %v", err))
+		c.sasl = SASLSession{}
+		return
+	}
+
+	// Get user info
+	userInfo, err := oidcProvider.GetUserInfo(ctx, tokenResp)
+	if err != nil {
+		c.SendNumeric(ERR_SASLFAIL, fmt.Sprintf(":Failed to get user info: %v", err))
+		c.sasl = SASLSession{}
+		return
+	}
+
+	// Create account from OIDC identity
+	nick := userInfo.GetNick()
+	account := &Account{
+		Name: nick + "_oidc",
+	}
+	if userInfo.Sub != "" {
+		account.DID = "oidc:" + userInfo.Sub
+	}
+
+	// Complete authentication
+	c.mu.Lock()
+	c.account = account.Name
+	c.did = account.DID
+	c.modes['r'] = true // verified
+	c.sasl.State = SASLCompleted
+	c.mu.Unlock()
+
+	// Change nick to OIDC identity
+	h.server.handleNICK(c, &Message{Command: "NICK", Params: []string{nick + "_oidc"}})
 
 	c.SendNumeric(RPL_LOGGEDIN, fmt.Sprintf("%s %s :You are now logged in as %s", c.Prefix(), account.Name, account.Name))
 	c.SendNumeric(RPL_SASLSUCCESS, ":SASL authentication successful")

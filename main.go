@@ -3156,6 +3156,11 @@ func main() {
 	sshAddr := flag.String("ssh-addr", "", "SSH listener address (e.g., :2222)")
 	sshHostKey := flag.String("ssh-host-key", "", "SSH host key file (default: <data>/ssh_host_key)")
 
+	// OIDC flags
+	oidcIssuer := flag.String("oidc-issuer", "", "OIDC issuer URL (e.g., https://login.microsoftonline.com/tenant/v2.0)")
+	oidcClientID := flag.String("oidc-client-id", "", "OIDC client ID")
+	oidcClientSecret := flag.String("oidc-client-secret", "", "OIDC client secret (optional for public clients)")
+
 	// Init mode flags
 	initMode := flag.Bool("init", false, "Initialize server keys and certificate")
 	initHostname := flag.String("hostname", "", "Server hostname for init mode")
@@ -3360,6 +3365,18 @@ func main() {
 				log.Printf("Warning: SSH server listen failed: %v", err)
 			}
 		}
+	}
+
+	// Configure OIDC if provided
+	oidcIssuerURL := envOrFlag("OIDC_ISSUER", *oidcIssuer)
+	oidcClient := envOrFlag("OIDC_CLIENT_ID", *oidcClientID)
+	oidcSecret := envOrFlag("OIDC_CLIENT_SECRET", *oidcClientSecret)
+	if oidcIssuerURL != "" && oidcClient != "" {
+		SetOIDCProvider(OIDCConfig{
+			Issuer:       oidcIssuerURL,
+			ClientID:     oidcClient,
+			ClientSecret: oidcSecret,
+		})
 	}
 
 	log.Printf("IRC server listening on %s (TLS)", *addr)
