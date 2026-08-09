@@ -222,6 +222,69 @@ xcaddy build --with github.com/mholt/caddy-l4
 
 This works well for homelab setups where MeshIRCd runs on an internal server (e.g., via Tailscale) and Caddy runs on a public VPC.
 
+## Tor Support
+
+MeshIRCd can federate over Tor, both connecting to .onion peers and running as a hidden service.
+
+### Connecting to .onion Peers
+
+Enable Tor SOCKS5 proxy to connect to .onion federation peers:
+
+```bash
+meshircd --tor-socks=127.0.0.1:9050 ...
+```
+
+Or via environment variable:
+```bash
+TOR_SOCKS=127.0.0.1:9050 meshircd ...
+```
+
+When enabled, any peer in `servers.json` with a `.onion` hostname will be dialed through Tor.
+
+### Running as a Hidden Service
+
+Run your server as a Tor hidden service for anonymous federation:
+
+```bash
+meshircd --onion --tor-control=127.0.0.1:9051 --tor-cookie=/var/lib/tor/control_auth_cookie ...
+```
+
+Or with password auth:
+```bash
+meshircd --onion --tor-control=127.0.0.1:9051 --tor-password=mypassword ...
+```
+
+The server creates an ephemeral hidden service and logs the `.onion` address on startup.
+
+### servers.json with .onion Peers
+
+Mixed clearnet and .onion servers can federate together:
+
+```json
+{
+  "servers": {
+    "irc.example.com": {
+      "port": 6697,
+      "pubkey": "ed25519:...",
+      "admin": "admin@example.com"
+    },
+    "abc123xyzdef456.onion": {
+      "port": 6697,
+      "pubkey": "ed25519:...",
+      "admin": "anon@protonmail.com",
+      "onion": true
+    }
+  }
+}
+```
+
+Environment variables:
+- `TOR_SOCKS` — SOCKS5 proxy address (default: 127.0.0.1:9050)
+- `TOR_CONTROL` — Control port address
+- `TOR_PASSWORD` — Control port password
+- `TOR_COOKIE` — Path to control_auth_cookie file
+- `MESHIRCD_ONION` — Set to "true" to enable hidden service
+
 ## Design Principles
 
 - **TLS only** — no plaintext, no STARTTLS upgrade dance

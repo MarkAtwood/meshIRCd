@@ -15,6 +15,14 @@ import (
 	"time"
 )
 
+// Global Tor dialer - set if Tor is enabled
+var torDialer *TorDialer
+
+// SetTorDialer configures the global Tor dialer for .onion connections
+func SetTorDialer(d *TorDialer) {
+	torDialer = d
+}
+
 // PeerState represents the connection state of a peer
 type PeerState int
 
@@ -177,11 +185,37 @@ func (p *PeerConnection) Connect(ownCert tls.Certificate) error {
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancel()
 
-	dialer := &tls.Dialer{Config: config}
-	netConn, err := dialer.DialContext(ctx, "tcp", addr)
-	if err != nil {
-		p.setState(PeerStateDisconnected)
-		return fmt.Errorf("dial: %w", err)
+	var netConn net.Conn
+	var err error
+
+	// Use Tor for .onion addresses
+	if IsOnionAddress(p.Hostname) {
+		if torDialer == nil {
+			p.setState(PeerStateDisconnected)
+			return errors.New("tor not configured for .onion peer")
+		}
+		// Dial through Tor, then wrap in TLS
+		rawConn, err := torDialer.DialContext(ctx, "tcp", addr)
+		if err != nil {
+			p.setState(PeerStateDisconnected)
+			return fmt.Errorf("tor dial: %w", err)
+		}
+		// Wrap in TLS client
+		netConn = tls.Client(rawConn, config)
+		// Perform TLS handshake
+		if err := netConn.(*tls.Conn).HandshakeContext(ctx); err != nil {
+			rawConn.Close()
+			p.setState(PeerStateDisconnected)
+			return fmt.Errorf("tls handshake over tor: %w", err)
+		}
+	} else {
+		// Standard TLS dial for clearnet
+		dialer := &tls.Dialer{Config: config}
+		netConn, err = dialer.DialContext(ctx, "tcp", addr)
+		if err != nil {
+			p.setState(PeerStateDisconnected)
+			return fmt.Errorf("dial: %w", err)
+		}
 	}
 
 	// Type assert to *tls.Conn for certificate verification

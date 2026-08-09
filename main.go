@@ -3144,6 +3144,13 @@ func main() {
 	discoveryToken := flag.String("discovery-token", "", "GitHub API token for private repos (optional)")
 	fedKeyFile := flag.String("fed-key", "", "Ed25519 private key for federation signing")
 
+	// Tor flags
+	torSocks := flag.String("tor-socks", "", "Tor SOCKS5 proxy address for .onion peers (e.g., 127.0.0.1:9050)")
+	torControl := flag.String("tor-control", "", "Tor control port for hidden service (e.g., 127.0.0.1:9051)")
+	torPassword := flag.String("tor-password", "", "Tor control port password")
+	torCookie := flag.String("tor-cookie", "", "Path to Tor control_auth_cookie file")
+	onionMode := flag.Bool("onion", false, "Enable hidden service listener")
+
 	// Init mode flags
 	initMode := flag.Bool("init", false, "Initialize server keys and certificate")
 	initHostname := flag.String("hostname", "", "Server hostname for init mode")
@@ -3225,6 +3232,45 @@ func main() {
 		data, err := os.ReadFile(motdPath)
 		if err == nil {
 			server.motd = strings.Split(strings.TrimSpace(string(data)), "\n")
+		}
+	}
+
+	// Initialize Tor if configured
+	torSOCKS := envOrFlag("TOR_SOCKS", *torSocks)
+	torCtrl := envOrFlag("TOR_CONTROL", *torControl)
+	torPass := envOrFlag("TOR_PASSWORD", *torPassword)
+	torCookiePath := envOrFlag("TOR_COOKIE", *torCookie)
+	enableOnion := *onionMode || os.Getenv("MESHIRCD_ONION") == "true"
+
+	if torSOCKS != "" {
+		SetTorDialer(NewTorDialer(torSOCKS))
+		log.Printf("Tor SOCKS5 enabled: %s (can connect to .onion peers)", torSOCKS)
+	}
+
+	var hiddenService *HiddenService
+	if enableOnion && torCtrl != "" {
+		cfg := TorConfig{
+			ControlAddr: torCtrl,
+			ControlPass: torPass,
+			CookiePath:  torCookiePath,
+		}
+		var err error
+		hiddenService, err = NewHiddenService(cfg)
+		if err != nil {
+			log.Printf("Warning: failed to setup hidden service: %v", err)
+		} else {
+			// Extract port from addr flag
+			_, portStr, _ := net.SplitHostPort(*addr)
+			port := 6697
+			if portStr != "" {
+				fmt.Sscanf(portStr, "%d", &port)
+			}
+			onionAddr, err := hiddenService.Start(port)
+			if err != nil {
+				log.Printf("Warning: failed to start hidden service: %v", err)
+			} else {
+				log.Printf("Hidden service: %s:%d", onionAddr, port)
+			}
 		}
 	}
 
