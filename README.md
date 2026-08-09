@@ -286,15 +286,15 @@ Environment variables:
 - `MESHIRCD_ONION` — Set to "true" to enable hidden service
 - `MESHIRCD_TOR_CLIENT_ADDR` — Listener for anonymous Tor clients (e.g., 127.0.0.1:6698)
 
-### Anonymous Tor Clients
+### Tor Client Listener
 
-Clients connecting via the Tor listener get anonymous `_tor_<id>` nicks:
+Separate listener for clients connecting via Tor hidden service:
 
 ```bash
 meshircd --tor-client-addr=127.0.0.1:6698 --onion --tor-control=127.0.0.1:9051 ...
 ```
 
-Point the hidden service at the Tor client port. Users connecting via .onion get `_tor_a1b2c3d4` nicks — anonymous, no GitHub verification possible.
+Point the hidden service at this port. Users connect normally (NICK/USER), pick their own nick. No identity verification available, so no `+r` mode — but otherwise standard IRC.
 
 ## SSH Transport
 

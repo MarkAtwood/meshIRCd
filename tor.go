@@ -379,27 +379,11 @@ func (t *TorClientListener) acceptLoop() {
 			}
 			return
 		}
-		go t.handleTorClient(conn)
+		// Normal IRC client, just no identity verification available
+		client := newClient(conn, t.server)
+		go client.writeLoop()
+		go client.readLoop()
 	}
-}
-
-func (t *TorClientListener) handleTorClient(conn net.Conn) {
-	// Generate random anonymous nick
-	id := generateTorID()
-	nick := "_tor_" + id
-
-	client := newTorClient(conn, t.server, nick)
-
-	// Start write loop
-	go client.writeLoop()
-	go client.readLoop()
-}
-
-// generateTorID creates a random 8-char identifier for Tor users
-func generateTorID() string {
-	b := make([]byte, 4)
-	rand.Read(b)
-	return hex.EncodeToString(b)
 }
 
 // Addr returns the listener address
@@ -410,55 +394,4 @@ func (t *TorClientListener) Addr() net.Addr {
 // Close closes the Tor client listener
 func (t *TorClientListener) Close() error {
 	return t.listener.Close()
-}
-
-// newTorClient creates a pre-registered anonymous Tor client
-func newTorClient(conn net.Conn, server *Server, nick string) *Client {
-	client := &Client{
-		conn:          conn,
-		server:        server,
-		send:          make(chan string, 256),
-		nick:          nick,
-		user:          nick,
-		realname:      "Tor User",
-		hostname:      server.name, // cloaked
-		registered:    true,        // pre-registered
-		modes:         make(map[rune]bool),
-		channels:      make(map[string]*Channel),
-		signon:        time.Now(),
-		lastActive:    time.Now(),
-		caps:          make(map[string]bool),
-		monitor:       make(map[string]bool),
-		watch:         make(map[string]bool),
-		floodTokens:   10,
-		floodLastTime: time.Now(),
-	}
-
-	// Register with server
-	server.mu.Lock()
-	for server.clients[strings.ToLower(nick)] != nil {
-		// Nick collision - regenerate
-		nick = "_tor_" + generateTorID()
-		client.nick = nick
-		client.user = nick
-	}
-	server.clients[strings.ToLower(nick)] = client
-	server.mu.Unlock()
-
-	// Send welcome
-	client.SendNumeric(RPL_WELCOME, fmt.Sprintf(":Welcome to the %s IRC Network %s (via Tor)", server.network, client.Prefix()))
-	client.SendNumeric(RPL_YOURHOST, fmt.Sprintf(":Your host is %s, running version %s", server.name, serverVersion))
-	client.SendNumeric(RPL_CREATED, fmt.Sprintf(":This server was created %s", server.created.Format(time.RFC1123)))
-	client.SendNumeric(RPL_MYINFO, fmt.Sprintf("%s %s iowrs biklmnopstv bklov", server.name, serverVersion))
-	client.SendNumeric(RPL_ISUPPORT, "CASEMAPPING=ascii CHANTYPES=# CHANMODES=b,k,l,imnpst NICKLEN=30 CHANNELLEN=50 TOPICLEN=390 PREFIX=(ov)@+ MONITOR=100 WATCH=100 NETWORK="+server.network+" CHATHISTORY=500 :are supported by this server")
-	server.handleLUSERS(client)
-	server.sendMOTD(client)
-
-	// Notify watchers and federation
-	server.notifyWatchers(client, true)
-	if server.federation != nil {
-		server.federation.BroadcastUserOnline(client)
-	}
-
-	return client
 }
