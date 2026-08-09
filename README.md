@@ -284,6 +284,43 @@ Environment variables:
 - `TOR_PASSWORD` — Control port password
 - `TOR_COOKIE` — Path to control_auth_cookie file
 - `MESHIRCD_ONION` — Set to "true" to enable hidden service
+- `MESHIRCD_TOR_CLIENT_ADDR` — Listener for anonymous Tor clients (e.g., 127.0.0.1:6698)
+
+### Anonymous Tor Clients
+
+Clients connecting via the Tor listener get anonymous `_tor_<id>` nicks:
+
+```bash
+meshircd --tor-client-addr=127.0.0.1:6698 --onion --tor-control=127.0.0.1:9051 ...
+```
+
+Point the hidden service at the Tor client port. Users connecting via .onion get `_tor_a1b2c3d4` nicks — anonymous, no GitHub verification possible.
+
+## SSH Transport
+
+Connect via SSH instead of TLS. Identity verified against GitHub SSH keys.
+
+```bash
+meshircd --ssh-addr=:2222 ...
+```
+
+Users connect with:
+```bash
+ssh alice@irc.example.com -p 2222
+```
+
+The `alice` in `alice@host` is the GitHub username claim. Server fetches `github.com/alice.keys` and verifies the connecting key is in the list.
+
+### Nick Format
+
+| Auth | Nick |
+|------|------|
+| GitHub key verified | `alice_github` |
+| Unknown key | `_ssh_a1b2c3d4` |
+
+### Environment Variables
+
+- `MESHIRCD_SSH_ADDR` — SSH listener address (e.g., :2222)
 
 ## Design Principles
 

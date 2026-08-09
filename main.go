@@ -3150,6 +3150,11 @@ func main() {
 	torPassword := flag.String("tor-password", "", "Tor control port password")
 	torCookie := flag.String("tor-cookie", "", "Path to Tor control_auth_cookie file")
 	onionMode := flag.Bool("onion", false, "Enable hidden service listener")
+	torClientAddr := flag.String("tor-client-addr", "", "Separate listener for Tor clients with _tor_ nicks (e.g., 127.0.0.1:6698)")
+
+	// SSH flags
+	sshAddr := flag.String("ssh-addr", "", "SSH listener address (e.g., :2222)")
+	sshHostKey := flag.String("ssh-host-key", "", "SSH host key file (default: <data>/ssh_host_key)")
 
 	// Init mode flags
 	initMode := flag.Bool("init", false, "Initialize server keys and certificate")
@@ -3274,6 +3279,24 @@ func main() {
 		}
 	}
 
+	// Start Tor client listener if configured
+	torClientListenAddr := envOrFlag("MESHIRCD_TOR_CLIENT_ADDR", *torClientAddr)
+	if torClientListenAddr != "" {
+		torListener, err := NewTorClientListener(torClientListenAddr, config, server)
+		if err != nil {
+			log.Printf("Warning: Tor client listener failed: %v", err)
+		} else {
+			torListener.Start()
+			log.Printf("Tor client listener on %s (clients get _tor_ nicks)", torClientListenAddr)
+
+			// If hidden service is running, point it to this listener
+			if hiddenService != nil && hiddenService.OnionAddress() != "" {
+				_, portStr, _ := net.SplitHostPort(torClientListenAddr)
+				log.Printf("Hidden service clients: %s:%s → _tor_* nicks", hiddenService.OnionAddress(), portStr)
+			}
+		}
+	}
+
 	// Initialize federation if discovery URL is configured
 	if discURL != "" {
 		cachePath := *discoveryCache
@@ -3318,6 +3341,23 @@ func main() {
 			} else {
 				log.Printf("Federation enabled, discovery URL: %s", discURL)
 				defer fm.Stop()
+			}
+		}
+	}
+
+	// Start SSH server if configured
+	sshListenAddr := envOrFlag("MESHIRCD_SSH_ADDR", *sshAddr)
+	if sshListenAddr != "" {
+		hostKeyPath := *sshHostKey
+		if hostKeyPath == "" {
+			hostKeyPath = filepath.Join(dataPath, "ssh_host_key")
+		}
+		sshServer, err := NewSSHServer(hostKeyPath, server)
+		if err != nil {
+			log.Printf("Warning: SSH server setup failed: %v", err)
+		} else {
+			if err := sshServer.Listen(sshListenAddr); err != nil {
+				log.Printf("Warning: SSH server listen failed: %v", err)
 			}
 		}
 	}
