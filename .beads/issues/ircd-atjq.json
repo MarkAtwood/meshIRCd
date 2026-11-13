@@ -1,0 +1,17 @@
+{
+  "id": "ircd-atjq",
+  "title": "MIMI gateway: MeshIRCd as a MIMI provider (server-held MLS keys, not end-to-end)",
+  "description": "Idea (Mark, 2026-11-13): let MeshIRCd users talk to IETF MIMI providers (mimid at mimid.reviewcommit.com, Haven, and others) by making each MeshIRCd server a MIMI provider (draft-ietf-mimi-protocol-07).\n\nHow: the server runs a server-side MLS member for each IRC user taking part in a MIMI room, maps channels to MIMI rooms and nicks to mimi://\u003cserver\u003e/u/\u003cnick\u003e URIs, and speaks the MIMI provider endpoints: the directory at /.well-known/mimi-protocol-directory, keyMaterial, update, submitMessage, notify and consent.\n\nHonest limits:\n- NOT end-to-end encrypted. The MeshIRCd server holds the MLS keys and sees plaintext, like any bridge. That matches IRC's trust model, where users already trust their server, but it must be disclosed to MIMI participants: a visible gateway marker, and the MIMI-side room told that a member is server-held (compare Agora spec §9.3 gateway disclosure).\n- Model clash: MIMI wants one hub per room that orders Commits, while MeshIRCd channels flood across a hub-less mesh. Pick a hub per bridged channel (for example the server where the channel was created, or one configured per channel), and have every other MeshIRCd server relay through it.\n- Identity: MeshIRCd's DID identity could feed the MLS credential, but MIMI clients today expect BasicCredential with a mimi:// URI.\n\nPreferred alternative for E2EE: the local IRC interface in mimid-agent (mimid bead mimid-1wgh.13), where a stock IRC client talks to a local agent that holds the MLS keys. Do that first; this gateway is the optional, non-E2EE complement.\n\nCross-reference: MeshIRCd's servers.json per-server Ed25519 keys are the 'trust list' mechanism and its signed S2S events resemble 'DNS-published key + request signature' in the held MIMI trust-anchor issue (IETF workspace notes/2026-11-13-mimi-protocol-issue-mtls-trust-draft.md). That's a third independent design converging on that model, after Agora and Arkret.",
+  "status": "open",
+  "priority": 4,
+  "issue_type": "feature",
+  "owner": "mark@reviewcommit.com",
+  "created_at": "2026-11-13T23:05:17.609855954Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-11-13T23:05:17.609855954Z",
+  "labels": [
+    "mimi",
+    "interop",
+    "idea"
+  ]
+}
