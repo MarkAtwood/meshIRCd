@@ -724,14 +724,48 @@ func (s *Server) commonMembers(c *Client) []*Client {
 // negotiated capName, or to all of them when capName is "". With self, c
 // gets it too when it negotiated capName.
 func (s *Server) notifyCommon(c *Client, capName, line string, self bool) {
-	for _, m := range s.commonMembers(c) {
+	common := s.commonMembers(c)
+	for _, m := range common {
 		if capName == "" || m.hasCap(capName) {
 			m.Send(line)
+		}
+	}
+	// extended-monitor: a client monitoring c hears what a channel-sharer
+	// would, once, when it negotiated both extended-monitor and capName.
+	if capName != "" {
+		shared := map[*Client]bool{c: true}
+		for _, m := range common {
+			shared[m] = true
+		}
+		for _, m := range s.monitorersOf(c) {
+			if !shared[m] && m.hasCap("extended-monitor") && m.hasCap(capName) {
+				m.Send(line)
+			}
 		}
 	}
 	if self && (capName == "" || c.hasCap(capName)) {
 		c.Send(line)
 	}
+}
+
+// monitorersOf returns the clients whose MONITOR list names c's nick.
+func (s *Server) monitorersOf(c *Client) []*Client {
+	nick := strings.ToLower(c.Nick())
+	s.mu.RLock()
+	defer s.mu.RUnlock()
+	var out []*Client
+	for _, other := range s.clients {
+		if other == c {
+			continue
+		}
+		other.mu.RLock()
+		watching := other.monitor[nick]
+		other.mu.RUnlock()
+		if watching {
+			out = append(out, other)
+		}
+	}
+	return out
 }
 
 // accountChanged tells clients sharing a channel with c, that negotiated
@@ -874,9 +908,11 @@ func (ev evJoin) handle(ch *Channel) {
 		c.Send(ch.server.markReadLine(c, ch.name))
 	}
 
-	// send names
-	ev2 := evNames{client: c}
-	ev2.handle(ch)
+	// send names, unless the client asked not to (draft/no-implicit-names)
+	if !c.hasCap("draft/no-implicit-names") {
+		ev2 := evNames{client: c}
+		ev2.handle(ch)
+	}
 
 	ch.server.metadataOnJoin(ch, c)
 
@@ -1560,6 +1596,9 @@ func newServer(name, network, password, operPass string) *Server {
 			"draft/multiline":   multilineCapValue,
 			"echo-message":      "",
 			"extended-join":     "",
+			"extended-monitor":  "",
+			"draft/pre-away":    "",
+			"draft/no-implicit-names": "",
 			"identity":          "",
 			"labeled-response":  "",
 			"invite-notify":     "",
@@ -1746,6 +1785,12 @@ func (s *Server) handleMessage(c *Client, msg *Message) {
 		return
 	case "PONG":
 		return
+	case "AWAY":
+		// draft/pre-away: AWAY may come before registration completes.
+		if !c.registered && c.hasCap("draft/pre-away") {
+			s.handleAWAY(c, msg)
+			return
+		}
 	}
 
 	if !c.registered {
@@ -2877,7 +2922,12 @@ func (s *Server) handleAWAY(c *Client, msg *Message) {
 	c.away = awayMsg
 	c.mu.Unlock()
 
-	// away-notify: AWAY with no parameter means back (ircv3-away-notify)
+	if !c.registered {
+		return // draft/pre-away: kept silently until the client is in
+	}
+
+	// away-notify: AWAY with no parameter means back (ircv3-away-notify).
+	// "AWAY *" (draft/pre-away) is an away message of "*": not present.
 	if awayMsg == "" {
 		c.SendNumeric(RPL_UNAWAY, ":You are no longer marked as being away")
 		s.notifyCommon(c, "away-notify", fmt.Sprintf(":%s AWAY", c.Prefix()), false)

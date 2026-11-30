@@ -427,20 +427,11 @@ func (s *Server) metadataAudience(u *Client) []*Client {
 	for _, m := range out {
 		seen[m] = true
 	}
-	nick := strings.ToLower(u.Nick())
-	s.mu.RLock()
-	for _, other := range s.clients {
-		if seen[other] {
-			continue
-		}
-		other.mu.RLock()
-		watching := other.monitor[nick]
-		other.mu.RUnlock()
-		if watching {
-			out = append(out, other)
+	for _, m := range s.monitorersOf(u) {
+		if !seen[m] {
+			out = append(out, m)
 		}
 	}
-	s.mu.RUnlock()
 	return out
 }
 
