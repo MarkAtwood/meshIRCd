@@ -1,0 +1,34 @@
+{
+  "id": "ircd-a9au.10",
+  "title": "draft/metadata-2: METADATA in the current draft's shapes, SUB/UNSUB/SUBS/SYNC, notifications, WHOIS 760",
+  "description": "Existing METADATA handler predates metadata-2. Rename cap to draft/metadata-2 with max-subs/max-keys values, batch replies, notify subscribers on change, display-name key, 760 in WHOIS.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "feature",
+  "assignee": "Mark Atwood",
+  "owner": "mark@reviewcommit.com",
+  "created_at": "2026-11-30T03:11:43.460293792Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-11-30T03:30:09.678794785Z",
+  "started_at": "2026-11-30T03:26:21.925390306Z",
+  "closed_at": "2026-11-30T03:30:09.678794785Z",
+  "close_reason": "metadata.go: draft/metadata-2 with max-subs/max-keys/max-value-bytes (300, what fits a line); GET/LIST/SET/CLEAR/SYNC/SUB/UNSUB/SUBS in metadata and metadata-subs batches; user keys by self, channel keys by chanops; notifications to subscribed common members, channel members and monitorers, deduped; JOIN sync (774 past 100 members); own metadata batch at registration; WHOIS 760. identity key keeps proof verification. IDENTITY CHALLENGE reply moved off numeric 761 (collided with RPL_KEYVALUE) to an IDENTITY server message; IDENTITY.md updated. Filed ircd-bigt: identity documents do not fit a 512-octet line. Tests: metadata_test.go",
+  "dependencies": [
+    {
+      "issue_id": "ircd-a9au.10",
+      "depends_on_id": "ircd-a9au",
+      "type": "parent-child",
+      "created_at": "2026-11-30T03:11:43.499730648Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    },
+    {
+      "issue_id": "ircd-a9au.10",
+      "depends_on_id": "ircd-a9au.26",
+      "type": "blocks",
+      "created_at": "2026-11-30T03:11:53.882628841Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

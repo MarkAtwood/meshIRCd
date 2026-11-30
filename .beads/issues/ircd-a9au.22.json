@@ -1,0 +1,30 @@
+{
+  "id": "ircd-a9au.22",
+  "title": "Operator verbs: REHASH, WALLOPS, CONNECT, SQUIT, RESTART, TRACE, SERVLIST, SQUERY",
+  "description": "Modern operator and service verbs; REHASH rereads config and TLS cert; CONNECT/SQUIT act on S2S links; refuse with 481 for non-opers.",
+  "status": "open",
+  "priority": 3,
+  "issue_type": "feature",
+  "owner": "mark@reviewcommit.com",
+  "created_at": "2026-11-30T03:11:44.912410061Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-11-30T03:11:44.912410061Z",
+  "dependencies": [
+    {
+      "issue_id": "ircd-a9au.22",
+      "depends_on_id": "ircd-a9au",
+      "type": "parent-child",
+      "created_at": "2026-11-30T03:11:44.951691385Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    },
+    {
+      "issue_id": "ircd-a9au.22",
+      "depends_on_id": "ircd-a9au.26",
+      "type": "blocks",
+      "created_at": "2026-11-30T03:11:55.882064044Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

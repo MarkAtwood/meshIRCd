@@ -1,4 +1,5 @@
 {
   "issue_prefix": "ircd",
+  "kv.memory.irc-test-harness": "meshIRCd has an in-process client-protocol test harness (harness_test.go: register/join/run/until/sync over net.Pipe). Replies sent from a channel goroutine (NAMES, WHO, 404, JOIN bursts) arrive after a PING sync can finish: wait for them with until()/expect()/join(), never assume sync() covers them. Always run go test -race -count=10; it found three real races on 2026-11-29.",
   "kv.memory.review-ircd-yn2r-confidence-20-chance-of-missed": "Review ircd-yn2r confidence: 20% chance of missed bug. Least confident: github_oauth.go (not reviewed), client disconnect handler (not in file), HTTP timeout config. Would raise confidence with: github_oauth.go review, verify disconnect calls cancelGitHubAuth, run go test -race."
 }

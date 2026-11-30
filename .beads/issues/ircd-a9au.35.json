@@ -1,0 +1,22 @@
+{
+  "id": "ircd-a9au.35",
+  "title": "WebSocket transport",
+  "description": "Beyond mimid (a real ircd can do this; mimid could not). ircv3-websocket.md: text.ircv3.net and binary.ircv3.net subprotocols, so web clients (Gamja, Kiwi) connect directly.",
+  "status": "open",
+  "priority": 3,
+  "issue_type": "feature",
+  "owner": "mark@reviewcommit.com",
+  "created_at": "2026-11-30T03:27:05.387474545Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-11-30T03:27:05.387474545Z",
+  "dependencies": [
+    {
+      "issue_id": "ircd-a9au.35",
+      "depends_on_id": "ircd-a9au",
+      "type": "parent-child",
+      "created_at": "2026-11-30T03:27:05.417599944Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

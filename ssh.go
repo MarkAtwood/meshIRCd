@@ -228,21 +228,7 @@ func (s *SSHServer) handleIRC(channel ssh.Channel, remoteAddr net.Addr, username
 
 	// Send welcome (client is already registered via SSH auth)
 	client.registered = true
-	client.SendNumeric(RPL_WELCOME, fmt.Sprintf(":Welcome to the %s IRC Network %s", s.ircServer.network, client.Prefix()))
-	client.SendNumeric(RPL_YOURHOST, fmt.Sprintf(":Your host is %s, running version %s", s.ircServer.name, serverVersion))
-	client.SendNumeric(RPL_CREATED, fmt.Sprintf(":This server was created %s", s.ircServer.created.Format(time.RFC1123)))
-	client.SendNumeric(RPL_MYINFO, fmt.Sprintf("%s %s iowrs biklmnopstv bklov", s.ircServer.name, serverVersion))
-	client.SendNumeric(RPL_ISUPPORT, "CASEMAPPING=ascii CHANTYPES=# CHANMODES=b,k,l,imnpst NICKLEN=30 CHANNELLEN=50 TOPICLEN=390 PREFIX=(ov)@+ MONITOR=100 WATCH=100 NETWORK="+s.ircServer.network+" CHATHISTORY=500 :are supported by this server")
-	s.ircServer.handleLUSERS(client)
-	s.ircServer.sendMOTD(client)
-
-	// Broadcast to federation if enabled
-	if s.ircServer.federation != nil {
-		s.ircServer.federation.BroadcastUserOnline(client)
-	}
-
-	// Auto-join default channel
-	s.ircServer.handleJOIN(client, &Message{Command: "JOIN", Params: []string{"##"}})
+	s.ircServer.completeRegistration(client)
 
 	// Read IRC commands
 	reader := bufio.NewReader(channel)

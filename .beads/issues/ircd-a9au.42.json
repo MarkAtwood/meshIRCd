@@ -1,0 +1,22 @@
+{
+  "id": "ircd-a9au.42",
+  "title": "CTCP passthrough; DCC through a server relay so the host cloak holds",
+  "description": "CTCP between users is end-to-end and is relayed untouched (unlike mimid, whose peers were not IRC clients). CTCP to the server name is answered (.25). DCC is different here: meshIRCd cloaks every host, and DCC SEND/CHAT carries the offerer's real IP:port, so one DCC defeats the cloak and has the receiver dial a sender-chosen address; Tor and federated users cannot do direct DCC at all. Proposal (awaiting Mark's decision 2026-11-29): (1) default: rewrite the DCC address to a server relay port and splice the two TCP sides, so neither learns the other's IP; (2) soju.im/FILEHOST as the async/federated fallback, mimid's attachment model; (3) config: relay | passthrough | refuse.",
+  "status": "open",
+  "priority": 3,
+  "issue_type": "feature",
+  "owner": "mark@reviewcommit.com",
+  "created_at": "2026-11-30T03:27:06.132194973Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-11-30T03:28:56.818275439Z",
+  "dependencies": [
+    {
+      "issue_id": "ircd-a9au.42",
+      "depends_on_id": "ircd-a9au",
+      "type": "parent-child",
+      "created_at": "2026-11-30T03:27:06.165376841Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

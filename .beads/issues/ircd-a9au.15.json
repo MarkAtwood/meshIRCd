@@ -1,0 +1,30 @@
+{
+  "id": "ircd-a9au.15",
+  "title": "bot mode: user mode +B, BOT ISUPPORT, bot tag, WHOIS 335",
+  "description": "ircv3-bot-mode.",
+  "status": "open",
+  "priority": 3,
+  "issue_type": "feature",
+  "owner": "mark@reviewcommit.com",
+  "created_at": "2026-11-30T03:11:44.080634239Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-11-30T03:11:44.080634239Z",
+  "dependencies": [
+    {
+      "issue_id": "ircd-a9au.15",
+      "depends_on_id": "ircd-a9au",
+      "type": "parent-child",
+      "created_at": "2026-11-30T03:11:44.112684533Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    },
+    {
+      "issue_id": "ircd-a9au.15",
+      "depends_on_id": "ircd-a9au.26",
+      "type": "blocks",
+      "created_at": "2026-11-30T03:11:54.737243318Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

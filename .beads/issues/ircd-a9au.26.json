@@ -1,0 +1,26 @@
+{
+  "id": "ircd-a9au.26",
+  "title": "Integration test harness for the client protocol",
+  "description": "Only identity_test.go exists. Add an in-process server plus a raw-line test client so each parity bead can land with a test, as mimid's tests/irc.rs does.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "task",
+  "assignee": "Mark Atwood",
+  "owner": "mark@reviewcommit.com",
+  "created_at": "2026-11-30T03:11:45.41886742Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-11-30T03:12:59.073856301Z",
+  "started_at": "2026-11-30T03:11:52.232427233Z",
+  "closed_at": "2026-11-30T03:12:59.073856301Z",
+  "close_reason": "harness_test.go: in-process server over net.Pipe, register/expect/sync/run helpers; flood rate is now a server field",
+  "dependencies": [
+    {
+      "issue_id": "ircd-a9au.26",
+      "depends_on_id": "ircd-a9au",
+      "type": "parent-child",
+      "created_at": "2026-11-30T03:11:45.457893283Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

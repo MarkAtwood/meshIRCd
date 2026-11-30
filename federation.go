@@ -848,10 +848,10 @@ func (fm *FederationManager) handlePrivateMessage(peer *PeerConnection, env *Env
 
 	// Send to local client
 	tags := make(map[string]string)
-	if target.caps["message-ids"] {
+	if target.hasCap("message-ids") {
 		tags["msgid"] = env.ID
 	}
-	if target.caps["server-time"] {
+	if target.hasCap("server-time") {
 		tags["time"] = env.Ts
 	}
 
@@ -903,10 +903,10 @@ func (fm *FederationManager) handleNotice(peer *PeerConnection, env *Envelope, r
 		}
 
 		tags := make(map[string]string)
-		if target.caps["message-ids"] {
+		if target.hasCap("message-ids") {
 			tags["msgid"] = env.ID
 		}
-		if target.caps["server-time"] {
+		if target.hasCap("server-time") {
 			tags["time"] = env.Ts
 		}
 
@@ -1159,8 +1159,8 @@ func (fm *FederationManager) BroadcastUserOnline(c *Client) {
 		"@id":      MakeUserURN(fm.hostname, c.Nick()),
 		"nick":     c.Nick(),
 		"ident":    c.user,
-		"host":     c.hostname,
-		"realname": c.realname,
+		"host":     c.Host(),
+		"realname": c.Realname(),
 	}
 
 	// Include identity if set
@@ -1659,10 +1659,10 @@ func handleRemoteMessage(ch *Channel, ev evRemoteMessage) {
 	// Send to all local members with appropriate tags
 	for member := range ch.members {
 		tags := make(map[string]string)
-		if member.caps["message-ids"] && ev.msgID != "" {
+		if member.hasCap("message-ids") && ev.msgID != "" {
 			tags["msgid"] = ev.msgID
 		}
-		if member.caps["server-time"] && ev.time != "" {
+		if member.hasCap("server-time") && ev.time != "" {
 			tags["time"] = ev.time
 		}
 

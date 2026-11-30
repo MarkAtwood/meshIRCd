@@ -342,7 +342,7 @@ func (h *IRCv3Handler) HandleAUTHENTICATE(c *Client, msg *Message) {
 	// Check if SASL capability was requested
 	// Note: c.caps is populated during CAP negotiation before registration
 	// and is not modified after, so this read is safe without locks
-	if !c.caps["sasl"] {
+	if !c.hasCap("sasl") {
 		c.SendNumeric(ERR_SASLFAIL, ":SASL authentication failed (capability not enabled)")
 		return
 	}
@@ -508,6 +508,7 @@ func (h *IRCv3Handler) completeAuth(c *Client, account *Account) {
 
 	c.SendNumeric(RPL_LOGGEDIN, fmt.Sprintf("%s %s :You are now logged in as %s", c.Prefix(), account.Name, account.Name))
 	c.SendNumeric(RPL_SASLSUCCESS, ":SASL authentication successful")
+	h.server.accountChanged(c)
 }
 
 // authOIDCDeviceFlow handles OIDC device flow authentication
@@ -572,6 +573,7 @@ func (h *IRCv3Handler) authOIDCDeviceFlow(c *Client) {
 
 	c.SendNumeric(RPL_LOGGEDIN, fmt.Sprintf("%s %s :You are now logged in as %s", c.Prefix(), account.Name, account.Name))
 	c.SendNumeric(RPL_SASLSUCCESS, ":SASL authentication successful")
+	h.server.accountChanged(c)
 }
 
 // BuildMessageTags builds IRCv3 tags for an outgoing message
@@ -613,7 +615,7 @@ func (h *IRCv3Handler) SendWithTags(c *Client, tags map[string]string, line stri
 
 // SendEchoMessage echoes a PRIVMSG/NOTICE back to the sender if they have echo-message cap
 func (h *IRCv3Handler) SendEchoMessage(c *Client, target, text string, isNotice bool, label string) {
-	if !c.caps["echo-message"] {
+	if !c.hasCap("echo-message") {
 		return
 	}
 
@@ -647,36 +649,38 @@ func (h *IRCv3Handler) BroadcastWithTags(ch *Channel, sender *Client, line strin
 }
 
 // filterTagsForClient filters tags based on client capabilities.
-// Note: c.caps is populated during CAP negotiation before registration completes
-// and is not modified afterward, so reading it without locks is safe.
 func (h *IRCv3Handler) filterTagsForClient(c *Client, tags map[string]string) map[string]string {
 	result := make(map[string]string)
 
 	for k, v := range tags {
 		switch k {
 		case "msgid":
-			if c.caps["message-ids"] {
+			if c.hasCap("message-ids") {
 				result[k] = v
 			}
 		case "time":
-			if c.caps["server-time"] {
+			if c.hasCap("server-time") {
 				result[k] = v
 			}
 		case "account":
-			if c.caps["account-tag"] {
+			if c.hasCap("account-tag") {
 				result[k] = v
 			}
 		case "did":
-			if c.caps["identity"] {
+			if c.hasCap("identity") {
+				result[k] = v
+			}
+		case "batch":
+			if c.hasCap("batch") {
 				result[k] = v
 			}
 		case "label":
-			if c.caps["labeled-response"] {
+			if c.hasCap("labeled-response") {
 				result[k] = v
 			}
 		default:
 			// Pass through other tags if client supports message-tags
-			if c.caps["message-tags"] {
+			if c.hasCap("message-tags") {
 				result[k] = v
 			}
 		}
@@ -687,7 +691,7 @@ func (h *IRCv3Handler) filterTagsForClient(c *Client, tags map[string]string) ma
 
 // HandleLabeledRequest extracts label from request and tracks it
 func (h *IRCv3Handler) HandleLabeledRequest(c *Client, tags map[string]string) string {
-	if !c.caps["labeled-response"] {
+	if !c.hasCap("labeled-response") {
 		return ""
 	}
 	label := tags["label"]
@@ -702,4 +706,31 @@ func (h *IRCv3Handler) SendACK(c *Client, label string) {
 	}
 	tags := map[string]string{"label": label}
 	h.SendWithTags(c, tags, fmt.Sprintf(":%s ACK", h.server.name))
+}
+
+// sendStandardReply writes a FAIL, WARN or NOTE (ircv3-standard-replies).
+// command is the verb the reply concerns, or "*"; context parameters follow
+// the code and the description is always the trailing parameter. They are
+// sent whether or not standard-replies was negotiated, as the spec allows.
+func (c *Client) sendStandardReply(kind, command, code string, context []string, description string) {
+	parts := []string{":" + c.server.name, kind, command, code}
+	for _, p := range context {
+		if p == "" || strings.ContainsAny(p, " \r\n") || strings.HasPrefix(p, ":") {
+			continue // a context parameter cannot be a trailing one
+		}
+		parts = append(parts, p)
+	}
+	c.Send(strings.Join(parts, " ") + " :" + description)
+}
+
+func (c *Client) sendFail(command, code string, description string, context ...string) {
+	c.sendStandardReply("FAIL", command, code, context, description)
+}
+
+func (c *Client) sendWarn(command, code string, description string, context ...string) {
+	c.sendStandardReply("WARN", command, code, context, description)
+}
+
+func (c *Client) sendNote(command, code string, description string, context ...string) {
+	c.sendStandardReply("NOTE", command, code, context, description)
 }

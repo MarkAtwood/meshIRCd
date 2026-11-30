@@ -15,6 +15,7 @@ import (
 	"encoding/pem"
 	"flag"
 	"fmt"
+	"io"
 	"log"
 	"math/big"
 	"net"
@@ -35,6 +36,10 @@ const (
 	maxNickLen      = 30
 	maxChannelLen   = 50
 	maxLineLen      = 512
+	// maxClientTagsLen is the most a client may send ahead of the 512-octet
+	// message: the tag section, its '@' and its trailing space
+	// (ircv3-message-tags "Size limit").
+	maxClientTagsLen = 4096
 	maxTargets      = 4
 	maxIdentitySize = 16384 // 16KB limit for identity JSON documents
 )
@@ -46,6 +51,10 @@ const (
 	RPL_CREATED             = "003"
 	RPL_MYINFO              = "004"
 	RPL_ISUPPORT            = "005"
+	ERR_INVALIDCAPCMD       = "410"
+	RPL_INVITELIST          = "336"
+	RPL_ENDOFINVITELIST     = "337"
+	ERR_INPUTTOOLONG        = "417"
 	RPL_UMODEIS             = "221"
 	RPL_WHOISIDENTITY       = "320" // Used for identity in WHOIS
 	RPL_LUSERCLIENT      = "251"
@@ -73,8 +82,8 @@ const (
 	RPL_TOPIC            = "332"
 	RPL_TOPICWHOTIME     = "333"
 	RPL_INVITING         = "341"
-	RPL_INVITELIST       = "346"
-	RPL_ENDOFINVITELIST  = "347"
+	RPL_INVEXLIST        = "346"
+	RPL_ENDOFINVEXLIST   = "347"
 	RPL_EXCEPTLIST       = "348"
 	RPL_ENDOFEXCEPTLIST  = "349"
 	RPL_VERSION          = "351"
@@ -132,7 +141,6 @@ const (
 	RPL_MONLIST        = "732"
 	RPL_ENDOFMONLIST   = "733"
 	ERR_MONLISTFULL    = "734"
-	RPL_METADATAEND    = "762"
 )
 
 // Message represents a parsed IRC message
@@ -140,6 +148,7 @@ type Message struct {
 	Prefix  string
 	Command string
 	Params  []string
+	Tags    map[string]string // IRCv3 tags as the client sent them; nil if none
 }
 
 func (m *Message) Trailing() string {
@@ -207,6 +216,8 @@ type Client struct {
 	did               string      // DID (did:key or did:web) if authenticated
 	identity          string      // Full JSON-LD identity document (set via METADATA)
 	identityVerified  bool        // true only if this server verified the identity proof
+	metadata          map[string]string // draft/metadata-2 user keys other than identity
+	metaSubs          map[string]bool   // draft/metadata-2 subscribed keys
 	sasl              SASLSession // SASL authentication state
 	lastChallengeTime time.Time   // rate limiting for IDENTITY CHALLENGE
 	monitor           map[string]bool // MONITOR list (lowercase nicks)
@@ -229,16 +240,59 @@ func newClient(conn net.Conn, server *Server) *Client {
 		caps:       make(map[string]bool),
 		monitor:       make(map[string]bool),
 		watch:         make(map[string]bool),
-		floodTokens:   10, // start with full bucket
+		floodTokens:   server.floodBurst, // start with full bucket
 		floodLastTime: time.Now(),
 	}
 }
 
 func (c *Client) Prefix() string {
 	c.mu.RLock()
-	nick := c.nick
-	c.mu.RUnlock()
-	return fmt.Sprintf("%s!%s@%s", nick, c.user, c.hostname)
+	defer c.mu.RUnlock()
+	return fmt.Sprintf("%s!%s@%s", c.nick, c.user, c.hostname)
+}
+
+// Realname and Host may change after registration (SETNAME, CHGHOST), so
+// they are read under the lock.
+func (c *Client) Realname() string {
+	c.mu.RLock()
+	defer c.mu.RUnlock()
+	return c.realname
+}
+
+func (c *Client) Host() string {
+	c.mu.RLock()
+	defer c.mu.RUnlock()
+	return c.hostname
+}
+
+// hasCap reports whether c negotiated the capability. caps can change at any
+// time through CAP REQ, and is read from channel goroutines, so it is locked.
+func (c *Client) hasCap(name string) bool {
+	c.mu.RLock()
+	defer c.mu.RUnlock()
+	return c.caps[name]
+}
+
+func (c *Client) setCap(name string, on bool) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	if on {
+		c.caps[name] = true
+	} else {
+		delete(c.caps, name)
+	}
+}
+
+// capList returns the negotiated capabilities, sorted.
+func (c *Client) capList() []string {
+	c.mu.RLock()
+	defer c.mu.RUnlock()
+	out := make([]string, 0, len(c.caps))
+	for k := range c.caps {
+		out = append(out, k)
+	}
+	sort.Strings(out)
+	return out
 }
 
 func (c *Client) Nick() string {
@@ -266,34 +320,28 @@ func (c *Client) DID() string {
 }
 
 func (c *Client) Send(line string) {
-	// Use defer/recover to handle the race between quit check and channel send.
-	// If closeSendChannel runs between our quit check and the send, the send
-	// will panic; we recover and silently drop the message.
-	defer func() {
-		if r := recover(); r != nil {
-			// Channel was closed between quit check and send - message dropped
-		}
-	}()
-
+	// The send is non-blocking and made under the read lock, and the channel
+	// is closed only under the write lock after quit is set, so a send can
+	// never meet a closed channel.
 	c.mu.RLock()
-	quit := c.quit
-	c.mu.RUnlock()
-	if quit {
+	defer c.mu.RUnlock()
+	if c.quit {
 		return
 	}
-	// Non-blocking send to avoid deadlocks
 	select {
 	case c.send <- line:
 	default:
-		// buffer full, drop
-		log.Printf("warning: dropped message to %s (send buffer full)", c.Nick())
+		log.Printf("warning: dropped message to %s (send buffer full)", c.nick)
 	}
 }
 
-// closeSendChannel safely closes the send channel exactly once
+// closeSendChannel marks c as quit and closes its send channel, once.
 func (c *Client) closeSendChannel() {
 	c.sendOnce.Do(func() {
+		c.mu.Lock()
+		c.quit = true
 		close(c.send)
+		c.mu.Unlock()
 	})
 }
 
@@ -323,17 +371,26 @@ func (c *Client) SendFrom(prefix, cmd string, params ...string) {
 
 func (c *Client) readLoop() {
 	defer c.server.removeClient(c)
-	scanner := bufio.NewScanner(c.conn)
-	scanner.Buffer(make([]byte, maxLineLen), maxLineLen)
+	r := bufio.NewReaderSize(c.conn, maxClientTagsLen+maxLineLen)
 
-	for scanner.Scan() {
-		line := scanner.Text()
+	for {
+		line, tooLong, err := readIRCLine(r)
+		if err != nil {
+			if err != io.EOF {
+				log.Printf("read error from %s: %v", c.Nick(), err)
+			}
+			return
+		}
+		if tooLong {
+			c.SendNumeric(ERR_INPUTTOOLONG, ":Input line was too long")
+			continue
+		}
 		if parsed := ParseMessageWithTags(line); parsed != nil {
 			// ponytail: token bucket flood control, 5 msg/sec burst 10
 			now := time.Now()
-			c.floodTokens += now.Sub(c.floodLastTime).Seconds() * 5.0
-			if c.floodTokens > 10 {
-				c.floodTokens = 10
+			c.floodTokens += now.Sub(c.floodLastTime).Seconds() * c.server.floodRate
+			if c.floodTokens > c.server.floodBurst {
+				c.floodTokens = c.server.floodBurst
 			}
 			c.floodLastTime = now
 			if c.floodTokens < 1 {
@@ -347,10 +404,48 @@ func (c *Client) readLoop() {
 			c.server.handleMessageWithTags(c, parsed)
 		}
 	}
-	// Log read errors for debugging (distinguishes clean disconnect from network failure)
-	if err := scanner.Err(); err != nil {
-		log.Printf("read error from %s: %v", c.Nick(), err)
+}
+
+// readIRCLine reads one line ending in LF (a preceding CR is dropped). A line
+// whose tag section exceeds maxClientTagsLen, or whose message part exceeds
+// maxLineLen, is read to its end and reported as tooLong, so the connection
+// survives it.
+func readIRCLine(r *bufio.Reader) (line string, tooLong bool, err error) {
+	var buf []byte
+	for {
+		chunk, e := r.ReadSlice('\n')
+		if len(buf)+len(chunk) <= maxClientTagsLen+maxLineLen+2 {
+			buf = append(buf, chunk...)
+		} else {
+			tooLong = true
+		}
+		if e == bufio.ErrBufferFull {
+			continue
+		}
+		if e != nil {
+			if e == io.EOF && len(buf) > 0 && !tooLong {
+				break // a last line without a terminator
+			}
+			return "", false, e
+		}
+		break
 	}
+	if tooLong {
+		return "", true, nil
+	}
+	line = strings.TrimRight(string(buf), "\r\n")
+	msg := line
+	if strings.HasPrefix(line, "@") {
+		sp := strings.IndexByte(line, ' ')
+		if sp < 0 || sp+1 > maxClientTagsLen {
+			return "", sp >= 0 || len(line) > maxClientTagsLen, nil
+		}
+		msg = line[sp+1:]
+	}
+	if len(msg)+2 > maxLineLen {
+		return "", true, nil
+	}
+	return line, false, nil
 }
 
 func (c *Client) writeLoop() {
@@ -384,13 +479,14 @@ type evQuit struct {
 }
 
 type evMessage struct {
-	client   *Client
-	text     string
-	isNotice bool
-	msgID    string // IRCv3 message ID
-	time     string // IRCv3 server-time
-	account  string // sender account
-	did      string // sender DID
+	client     *Client
+	cmd        string // PRIVMSG, NOTICE or TAGMSG
+	text       string // empty for TAGMSG
+	clientTags map[string]string
+	msgID      string // IRCv3 message ID
+	time       string // IRCv3 server-time
+	account    string // sender account
+	did        string // sender DID
 }
 
 type evMode struct {
@@ -440,10 +536,19 @@ type evMemberModes struct {
 	reply  chan string // modes or "" if not a member
 }
 
-type evAwayNotify struct {
-	client  *Client
-	awayMsg string // empty string means user is no longer away
+// evMembers asks a channel for its local members.
+type evMembers struct {
+	reply chan []*Client
 }
+
+func (ev evMembers) handle(ch *Channel) {
+	out := make([]*Client, 0, len(ch.members))
+	for m := range ch.members {
+		out = append(out, m)
+	}
+	ev.reply <- out
+}
+
 
 // Channel represents an IRC channel with its own goroutine
 type Channel struct {
@@ -543,6 +648,73 @@ func (ch *Channel) broadcast(line string, exclude *Client) {
 	}
 }
 
+// commonMembers returns every local client that shares a channel with c,
+// each once, excluding c. Each channel is asked on its own goroutine.
+func (s *Server) commonMembers(c *Client) []*Client {
+	c.mu.RLock()
+	chans := make([]*Channel, 0, len(c.channels))
+	for _, ch := range c.channels {
+		chans = append(chans, ch)
+	}
+	c.mu.RUnlock()
+
+	seen := map[*Client]bool{c: true}
+	var out []*Client
+	for _, ch := range chans {
+		reply := make(chan []*Client, 1)
+		if !ch.sendChanEventWithTimeout(evMembers{reply: reply}, 2*time.Second) {
+			continue
+		}
+		select {
+		case ms := <-reply:
+			for _, m := range ms {
+				if !seen[m] {
+					seen[m] = true
+					out = append(out, m)
+				}
+			}
+		case <-time.After(2 * time.Second):
+			log.Printf("warning: member list timeout for channel %s", ch.name)
+		}
+	}
+	return out
+}
+
+// notifyCommon sends line to each client sharing a channel with c that
+// negotiated capName, or to all of them when capName is "". With self, c
+// gets it too when it negotiated capName.
+func (s *Server) notifyCommon(c *Client, capName, line string, self bool) {
+	for _, m := range s.commonMembers(c) {
+		if capName == "" || m.hasCap(capName) {
+			m.Send(line)
+		}
+	}
+	if self && (capName == "" || c.hasCap(capName)) {
+		c.Send(line)
+	}
+}
+
+// accountChanged tells clients sharing a channel with c, that negotiated
+// account-notify, c's account ("*" when logged out).
+func (s *Server) accountChanged(c *Client) {
+	acct := c.Account()
+	if acct == "" {
+		acct = "*"
+	}
+	s.notifyCommon(c, "account-notify", fmt.Sprintf(":%s ACCOUNT %s", c.Prefix(), acct), false)
+}
+
+// inChannel reports whether c is in the named channel, from c's own side, so
+// it is safe off the channel's goroutine (unlike Channel.isMember).
+func (c *Client) inChannel(name string) bool {
+	c.mu.RLock()
+	defer c.mu.RUnlock()
+	_, ok := c.channels[strings.ToLower(name)]
+	return ok
+}
+
+// isMember, isOp and isVoice read ch.members, so they may be called only on
+// the channel's own goroutine (from an event handler).
 func (ch *Channel) isMember(c *Client) bool {
 	_, ok := ch.members[c]
 	return ok
@@ -617,14 +789,14 @@ func (ev evJoin) handle(ch *Channel) {
 
 	for member := range ch.members {
 		var joinMsg string
-		if member.caps["extended-join"] {
+		if member.hasCap("extended-join") {
 			// extended-join: JOIN #channel account :realname
-			joinMsg = fmt.Sprintf(":%s JOIN %s %s :%s", c.Prefix(), ch.name, account, c.realname)
+			joinMsg = fmt.Sprintf(":%s JOIN %s %s :%s", c.Prefix(), ch.name, account, c.Realname())
 		} else {
 			joinMsg = fmt.Sprintf(":%s JOIN %s", c.Prefix(), ch.name)
 		}
 		// Add DID tag for clients with identity cap
-		if member.caps["identity"] && did != "" {
+		if member.hasCap("identity") && did != "" {
 			joinMsg = fmt.Sprintf("@did=%s %s", escapeTagValue(did), joinMsg)
 		}
 		member.Send(joinMsg)
@@ -636,9 +808,16 @@ func (ev evJoin) handle(ch *Channel) {
 		c.SendNumeric(RPL_TOPICWHOTIME, fmt.Sprintf("%s %s %d", ch.name, ch.topicWho, ch.topicTime.Unix()))
 	}
 
+	// draft/read-marker: the marker comes after JOIN and before 366
+	if c.hasCap("draft/read-marker") {
+		c.Send(ch.server.markReadLine(c, ch.name))
+	}
+
 	// send names
 	ev2 := evNames{client: c}
 	ev2.handle(ch)
+
+	ch.server.metadataOnJoin(ch, c)
 
 	// Broadcast Join to federation
 	if ch.server.federation != nil {
@@ -696,43 +875,67 @@ func (ev evQuit) handle(ch *Channel) {
 
 func (ev evMessage) handle(ch *Channel) {
 	c := ev.client
-	cmd := "PRIVMSG"
-	if ev.isNotice {
-		cmd = "NOTICE"
-	}
+	quiet := ev.cmd != "PRIVMSG" // NOTICE and TAGMSG are never answered with an error
 
 	// check if can send
 	if ch.modes['n'] && !ch.isMember(c) {
-		if !ev.isNotice {
+		if !quiet {
 			c.SendNumeric(ERR_CANNOTSENDTOCHAN, fmt.Sprintf("%s :Cannot send to channel", ch.name))
 		}
 		return
 	}
 	if ch.modes['m'] && !ch.isVoice(c) {
-		if !ev.isNotice {
+		if !quiet {
 			c.SendNumeric(ERR_CANNOTSENDTOCHAN, fmt.Sprintf("%s :Cannot send to channel (+m)", ch.name))
 		}
 		return
 	}
 
-	// Broadcast with IRCv3 tags to each member
-	baseLine := fmt.Sprintf(":%s %s %s :%s", c.Prefix(), cmd, ch.name, ev.text)
+	line := messageLine(c.Prefix(), ev.cmd, ch.name, ev.text)
 	for member := range ch.members {
-		if member == c {
-			continue // sender handled separately via echo-message
+		if member == c && !c.hasCap("echo-message") {
+			continue
 		}
-		tags := ch.server.buildMsgTags(member, ev.msgID, ev.time, ev.account, ev.did)
-		ch.server.ircv3.SendWithTags(member, tags, baseLine)
+		if ev.cmd == "TAGMSG" && !member.hasCap("message-tags") {
+			continue
+		}
+		tags := ch.server.buildMsgTags(member, ev.msgID, ev.time, ev.account, ev.did, ev.clientTags)
+		ch.server.ircv3.SendWithTags(member, tags, line)
 	}
+
+	if ev.cmd == "TAGMSG" {
+		return // client tags are not federated or kept in history
+	}
+
+	ch.server.history.StoreChannelMessage(StoredMessage{
+		sender:  c,
+		MsgID:   ev.msgID,
+		Time:    time.Now(),
+		Prefix:  c.Prefix(),
+		Account: ev.account,
+		DID:     ev.did,
+		Command: ev.cmd,
+		Target:  ch.name,
+		Text:    ev.text,
+	})
 
 	// Broadcast to federation
 	if ch.server.federation != nil {
-		if ev.isNotice {
+		if ev.cmd == "NOTICE" {
 			ch.server.federation.BroadcastNotice(c, MakeChannelURN(ch.name), "", ev.text)
 		} else {
 			ch.server.federation.BroadcastChannelMessage(c, ch.name, ev.text)
 		}
 	}
+}
+
+// messageLine formats a PRIVMSG/NOTICE (with its text as the trailing
+// parameter) or a TAGMSG (with none).
+func messageLine(prefix, cmd, target, text string) string {
+	if cmd == "TAGMSG" {
+		return fmt.Sprintf(":%s TAGMSG %s", prefix, target)
+	}
+	return fmt.Sprintf(":%s %s %s :%s", prefix, cmd, target, text)
 }
 
 func (ev evMode) handle(ch *Channel) {
@@ -802,7 +1005,7 @@ func (ev evMode) handle(ch *Channel) {
 				c.SendNumeric(RPL_ENDOFEXCEPTLIST, fmt.Sprintf("%s :End of channel exception list", ch.name))
 			case 'I':
 				// Invite exception list not implemented yet, just send end
-				c.SendNumeric(RPL_ENDOFINVITELIST, fmt.Sprintf("%s :End of channel invite list", ch.name))
+				c.SendNumeric(RPL_ENDOFINVEXLIST, fmt.Sprintf("%s :End of channel invite list", ch.name))
 			}
 		}
 		return
@@ -896,7 +1099,7 @@ func (ev evMode) handle(ch *Channel) {
 				limit, err := strconv.Atoi(params[paramIdx])
 				paramIdx++
 				if err != nil || limit <= 0 {
-					c.Send(fmt.Sprintf(":%s FAIL MODE INVALID_VALUE l :Invalid limit value", ch.server.name))
+					c.sendFail("MODE", "INVALID_VALUE", "Invalid limit value", "l")
 					continue
 				}
 				ch.limit = limit
@@ -1050,6 +1253,19 @@ func (ev evInvite) handle(ch *Channel) {
 	c.SendNumeric(RPL_INVITING, fmt.Sprintf("%s %s", ev.target.Nick(), ch.name))
 	ev.target.SendFrom(c.Prefix(), "INVITE", ev.target.Nick(), ch.name)
 
+	// invite-notify: the other members see it, only the ops when +i, since
+	// on an invite-only channel an invite is an op's business.
+	line := fmt.Sprintf(":%s INVITE %s %s", c.Prefix(), ev.target.Nick(), ch.name)
+	for m := range ch.members {
+		if m == c || m == ev.target || !m.hasCap("invite-notify") {
+			continue
+		}
+		if ch.modes['i'] && !ch.isOp(m) {
+			continue
+		}
+		m.Send(line)
+	}
+
 	if away := ev.target.Away(); away != "" {
 		c.SendNumeric(RPL_AWAY, fmt.Sprintf("%s :%s", ev.target.Nick(), away))
 	}
@@ -1057,21 +1273,60 @@ func (ev evInvite) handle(ch *Channel) {
 
 func (ev evNames) handle(ch *Channel) {
 	c := ev.client
+	multi := c.hasCap("multi-prefix")
+	userhost := c.hasCap("userhost-in-names")
 
 	var names []string
 	for member, modes := range ch.members {
-		prefix := ""
-		if strings.Contains(modes, "o") {
-			prefix = "@"
-		} else if strings.Contains(modes, "v") {
-			prefix = "+"
+		entry := member.Nick()
+		if userhost {
+			entry = member.Prefix()
 		}
-		names = append(names, prefix+member.Nick())
+		names = append(names, memberPrefix(modes, multi)+entry)
 	}
-
 	sort.Strings(names)
-	c.SendNumeric(RPL_NAMREPLY, fmt.Sprintf("= %s :%s", ch.name, strings.Join(names, " ")))
+
+	// The channel's symbol: "@" secret, "*" private, "=" public.
+	sym := "="
+	if ch.modes['s'] {
+		sym = "@"
+	} else if ch.modes['p'] {
+		sym = "*"
+	}
+	// Split so each 353 stays inside 512 octets with the server prefix,
+	// numeric, nick, symbol and channel ahead of the list.
+	room := maxLineLen - 2 - len(ch.server.name) - len(c.Nick()) - len(ch.name) - 16
+	line := ""
+	for _, n := range names {
+		if line != "" && len(line)+1+len(n) > room {
+			c.SendNumeric(RPL_NAMREPLY, fmt.Sprintf("%s %s :%s", sym, ch.name, line))
+			line = ""
+		}
+		if line != "" {
+			line += " "
+		}
+		line += n
+	}
+	if line != "" {
+		c.SendNumeric(RPL_NAMREPLY, fmt.Sprintf("%s %s :%s", sym, ch.name, line))
+	}
 	c.SendNumeric(RPL_ENDOFNAMES, fmt.Sprintf("%s :End of NAMES list", ch.name))
+}
+
+// memberPrefix is a member's NAMES/WHO prefix: the highest of @ and +, or
+// every one held when the client negotiated multi-prefix.
+func memberPrefix(modes string, multi bool) string {
+	p := ""
+	if strings.Contains(modes, "o") {
+		p += "@"
+	}
+	if strings.Contains(modes, "v") {
+		p += "+"
+	}
+	if !multi && len(p) > 1 {
+		p = p[:1]
+	}
+	return p
 }
 
 func (ev evWho) handle(ch *Channel) {
@@ -1082,13 +1337,9 @@ func (ev evWho) handle(ch *Channel) {
 		if member.Away() != "" {
 			flags = "G"
 		}
-		if strings.Contains(modes, "o") {
-			flags += "@"
-		} else if strings.Contains(modes, "v") {
-			flags += "+"
-		}
+		flags += memberPrefix(modes, c.hasCap("multi-prefix"))
 		c.SendNumeric(RPL_WHOREPLY, fmt.Sprintf("%s %s %s %s %s %s :0 %s",
-			ch.name, member.user, member.hostname, ch.server.name, member.Nick(), flags, member.realname))
+			ch.name, member.user, member.Host(), ch.server.name, member.Nick(), flags, member.Realname()))
 	}
 	c.SendNumeric(RPL_ENDOFWHO, fmt.Sprintf("%s :End of WHO list", ch.name))
 }
@@ -1102,9 +1353,6 @@ func (ev evNickChange) handle(ch *Channel) {
 		ch.invites[newLower] = true
 	}
 
-	// broadcast nick change to channel members
-	msg := fmt.Sprintf(":%s!%s@%s NICK %s", ev.oldNick, ev.client.user, ev.client.hostname, ev.newNick)
-	ch.broadcast(msg, ev.client)
 }
 
 func (ev evListInfo) handle(ch *Channel) {
@@ -1115,14 +1363,6 @@ func (ev evMemberModes) handle(ch *Channel) {
 	ev.reply <- ch.members[ev.target] // "" if not present
 }
 
-func (ev evAwayNotify) handle(ch *Channel) {
-	awayMsg := fmt.Sprintf(":%s AWAY :%s", ev.client.Prefix(), ev.awayMsg)
-	for member := range ch.members {
-		if member != ev.client && member.caps["away-notify"] {
-			member.Send(awayMsg)
-		}
-	}
-}
 
 func (ev evShutdown) handle(ch *Channel) {
 	// channel is being destroyed, nothing to do
@@ -1194,12 +1434,16 @@ type Server struct {
 	password    string
 	operPass    string
 	mu          sync.RWMutex
-	caps        map[string]bool
+	caps        map[string]string // offered capability -> CAP LS 302 value
 	ircv3       *IRCv3Handler
 	history     *ChatHistoryStore
 	chathistory *ChatHistoryHandler
 	federation  *FederationManager
 	challenges  *ChallengeStore // pending identity challenges
+	readMarkers *ReadMarkers
+	chanMeta    *ChannelMetadata
+	floodRate   float64         // lines/sec refilled per client; floodBurst caps the bucket
+	floodBurst  float64
 }
 
 func newServer(name, network, password, operPass string) *Server {
@@ -1211,29 +1455,38 @@ func newServer(name, network, password, operPass string) *Server {
 		channels: make(map[string]*Channel),
 		password: password,
 		operPass: operPass,
-		caps: map[string]bool{
-			"multi-prefix":      true,
-			"away-notify":       true,
-			"account-notify":    true,
-			"account-tag":       true,
-			"extended-join":     true,
-			"server-time":       true,
-			"message-tags":      true,
-			"message-ids":       true,
-			"batch":             true,
-			"cap-notify":        true,
-			"echo-message":      true,
-			"labeled-response":  true,
-			"sasl":              true, // value will be shown as EXTERNAL,PLAIN in CAP LS
-			"draft/chathistory": true,
-			"chghost":           true,
-			"setname":           true,
-			"invite-notify":     true,
-			"identity":          true,
-			"metadata":          true,
+		// Every capability offered, with its CAP LS 302 value. A capability
+		// belongs here only once the server honours it: one advertised and
+		// not honoured is worse than one absent.
+		caps: map[string]string{
+			"account-tag":       "",
+			"away-notify":       "",
+			"batch":             "",
+			"cap-notify":        "", // the offer never changes at runtime, so there is nothing to notify
+			"draft/chathistory": "",
+			"draft/message-redaction": "",
+			"draft/read-marker": "",
+			"draft/metadata-2":  metadataCapValue,
+			"echo-message":      "",
+			"extended-join":     "",
+			"identity":          "",
+			"invite-notify":     "",
+			"account-notify":    "",
+			"message-ids":       "",
+			"message-tags":      "",
+			"multi-prefix":      "",
+			"sasl":              "EXTERNAL,PLAIN",
+			"server-time":       "",
+			"setname":           "",
+			"standard-replies":  "",
+			"userhost-in-names": "",
 		},
 		history:    newChatHistoryStore(),
 		challenges: newChallengeStore(),
+		readMarkers: newReadMarkers(),
+		chanMeta:    newChannelMetadata(),
+		floodRate:  5,
+		floodBurst: 10,
 	}
 	s.ircv3 = newIRCv3Handler(s)
 	s.chathistory = newChatHistoryHandler(s, s.history, s.ircv3)
@@ -1268,6 +1521,7 @@ func (s *Server) removeChannel(ch *Channel) {
 	s.mu.Lock()
 	delete(s.channels, strings.ToLower(ch.name))
 	s.mu.Unlock()
+	s.chanMeta.drop(ch.name)
 
 	// Send shutdown via goroutine to avoid deadlock when called from within
 	// the channel's own event handler (e.g., evPart/evQuit when last member leaves).
@@ -1295,6 +1549,7 @@ func (s *Server) removeClient(c *Client) {
 
 	// Clear pending identity challenge to prevent memory leak (ircd-wjir.1/ircd-pycg.2)
 	s.challenges.Clear(c)
+	s.readMarkers.forget(c)
 
 	// Broadcast UserOffline to federation before removing from server state
 	if s.federation != nil && nick != "" {
@@ -1336,6 +1591,7 @@ func (s *Server) handleMessageWithTags(c *Client, parsed *ParsedIRCMessage) {
 	label := s.ircv3.HandleLabeledRequest(c, parsed.Tags)
 
 	// Handle the message
+	parsed.Message.Tags = parsed.Tags
 	s.handleMessage(c, parsed.Message)
 
 	// Clear label after handling
@@ -1382,9 +1638,11 @@ func (s *Server) handleMessage(c *Client, msg *Message) {
 	case "PART":
 		s.handlePART(c, msg)
 	case "PRIVMSG":
-		s.handlePRIVMSG(c, msg, false)
+		s.handlePRIVMSG(c, msg, "PRIVMSG")
 	case "NOTICE":
-		s.handlePRIVMSG(c, msg, true)
+		s.handlePRIVMSG(c, msg, "NOTICE")
+	case "TAGMSG":
+		s.handlePRIVMSG(c, msg, "TAGMSG")
 	case "MODE":
 		s.handleMODE(c, msg)
 	case "TOPIC":
@@ -1403,6 +1661,12 @@ func (s *Server) handleMessage(c *Client, msg *Message) {
 		s.handleWHOIS(c, msg)
 	case "AWAY":
 		s.handleAWAY(c, msg)
+	case "SETNAME":
+		s.handleSETNAME(c, msg)
+	case "REDACT":
+		s.handleREDACT(c, msg)
+	case "MARKREAD":
+		s.handleMARKREAD(c, msg)
 	case "ISON":
 		s.handleISON(c, msg)
 	case "USERHOST":
@@ -1434,65 +1698,107 @@ func (s *Server) handleMessage(c *Client, msg *Message) {
 	}
 }
 
+// capLSChunk bounds the capability list on one CAP LS line, so the whole
+// line stays inside 512 octets with the prefix, nick and the "*" marker.
+const capLSChunk = 400
+
 func (s *Server) handleCAP(c *Client, msg *Message) {
 	if len(msg.Params) == 0 {
 		c.SendNumeric(ERR_NEEDMOREPARAMS, "CAP :Not enough parameters")
 		return
 	}
+	nick := c.Nick()
+	if nick == "" {
+		nick = "*"
+	}
 
 	subcmd := strings.ToUpper(msg.Params[0])
 	switch subcmd {
 	case "LS":
-		c.capNeg = true
+		if !c.registered {
+			c.capNeg = true
+		}
+		version := 0
+		if len(msg.Params) > 1 {
+			version, _ = strconv.Atoi(msg.Params[1])
+		}
+		if version >= 302 {
+			// cap-notify is implicitly enabled for a 302 client.
+			c.setCap("cap-notify", true)
+		}
 		var caps []string
-		for cap := range s.caps {
-			// SASL includes available mechanisms
-			if cap == "sasl" {
-				caps = append(caps, "sasl=EXTERNAL,PLAIN")
+		for name, value := range s.caps {
+			if version >= 302 && value != "" {
+				caps = append(caps, name+"="+value)
 			} else {
-				caps = append(caps, cap)
+				caps = append(caps, name)
 			}
 		}
 		sort.Strings(caps)
-		c.Send(fmt.Sprintf(":%s CAP * LS :%s", s.name, strings.Join(caps, " ")))
+		s.sendCapList(c, nick, "LS", caps, version >= 302)
+
+	case "LIST":
+		s.sendCapList(c, nick, "LIST", c.capList(), true)
 
 	case "REQ":
 		if len(msg.Params) < 2 {
+			c.SendNumeric(ERR_NEEDMOREPARAMS, "CAP :Not enough parameters")
 			return
 		}
-		requested := strings.Fields(msg.Trailing())
-		var ack, nak []string
-		for _, cap := range requested {
-			remove := strings.HasPrefix(cap, "-")
-			capName := strings.TrimPrefix(cap, "-")
-			if s.caps[capName] {
-				if remove {
-					delete(c.caps, capName)
-				} else {
-					c.caps[capName] = true
-				}
-				ack = append(ack, cap)
-			} else {
-				nak = append(nak, cap)
+		if !c.registered {
+			c.capNeg = true
+		}
+		requested := strings.Fields(msg.Params[len(msg.Params)-1])
+		// A request is atomic: one unknown capability refuses the whole set.
+		for _, cp := range requested {
+			if _, ok := s.caps[strings.TrimPrefix(cp, "-")]; !ok || cp == "-" {
+				c.Send(fmt.Sprintf(":%s CAP %s NAK :%s", s.name, nick, msg.Params[len(msg.Params)-1]))
+				return
 			}
 		}
-		if len(ack) > 0 {
-			c.Send(fmt.Sprintf(":%s CAP * ACK :%s", s.name, strings.Join(ack, " ")))
+		for _, cp := range requested {
+			if strings.HasPrefix(cp, "-") {
+				c.setCap(cp[1:], false)
+			} else {
+				c.setCap(cp, true)
+			}
 		}
-		if len(nak) > 0 {
-			c.Send(fmt.Sprintf(":%s CAP * NAK :%s", s.name, strings.Join(nak, " ")))
-		}
+		c.Send(fmt.Sprintf(":%s CAP %s ACK :%s", s.name, nick, strings.Join(requested, " ")))
 
 	case "END":
+		if c.registered {
+			return
+		}
 		c.capNeg = false
 		s.tryRegister(c)
 
-	case "LIST":
-		var caps []string
-		for cap := range c.caps {
-			caps = append(caps, cap)
+	default:
+		c.SendNumeric(ERR_INVALIDCAPCMD, fmt.Sprintf("%s :Invalid CAP subcommand", msg.Params[0]))
+	}
+}
+
+// sendCapList writes caps as one or more CAP lines; with multiline (302) every
+// line but the last carries the "*" continuation marker.
+func (s *Server) sendCapList(c *Client, nick, sub string, caps []string, multiline bool) {
+	var lines []string
+	cur := ""
+	for _, cp := range caps {
+		if cur != "" && len(cur)+1+len(cp) > capLSChunk && multiline {
+			lines = append(lines, cur)
+			cur = ""
 		}
-		c.Send(fmt.Sprintf(":%s CAP * LIST :%s", s.name, strings.Join(caps, " ")))
+		if cur != "" {
+			cur += " "
+		}
+		cur += cp
+	}
+	lines = append(lines, cur)
+	for i, l := range lines {
+		if i < len(lines)-1 {
+			c.Send(fmt.Sprintf(":%s CAP %s %s * :%s", s.name, nick, sub, l))
+		} else {
+			c.Send(fmt.Sprintf(":%s CAP %s %s :%s", s.name, nick, sub, l))
+		}
 	}
 }
 
@@ -1551,8 +1857,8 @@ func (s *Server) handleNICK(c *Client, msg *Message) {
 	c.mu.RUnlock()
 
 	if c.registered && oldNick != nick {
-		// notify client
-		c.Send(fmt.Sprintf(":%s!%s@%s NICK %s", oldNick, c.user, c.hostname, nick))
+		// notify the client and everyone sharing a channel, once each
+		s.notifyCommon(c, "", fmt.Sprintf(":%s!%s@%s NICK %s", oldNick, c.user, c.Host(), nick), true)
 
 		// notify all channels - log drops for critical NICK events
 		for _, ch := range chans {
@@ -1585,7 +1891,9 @@ func (s *Server) handleUSER(c *Client, msg *Message) {
 	}
 
 	c.user = msg.Params[0]
+	c.mu.Lock()
 	c.realname = msg.Trailing()
+	c.mu.Unlock()
 
 	// check password with constant-time comparison
 	if s.password != "" && subtle.ConstantTimeCompare([]byte(c.pass), []byte(s.password)) != 1 {
@@ -1607,13 +1915,20 @@ func (s *Server) tryRegister(c *Client) {
 	}
 
 	c.registered = true
+	s.completeRegistration(c)
+}
+
+// completeRegistration sends the welcome burst and announces a newly
+// registered client. Every way in (TCP, Tor, SSH) ends here.
+func (s *Server) completeRegistration(c *Client) {
 	c.SendNumeric(RPL_WELCOME, fmt.Sprintf(":Welcome to the %s IRC Network %s", s.network, c.Prefix()))
 	c.SendNumeric(RPL_YOURHOST, fmt.Sprintf(":Your host is %s, running version %s", s.name, serverVersion))
 	c.SendNumeric(RPL_CREATED, fmt.Sprintf(":This server was created %s", s.created.Format(time.RFC1123)))
 	c.SendNumeric(RPL_MYINFO, fmt.Sprintf("%s %s iowrs biklmnopstv bklov", s.name, serverVersion))
-	c.SendNumeric(RPL_ISUPPORT, "CASEMAPPING=ascii CHANTYPES=# CHANMODES=b,k,l,imnpst NICKLEN=30 CHANNELLEN=50 TOPICLEN=390 PREFIX=(ov)@+ MONITOR=100 WATCH=100 NETWORK="+s.network+" CHATHISTORY=500 :are supported by this server")
+	s.sendISupport(c)
 	s.handleLUSERS(c)
 	s.sendMOTD(c)
+	s.metadataOnRegister(c)
 
 	// Broadcast UserOnline to federation
 	if s.federation != nil {
@@ -1625,6 +1940,41 @@ func (s *Server) tryRegister(c *Client) {
 
 	// Auto-join default channel
 	s.handleJOIN(c, &Message{Command: "JOIN", Params: []string{"##"}})
+}
+
+// isupportTokens is the 005 offer. Each value must be what the server
+// enforces.
+func (s *Server) isupportTokens() []string {
+	return []string{
+		"CASEMAPPING=ascii",
+		"CHANTYPES=#",
+		"CHANMODES=b,k,l,imnpst",
+		"NICKLEN=30",
+		"CHANNELLEN=50",
+		"TOPICLEN=390",
+		"PREFIX=(ov)@+",
+		"MONITOR=100",
+		"WATCH=100",
+		"NETWORK=" + s.network,
+		fmt.Sprintf("CHATHISTORY=%d", MaxHistoryRequestSize),
+		"MSGREFTYPES=timestamp,msgid",
+		fmt.Sprintf("LINELEN=%d", maxLineLen),
+		fmt.Sprintf("NAMELEN=%d", maxRealnameLen),
+		fmt.Sprintf("TARGMAX=PRIVMSG:%d,NOTICE:%d,KICK:1,WHOIS:1,JOIN:,PART:", maxTargets, maxTargets),
+	}
+}
+
+// sendISupport writes the 005 tokens, at most 13 to a line as Modern advises.
+func (s *Server) sendISupport(c *Client) {
+	toks := s.isupportTokens()
+	for len(toks) > 0 {
+		n := len(toks)
+		if n > 13 {
+			n = 13
+		}
+		c.SendNumeric(RPL_ISUPPORT, strings.Join(toks[:n], " ")+" :are supported by this server")
+		toks = toks[n:]
+	}
 }
 
 // notifyWatchers sends MONITOR/WATCH notifications when a user comes online or goes offline
@@ -1658,9 +2008,9 @@ func (s *Server) notifyWatchers(target *Client, online bool) {
 		if inWatch {
 			target.mu.RLock()
 			if online {
-				c.SendNumeric(RPL_LOGON, fmt.Sprintf("%s %s %s %d :logged on", targetNick, target.user, target.hostname, target.signon.Unix()))
+				c.SendNumeric(RPL_LOGON, fmt.Sprintf("%s %s %s %d :logged on", targetNick, target.user, target.Host(), target.signon.Unix()))
 			} else {
-				c.SendNumeric(RPL_LOGOFF, fmt.Sprintf("%s %s %s %d :logged off", targetNick, target.user, target.hostname, target.signon.Unix()))
+				c.SendNumeric(RPL_LOGOFF, fmt.Sprintf("%s %s %s %d :logged off", targetNick, target.user, target.Host(), target.signon.Unix()))
 			}
 			target.mu.RUnlock()
 		}
@@ -1735,7 +2085,7 @@ func (s *Server) handleQUIT(c *Client, msg *Message) {
 		}
 	}
 
-	c.Send(fmt.Sprintf("ERROR :Closing Link: %s (%s)", c.hostname, reason))
+	c.Send(fmt.Sprintf("ERROR :Closing Link: %s (%s)", c.Host(), reason))
 	s.removeClient(c)
 }
 
@@ -1807,27 +2157,72 @@ func (s *Server) handlePART(c *Client, msg *Message) {
 	}
 }
 
-func (s *Server) handlePRIVMSG(c *Client, msg *Message, isNotice bool) {
-	cmd := "PRIVMSG"
-	if isNotice {
-		cmd = "NOTICE"
+// clientOnlyTags returns the client-only tags ("+"-prefixed) of a message,
+// which are relayed to recipients that negotiated message-tags. Every other
+// tag a client sends is the server's to set, and is dropped.
+func clientOnlyTags(tags map[string]string) map[string]string {
+	var out map[string]string
+	for k, v := range tags {
+		if len(k) < 2 || k[0] != '+' || !validTagKey(k[1:]) {
+			continue
+		}
+		if out == nil {
+			out = make(map[string]string)
+		}
+		out[k] = v
 	}
+	return out
+}
+
+// validTagKey reports whether k is a tag key without its client prefix:
+// an optional vendor and "/", then letters, digits and hyphens.
+func validTagKey(k string) bool {
+	if k == "" {
+		return false
+	}
+	name := k
+	if i := strings.LastIndexByte(k, '/'); i >= 0 {
+		if i == 0 || i == len(k)-1 {
+			return false
+		}
+		name = k[i+1:]
+	}
+	for _, r := range name {
+		if !(r >= 'a' && r <= 'z' || r >= 'A' && r <= 'Z' || r >= '0' && r <= '9' || r == '-') {
+			return false
+		}
+	}
+	return true
+}
+
+// handlePRIVMSG handles PRIVMSG, NOTICE and TAGMSG, which differ only in
+// whether text is carried and whether errors are reported.
+func (s *Server) handlePRIVMSG(c *Client, msg *Message, cmd string) {
+	quiet := cmd != "PRIVMSG"
+	isTag := cmd == "TAGMSG"
 
 	if len(msg.Params) == 0 {
-		if !isNotice {
+		if !quiet {
 			c.SendNumeric(ERR_NORECIPIENT, fmt.Sprintf(":No recipient given (%s)", cmd))
 		}
 		return
 	}
-	if len(msg.Params) < 2 {
-		if !isNotice {
+	if !isTag && len(msg.Params) < 2 {
+		if !quiet {
 			c.SendNumeric(ERR_NOTEXTTOSEND, ":No text to send")
 		}
 		return
 	}
 
 	targets := strings.Split(msg.Params[0], ",")
-	text := msg.Trailing()
+	text := ""
+	if !isTag {
+		text = msg.Trailing()
+	}
+	clientTags := clientOnlyTags(msg.Tags)
+	if isTag && len(clientTags) == 0 {
+		return // a TAGMSG with nothing to carry
+	}
 
 	if len(targets) > maxTargets {
 		c.SendNumeric(ERR_TOOMANYTARGETS, fmt.Sprintf("%s :Too many targets", msg.Params[0]))
@@ -1843,92 +2238,70 @@ func (s *Server) handlePRIVMSG(c *Client, msg *Message, isNotice bool) {
 	did := c.did
 	c.mu.RUnlock()
 
+	echo := func(target string) {
+		if c.hasCap("echo-message") && (!isTag || c.hasCap("message-tags")) {
+			tags := s.buildMsgTags(c, msgID, serverTime, account, did, clientTags)
+			s.ircv3.SendWithTags(c, tags, messageLine(c.Prefix(), cmd, target, text))
+		}
+	}
+
 	for _, target := range targets {
 		if isValidChannel(target) {
 			ch := s.getChannel(target)
 			if ch == nil {
-				if !isNotice {
+				if !quiet {
 					c.SendNumeric(ERR_NOSUCHCHANNEL, fmt.Sprintf("%s :No such channel", target))
 				}
 				continue
 			}
-			// Pass message info through event for channel actor to handle
+			// The channel's goroutine checks the sender may speak, then
+			// delivers, echoes and records, so a refused message is neither
+			// echoed nor kept.
 			ch.trySendChanEvent(evMessage{
-				client:   c,
-				text:     text,
-				isNotice: isNotice,
-				msgID:    msgID,
-				time:     serverTime,
-				account:  account,
-				did:      did,
+				client:     c,
+				cmd:        cmd,
+				text:       text,
+				clientTags: clientTags,
+				msgID:      msgID,
+				time:       serverTime,
+				account:    account,
+				did:        did,
 			})
+			continue
+		}
 
-			// Echo to sender if they have echo-message cap
-			if c.caps["echo-message"] {
-				tags := s.buildMsgTags(c, msgID, serverTime, account, did)
-				line := fmt.Sprintf(":%s %s %s :%s", c.Prefix(), cmd, target, text)
-				s.ircv3.SendWithTags(c, tags, line)
-			}
-
-			// Store in history
-			s.history.StoreChannelMessage(StoredMessage{
-				MsgID:   msgID,
-				Time:    time.Now(),
-				Prefix:  c.Prefix(),
-				Account: account,
-				DID:     did,
-				Command: cmd,
-				Target:  target,
-				Text:    text,
-			})
-		} else {
-			tgt := s.getClient(target)
-			if tgt == nil {
-				// Check if target is a remote user
-				if s.federation != nil {
-					ru := s.federation.GetRemoteUser(target)
-					if ru != nil {
-						// Send via federation
-						if isNotice {
-							s.federation.BroadcastNotice(c, "", ru.URN, text)
-						} else {
-							s.federation.BroadcastPrivateMessage(c, ru.URN, text)
-						}
-
-						// Echo to sender if they have echo-message cap
-						if c.caps["echo-message"] {
-							echoTags := s.buildMsgTags(c, msgID, serverTime, account, did)
-							echoLine := fmt.Sprintf(":%s %s %s :%s", c.Prefix(), cmd, target, text)
-							s.ircv3.SendWithTags(c, echoTags, echoLine)
-						}
-						continue
+		tgt := s.getClient(target)
+		if tgt == nil {
+			if s.federation != nil && !isTag {
+				if ru := s.federation.GetRemoteUser(target); ru != nil {
+					if cmd == "NOTICE" {
+						s.federation.BroadcastNotice(c, "", ru.URN, text)
+					} else {
+						s.federation.BroadcastPrivateMessage(c, ru.URN, text)
 					}
+					echo(target)
+					continue
 				}
-
-				if !isNotice {
-					c.SendNumeric(ERR_NOSUCHNICK, fmt.Sprintf("%s :No such nick/channel", target))
-				}
-				continue
 			}
-
-			if away := tgt.Away(); away != "" && !isNotice {
-				c.SendNumeric(RPL_AWAY, fmt.Sprintf("%s :%s", tgt.Nick(), away))
+			if !quiet {
+				c.SendNumeric(ERR_NOSUCHNICK, fmt.Sprintf("%s :No such nick/channel", target))
 			}
+			continue
+		}
 
-			// Send to recipient with tags
-			tags := s.buildMsgTags(tgt, msgID, serverTime, account, did)
-			line := fmt.Sprintf(":%s %s %s :%s", c.Prefix(), cmd, tgt.Nick(), text)
-			s.ircv3.SendWithTags(tgt, tags, line)
+		if away := tgt.Away(); away != "" && cmd == "PRIVMSG" {
+			c.SendNumeric(RPL_AWAY, fmt.Sprintf("%s :%s", tgt.Nick(), away))
+		}
 
-			// Echo to sender if they have echo-message cap
-			if c.caps["echo-message"] {
-				echoTags := s.buildMsgTags(c, msgID, serverTime, account, did)
-				echoLine := fmt.Sprintf(":%s %s %s :%s", c.Prefix(), cmd, target, text)
-				s.ircv3.SendWithTags(c, echoTags, echoLine)
-			}
+		if !isTag || tgt.hasCap("message-tags") {
+			tags := s.buildMsgTags(tgt, msgID, serverTime, account, did, clientTags)
+			s.ircv3.SendWithTags(tgt, tags, messageLine(c.Prefix(), cmd, tgt.Nick(), text))
+		}
+		echo(target)
 
-			// Store in DM history
+		if !isTag {
 			s.history.StoreDMMessage(c.Nick(), tgt.Nick(), StoredMessage{
+				sender:  c,
 				MsgID:   msgID,
 				Time:    time.Now(),
 				Prefix:  c.Prefix(),
@@ -1943,18 +2316,23 @@ func (s *Server) handlePRIVMSG(c *Client, msg *Message, isNotice bool) {
 }
 
 // buildMsgTags creates IRCv3 tags filtered by client capabilities
-func (s *Server) buildMsgTags(recipient *Client, msgID, serverTime, account, did string) map[string]string {
+func (s *Server) buildMsgTags(recipient *Client, msgID, serverTime, account, did string, clientTags map[string]string) map[string]string {
 	tags := make(map[string]string)
-	if recipient.caps["message-ids"] {
+	if recipient.hasCap("message-tags") {
+		for k, v := range clientTags {
+			tags[k] = v
+		}
+	}
+	if recipient.hasCap("message-ids") {
 		tags["msgid"] = msgID
 	}
-	if recipient.caps["server-time"] {
+	if recipient.hasCap("server-time") {
 		tags["time"] = serverTime
 	}
-	if recipient.caps["account-tag"] && account != "" {
+	if recipient.hasCap("account-tag") && account != "" {
 		tags["account"] = account
 	}
-	if recipient.caps["identity"] && did != "" {
+	if recipient.hasCap("identity") && did != "" {
 		tags["did"] = did
 	}
 	return tags
@@ -2140,7 +2518,41 @@ func (s *Server) handleKICK(c *Client, msg *Message) {
 	ch.trySendChanEvent(evKick{client: c, target: target, reason: reason})
 }
 
+// evInvitedQuery asks whether nick holds an invite to the channel.
+type evInvitedQuery struct {
+	nick  string
+	reply chan bool
+}
+
+func (ev evInvitedQuery) handle(ch *Channel) {
+	ev.reply <- ch.invites[strings.ToLower(ev.nick)]
+}
+
 func (s *Server) handleINVITE(c *Client, msg *Message) {
+	if len(msg.Params) == 0 {
+		// Modern: INVITE alone lists the channels the user is invited to.
+		s.mu.RLock()
+		chans := make([]*Channel, 0, len(s.channels))
+		for _, ch := range s.channels {
+			chans = append(chans, ch)
+		}
+		s.mu.RUnlock()
+		for _, ch := range chans {
+			reply := make(chan bool, 1)
+			if !ch.sendChanEventWithTimeout(evInvitedQuery{nick: c.Nick(), reply: reply}, 2*time.Second) {
+				continue
+			}
+			select {
+			case ok := <-reply:
+				if ok {
+					c.SendNumeric(RPL_INVITELIST, ch.name)
+				}
+			case <-time.After(2 * time.Second):
+			}
+		}
+		c.SendNumeric(RPL_ENDOFINVITELIST, ":End of /INVITE list")
+		return
+	}
 	if len(msg.Params) < 2 {
 		c.SendNumeric(ERR_NEEDMOREPARAMS, "INVITE :Not enough parameters")
 		return
@@ -2183,7 +2595,7 @@ func (s *Server) handleWHO(c *Client, msg *Message) {
 				flags = "G"
 			}
 			c.SendNumeric(RPL_WHOREPLY, fmt.Sprintf("* %s %s %s %s %s :0 %s",
-				target.user, target.hostname, s.name, target.Nick(), flags, target.realname))
+				target.user, target.Host(), s.name, target.Nick(), flags, target.Realname()))
 		}
 		c.SendNumeric(RPL_ENDOFWHO, fmt.Sprintf("%s :End of WHO list", mask))
 	}
@@ -2216,7 +2628,7 @@ func (s *Server) handleWHOIS(c *Client, msg *Message) {
 	}
 
 	c.SendNumeric(RPL_WHOISUSER, fmt.Sprintf("%s %s %s * :%s",
-		target.Nick(), target.user, target.hostname, target.realname))
+		target.Nick(), target.user, target.Host(), target.Realname()))
 	c.SendNumeric(RPL_WHOISSERVER, fmt.Sprintf("%s %s :%s", target.Nick(), s.name, s.network))
 
 	// Show account info if logged in
@@ -2253,7 +2665,7 @@ func (s *Server) handleWHOIS(c *Client, msg *Message) {
 				}
 			}
 		}
-	} else if did != "" && c.caps["identity"] {
+	} else if did != "" && c.hasCap("identity") {
 		// Fallback: show basic DID from SASL if no full identity
 		c.SendNumeric(RPL_WHOISIDENTITY, fmt.Sprintf("%s :DID %s", target.Nick(), did))
 	}
@@ -2308,6 +2720,8 @@ func (s *Server) handleWHOIS(c *Client, msg *Message) {
 		c.SendNumeric(RPL_AWAY, fmt.Sprintf("%s :%s", target.Nick(), away))
 	}
 
+	s.whoisMetadata(c, target)
+
 	idle := int(time.Since(lastActive).Seconds())
 	c.SendNumeric(RPL_WHOISIDLE, fmt.Sprintf("%s %d %d :seconds idle, signon time",
 		target.Nick(), idle, target.signon.Unix()))
@@ -2343,7 +2757,7 @@ func (s *Server) sendRemoteWhois(c *Client, ru *RemoteUser) {
 				}
 			}
 		}
-	} else if ru.DID != "" && c.caps["identity"] {
+	} else if ru.DID != "" && c.hasCap("identity") {
 		// Fallback: show basic DID
 		c.SendNumeric(RPL_WHOISIDENTITY, fmt.Sprintf("%s :DID %s", ru.Nick, ru.DID))
 	}
@@ -2352,46 +2766,133 @@ func (s *Server) sendRemoteWhois(c *Client, ru *RemoteUser) {
 }
 
 func (s *Server) handleAWAY(c *Client, msg *Message) {
+	awayMsg := ""
+	if len(msg.Params) > 0 {
+		awayMsg = msg.Trailing()
+	}
 	c.mu.Lock()
-	if len(msg.Params) == 0 {
-		c.away = ""
-		// Capture channels while holding lock to avoid TOCTOU
-		chans := make([]*Channel, 0, len(c.channels))
-		for _, ch := range c.channels {
-			chans = append(chans, ch)
-		}
-		c.mu.Unlock()
-		c.SendNumeric(RPL_UNAWAY, ":You are no longer marked as being away")
+	c.away = awayMsg
+	c.mu.Unlock()
 
-		// notify channels with away-notify
-		for _, ch := range chans {
-			select {
-			case ch.events <- evAwayNotify{client: c, awayMsg: ""}:
-			default:
-				// channel event queue full, skip
-			}
+	// away-notify: AWAY with no parameter means back (ircv3-away-notify)
+	if awayMsg == "" {
+		c.SendNumeric(RPL_UNAWAY, ":You are no longer marked as being away")
+		s.notifyCommon(c, "away-notify", fmt.Sprintf(":%s AWAY", c.Prefix()), false)
+	} else {
+		c.SendNumeric(RPL_NOWAWAY, ":You have been marked as being away")
+		s.notifyCommon(c, "away-notify", fmt.Sprintf(":%s AWAY :%s", c.Prefix(), awayMsg), false)
+	}
+}
+
+// redactLine is the REDACT a client with draft/message-redaction is sent.
+func redactLine(prefix, target, msgid, reason string) string {
+	if reason == "" {
+		return fmt.Sprintf(":%s REDACT %s %s", prefix, target, msgid)
+	}
+	return fmt.Sprintf(":%s REDACT %s %s :%s", prefix, target, msgid, reason)
+}
+
+// evRedact redacts a channel message on the channel's goroutine, where
+// membership and op status can be read.
+type evRedact struct {
+	client *Client
+	msgid  string
+	reason string
+}
+
+func (ev evRedact) handle(ch *Channel) {
+	c := ev.client
+	if !ch.isMember(c) {
+		c.sendFail("REDACT", "INVALID_TARGET", "You're not on that channel", ch.name)
+		return
+	}
+	op := ch.isOp(c)
+	found, allowed := ch.server.history.RedactChannelMessage(ch.name, ev.msgid, func(m StoredMessage) bool {
+		return op || m.sentBy(c)
+	})
+	switch {
+	case !found:
+		c.sendFail("REDACT", "UNKNOWN_MSGID", "This message does not exist or is too old", ch.name, ev.msgid)
+		return
+	case !allowed:
+		c.sendFail("REDACT", "REDACT_FORBIDDEN", "You are not allowed to redact this message", ch.name, ev.msgid)
+		return
+	}
+	line := redactLine(c.Prefix(), ch.name, ev.msgid, ev.reason)
+	for m := range ch.members {
+		if m.hasCap("draft/message-redaction") {
+			m.Send(line)
 		}
+	}
+}
+
+// handleREDACT implements draft/message-redaction: the sender may redact
+// their own message, and a channel operator any message in the channel.
+func (s *Server) handleREDACT(c *Client, msg *Message) {
+	if !c.hasCap("draft/message-redaction") {
+		c.SendNumeric(ERR_UNKNOWNCOMMAND, "REDACT :Unknown command")
+		return
+	}
+	if len(msg.Params) < 2 {
+		c.sendFail("REDACT", "NEED_MORE_PARAMS", "Not enough parameters")
+		return
+	}
+	target, msgid := msg.Params[0], msg.Params[1]
+	reason := ""
+	if len(msg.Params) > 2 {
+		reason = msg.Params[len(msg.Params)-1]
+	}
+
+	if isValidChannel(target) {
+		ch := s.getChannel(target)
+		if ch == nil {
+			c.sendFail("REDACT", "INVALID_TARGET", "No such channel", target)
+			return
+		}
+		ch.trySendChanEvent(evRedact{client: c, msgid: msgid, reason: reason})
 		return
 	}
 
-	awayMsg := msg.Trailing()
-	c.away = awayMsg
-	// Capture channels while holding lock to avoid TOCTOU
-	chans := make([]*Channel, 0, len(c.channels))
-	for _, ch := range c.channels {
-		chans = append(chans, ch)
+	peer := s.getClient(target)
+	if peer == nil {
+		c.sendFail("REDACT", "INVALID_TARGET", "No such nick", target)
+		return
 	}
-	c.mu.Unlock()
-	c.SendNumeric(RPL_NOWAWAY, ":You have been marked as being away")
+	found, allowed := s.history.RedactDMMessage(c.Nick(), peer.Nick(), msgid, func(m StoredMessage) bool {
+		return m.sentBy(c)
+	})
+	switch {
+	case !found:
+		c.sendFail("REDACT", "UNKNOWN_MSGID", "This message does not exist or is too old", target, msgid)
+		return
+	case !allowed:
+		c.sendFail("REDACT", "REDACT_FORBIDDEN", "You are not allowed to redact this message", target, msgid)
+		return
+	}
+	if peer.hasCap("draft/message-redaction") {
+		peer.Send(redactLine(c.Prefix(), peer.Nick(), msgid, reason))
+	}
+	c.Send(redactLine(c.Prefix(), target, msgid, reason))
+}
 
-	// notify channels with away-notify via channel events
-	for _, ch := range chans {
-		select {
-		case ch.events <- evAwayNotify{client: c, awayMsg: awayMsg}:
-		default:
-			// channel event queue full, skip
-		}
+// maxRealnameLen bounds SETNAME, and is advertised as NAMELEN.
+const maxRealnameLen = 200
+
+func (s *Server) handleSETNAME(c *Client, msg *Message) {
+	if len(msg.Params) == 0 {
+		c.sendFail("SETNAME", "INVALID_REALNAME", "Realname is not valid")
+		return
 	}
+	name := msg.Trailing()
+	if name == "" || len(name) > maxRealnameLen {
+		c.sendFail("SETNAME", "INVALID_REALNAME", "Realname is not valid")
+		return
+	}
+	c.mu.Lock()
+	c.realname = name
+	c.mu.Unlock()
+	line := fmt.Sprintf(":%s SETNAME :%s", c.Prefix(), name)
+	s.notifyCommon(c, "setname", line, true)
 }
 
 func (s *Server) handleISON(c *Client, msg *Message) {
@@ -2433,7 +2934,7 @@ func (s *Server) handleUSERHOST(c *Client, msg *Message) {
 			}
 			target.mu.RUnlock()
 			results = append(results, fmt.Sprintf("%s%s=%s%s@%s",
-				target.Nick(), oper, away, target.user, target.hostname))
+				target.Nick(), oper, away, target.user, target.Host()))
 		}
 	}
 	c.SendNumeric(RPL_USERHOST, ":"+strings.Join(results, " "))
@@ -2567,7 +3068,7 @@ func (s *Server) handleWATCH(c *Client, msg *Message) {
 		for _, nick := range watchedNicks {
 			if target := s.getClient(nick); target != nil {
 				target.mu.RLock()
-				c.SendNumeric(RPL_NOWON, fmt.Sprintf("%s %s %s %d :is online", target.Nick(), target.user, target.hostname, target.signon.Unix()))
+				c.SendNumeric(RPL_NOWON, fmt.Sprintf("%s %s %s %d :is online", target.Nick(), target.user, target.Host(), target.signon.Unix()))
 				target.mu.RUnlock()
 			} else {
 				c.SendNumeric(RPL_NOWOFF, fmt.Sprintf("%s * * 0 :is offline", nick))
@@ -2606,7 +3107,7 @@ func (s *Server) handleWATCH(c *Client, msg *Message) {
 				// Check online status after releasing lock to avoid lock ordering issues
 				if target := s.getClient(nick); target != nil {
 					target.mu.RLock()
-					c.SendNumeric(RPL_NOWON, fmt.Sprintf("%s %s %s %d :is online", target.Nick(), target.user, target.hostname, target.signon.Unix()))
+					c.SendNumeric(RPL_NOWON, fmt.Sprintf("%s %s %s %d :is online", target.Nick(), target.user, target.Host(), target.signon.Unix()))
 					target.mu.RUnlock()
 				} else {
 					c.SendNumeric(RPL_NOWOFF, fmt.Sprintf("%s * * 0 :is offline", nick))
@@ -2667,7 +3168,7 @@ func (s *Server) handleKILL(c *Client, msg *Message) {
 }
 
 func (s *Server) handleCHATHISTORY(c *Client, msg *Message) {
-	if !c.caps["draft/chathistory"] {
+	if !c.hasCap("draft/chathistory") {
 		c.SendNumeric(ERR_UNKNOWNCOMMAND, "CHATHISTORY :Unknown command")
 		return
 	}
@@ -2677,7 +3178,6 @@ func (s *Server) handleCHATHISTORY(c *Client, msg *Message) {
 
 // RPL_IDENTITYCHALLENGE numeric for identity challenges
 // Using 761 (vendor-specific range) to avoid conflict with 903 (RPL_SASLSUCCESS)
-const RPL_IDENTITYCHALLENGE = "761"
 
 func (s *Server) handleIDENTITY(c *Client, msg *Message) {
 	if len(msg.Params) == 0 {
@@ -2693,7 +3193,7 @@ func (s *Server) handleIDENTITY(c *Client, msg *Message) {
 		c.mu.Lock()
 		if time.Since(c.lastChallengeTime) < challengeRateLimit {
 			c.mu.Unlock()
-			c.Send(fmt.Sprintf(":%s FAIL IDENTITY RATE_LIMITED :Too many challenge requests; try again later", s.name))
+			c.sendFail("IDENTITY", "RATE_LIMITED", "Too many challenge requests; try again later")
 			return
 		}
 		c.lastChallengeTime = time.Now()
@@ -2702,220 +3202,12 @@ func (s *Server) handleIDENTITY(c *Client, msg *Message) {
 		// Generate challenge: irc:<nick>@<server>:<unix-timestamp>
 		challenge := GenerateChallenge(c.Nick(), s.name)
 		s.challenges.Set(c, challenge.Raw)
-		c.SendNumeric(RPL_IDENTITYCHALLENGE, fmt.Sprintf(":%s", challenge.Raw))
+		// A server IDENTITY message, not a numeric: 761 is metadata-2's
+		// RPL_KEYVALUE and 903 is RPL_SASLSUCCESS.
+		c.Send(fmt.Sprintf(":%s IDENTITY CHALLENGE :%s", s.name, challenge.Raw))
 	default:
 		c.SendNumeric(ERR_UNKNOWNCOMMAND, fmt.Sprintf("IDENTITY %s :Unknown subcommand", subcmd))
 	}
-}
-
-func (s *Server) handleMETADATA(c *Client, msg *Message) {
-	if len(msg.Params) < 2 {
-		c.SendNumeric(ERR_NEEDMOREPARAMS, "METADATA :Not enough parameters")
-		return
-	}
-
-	target := msg.Params[0]
-	subcmd := strings.ToUpper(msg.Params[1])
-
-	switch subcmd {
-	case "SET":
-		s.handleMetadataSet(c, msg, target)
-	case "GET":
-		s.handleMetadataGet(c, msg, target)
-	case "CLEAR":
-		s.handleMetadataClear(c, msg, target)
-	case "LIST":
-		s.handleMetadataList(c, msg, target)
-	default:
-		c.Send(fmt.Sprintf(":%s FAIL METADATA INVALID_COMMAND %s :Unknown METADATA subcommand", s.name, subcmd))
-	}
-}
-
-func (s *Server) handleMetadataSet(c *Client, msg *Message, target string) {
-	if target != "*" {
-		c.Send(fmt.Sprintf(":%s FAIL METADATA CANNOT_SET %s :Cannot set metadata for other users", s.name, target))
-		return
-	}
-
-	if len(msg.Params) < 4 {
-		c.SendNumeric(ERR_NEEDMOREPARAMS, "METADATA SET :Not enough parameters")
-		return
-	}
-
-	key := strings.ToLower(msg.Params[2])
-	value := msg.Trailing()
-
-	// Check visibility parameter if present
-	// Format: METADATA <target> SET <key> [<visibility>] :<value>
-	// When visibility is present, we have 5+ params: target, SET, key, visibility, value
-	if len(msg.Params) > 4 {
-		visibility := msg.Params[3]
-		// Per IDENTITY.md: "The identity key is public; servers MUST NOT allow setting it as private"
-		if key == "identity" && visibility != "*" {
-			c.Send(fmt.Sprintf(":%s FAIL METADATA INVALID_VALUE identity :Identity key must be public (visibility '*')", s.name))
-			return
-		}
-	}
-
-	if key != "identity" {
-		c.Send(fmt.Sprintf(":%s FAIL METADATA KEY_NOT_SUPPORTED %s :Key not supported", s.name, key))
-		return
-	}
-
-	// Reject oversized identity documents to prevent memory exhaustion
-	if len(value) > maxIdentitySize {
-		c.Send(fmt.Sprintf(":%s FAIL METADATA INVALID_VALUE identity :Identity document too large (max %d bytes)", s.name, maxIdentitySize))
-		return
-	}
-
-	// Reject deeply nested JSON to prevent stack exhaustion during unmarshal
-	if err := validateJSONDepth([]byte(value), maxJSONDepth); err != nil {
-		log.Printf("METADATA SET identity: JSON too deeply nested from %s", c.Nick())
-		c.Send(fmt.Sprintf(":%s FAIL METADATA INVALID_VALUE identity :JSON nesting too deep", s.name))
-		return
-	}
-
-	// Parse and verify the identity document
-	var doc IdentityDocument
-	if err := json.Unmarshal([]byte(value), &doc); err != nil {
-		log.Printf("METADATA SET identity: JSON parse error from %s: %v", c.Nick(), err)
-		c.Send(fmt.Sprintf(":%s FAIL METADATA INVALID_VALUE identity :Invalid JSON-LD document", s.name))
-		return
-	}
-
-	// Get pending challenge
-	pendingChallenge := s.challenges.Get(c)
-	if pendingChallenge == "" {
-		c.Send(fmt.Sprintf(":%s FAIL METADATA INVALID_VALUE identity :No pending challenge; use IDENTITY CHALLENGE first", s.name))
-		return
-	}
-
-	// Verify the proof's challenge matches the server-issued challenge
-	if doc.Proof == nil || doc.Proof.Challenge != pendingChallenge {
-		c.Send(fmt.Sprintf(":%s FAIL METADATA INVALID_VALUE identity :Challenge mismatch; proof must use server-issued challenge", s.name))
-		return
-	}
-
-	// Clear the challenge immediately to enforce one-shot semantics
-	// (prevents replay attacks if verification fails)
-	s.challenges.Clear(c)
-
-	// Verify the proof
-	if err := VerifyIdentityProof(&doc, c.Nick(), s.name); err != nil {
-		log.Printf("METADATA SET identity: signature verification failed for %s: %v", c.Nick(), err)
-		c.Send(fmt.Sprintf(":%s FAIL METADATA INVALID_VALUE identity :Signature verification failed", s.name))
-		return
-	}
-
-	// Store identity with verified status
-	c.mu.Lock()
-	c.identity = value
-	c.did = doc.ID
-	c.identityVerified = true
-	c.mu.Unlock()
-
-	// Send confirmation
-	c.SendFrom(s.name, "METADATA", "*", "identity", "*", value)
-
-	// Broadcast identity update to federation
-	if s.federation != nil {
-		s.federation.BroadcastIdentityUpdate(c, value)
-	}
-}
-
-func (s *Server) handleMetadataGet(c *Client, msg *Message, target string) {
-	if len(msg.Params) < 3 {
-		c.SendNumeric(ERR_NEEDMOREPARAMS, "METADATA GET :Not enough parameters")
-		return
-	}
-
-	key := strings.ToLower(msg.Params[2])
-	if key != "identity" {
-		c.Send(fmt.Sprintf(":%s FAIL METADATA KEY_NOT_SUPPORTED %s :Key not supported", s.name, key))
-		return
-	}
-
-	var identity string
-	var targetNick string
-
-	if target == "*" {
-		// Get own identity
-		c.mu.RLock()
-		identity = c.identity
-		targetNick = c.nick
-		c.mu.RUnlock()
-	} else {
-		// Get another user's identity
-		targetClient := s.getClient(target)
-		if targetClient == nil {
-			c.SendNumeric(ERR_NOSUCHNICK, fmt.Sprintf("%s :No such nick/channel", target))
-			return
-		}
-		targetClient.mu.RLock()
-		identity = targetClient.identity
-		targetNick = targetClient.nick
-		targetClient.mu.RUnlock()
-	}
-
-	c.SendFrom(s.name, "METADATA", targetNick, "identity", "*", identity)
-}
-
-func (s *Server) handleMetadataClear(c *Client, msg *Message, target string) {
-	if target != "*" {
-		c.Send(fmt.Sprintf(":%s FAIL METADATA CANNOT_SET %s :Cannot clear metadata for other users", s.name, target))
-		return
-	}
-
-	if len(msg.Params) < 3 {
-		c.SendNumeric(ERR_NEEDMOREPARAMS, "METADATA CLEAR :Not enough parameters")
-		return
-	}
-
-	key := strings.ToLower(msg.Params[2])
-	if key != "identity" {
-		c.Send(fmt.Sprintf(":%s FAIL METADATA KEY_NOT_SUPPORTED %s :Key not supported", s.name, key))
-		return
-	}
-
-	// Clear identity
-	c.mu.Lock()
-	c.identity = ""
-	c.did = ""
-	c.identityVerified = false
-	c.mu.Unlock()
-
-	// Send confirmation (empty value indicates cleared)
-	c.SendFrom(s.name, "METADATA", "*", "identity", "*", "")
-
-	// Broadcast identity clear to federation
-	if s.federation != nil {
-		s.federation.BroadcastIdentityUpdate(c, "")
-	}
-}
-
-func (s *Server) handleMetadataList(c *Client, msg *Message, target string) {
-	var targetClient *Client
-
-	if target == "*" {
-		targetClient = c
-	} else {
-		targetClient = s.getClient(target)
-		if targetClient == nil {
-			c.SendNumeric(ERR_NOSUCHNICK, fmt.Sprintf("%s :No such nick/channel", target))
-			return
-		}
-	}
-
-	targetClient.mu.RLock()
-	hasIdentity := targetClient.identity != ""
-	targetNick := targetClient.nick
-	targetClient.mu.RUnlock()
-
-	// Send list of keys
-	if hasIdentity {
-		c.SendFrom(s.name, "METADATA", targetNick, "identity", "*", "")
-	}
-	c.Send(fmt.Sprintf(":%s %s %s %s :End of metadata", s.name, RPL_METADATAEND, c.Nick(), targetNick))
 }
 
 // Validation helpers

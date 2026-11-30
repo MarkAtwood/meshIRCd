@@ -12,16 +12,21 @@ Self-sovereign identity for IRC. Users attach DIDs and JSON-LD claims to their p
 
 ## IRCv3 METADATA
 
-This extension builds on the [IRCv3 METADATA draft](https://ircv3.net/specs/extensions/metadata.html).
+This extension builds on [IRCv3 metadata-2](https://ircv3.net/specs/extensions/metadata), offered as `draft/metadata-2`.
 
 ### Capabilities
 
 ```
-CAP REQ :metadata identity
+CAP REQ :draft/metadata-2 batch identity
 ```
 
-- `metadata` — IRCv3 METADATA support
-- `identity` — this extension (adds IDENTITY CHALLENGE, DID verification)
+- `draft/metadata-2` — IRCv3 METADATA support; it requires `batch`
+- `identity` — this extension (adds IDENTITY CHALLENGE, DID verification, the `did` tag)
+
+**Size limit.** A client line is 512 octets, so a full DID document with
+its proof does not fit in one `METADATA SET` today (bead ircd-bigt). The
+`identity` key is exempt from `max-value-bytes` and bounded by the server's
+16 KB `maxIdentitySize`, which only matters once a longer value can arrive.
 
 ### Reserved Keys
 
@@ -37,16 +42,16 @@ CAP REQ :metadata identity
 METADATA * SET identity :{"@context":[...],"id":"did:key:...","proof":{...}}
 ```
 
-Server parses, verifies proof, stores. Standard METADATA response:
+Server parses, verifies proof, stores. Standard `RPL_KEYVALUE` response:
 
 ```
-:server METADATA * identity * :{"@context":[...],"id":"did:key:...","proof":{...}}
+:server 761 alice alice identity * :{"@context":[...],"id":"did:key:...","proof":{...}}
 ```
 
 On verification failure:
 
 ```
-:server FAIL METADATA INVALID_VALUE identity :Signature verification failed
+:server FAIL METADATA VALUE_INVALID identity :Signature verification failed
 ```
 
 ### Get Identity
@@ -61,25 +66,27 @@ Other user's identity:
 METADATA bob GET identity
 ```
 
-Response:
+Response, inside a `metadata` batch:
 ```
-:server METADATA bob identity * :{"@context":[...],"id":"did:key:..."}
+:server 761 alice bob identity * :{"@context":[...],"id":"did:key:..."}
 ```
 
 Or if none set:
 ```
-:server METADATA bob identity * :
+:server 766 alice bob identity :key not set
 ```
 
 ### Clear Identity
 
+`SET` with no value removes the key (`CLEAR` with no key removes every key):
+
 ```
-METADATA * CLEAR identity
+METADATA * SET identity
 ```
 
 Response:
 ```
-:server METADATA * identity * :
+:server 766 alice alice identity :key not set
 ```
 
 ### List Metadata
@@ -100,22 +107,24 @@ IDENTITY CHALLENGE
 
 Response:
 ```
-:server 903 alice :irc:alice@irc.example.com:1722870000
+:server IDENTITY CHALLENGE :irc:alice@irc.example.com:1722870000
 ```
 
 Challenge format: `irc:<nick>@<server>:<unix-timestamp>`. Valid for 5 minutes.
 
-Numeric 903 `RPL_IDENTITYCHALLENGE`.
+The reply is an `IDENTITY` server message rather than a numeric: 761 is
+metadata-2's `RPL_KEYVALUE` and 903 is `RPL_SASLSUCCESS`, so either would be
+misread by a client.
 
 ### METADATA Notifications
 
-When a user's identity changes, servers broadcast per METADATA spec:
+When a user's identity changes, servers notify per metadata-2, to clients
+that sent `METADATA * SUB identity` and share a channel with, or monitor,
+that user. A removal carries an empty value:
 
 ```
 :server METADATA bob identity * :{"@context":[...],"id":"did:key:..."}
 ```
-
-Clients subscribed to metadata updates receive this.
 
 ## Identity Document Structure
 
@@ -272,7 +281,7 @@ Context document at `https://ns.ircd.example/identity/v1`:
 
 2. Server responds:
    ```
-   :server 903 alice :irc:alice@irc.example.com:1722870000
+   :server IDENTITY CHALLENGE :irc:alice@irc.example.com:1722870000
    ```
 
 3. Client signs challenge with DID key, constructs identity document with proof
@@ -451,7 +460,7 @@ Query others:
 
 Clear:
 ```
-/quote METADATA * CLEAR identity
+/quote METADATA * SET identity
 ```
 
 ### Clients With METADATA Support
@@ -505,7 +514,7 @@ Simplest case. DID is derived from public key, no resolution needed.
 /quote IDENTITY CHALLENGE
 ```
 ```
-:server 903 alice :irc:alice@irc.example.com:1722870000
+:server IDENTITY CHALLENGE :irc:alice@irc.example.com:1722870000
 ```
 
 ```

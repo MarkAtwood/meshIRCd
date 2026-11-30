@@ -1,0 +1,34 @@
+{
+  "id": "ircd-a9au.1",
+  "title": "Honour or withdraw every advertised capability",
+  "description": "s.caps offers multi-prefix, account-notify, batch, cap-notify, chghost, setname, invite-notify and metadata, but no code consults c.caps for them; chathistory sends BATCH whether or not batch was negotiated. Each must be honoured or removed from CAP LS. Also: ISUPPORT is duplicated in ssh.go; make one source.",
+  "status": "closed",
+  "priority": 1,
+  "issue_type": "bug",
+  "assignee": "Mark Atwood",
+  "owner": "mark@reviewcommit.com",
+  "created_at": "2026-11-30T03:11:42.34720088Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-11-30T03:15:31.934561938Z",
+  "started_at": "2026-11-30T03:12:59.154414872Z",
+  "closed_at": "2026-11-30T03:15:31.934561938Z",
+  "close_reason": "Caps table holds only honoured caps (withdrew labeled-response, multi-prefix, account-notify, chghost, setname, invite-notify, metadata until their beads land); caps behind c.mu via hasCap/setCap; CAP LS 302 values + multiline, atomic REQ, 410; chathistory batch gated on batch cap and tags filtered; one completeRegistration/sendISupport for TCP and SSH (SSH also gains MONITOR notify). Also fixed pre-existing Send/close data race found by -race. Tests: caps_test.go",
+  "dependencies": [
+    {
+      "issue_id": "ircd-a9au.1",
+      "depends_on_id": "ircd-a9au",
+      "type": "parent-child",
+      "created_at": "2026-11-30T03:11:42.386007617Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    },
+    {
+      "issue_id": "ircd-a9au.1",
+      "depends_on_id": "ircd-a9au.26",
+      "type": "blocks",
+      "created_at": "2026-11-30T03:11:52.38991995Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

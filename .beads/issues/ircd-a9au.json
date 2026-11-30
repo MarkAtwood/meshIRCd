@@ -1,0 +1,12 @@
+{
+  "id": "ircd-a9au",
+  "title": "IRC client/server parity with mimid's IRC front end",
+  "description": "Mark asked 2026-11-29 that every IRC client/server feature mimid's front end (mimid docs/design/irc-coverage.md, crates/mimid-agent-irc) serves be implemented in meshIRCd too. Each child is one gap. MIMI-only pieces (service nick commands, DCC/XDCC from room attachments, Tailscale admission, did:webvh lines) are out of scope: they map to MIMI state meshIRCd does not have. Rule carried over from mimid docs/irc-lessons.md: a capability advertised and not honoured is worse than one absent.",
+  "status": "open",
+  "priority": 2,
+  "issue_type": "epic",
+  "owner": "mark@reviewcommit.com",
+  "created_at": "2026-11-30T03:11:18.862403646Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-11-30T03:11:18.862403646Z"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "ircd-a9au.27",
+  "title": "labeled-response, honoured for every command",
+  "description": "Withdrawn under ircd-a9au.1: the label was tracked but only chathistory used it. Needs a per-command response buffer (lines produced by the command, including those sent from channel actors on its behalf) so 0 lines -\u003e ACK, 1 -\u003e labelled, \u003e1 -\u003e BATCH labeled-response. Unrelated lines arriving meanwhile must not be labelled.",
+  "status": "open",
+  "priority": 3,
+  "issue_type": "feature",
+  "owner": "mark@reviewcommit.com",
+  "created_at": "2026-11-30T03:15:32.02519686Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-11-30T03:15:32.02519686Z",
+  "dependencies": [
+    {
+      "issue_id": "ircd-a9au.27",
+      "depends_on_id": "ircd-a9au",
+      "type": "parent-child",
+      "created_at": "2026-11-30T03:15:32.066870024Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

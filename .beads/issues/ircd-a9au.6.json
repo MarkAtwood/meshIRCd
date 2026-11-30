@@ -1,0 +1,34 @@
+{
+  "id": "ircd-a9au.6",
+  "title": "chghost, account-notify, invite-notify, away-notify notifications",
+  "description": "Send CHGHOST on host change (OIDC/GitHub login cloak), ACCOUNT on login/logout, INVITE to channel ops with invite-notify, AWAY to common-channel members with away-notify.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "feature",
+  "assignee": "Mark Atwood",
+  "owner": "mark@reviewcommit.com",
+  "created_at": "2026-11-30T03:11:42.959227425Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-11-30T03:22:51.117473493Z",
+  "started_at": "2026-11-30T03:21:27.639663761Z",
+  "closed_at": "2026-11-30T03:22:51.117473493Z",
+  "close_reason": "account-notify (ACCOUNT on every SASL success, deduped to common members), invite-notify (other members, ops only on +i), away-notify fixed under .5. INVITE with no params lists invites (336/337); renamed 346/347 constants to RPL_INVEXLIST. chghost stays unoffered: no path changes a host after registration, so there is nothing to notify; offer it if a vhost/account cloak is added. Tests: notify_test.go",
+  "dependencies": [
+    {
+      "issue_id": "ircd-a9au.6",
+      "depends_on_id": "ircd-a9au",
+      "type": "parent-child",
+      "created_at": "2026-11-30T03:11:43.001372776Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    },
+    {
+      "issue_id": "ircd-a9au.6",
+      "depends_on_id": "ircd-a9au.26",
+      "type": "blocks",
+      "created_at": "2026-11-30T03:11:53.196889591Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

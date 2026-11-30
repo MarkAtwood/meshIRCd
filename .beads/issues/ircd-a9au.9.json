@@ -1,0 +1,34 @@
+{
+  "id": "ircd-a9au.9",
+  "title": "draft/read-marker: MARKREAD",
+  "description": "ircv3-read-marker: per-account read position per target, MARKREAD get/set, sent on JOIN and to the account's other connections.",
+  "status": "closed",
+  "priority": 2,
+  "issue_type": "feature",
+  "assignee": "Mark Atwood",
+  "owner": "mark@reviewcommit.com",
+  "created_at": "2026-11-30T03:11:43.332106541Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-11-30T03:26:21.855279427Z",
+  "started_at": "2026-11-30T03:25:23.857171551Z",
+  "closed_at": "2026-11-30T03:26:21.855279427Z",
+  "close_reason": "draft/read-marker: per-account (or per-connection when unauthenticated) markers, only increase, clamped to now; MARKREAD get/set, older set answered with stored value; sent after JOIN before 366; synced to the account's other connections; never shown to other users. readmarker.go, readmarker_test.go",
+  "dependencies": [
+    {
+      "issue_id": "ircd-a9au.9",
+      "depends_on_id": "ircd-a9au",
+      "type": "parent-child",
+      "created_at": "2026-11-30T03:11:43.37393846Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    },
+    {
+      "issue_id": "ircd-a9au.9",
+      "depends_on_id": "ircd-a9au.26",
+      "type": "blocks",
+      "created_at": "2026-11-30T03:11:53.69742573Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

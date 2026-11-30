@@ -26,6 +26,13 @@ type StoredMessage struct {
 	Command string    // PRIVMSG or NOTICE
 	Target  string    // channel or nick
 	Text    string    // message content
+
+	// Redacted marks a message withdrawn by REDACT; it is no longer served.
+	Redacted bool
+	// sender is the connection that sent it, so an unauthenticated sender
+	// may redact its own message for as long as it stays connected, and a
+	// later holder of the nick may not.
+	sender *Client
 }
 
 // HistoryBuffer is a ring buffer for storing messages
@@ -57,16 +64,71 @@ func (b *HistoryBuffer) GetAll() []StoredMessage {
 		return nil
 	}
 
-	result := make([]StoredMessage, b.size)
+	ordered := make([]StoredMessage, b.size)
 	if b.size < b.capacity {
 		// Haven't wrapped yet
-		copy(result, b.messages[:b.size])
+		copy(ordered, b.messages[:b.size])
 	} else {
 		// Wrapped, head points to oldest
-		copy(result, b.messages[b.head:])
-		copy(result[b.capacity-b.head:], b.messages[:b.head])
+		copy(ordered, b.messages[b.head:])
+		copy(ordered[b.capacity-b.head:], b.messages[:b.head])
+	}
+	result := ordered[:0]
+	for _, m := range ordered {
+		if !m.Redacted {
+			result = append(result, m)
+		}
 	}
 	return result
+}
+
+// redact marks the message with msgid redacted if allow approves it, and
+// reports whether it was found and whether it was allowed.
+func (b *HistoryBuffer) redact(msgid string, allow func(StoredMessage) bool) (found, allowed bool) {
+	for i := 0; i < b.size; i++ {
+		m := &b.messages[i]
+		if m.MsgID != msgid || m.Redacted {
+			continue
+		}
+		if !allow(*m) {
+			return true, false
+		}
+		m.Redacted = true
+		m.Text = ""
+		return true, true
+	}
+	return false, false
+}
+
+// RedactChannelMessage redacts msgid in channel's history; see redact.
+func (s *ChatHistoryStore) RedactChannelMessage(channel, msgid string, allow func(StoredMessage) bool) (found, allowed bool) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	buf := s.channels[strings.ToLower(channel)]
+	if buf == nil {
+		return false, false
+	}
+	return buf.redact(msgid, allow)
+}
+
+// RedactDMMessage redacts msgid in the history between two nicks; see redact.
+func (s *ChatHistoryStore) RedactDMMessage(nick1, nick2, msgid string, allow func(StoredMessage) bool) (found, allowed bool) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	buf := s.dms[dmKey(nick1, nick2)]
+	if buf == nil {
+		return false, false
+	}
+	return buf.redact(msgid, allow)
+}
+
+// sentBy reports whether c sent m: the same connection, or the same account.
+func (m StoredMessage) sentBy(c *Client) bool {
+	if m.sender == c {
+		return true
+	}
+	acct := c.Account()
+	return acct != "" && m.Account == acct
 }
 
 // ChatHistoryStore manages message history for channels and DMs
@@ -186,7 +248,7 @@ func newChatHistoryHandler(server *Server, store *ChatHistoryStore, ircv3 *IRCv3
 // Handle processes CHATHISTORY commands
 func (h *ChatHistoryHandler) Handle(c *Client, msg *Message, label string) {
 	if len(msg.Params) < 3 {
-		c.SendNumeric(ERR_NEEDMOREPARAMS, "CHATHISTORY :Not enough parameters")
+		c.sendFail("CHATHISTORY", "NEED_MORE_PARAMS", "Not enough parameters")
 		return
 	}
 
@@ -205,21 +267,25 @@ func (h *ChatHistoryHandler) Handle(c *Client, msg *Message, label string) {
 	case "BETWEEN":
 		h.handleBetween(c, target, msg.Params[2:], label)
 	default:
-		c.SendNumeric(ERR_UNKNOWNCOMMAND, fmt.Sprintf("CHATHISTORY %s :Unknown subcommand", subcommand))
+		c.sendFail("CHATHISTORY", "INVALID_PARAMS", "Unknown subcommand", subcommand)
 	}
 }
 
 // handleLatest handles CHATHISTORY LATEST
 func (h *ChatHistoryHandler) handleLatest(c *Client, target string, params []string, label string) {
+	const sub = "LATEST"
 	if len(params) < 2 {
-		c.SendNumeric(ERR_NEEDMOREPARAMS, "CHATHISTORY LATEST :Not enough parameters")
+		c.sendFail("CHATHISTORY", "NEED_MORE_PARAMS", "Not enough parameters", "LATEST")
 		return
 	}
 
 	reference := params[0]
 	limit := parseLimit(params[1])
 
-	messages := h.getHistory(c, target)
+	messages, ok := h.getHistory(c, sub, target)
+	if !ok {
+		return
+	}
 	if messages == nil {
 		h.sendEmptyBatch(c, target, label)
 		return
@@ -254,15 +320,19 @@ func (h *ChatHistoryHandler) handleLatest(c *Client, target string, params []str
 
 // handleBefore handles CHATHISTORY BEFORE
 func (h *ChatHistoryHandler) handleBefore(c *Client, target string, params []string, label string) {
+	const sub = "BEFORE"
 	if len(params) < 2 {
-		c.SendNumeric(ERR_NEEDMOREPARAMS, "CHATHISTORY BEFORE :Not enough parameters")
+		c.sendFail("CHATHISTORY", "NEED_MORE_PARAMS", "Not enough parameters", "BEFORE")
 		return
 	}
 
 	reference := params[0]
 	limit := parseLimit(params[1])
 
-	messages := h.getHistory(c, target)
+	messages, ok := h.getHistory(c, sub, target)
+	if !ok {
+		return
+	}
 	if messages == nil {
 		h.sendEmptyBatch(c, target, label)
 		return
@@ -285,15 +355,19 @@ func (h *ChatHistoryHandler) handleBefore(c *Client, target string, params []str
 
 // handleAfter handles CHATHISTORY AFTER
 func (h *ChatHistoryHandler) handleAfter(c *Client, target string, params []string, label string) {
+	const sub = "AFTER"
 	if len(params) < 2 {
-		c.SendNumeric(ERR_NEEDMOREPARAMS, "CHATHISTORY AFTER :Not enough parameters")
+		c.sendFail("CHATHISTORY", "NEED_MORE_PARAMS", "Not enough parameters", "AFTER")
 		return
 	}
 
 	reference := params[0]
 	limit := parseLimit(params[1])
 
-	messages := h.getHistory(c, target)
+	messages, ok := h.getHistory(c, sub, target)
+	if !ok {
+		return
+	}
 	if messages == nil {
 		h.sendEmptyBatch(c, target, label)
 		return
@@ -321,15 +395,19 @@ func (h *ChatHistoryHandler) handleAfter(c *Client, target string, params []stri
 
 // handleAround handles CHATHISTORY AROUND
 func (h *ChatHistoryHandler) handleAround(c *Client, target string, params []string, label string) {
+	const sub = "AROUND"
 	if len(params) < 2 {
-		c.SendNumeric(ERR_NEEDMOREPARAMS, "CHATHISTORY AROUND :Not enough parameters")
+		c.sendFail("CHATHISTORY", "NEED_MORE_PARAMS", "Not enough parameters", "AROUND")
 		return
 	}
 
 	reference := params[0]
 	limit := parseLimit(params[1])
 
-	messages := h.getHistory(c, target)
+	messages, ok := h.getHistory(c, sub, target)
+	if !ok {
+		return
+	}
 	if messages == nil {
 		h.sendEmptyBatch(c, target, label)
 		return
@@ -362,8 +440,9 @@ func (h *ChatHistoryHandler) handleAround(c *Client, target string, params []str
 
 // handleBetween handles CHATHISTORY BETWEEN
 func (h *ChatHistoryHandler) handleBetween(c *Client, target string, params []string, label string) {
+	const sub = "BETWEEN"
 	if len(params) < 3 {
-		c.SendNumeric(ERR_NEEDMOREPARAMS, "CHATHISTORY BETWEEN :Not enough parameters")
+		c.sendFail("CHATHISTORY", "NEED_MORE_PARAMS", "Not enough parameters", "BETWEEN")
 		return
 	}
 
@@ -371,7 +450,10 @@ func (h *ChatHistoryHandler) handleBetween(c *Client, target string, params []st
 	endRef := params[1]
 	limit := parseLimit(params[2])
 
-	messages := h.getHistory(c, target)
+	messages, ok := h.getHistory(c, sub, target)
+	if !ok {
+		return
+	}
 	if messages == nil {
 		h.sendEmptyBatch(c, target, label)
 		return
@@ -406,30 +488,31 @@ func (h *ChatHistoryHandler) handleBetween(c *Client, target string, params []st
 	h.sendBatch(c, target, filtered, label)
 }
 
-// getHistory retrieves history for a target, checking permissions
-func (h *ChatHistoryHandler) getHistory(c *Client, target string) []StoredMessage {
+// getHistory retrieves history for a target, checking permissions. ok is
+// false when the target may not be read, and a FAIL has been sent.
+func (h *ChatHistoryHandler) getHistory(c *Client, sub, target string) (msgs []StoredMessage, ok bool) {
 	switch {
 	case isValidChannel(target):
 		// Channel history - check membership
 		ch := h.server.getChannel(target)
 		if ch == nil {
-			c.SendNumeric(ERR_NOSUCHCHANNEL, fmt.Sprintf("%s :No such channel", target))
-			return nil
+			c.sendFail("CHATHISTORY", "INVALID_TARGET", "No such channel", sub, target)
+			return nil, false
 		}
 		// ponytail: for now, require membership; could add permission checks
-		if !ch.isMember(c) {
-			c.SendNumeric(ERR_NOTONCHANNEL, fmt.Sprintf("%s :You're not on that channel", target))
-			return nil
+		if !c.inChannel(target) {
+			c.sendFail("CHATHISTORY", "INVALID_TARGET", "You're not on that channel", sub, target)
+			return nil, false
 		}
-		return h.store.GetChannelHistory(target)
+		return h.store.GetChannelHistory(target), true
 	case target == "*":
 		// All DMs for this user - returns only DMs where requesting user is a participant
-		return h.store.GetAllDMsForUser(c.Nick())
+		return h.store.GetAllDMsForUser(c.Nick()), true
 	default:
 		// DM with specific user - GetDMHistory uses dmKey which canonicalizes the pair,
 		// and the key includes c.Nick(), so this only returns history the requester
 		// participated in. No additional access control needed.
-		return h.store.GetDMHistory(c.Nick(), target)
+		return h.store.GetDMHistory(c.Nick(), target), true
 	}
 }
 
@@ -469,40 +552,47 @@ func (h *ChatHistoryHandler) findByReference(messages []StoredMessage, ref strin
 
 // sendBatch sends a batch of history messages
 func (h *ChatHistoryHandler) sendBatch(c *Client, target string, messages []StoredMessage, label string) {
-	batchID := fmt.Sprintf("hist%d", time.Now().UnixNano())
-
-	// Start batch
-	startTags := make(map[string]string)
-	if label != "" {
-		startTags["label"] = label
+	batchID := ""
+	if c.hasCap("batch") {
+		batchID = fmt.Sprintf("hist%d", time.Now().UnixNano())
+		startTags := make(map[string]string)
+		if label != "" {
+			startTags["label"] = label
+		}
+		h.ircv3.SendWithTags(c, startTags, fmt.Sprintf(":%s BATCH +%s chathistory %s", h.server.name, batchID, target))
 	}
-	h.ircv3.SendWithTags(c, startTags, fmt.Sprintf(":%s BATCH +%s chathistory %s", h.server.name, batchID, target))
 
 	// Send messages
 	for _, msg := range messages {
 		tags := map[string]string{
-			"batch": batchID,
 			"msgid": msg.MsgID,
 			// Convert to UTC before formatting with Z suffix (ircd-jwsy.2/ircd-3sgi.1)
 			"time":  msg.Time.UTC().Format("2006-01-02T15:04:05.000Z"),
 		}
-		if msg.Account != "" && c.caps["account-tag"] {
+		if batchID != "" {
+			tags["batch"] = batchID
+		}
+		if msg.Account != "" && c.hasCap("account-tag") {
 			tags["account"] = msg.Account
 		}
-		if msg.DID != "" && c.caps["identity"] {
+		if msg.DID != "" && c.hasCap("identity") {
 			tags["did"] = msg.DID
 		}
 
 		line := fmt.Sprintf(":%s %s %s :%s", msg.Prefix, msg.Command, msg.Target, msg.Text)
-		h.ircv3.SendWithTags(c, tags, line)
+		h.ircv3.SendWithTags(c, h.ircv3.filterTagsForClient(c, tags), line)
 	}
 
-	// End batch
-	c.Send(fmt.Sprintf(":%s BATCH -%s", h.server.name, batchID))
+	if batchID != "" {
+		c.Send(fmt.Sprintf(":%s BATCH -%s", h.server.name, batchID))
+	}
 }
 
 // sendEmptyBatch sends an empty batch (no messages found)
 func (h *ChatHistoryHandler) sendEmptyBatch(c *Client, target string, label string) {
+	if !c.hasCap("batch") {
+		return
+	}
 	batchID := fmt.Sprintf("hist%d", time.Now().UnixNano())
 
 	startTags := make(map[string]string)
