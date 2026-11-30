@@ -1563,12 +1563,12 @@ func handleRemoteJoin(ch *Channel, ev evRemoteJoin) {
 	ch.remoteMembers[ev.user.URN] = ev.user
 
 	// Broadcast join to local members
-	joinMsg := fmt.Sprintf(":%s JOIN %s", ev.user.Prefix(), ch.name)
+	joinMsg := fmt.Sprintf(":%s JOIN %s", ev.user.Prefix(), ch.Name())
 	for member := range ch.members {
 		member.Send(joinMsg)
 	}
 
-	log.Printf("federation: remote user %s joined %s", ev.user.Nick, ch.name)
+	log.Printf("federation: remote user %s joined %s", ev.user.Nick, ch.Name())
 }
 
 func handleRemotePart(ch *Channel, ev evRemotePart) {
@@ -1579,7 +1579,7 @@ func handleRemotePart(ch *Channel, ev evRemotePart) {
 	// Remove from remote members
 	delete(ch.remoteMembers, ev.user.URN)
 
-	partMsg := fmt.Sprintf(":%s PART %s", ev.user.Prefix(), ch.name)
+	partMsg := fmt.Sprintf(":%s PART %s", ev.user.Prefix(), ch.Name())
 	if ev.reason != "" {
 		partMsg += " :" + ev.reason
 	}
@@ -1631,7 +1631,7 @@ func handleRemoteKick(ch *Channel, ev evRemoteKick) {
 		delete(ch.remoteMembers, ev.targetURN)
 	}
 
-	kickMsg := fmt.Sprintf(":%s KICK %s %s :%s", kickerPrefix, ch.name, targetNick, ev.reason)
+	kickMsg := fmt.Sprintf(":%s KICK %s %s :%s", kickerPrefix, ch.Name(), targetNick, ev.reason)
 	for member := range ch.members {
 		member.Send(kickMsg)
 	}
@@ -1650,7 +1650,7 @@ func handleRemoteMode(ch *Channel, ev evRemoteMode) {
 		}
 	}
 
-	modeMsg := fmt.Sprintf(":%s MODE %s %s", byPrefix, ch.name, ev.changes)
+	modeMsg := fmt.Sprintf(":%s MODE %s %s", byPrefix, ch.Name(), ev.changes)
 	for member := range ch.members {
 		member.Send(modeMsg)
 	}
@@ -1674,7 +1674,7 @@ func handleRemoteTopic(ch *Channel, ev evRemoteTopic) {
 	ch.topicWho = byPrefix
 	ch.topicTime = ev.ts
 
-	topicMsg := fmt.Sprintf(":%s TOPIC %s :%s", byPrefix, ch.name, ev.topic)
+	topicMsg := fmt.Sprintf(":%s TOPIC %s :%s", byPrefix, ch.Name(), ev.topic)
 	for member := range ch.members {
 		member.Send(topicMsg)
 	}
@@ -1700,7 +1700,7 @@ func handleRemoteMessage(ch *Channel, ev evRemoteMessage) {
 			tags["time"] = ev.time
 		}
 
-		line := fmt.Sprintf(":%s %s %s :%s", ev.from.Prefix(), cmd, ch.name, ev.text)
+		line := fmt.Sprintf(":%s %s %s :%s", ev.from.Prefix(), cmd, ch.Name(), ev.text)
 		ch.server.ircv3.SendWithTags(member, tags, line)
 	}
 }
@@ -1748,5 +1748,5 @@ func handleRemoteMerge(ch *Channel, ev evRemoteMerge) {
 	}
 
 	// Members: union handled by individual join events
-	log.Printf("federation: merged state for channel %s", ch.name)
+	log.Printf("federation: merged state for channel %s", ch.Name())
 }

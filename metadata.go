@@ -189,7 +189,7 @@ func (s *Server) metaTarget(c *Client, target string) (user *Client, ch *Channel
 	}
 	if isValidChannel(target) {
 		if ch = s.getChannel(target); ch != nil {
-			return nil, ch, ch.name, true
+			return nil, ch, ch.Name(), true
 		}
 		return nil, nil, "", false
 	}
@@ -231,7 +231,7 @@ func (s *Server) handleMETADATA(c *Client, msg *Message) {
 		if user != nil {
 			return user.userMetadata()
 		}
-		return s.chanMeta.all(ch.name)
+		return s.chanMeta.all(ch.Name())
 	}
 
 	switch sub {
@@ -268,7 +268,7 @@ func (s *Server) handleMETADATA(c *Client, msg *Message) {
 				s.sendSubscribed(c, tag, name, user.userMetadata())
 				return
 			}
-			s.sendSubscribed(c, tag, name, s.chanMeta.all(ch.name))
+			s.sendSubscribed(c, tag, name, s.chanMeta.all(ch.Name()))
 			for _, m := range s.channelMembers(ch) {
 				if m != c {
 					s.sendSubscribed(c, tag, m.Nick(), m.userMetadata())
@@ -407,7 +407,7 @@ func (s *Server) applyMetadata(setter, user *Client, ch *Channel, name, key, val
 		return true
 	}
 
-	if _, full := s.chanMeta.set(ch.name, key, value, del); full {
+	if _, full := s.chanMeta.set(ch.Name(), key, value, del); full {
 		return false
 	}
 	line := metadataLine(s.name, name, key, value)
@@ -521,9 +521,9 @@ func (s *Server) metadataOnJoin(ch *Channel, c *Client) {
 	}
 	if c.hasCap("draft/metadata-2") {
 		if len(members) > metaJoinSyncLimit {
-			c.SendNumeric(RPL_METADATASYNCLATER, ch.name)
+			c.SendNumeric(RPL_METADATASYNCLATER, ch.Name())
 		} else {
-			s.sendSubscribed(c, "", ch.name, s.chanMeta.all(ch.name))
+			s.sendSubscribed(c, "", ch.Name(), s.chanMeta.all(ch.Name()))
 			for _, m := range members {
 				if m != c {
 					s.sendSubscribed(c, "", m.Nick(), m.userMetadata())

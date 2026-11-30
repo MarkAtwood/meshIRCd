@@ -165,12 +165,12 @@ func (ch *Channel) sendList(c *Client, m rune) {
 	sort.Slice(entries, func(i, j int) bool { return entries[i].when.Before(entries[j].when) })
 	for _, e := range entries {
 		if m == 'q' {
-			c.SendNumeric(lm.item, fmt.Sprintf("%s q %s %s %d", ch.name, e.mask, e.who, e.when.Unix()))
+			c.SendNumeric(lm.item, fmt.Sprintf("%s q %s %s %d", ch.Name(), e.mask, e.who, e.when.Unix()))
 		} else {
-			c.SendNumeric(lm.item, fmt.Sprintf("%s %s %s %d", ch.name, e.mask, e.who, e.when.Unix()))
+			c.SendNumeric(lm.item, fmt.Sprintf("%s %s %s %d", ch.Name(), e.mask, e.who, e.when.Unix()))
 		}
 	}
-	c.SendNumeric(lm.end, fmt.Sprintf("%s :End of channel %s list", ch.name, lm.name))
+	c.SendNumeric(lm.end, fmt.Sprintf("%s :End of channel %s list", ch.Name(), lm.name))
 }
 
 // editList adds or removes a mask; it reports whether anything changed.
@@ -182,7 +182,7 @@ func (ch *Channel) editList(c *Client, m rune, mask string, add bool) bool {
 			return false
 		}
 		if len(l) >= maxListEntries {
-			c.SendNumeric(ERR_BANLISTFULL, fmt.Sprintf("%s %s :Channel %s list is full", ch.name, mask, listModes[m].name))
+			c.SendNumeric(ERR_BANLISTFULL, fmt.Sprintf("%s %s :Channel %s list is full", ch.Name(), mask, listModes[m].name))
 			return false
 		}
 		l[key] = banEntry{mask: mask, who: c.Prefix(), when: time.Now()}

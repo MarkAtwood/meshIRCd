@@ -54,10 +54,10 @@ func (s *Server) setHost(c *Client, host string) {
 		}
 		m.Send(fmt.Sprintf(":%s QUIT :Changing hostname", oldPrefix))
 		for _, ch := range sharedChannelList(c, m) {
-			m.Send(fmt.Sprintf(":%s JOIN %s", newPrefix, ch.name))
+			m.Send(fmt.Sprintf(":%s JOIN %s", newPrefix, ch.Name()))
 			if modes := s.memberModes(ch, c); modes != "" {
 				args := strings.Repeat(" "+c.Nick(), len(modes))
-				m.Send(fmt.Sprintf(":%s MODE %s +%s%s", s.name, ch.name, modes, args))
+				m.Send(fmt.Sprintf(":%s MODE %s +%s%s", s.name, ch.Name(), modes, args))
 			}
 		}
 	}

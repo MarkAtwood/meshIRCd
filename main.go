@@ -595,7 +595,8 @@ func (ev evMembers) handle(ch *Channel) {
 
 // Channel represents an IRC channel with its own goroutine
 type Channel struct {
-	name      string
+	nameP     atomic.Pointer[string] // RENAME changes it; read with Name()
+	renamedAt time.Time              // last RENAME, for its cooldown
 	topic     string
 	topicWho  string
 	topicTime time.Time
@@ -621,7 +622,6 @@ type banEntry struct {
 
 func newChannel(name string, server *Server) *Channel {
 	ch := &Channel{
-		name:    name,
 		created: time.Now(),
 		modes:         map[rune]bool{'n': true, 't': true},
 		members:       make(map[*Client]string),
@@ -632,6 +632,7 @@ func newChannel(name string, server *Server) *Channel {
 		done:    make(chan struct{}),
 		server:  server,
 	}
+	ch.nameP.Store(&name)
 	go ch.run()
 	return ch
 }
@@ -640,14 +641,14 @@ func (ch *Channel) run() {
 	defer close(ch.done)
 	defer func() {
 		if r := recover(); r != nil {
-			log.Printf("panic in channel %s goroutine: %v", ch.name, r)
+			log.Printf("panic in channel %s goroutine: %v", ch.Name(), r)
 		}
 	}()
 	for ev := range ch.events {
 		func() {
 			defer func() {
 				if r := recover(); r != nil {
-					log.Printf("panic handling %T in channel %s: %v", ev, ch.name, r)
+					log.Printf("panic handling %T in channel %s: %v", ev, ch.Name(), r)
 				}
 			}()
 			ev.handle(ch)
@@ -665,7 +666,7 @@ func (ch *Channel) trySendChanEvent(ev chanEvent) bool {
 	case ch.events <- ev:
 		return true
 	default:
-		log.Printf("warning: dropped %T event for channel %s (queue full)", ev, ch.name)
+		log.Printf("warning: dropped %T event for channel %s (queue full)", ev, ch.Name())
 		return false
 	}
 }
@@ -679,10 +680,13 @@ func (ch *Channel) sendChanEventWithTimeout(ev chanEvent, timeout time.Duration)
 	case ch.events <- ev:
 		return true
 	case <-timer.C:
-		log.Printf("warning: timed out sending %T event for channel %s", ev, ch.name)
+		log.Printf("warning: timed out sending %T event for channel %s", ev, ch.Name())
 		return false
 	}
 }
+
+// Name is the channel's name, safe to read from any goroutine.
+func (ch *Channel) Name() string { return *ch.nameP.Load() }
 
 func (ch *Channel) broadcast(line string, exclude *Client) {
 	// draft/oper-tag: a line from an operator is tagged for those who asked.
@@ -731,7 +735,7 @@ func (s *Server) commonMembers(c *Client) []*Client {
 				}
 			}
 		case <-time.After(2 * time.Second):
-			log.Printf("warning: member list timeout for channel %s", ch.name)
+			log.Printf("warning: member list timeout for channel %s", ch.Name())
 		}
 	}
 	return out
@@ -823,7 +827,7 @@ func (ch *Channel) recordEvent(line string) {
 		Time:    time.Now(),
 		Prefix:  prefix,
 		Command: cmd,
-		Target:  ch.name,
+		Target:  ch.Name(),
 		Params:  params,
 	})
 }
@@ -855,19 +859,19 @@ func (ev evJoin) handle(ch *Channel) {
 
 	// check key
 	if ch.key != "" && ch.key != ev.key {
-		c.SendNumeric(ERR_BADCHANNELKEY, fmt.Sprintf("%s :Cannot join channel (+k)", ch.name))
+		c.SendNumeric(ERR_BADCHANNELKEY, fmt.Sprintf("%s :Cannot join channel (+k)", ch.Name()))
 		return
 	}
 
 	// check limit
 	if ch.limit > 0 && len(ch.members) >= ch.limit {
-		c.SendNumeric(ERR_CHANNELISFULL, fmt.Sprintf("%s :Cannot join channel (+l)", ch.name))
+		c.SendNumeric(ERR_CHANNELISFULL, fmt.Sprintf("%s :Cannot join channel (+l)", ch.Name()))
 		return
 	}
 
 	// +R, bans and exceptions, +i and invite exceptions
 	if num, why, ok := ch.mayJoin(c); !ok {
-		c.SendNumeric(num, fmt.Sprintf("%s :%s", ch.name, why))
+		c.SendNumeric(num, fmt.Sprintf("%s :%s", ch.Name(), why))
 		return
 	}
 
@@ -881,7 +885,7 @@ func (ev evJoin) handle(ch *Channel) {
 
 	// update client's channel list
 	c.mu.Lock()
-	c.channels[strings.ToLower(ch.name)] = ch
+	c.channels[strings.ToLower(ch.Name())] = ch
 	c.mu.Unlock()
 
 	// broadcast join with appropriate format per-client
@@ -897,9 +901,9 @@ func (ev evJoin) handle(ch *Channel) {
 		var joinMsg string
 		if member.hasCap("extended-join") {
 			// extended-join: JOIN #channel account :realname
-			joinMsg = fmt.Sprintf(":%s JOIN %s %s :%s", c.Prefix(), ch.name, account, c.Realname())
+			joinMsg = fmt.Sprintf(":%s JOIN %s %s :%s", c.Prefix(), ch.Name(), account, c.Realname())
 		} else {
-			joinMsg = fmt.Sprintf(":%s JOIN %s", c.Prefix(), ch.name)
+			joinMsg = fmt.Sprintf(":%s JOIN %s", c.Prefix(), ch.Name())
 		}
 		// Add DID tag for clients with identity cap
 		if member.hasCap("identity") && did != "" {
@@ -908,17 +912,17 @@ func (ev evJoin) handle(ch *Channel) {
 		member.Send(joinMsg)
 	}
 
-	ch.recordEvent(fmt.Sprintf(":%s JOIN %s", c.Prefix(), ch.name))
+	ch.recordEvent(fmt.Sprintf(":%s JOIN %s", c.Prefix(), ch.Name()))
 
 	// send topic
 	if ch.topic != "" {
-		c.SendNumeric(RPL_TOPIC, fmt.Sprintf("%s :%s", ch.name, ch.topic))
-		c.SendNumeric(RPL_TOPICWHOTIME, fmt.Sprintf("%s %s %d", ch.name, ch.topicWho, ch.topicTime.Unix()))
+		c.SendNumeric(RPL_TOPIC, fmt.Sprintf("%s :%s", ch.Name(), ch.topic))
+		c.SendNumeric(RPL_TOPICWHOTIME, fmt.Sprintf("%s %s %d", ch.Name(), ch.topicWho, ch.topicTime.Unix()))
 	}
 
 	// draft/read-marker: the marker comes after JOIN and before 366
 	if c.hasCap("draft/read-marker") {
-		c.Send(ch.server.markReadLine(c, ch.name))
+		c.Send(ch.server.markReadLine(c, ch.Name()))
 	}
 
 	// send names, unless the client asked not to (draft/no-implicit-names)
@@ -932,7 +936,7 @@ func (ev evJoin) handle(ch *Channel) {
 	// Broadcast Join to federation
 	if ch.server.federation != nil {
 		modes := ch.members[c]
-		ch.server.federation.BroadcastJoin(c, ch.name, modes)
+		ch.server.federation.BroadcastJoin(c, ch.Name(), modes)
 	}
 }
 
@@ -940,11 +944,11 @@ func (ev evPart) handle(ch *Channel) {
 	c := ev.client
 
 	if !ch.isMember(c) {
-		c.SendNumeric(ERR_NOTONCHANNEL, fmt.Sprintf("%s :You're not on that channel", ch.name))
+		c.SendNumeric(ERR_NOTONCHANNEL, fmt.Sprintf("%s :You're not on that channel", ch.Name()))
 		return
 	}
 
-	partMsg := fmt.Sprintf(":%s PART %s", c.Prefix(), ch.name)
+	partMsg := fmt.Sprintf(":%s PART %s", c.Prefix(), ch.Name())
 	if ev.reason != "" {
 		partMsg += " :" + ev.reason
 	}
@@ -954,12 +958,12 @@ func (ev evPart) handle(ch *Channel) {
 	delete(ch.members, c)
 
 	c.mu.Lock()
-	delete(c.channels, strings.ToLower(ch.name))
+	delete(c.channels, strings.ToLower(ch.Name()))
 	c.mu.Unlock()
 
 	// Broadcast Part to federation
 	if ch.server.federation != nil {
-		ch.server.federation.BroadcastPart(c, ch.name, ev.reason)
+		ch.server.federation.BroadcastPart(c, ch.Name(), ev.reason)
 	}
 
 	if len(ch.members) == 0 {
@@ -992,19 +996,19 @@ func (ev evMessage) handle(ch *Channel) {
 	// check if can send
 	if ch.modes['n'] && !ch.isMember(c) {
 		if !quiet {
-			c.SendNumeric(ERR_CANNOTSENDTOCHAN, fmt.Sprintf("%s :Cannot send to channel", ch.name))
+			c.SendNumeric(ERR_CANNOTSENDTOCHAN, fmt.Sprintf("%s :Cannot send to channel", ch.Name()))
 		}
 		return
 	}
 	if ch.modes['m'] && !ch.isVoice(c) {
 		if !quiet {
-			c.SendNumeric(ERR_CANNOTSENDTOCHAN, fmt.Sprintf("%s :Cannot send to channel (+m)", ch.name))
+			c.SendNumeric(ERR_CANNOTSENDTOCHAN, fmt.Sprintf("%s :Cannot send to channel (+m)", ch.Name()))
 		}
 		return
 	}
 	if why, ok := ch.maySpeak(c, ev.cmd, ev.text); !ok {
 		if !quiet {
-			c.SendNumeric(ERR_CANNOTSENDTOCHAN, fmt.Sprintf("%s :%s", ch.name, why))
+			c.SendNumeric(ERR_CANNOTSENDTOCHAN, fmt.Sprintf("%s :%s", ch.Name(), why))
 		}
 		return
 	}
@@ -1031,7 +1035,7 @@ func (ev evMessage) handle(ch *Channel) {
 			continue // deaf
 		}
 		tags := ch.server.buildMsgTags(member, ev.msgID, ev.time, ev.account, ev.did, ev.clientTags)
-		ch.server.sendMessageTo(member, tags, prefix, ev.cmd, ch.name, ev.text, ev.lines)
+		ch.server.sendMessageTo(member, tags, prefix, ev.cmd, ch.Name(), ev.text, ev.lines)
 	}
 
 	if ev.cmd == "TAGMSG" {
@@ -1046,7 +1050,7 @@ func (ev evMessage) handle(ch *Channel) {
 		Account: ev.account,
 		DID:     ev.did,
 		Command: ev.cmd,
-		Target:  ch.name,
+		Target:  ch.Name(),
 		Text:    ev.text,
 		Lines:   ev.lines,
 	})
@@ -1056,9 +1060,9 @@ func (ev evMessage) handle(ch *Channel) {
 	if ch.server.federation != nil {
 		for _, text := range fallbackTexts(ev.text, ev.lines) {
 			if ev.cmd == "NOTICE" {
-				ch.server.federation.BroadcastNotice(c, MakeChannelURN(ch.name), "", text)
+				ch.server.federation.BroadcastNotice(c, MakeChannelURN(ch.Name()), "", text)
 			} else {
-				ch.server.federation.BroadcastChannelMessage(c, ch.name, text)
+				ch.server.federation.BroadcastChannelMessage(c, ch.Name(), text)
 			}
 		}
 	}
@@ -1121,8 +1125,8 @@ func (ev evMode) handle(ch *Channel) {
 		} else {
 			modes = "+" + modes
 		}
-		c.SendNumeric(RPL_CHANNELMODEIS, fmt.Sprintf("%s %s %s", ch.name, modes, strings.Join(args, " ")))
-		c.SendNumeric(RPL_CREATIONTIME, fmt.Sprintf("%s %d", ch.name, ch.created.Unix()))
+		c.SendNumeric(RPL_CHANNELMODEIS, fmt.Sprintf("%s %s %s", ch.Name(), modes, strings.Join(args, " ")))
+		c.SendNumeric(RPL_CREATIONTIME, fmt.Sprintf("%s %d", ch.Name(), ch.created.Unix()))
 		return
 	}
 
@@ -1137,7 +1141,7 @@ func (ev evMode) handle(ch *Channel) {
 	}
 
 	if !ch.isOp(c) {
-		c.SendNumeric(ERR_CHANOPRIVSNEEDED, fmt.Sprintf("%s :You're not channel operator", ch.name))
+		c.SendNumeric(ERR_CHANOPRIVSNEEDED, fmt.Sprintf("%s :You're not channel operator", ch.Name()))
 		return
 	}
 
@@ -1164,7 +1168,7 @@ func (ev evMode) handle(ch *Channel) {
 				continue
 			}
 			if !ch.isMember(target) {
-				c.SendNumeric(ERR_USERNOTINCHANNEL, fmt.Sprintf("%s %s :They aren't on that channel", target.Nick(), ch.name))
+				c.SendNumeric(ERR_USERNOTINCHANNEL, fmt.Sprintf("%s %s :They aren't on that channel", target.Nick(), ch.Name()))
 				continue
 			}
 			modes := ch.members[target]
@@ -1260,7 +1264,7 @@ func (ev evMode) handle(ch *Channel) {
 		}
 		// Pre-allocate with exact capacity to avoid potential backing array sharing
 		allParams := make([]string, 0, 2+len(changeParams))
-		allParams = append(allParams, ch.name, modeChange)
+		allParams = append(allParams, ch.Name(), modeChange)
 		allParams = append(allParams, changeParams...)
 		line := fmt.Sprintf(":%s MODE %s", c.Prefix(), strings.Join(allParams, " "))
 		ch.broadcast(line, nil)
@@ -1272,7 +1276,7 @@ func (ev evMode) handle(ch *Channel) {
 			if len(changeParams) > 0 {
 				modeWithParams += " " + strings.Join(changeParams, " ")
 			}
-			ch.server.federation.BroadcastMode(c, ch.name, modeWithParams)
+			ch.server.federation.BroadcastMode(c, ch.Name(), modeWithParams)
 		}
 	}
 }
@@ -1283,21 +1287,21 @@ func (ev evTopic) handle(ch *Channel) {
 	if ev.newTopic == nil {
 		// query
 		if ch.topic == "" {
-			c.SendNumeric(RPL_NOTOPIC, fmt.Sprintf("%s :No topic is set", ch.name))
+			c.SendNumeric(RPL_NOTOPIC, fmt.Sprintf("%s :No topic is set", ch.Name()))
 		} else {
-			c.SendNumeric(RPL_TOPIC, fmt.Sprintf("%s :%s", ch.name, ch.topic))
-			c.SendNumeric(RPL_TOPICWHOTIME, fmt.Sprintf("%s %s %d", ch.name, ch.topicWho, ch.topicTime.Unix()))
+			c.SendNumeric(RPL_TOPIC, fmt.Sprintf("%s :%s", ch.Name(), ch.topic))
+			c.SendNumeric(RPL_TOPICWHOTIME, fmt.Sprintf("%s %s %d", ch.Name(), ch.topicWho, ch.topicTime.Unix()))
 		}
 		return
 	}
 
 	if !ch.isMember(c) {
-		c.SendNumeric(ERR_NOTONCHANNEL, fmt.Sprintf("%s :You're not on that channel", ch.name))
+		c.SendNumeric(ERR_NOTONCHANNEL, fmt.Sprintf("%s :You're not on that channel", ch.Name()))
 		return
 	}
 
 	if ch.modes['t'] && !ch.isOp(c) {
-		c.SendNumeric(ERR_CHANOPRIVSNEEDED, fmt.Sprintf("%s :You're not channel operator", ch.name))
+		c.SendNumeric(ERR_CHANOPRIVSNEEDED, fmt.Sprintf("%s :You're not channel operator", ch.Name()))
 		return
 	}
 
@@ -1312,13 +1316,13 @@ func (ev evTopic) handle(ch *Channel) {
 	ch.topicWho = c.Prefix()
 	ch.topicTime = time.Now()
 
-	topicMsg := fmt.Sprintf(":%s TOPIC %s :%s", c.Prefix(), ch.name, ch.topic)
+	topicMsg := fmt.Sprintf(":%s TOPIC %s :%s", c.Prefix(), ch.Name(), ch.topic)
 	ch.broadcast(topicMsg, nil)
 	ch.recordEvent(topicMsg)
 
 	// Broadcast Topic to federation
 	if ch.server.federation != nil {
-		ch.server.federation.BroadcastTopic(c, ch.name, ch.topic)
+		ch.server.federation.BroadcastTopic(c, ch.Name(), ch.topic)
 	}
 }
 
@@ -1326,28 +1330,28 @@ func (ev evKick) handle(ch *Channel) {
 	c := ev.client
 
 	if !ch.isOp(c) {
-		c.SendNumeric(ERR_CHANOPRIVSNEEDED, fmt.Sprintf("%s :You're not channel operator", ch.name))
+		c.SendNumeric(ERR_CHANOPRIVSNEEDED, fmt.Sprintf("%s :You're not channel operator", ch.Name()))
 		return
 	}
 
 	if !ch.isMember(ev.target) {
-		c.SendNumeric(ERR_USERNOTINCHANNEL, fmt.Sprintf("%s %s :They aren't on that channel", ev.target.Nick(), ch.name))
+		c.SendNumeric(ERR_USERNOTINCHANNEL, fmt.Sprintf("%s %s :They aren't on that channel", ev.target.Nick(), ch.Name()))
 		return
 	}
 
-	kickMsg := fmt.Sprintf(":%s KICK %s %s :%s", c.Prefix(), ch.name, ev.target.Nick(), ev.reason)
+	kickMsg := fmt.Sprintf(":%s KICK %s %s :%s", c.Prefix(), ch.Name(), ev.target.Nick(), ev.reason)
 	ch.broadcast(kickMsg, nil)
 	ch.recordEvent(kickMsg)
 
 	delete(ch.members, ev.target)
 
 	ev.target.mu.Lock()
-	delete(ev.target.channels, strings.ToLower(ch.name))
+	delete(ev.target.channels, strings.ToLower(ch.Name()))
 	ev.target.mu.Unlock()
 
 	// Broadcast Kick to federation
 	if ch.server.federation != nil {
-		ch.server.federation.BroadcastKick(c, ev.target, ch.name, ev.reason)
+		ch.server.federation.BroadcastKick(c, ev.target, ch.Name(), ev.reason)
 	}
 
 	if len(ch.members) == 0 {
@@ -1359,28 +1363,28 @@ func (ev evInvite) handle(ch *Channel) {
 	c := ev.client
 
 	if !ch.isMember(c) {
-		c.SendNumeric(ERR_NOTONCHANNEL, fmt.Sprintf("%s :You're not on that channel", ch.name))
+		c.SendNumeric(ERR_NOTONCHANNEL, fmt.Sprintf("%s :You're not on that channel", ch.Name()))
 		return
 	}
 
 	if ch.modes['i'] && !ch.isOp(c) {
-		c.SendNumeric(ERR_CHANOPRIVSNEEDED, fmt.Sprintf("%s :You're not channel operator", ch.name))
+		c.SendNumeric(ERR_CHANOPRIVSNEEDED, fmt.Sprintf("%s :You're not channel operator", ch.Name()))
 		return
 	}
 
 	if ch.isMember(ev.target) {
-		c.SendNumeric(ERR_USERONCHANNEL, fmt.Sprintf("%s %s :is already on channel", ev.target.Nick(), ch.name))
+		c.SendNumeric(ERR_USERONCHANNEL, fmt.Sprintf("%s %s :is already on channel", ev.target.Nick(), ch.Name()))
 		return
 	}
 
 	ch.invites[strings.ToLower(ev.target.Nick())] = true
 
-	c.SendNumeric(RPL_INVITING, fmt.Sprintf("%s %s", ev.target.Nick(), ch.name))
-	ev.target.SendFrom(c.Prefix(), "INVITE", ev.target.Nick(), ch.name)
+	c.SendNumeric(RPL_INVITING, fmt.Sprintf("%s %s", ev.target.Nick(), ch.Name()))
+	ev.target.SendFrom(c.Prefix(), "INVITE", ev.target.Nick(), ch.Name())
 
 	// invite-notify: the other members see it, only the ops when +i, since
 	// on an invite-only channel an invite is an op's business.
-	line := fmt.Sprintf(":%s INVITE %s %s", c.Prefix(), ev.target.Nick(), ch.name)
+	line := fmt.Sprintf(":%s INVITE %s %s", c.Prefix(), ev.target.Nick(), ch.Name())
 	for m := range ch.members {
 		if m == c || m == ev.target || !m.hasCap("invite-notify") {
 			continue
@@ -1403,7 +1407,7 @@ func (ev evNames) handle(ch *Channel) {
 	inside := ch.isMember(c) || c.hasMode('o')
 	if ch.modes['s'] && !inside {
 		// A secret channel is not shown to a non-member: only the end.
-		c.SendNumeric(RPL_ENDOFNAMES, fmt.Sprintf("%s :End of NAMES list", ch.name))
+		c.SendNumeric(RPL_ENDOFNAMES, fmt.Sprintf("%s :End of NAMES list", ch.Name()))
 		return
 	}
 
@@ -1429,11 +1433,11 @@ func (ev evNames) handle(ch *Channel) {
 	}
 	// Split so each 353 stays inside 512 octets with the server prefix,
 	// numeric, nick, symbol and channel ahead of the list.
-	room := maxLineLen - 2 - len(ch.server.name) - len(c.Nick()) - len(ch.name) - 16
+	room := maxLineLen - 2 - len(ch.server.name) - len(c.Nick()) - len(ch.Name()) - 16
 	line := ""
 	for _, n := range names {
 		if line != "" && len(line)+1+len(n) > room {
-			c.SendNumeric(RPL_NAMREPLY, fmt.Sprintf("%s %s :%s", sym, ch.name, line))
+			c.SendNumeric(RPL_NAMREPLY, fmt.Sprintf("%s %s :%s", sym, ch.Name(), line))
 			line = ""
 		}
 		if line != "" {
@@ -1442,9 +1446,9 @@ func (ev evNames) handle(ch *Channel) {
 		line += n
 	}
 	if line != "" {
-		c.SendNumeric(RPL_NAMREPLY, fmt.Sprintf("%s %s :%s", sym, ch.name, line))
+		c.SendNumeric(RPL_NAMREPLY, fmt.Sprintf("%s %s :%s", sym, ch.Name(), line))
 	}
-	c.SendNumeric(RPL_ENDOFNAMES, fmt.Sprintf("%s :End of NAMES list", ch.name))
+	c.SendNumeric(RPL_ENDOFNAMES, fmt.Sprintf("%s :End of NAMES list", ch.Name()))
 }
 
 // memberPrefix is a member's NAMES/WHO prefix: the highest of @ and +, or
@@ -1574,6 +1578,7 @@ type Server struct {
 	chanMeta    *ChannelMetadata
 	dcc         *DCCRelay
 	whowas      *Whowas
+	renamed     renames
 	cmdStats    commandStats
 	reload      reloadable
 	admin       string // ADMIN's contact line
@@ -1607,6 +1612,7 @@ func newServer(name, network, password, operPass string) *Server {
 			"batch":             "",
 			"cap-notify":        "", // the offer never changes at runtime, so there is nothing to notify
 			"draft/chathistory": "",
+			"draft/channel-rename": "",
 			"draft/event-playback": "",
 			"draft/message-redaction": "",
 			"draft/read-marker": "",
@@ -1676,9 +1682,9 @@ func (s *Server) getOrCreateChannel(name string) *Channel {
 
 func (s *Server) removeChannel(ch *Channel) {
 	s.mu.Lock()
-	delete(s.channels, strings.ToLower(ch.name))
+	delete(s.channels, strings.ToLower(ch.Name()))
 	s.mu.Unlock()
-	s.chanMeta.drop(ch.name)
+	s.chanMeta.drop(ch.Name())
 
 	// Send shutdown via goroutine to avoid deadlock when called from within
 	// the channel's own event handler (e.g., evPart/evQuit when last member leaves).
@@ -1742,7 +1748,7 @@ func (s *Server) removeClient(c *Client) {
 		select {
 		case ch.events <- evQuit{client: c, reason: "Connection closed"}:
 		default:
-			log.Printf("warning: dropped QUIT event for channel %s (queue full)", ch.name)
+			log.Printf("warning: dropped QUIT event for channel %s (queue full)", ch.Name())
 		}
 	}
 
@@ -1865,6 +1871,8 @@ func (s *Server) handleMessage(c *Client, msg *Message) {
 		s.handleWHOWAS(c, msg)
 	case "ACCEPT":
 		s.handleACCEPT(c, msg)
+	case "RENAME":
+		s.handleRENAME(c, msg)
 	case "REDACT":
 		s.handleREDACT(c, msg)
 	case "MARKREAD":
@@ -2096,7 +2104,7 @@ func (s *Server) handleNICK(c *Client, msg *Message) {
 			select {
 			case ch.events <- evNickChange{client: c, oldNick: oldNick, newNick: nick}:
 			default:
-				log.Printf("warning: dropped NICK event for channel %s (queue full)", ch.name)
+				log.Printf("warning: dropped NICK event for channel %s (queue full)", ch.Name())
 			}
 		}
 
@@ -2369,7 +2377,7 @@ func (s *Server) handleQUIT(c *Client, msg *Message) {
 		select {
 		case ch.events <- evQuit{client: c, reason: reason}:
 		default:
-			log.Printf("warning: dropped QUIT event for %s in channel %s (buffer full)", c.Nick(), ch.name)
+			log.Printf("warning: dropped QUIT event for %s in channel %s (buffer full)", c.Nick(), ch.Name())
 		}
 	}
 
@@ -2414,6 +2422,12 @@ func (s *Server) handleJOIN(c *Client, msg *Message) {
 		if !isValidChannel(name) {
 			c.SendNumeric(ERR_BADCHANMASK, fmt.Sprintf("%s :Bad Channel Mask", name))
 			continue
+		}
+		if s.getChannel(name) == nil {
+			if to, ok := s.renamed.lookup(name); ok {
+				c.sendFail("JOIN", "CHANNEL_RENAMED", "The channel has been renamed", name, to)
+				continue
+			}
 		}
 		var key string
 		if i < len(keys) {
@@ -2784,7 +2798,7 @@ func (s *Server) handleINVITE(c *Client, msg *Message) {
 			select {
 			case ok := <-reply:
 				if ok {
-					c.SendNumeric(RPL_INVITELIST, ch.name)
+					c.SendNumeric(RPL_INVITELIST, ch.Name())
 				}
 			case <-time.After(2 * time.Second):
 			}
@@ -2902,7 +2916,7 @@ func (s *Server) handleWHOIS(c *Client, msg *Message) {
 		select {
 		case modes = <-reply:
 		case <-time.After(5 * time.Second):
-			log.Printf("warning: WHOIS member modes reply timeout for channel %s", ch.name)
+			log.Printf("warning: WHOIS member modes reply timeout for channel %s", ch.Name())
 			continue
 		}
 		if modes == "" {
@@ -2913,7 +2927,7 @@ func (s *Server) handleWHOIS(c *Client, msg *Message) {
 		} else if strings.Contains(modes, "v") {
 			prefix = "+"
 		}
-		chans = append(chans, prefix+ch.name)
+		chans = append(chans, prefix+ch.Name())
 	}
 
 	if len(chans) > 0 {
@@ -3030,22 +3044,22 @@ type evRedact struct {
 func (ev evRedact) handle(ch *Channel) {
 	c := ev.client
 	if !ch.isMember(c) {
-		c.sendFail("REDACT", "INVALID_TARGET", "You're not on that channel", ch.name)
+		c.sendFail("REDACT", "INVALID_TARGET", "You're not on that channel", ch.Name())
 		return
 	}
 	op := ch.isOp(c)
-	found, allowed := ch.server.history.RedactChannelMessage(ch.name, ev.msgid, func(m StoredMessage) bool {
+	found, allowed := ch.server.history.RedactChannelMessage(ch.Name(), ev.msgid, func(m StoredMessage) bool {
 		return op || m.sentBy(c)
 	})
 	switch {
 	case !found:
-		c.sendFail("REDACT", "UNKNOWN_MSGID", "This message does not exist or is too old", ch.name, ev.msgid)
+		c.sendFail("REDACT", "UNKNOWN_MSGID", "This message does not exist or is too old", ch.Name(), ev.msgid)
 		return
 	case !allowed:
-		c.sendFail("REDACT", "REDACT_FORBIDDEN", "You are not allowed to redact this message", ch.name, ev.msgid)
+		c.sendFail("REDACT", "REDACT_FORBIDDEN", "You are not allowed to redact this message", ch.Name(), ev.msgid)
 		return
 	}
-	line := redactLine(c.Prefix(), ch.name, ev.msgid, ev.reason)
+	line := redactLine(c.Prefix(), ch.Name(), ev.msgid, ev.reason)
 	for m := range ch.members {
 		if m.hasCap("draft/message-redaction") {
 			m.Send(line)

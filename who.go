@@ -38,7 +38,7 @@ func (ev evWhoRows) handle(ch *Channel) {
 		if !inside && m.hasMode('i') {
 			continue
 		}
-		rows = append(rows, whoRow{client: m, channel: ch.name, modes: modes})
+		rows = append(rows, whoRow{client: m, channel: ch.Name(), modes: modes})
 	}
 	ev.reply <- rows
 }

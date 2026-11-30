@@ -743,7 +743,7 @@ func (h *ChatHistoryHandler) handleTargets(c *Client, params []string) {
 	c.mu.RLock()
 	chans := make([]string, 0, len(c.channels))
 	for _, ch := range c.channels {
-		chans = append(chans, ch.name)
+		chans = append(chans, ch.Name())
 	}
 	c.mu.RUnlock()
 	targets := h.store.Targets(historyID(c), chans, a, b)

@@ -32,7 +32,7 @@ type evListRow struct {
 func (ev evListRow) handle(ch *Channel) {
 	inside := ch.isMember(ev.asker) || ev.asker.hasMode('o')
 	ev.reply <- listRow{
-		name:      ch.name,
+		name:      ch.Name(),
 		users:     len(ch.members),
 		topic:     ch.topic,
 		created:   ch.created,
@@ -49,7 +49,7 @@ func (s *Server) allChannels() []*Channel {
 	for _, ch := range s.channels {
 		out = append(out, ch)
 	}
-	sort.Slice(out, func(i, j int) bool { return out[i].name < out[j].name })
+	sort.Slice(out, func(i, j int) bool { return out[i].Name() < out[j].Name() })
 	return out
 }
 
