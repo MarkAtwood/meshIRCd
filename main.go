@@ -1578,6 +1578,7 @@ type Server struct {
 	reload      reloadable
 	admin       string // ADMIN's contact line
 	webircPassword string // gateways presenting it may send WEBIRC
+	stsDuration    int    // sts persistence policy in seconds; -1 offers none
 	icon        string // draft/ICON: the network icon's URL
 
 	registrationOpen bool // REGISTER is offered
@@ -1640,6 +1641,7 @@ func newServer(name, network, password, operPass string) *Server {
 		dcc:         &DCCRelay{mode: dccModeRelay, offers: make(map[int]*dccOffer)},
 		registrationOpen: true,
 		accountCloaks:    true,
+		stsDuration:      -1,
 		floodRate:  5,
 		floodBurst: 10,
 	}
@@ -1902,7 +1904,7 @@ func (s *Server) handleMessage(c *Client, msg *Message) {
 }
 
 // offeredCaps is s.caps plus those that depend on configuration.
-func (s *Server) offeredCaps() map[string]string {
+func (s *Server) offeredCaps(c *Client) map[string]string {
 	out := make(map[string]string, len(s.caps)+2)
 	for k, v := range s.caps {
 		out[k] = v
@@ -1912,6 +1914,11 @@ func (s *Server) offeredCaps() map[string]string {
 	}
 	if s.requireAccount {
 		out["soju.im/account-required"] = ""
+	}
+	// sts: every listener but Tor's is TLS, so only the persistence policy
+	// is offered. A Tor client must not be told to leave Tor for a port.
+	if s.stsDuration >= 0 && !c.noDCC {
+		out["sts"] = fmt.Sprintf("duration=%d", s.stsDuration)
 	}
 	return out
 }
@@ -1945,7 +1952,7 @@ func (s *Server) handleCAP(c *Client, msg *Message) {
 			c.setCap("cap-notify", true)
 		}
 		var caps []string
-		for name, value := range s.offeredCaps() {
+		for name, value := range s.offeredCaps(c) {
 			if version >= 302 && value != "" {
 				caps = append(caps, name+"="+value)
 			} else {
@@ -1969,7 +1976,8 @@ func (s *Server) handleCAP(c *Client, msg *Message) {
 		requested := strings.Fields(msg.Params[len(msg.Params)-1])
 		// A request is atomic: one unknown capability refuses the whole set.
 		for _, cp := range requested {
-			if _, ok := s.offeredCaps()[strings.TrimPrefix(cp, "-")]; !ok || cp == "-" {
+			// sts is advertised, never requested (ircv3-sts).
+			if _, ok := s.offeredCaps(c)[strings.TrimPrefix(cp, "-")]; !ok || cp == "-" || strings.TrimPrefix(cp, "-") == "sts" {
 				c.Send(fmt.Sprintf(":%s CAP %s NAK :%s", s.name, nick, msg.Params[len(msg.Params)-1]))
 				return
 			}
@@ -3695,6 +3703,7 @@ func main() {
 	registration := flag.String("registration", "open", "Account registration with REGISTER: open or closed")
 	requireAccount := flag.Bool("require-account", false, "Clients must log in (SASL or REGISTER) before connecting")
 	accountCloak := flag.Bool("account-cloak", true, "Show logged-in users with the host <account>.users.<server>")
+	stsDuration := flag.Int("sts-duration", 2592000, "Seconds clients must keep to TLS for this host (IRCv3 sts); 0 clears a policy, -1 offers none")
 	webircPass := flag.String("webirc-password", "", "Password a WebIRC gateway presents with WEBIRC (default: WEBIRC refused)")
 	wsAddr := flag.String("ws-addr", "", "Listen address for IRC over WebSocket (TLS), e.g. :8097")
 	wsOrigins := flag.String("ws-origins", "", "Comma-separated Origin values allowed to open a WebSocket (default: any)")
@@ -3763,6 +3772,7 @@ func main() {
 	server.accountCloaks = *accountCloak && os.Getenv("MESHIRCD_ACCOUNT_CLOAK") != "false"
 	server.icon = envOrFlag("MESHIRCD_ICON", *icon)
 	server.webircPassword = envOrFlag("MESHIRCD_WEBIRC_PASSWORD", *webircPass)
+	server.stsDuration = *stsDuration
 	if err := server.ircv3.accounts.load(filepath.Join(dataPath, "accounts.json")); err != nil {
 		log.Fatalf("accounts: %v", err)
 	}
