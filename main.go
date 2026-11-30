@@ -227,6 +227,7 @@ type Client struct {
 	metadata          map[string]string // draft/metadata-2 user keys other than identity
 	metaSubs          map[string]bool   // draft/metadata-2 subscribed keys
 	noDCC             bool              // a Tor connection: the DCC relay cannot reach it
+	accept            acceptList        // +g ACCEPT list
 	sasl              SASLSession // SASL authentication state
 	lastChallengeTime time.Time   // rate limiting for IDENTITY CHALLENGE
 	monitor           map[string]bool // MONITOR list (lowercase nicks)
@@ -569,6 +570,7 @@ type evListInfo struct {
 
 type evMemberModes struct {
 	target *Client
+	asker  *Client // when set, the reply is "" unless asker may see target there
 	reply  chan string // modes or "" if not a member
 }
 
@@ -934,6 +936,9 @@ func (ev evMessage) handle(ch *Channel) {
 		}
 		if ev.cmd == "TAGMSG" && !member.hasCap("message-tags") {
 			continue
+		}
+		if member != c && member.hasMode('D') {
+			continue // deaf
 		}
 		tags := ch.server.buildMsgTags(member, ev.msgID, ev.time, ev.account, ev.did, ev.clientTags)
 		ch.server.ircv3.SendWithTags(member, tags, line)
@@ -1399,7 +1404,19 @@ func (ev evListInfo) handle(ch *Channel) {
 }
 
 func (ev evMemberModes) handle(ch *Channel) {
-	ev.reply <- ch.members[ev.target] // "" if not present
+	modes, member := ch.members[ev.target]
+	if member && ev.asker != nil && ev.asker != ev.target && !ev.asker.hasMode('o') && !ch.isMember(ev.asker) {
+		// A secret channel is not shown to a non-member; nor is any
+		// channel of a +I user.
+		if ch.modes['s'] || ev.target.hasMode('I') {
+			member = false
+		}
+	}
+	if !member {
+		ev.reply <- ""
+		return
+	}
+	ev.reply <- "=" + modes // "=" marks membership even with no modes
 }
 
 
@@ -1594,6 +1611,9 @@ func (s *Server) removeClient(c *Client) {
 	s.challenges.Clear(c)
 	s.readMarkers.forget(c)
 	if nick != "" && c.registered {
+		s.snotice(fmt.Sprintf("Client exiting: %s (%s@%s)", nick, c.user, c.Host()))
+	}
+	if nick != "" && c.registered {
 		s.whowas.record(c, nick)
 	}
 	s.dcc.dropClient(c)
@@ -1714,6 +1734,8 @@ func (s *Server) handleMessage(c *Client, msg *Message) {
 		s.handleSETNAME(c, msg)
 	case "WHOWAS":
 		s.handleWHOWAS(c, msg)
+	case "ACCEPT":
+		s.handleACCEPT(c, msg)
 	case "REDACT":
 		s.handleREDACT(c, msg)
 	case "MARKREAD":
@@ -1977,10 +1999,11 @@ func (s *Server) tryRegister(c *Client) {
 // completeRegistration sends the welcome burst and announces a newly
 // registered client. Every way in (TCP, Tor, SSH) ends here.
 func (s *Server) completeRegistration(c *Client) {
+	c.grantConnectionModes()
 	c.SendNumeric(RPL_WELCOME, fmt.Sprintf(":Welcome to the %s IRC Network %s", s.network, c.Prefix()))
 	c.SendNumeric(RPL_YOURHOST, fmt.Sprintf(":Your host is %s, running version %s", s.name, serverVersion))
 	c.SendNumeric(RPL_CREATED, fmt.Sprintf(":This server was created %s", s.created.Format(time.RFC1123)))
-	c.SendNumeric(RPL_MYINFO, fmt.Sprintf("%s %s iowrsB biklmnopstv bklov", s.name, serverVersion))
+	c.SendNumeric(RPL_MYINFO, fmt.Sprintf("%s %s "+userModesMyInfo+" biklmnopstv bklov", s.name, serverVersion))
 	s.sendISupport(c)
 	s.handleLUSERS(c)
 	s.sendMOTD(c)
@@ -1993,6 +2016,7 @@ func (s *Server) completeRegistration(c *Client) {
 
 	// Notify MONITOR/WATCH watchers
 	s.notifyWatchers(c, true)
+	s.snotice(fmt.Sprintf("Client connecting: %s (%s@%s)", c.Nick(), c.user, c.Host()))
 
 	// Auto-join default channel
 	s.handleJOIN(c, &Message{Command: "JOIN", Params: []string{"##"}})
@@ -2016,6 +2040,8 @@ func (s *Server) isupportTokens() []string {
 		"MSGREFTYPES=timestamp,msgid",
 		"UTF8ONLY",
 		"BOT=" + string(botMode),
+		"CALLERID=g",
+		"DEAF=D",
 		fmt.Sprintf("LINELEN=%d", maxLineLen),
 		fmt.Sprintf("NAMELEN=%d", maxRealnameLen),
 		fmt.Sprintf("TARGMAX=PRIVMSG:%d,NOTICE:%d,KICK:1,WHOIS:1,JOIN:,PART:", maxTargets, maxTargets),
@@ -2084,10 +2110,19 @@ func (s *Server) handleLUSERS(c *Client) {
 	s.mu.RLock()
 	users := len(s.clients)
 	chans := len(s.channels)
+	invisible, opers := 0, 0
+	for _, cl := range s.clients {
+		if cl.hasMode('i') {
+			invisible++
+		}
+		if cl.hasMode('o') {
+			opers++
+		}
+	}
 	s.mu.RUnlock()
 
-	c.SendNumeric(RPL_LUSERCLIENT, fmt.Sprintf(":There are %d users and 0 invisible on 1 server", users))
-	c.SendNumeric(RPL_LUSEROP, "0 :operator(s) online")
+	c.SendNumeric(RPL_LUSERCLIENT, fmt.Sprintf(":There are %d users and %d invisible on 1 server", users-invisible, invisible))
+	c.SendNumeric(RPL_LUSEROP, fmt.Sprintf("%d :operator(s) online", opers))
 	c.SendNumeric(RPL_LUSERCHANNELS, fmt.Sprintf("%d :channels formed", chans))
 	c.SendNumeric(RPL_LUSERME, fmt.Sprintf(":I have %d clients and 1 server", users))
 }
@@ -2375,6 +2410,9 @@ func (s *Server) handlePRIVMSG(c *Client, msg *Message, cmd string) {
 			continue
 		}
 
+		if !s.dmAllowed(c, tgt, text, quiet) {
+			continue
+		}
 		dmText := text
 		if !isTag {
 			var deliver bool
@@ -2446,77 +2484,6 @@ func (s *Server) handleMODE(c *Client, msg *Message) {
 	}
 }
 
-func (s *Server) handleUserMode(c *Client, msg *Message) {
-	target := msg.Params[0]
-	if !strings.EqualFold(target, c.Nick()) {
-		c.SendNumeric(ERR_USERSDONTMATCH, ":Cannot change mode for other users")
-		return
-	}
-
-	if len(msg.Params) == 1 {
-		c.mu.RLock()
-		var modes string
-		for m := range c.modes {
-			modes += string(m)
-		}
-		c.mu.RUnlock()
-		if modes == "" {
-			modes = "+"
-		} else {
-			modes = "+" + modes
-		}
-		c.SendNumeric(RPL_UMODEIS, modes)
-		return
-	}
-
-	modeStr := msg.Params[1]
-	add := true
-	var changes string
-	unknown := false
-	c.mu.Lock()
-	for _, ch := range modeStr {
-		switch ch {
-		case '+':
-			add = true
-		case '-':
-			add = false
-		case 'r':
-			// +r (verified) is the server's to grant, after a login.
-			if !add && c.modes['r'] {
-				delete(c.modes, 'r')
-				changes += "-r"
-			}
-		case 'i', 'w', 's', botMode:
-			if add {
-				if !c.modes[ch] {
-					c.modes[ch] = true
-					changes += "+" + string(ch)
-				}
-			} else {
-				if c.modes[ch] {
-					delete(c.modes, ch)
-					changes += "-" + string(ch)
-				}
-			}
-		case 'o':
-			if !add && c.modes['o'] {
-				delete(c.modes, 'o')
-				changes += "-o"
-			}
-		default:
-			unknown = true
-		}
-	}
-	c.mu.Unlock()
-	// Sent after unlocking: SendNumeric takes c.mu to read the nick.
-	if unknown {
-		c.SendNumeric(ERR_UMODEUNKNOWNFLAG, ":Unknown MODE flag")
-	}
-
-	if changes != "" {
-		c.SendFrom(c.Prefix(), "MODE", c.Nick(), changes)
-	}
-}
 
 func (s *Server) handleChannelMode(c *Client, msg *Message) {
 	name := msg.Params[0]
@@ -2788,10 +2755,9 @@ func (s *Server) handleWHOIS(c *Client, msg *Message) {
 
 	var chans []string
 	for _, ch := range channelList {
-		// ponytail: skip secret/private check for simplicity
 		prefix := ""
 		reply := make(chan string, 1)
-		if !ch.sendChanEventWithTimeout(evMemberModes{target: target, reply: reply}, 5*time.Second) {
+		if !ch.sendChanEventWithTimeout(evMemberModes{target: target, asker: c, reply: reply}, 5*time.Second) {
 			continue // skip this channel if event send timed out
 		}
 		// Use select with timeout to prevent blocking forever if channel crashes
@@ -2801,6 +2767,9 @@ func (s *Server) handleWHOIS(c *Client, msg *Message) {
 		case <-time.After(5 * time.Second):
 			log.Printf("warning: WHOIS member modes reply timeout for channel %s", ch.name)
 			continue
+		}
+		if modes == "" {
+			continue // not shown to this asker
 		}
 		if strings.Contains(modes, "o") {
 			prefix = "@"
@@ -2819,6 +2788,10 @@ func (s *Server) handleWHOIS(c *Client, msg *Message) {
 	away := target.away
 	lastActive := target.lastActive
 	target.mu.RUnlock()
+
+	if target.hasMode('Z') {
+		c.SendNumeric(RPL_WHOISSECURE, fmt.Sprintf("%s :is using a secure connection", target.Nick()))
+	}
 
 	if target.isBot() {
 		c.SendNumeric(RPL_WHOISBOT, fmt.Sprintf("%s :is a bot on %s", target.Nick(), s.network))

@@ -45,7 +45,7 @@ func TestUserModeRIsServerOnlyAndUnknownFlagDoesNotHang(t *testing.T) {
 		t.Errorf("a user granted themselves +r: %v", got)
 	}
 	// Used to deadlock: the error was sent while holding the client lock.
-	if got := a.run("MODE alice +x"); !containsLine(got, " 501 ") {
+	if got := a.run("MODE alice +q"); !containsLine(got, " 501 ") {
 		t.Errorf("unknown flag: %v", got)
 	}
 	a.run("MODE alice") // still answering

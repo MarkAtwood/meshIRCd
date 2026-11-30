@@ -362,6 +362,28 @@ The `alice` in `alice@host` is the GitHub username claim. Server fetches `github
 
 - `MESHIRCD_SSH_ADDR` — SSH listener address (e.g., :2222)
 
+## User Modes
+
+| Mode | Who sets it | Effect |
+|------|-------------|--------|
+| `+i` | you | invisible: left out of WHO masks and counted as invisible in LUSERS |
+| `+w` | you | receive WALLOPS |
+| `+s` | operators | receive server notices (connects, exits) |
+| `+o` | OPER | operator; you may drop it |
+| `+r` | the server | logged in through a verified identity provider |
+| `+B` | you | bot: WHOIS 335, a WHO flag, and the `bot` message tag |
+| `+R` | you | only logged-in users may message you (others get 486) |
+| `+g` | you | caller-id: only users on your `ACCEPT` list may message you; others are refused (716) and you are told once a minute (718) |
+| `+D` | you | deaf: no channel messages |
+| `+T` | you | no CTCP from other users except ACTION (others get 531) |
+| `+I` | you | WHOIS shows your channels only to people who share them |
+| `+Z` | the server | secure connection; every connection here is |
+| `+x` | the server | cloaked host; every host here is |
+
+`ACCEPT nick[,nick,-nick]` edits the `+g` list and `ACCEPT *` shows it. The
+list is held by connection, so someone who later takes an accepted nick is
+not let in. Operators bypass `+R`, `+T` and `+g`.
+
 ## DCC
 
 Every host is cloaked as the server name, but a DCC offer names the
