@@ -33,7 +33,7 @@ func (ev evListRow) handle(ch *Channel) {
 	inside := ch.isMember(ev.asker) || ev.asker.hasMode('o')
 	ev.reply <- listRow{
 		name:      ch.Name(),
-		users:     len(ch.members),
+		users:     len(ch.members) + len(ch.remoteMembers),
 		topic:     ch.topic,
 		created:   ch.created,
 		topicTime: ch.topicTime,

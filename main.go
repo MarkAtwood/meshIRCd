@@ -1412,6 +1412,14 @@ func (ev evNames) handle(ch *Channel) {
 	}
 
 	var names []string
+	// Federated members, from other servers, are listed with the rest.
+	for _, ru := range ch.remoteMembers {
+		if userhost {
+			names = append(names, ru.Prefix())
+		} else {
+			names = append(names, ru.Nick)
+		}
+	}
 	for member, modes := range ch.members {
 		if !inside && member.hasMode('i') {
 			continue

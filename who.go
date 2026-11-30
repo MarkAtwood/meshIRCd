@@ -14,7 +14,8 @@ const (
 )
 
 type whoRow struct {
-	client  *Client
+	client  *Client     // a local user, or nil for a federated one
+	remote  *RemoteUser // a federated user, on another server
 	channel string // "*" when the row is not for a channel
 	modes   string // the member's channel modes
 }
@@ -39,6 +40,9 @@ func (ev evWhoRows) handle(ch *Channel) {
 			continue
 		}
 		rows = append(rows, whoRow{client: m, channel: ch.Name(), modes: modes})
+	}
+	for _, ru := range ch.remoteMembers {
+		rows = append(rows, whoRow{remote: ru, channel: ch.Name()})
 	}
 	ev.reply <- rows
 }
@@ -121,6 +125,19 @@ func (s *Server) handleWHO(c *Client, msg *Message) {
 
 	multi := c.hasCap("multi-prefix")
 	for _, r := range rows {
+		if r.remote != nil {
+			ru := r.remote
+			if opersOnly {
+				continue
+			}
+			if fields != "" {
+				c.SendNumeric(RPL_WHOSPCRPL, s.whoxRemote(r, fields, token))
+			} else {
+				c.SendNumeric(RPL_WHOREPLY, fmt.Sprintf("%s %s %s %s %s H :1 %s",
+					r.channel, ru.Ident, ru.Host, ru.Server, ru.Nick, ru.Realname))
+			}
+			continue
+		}
 		if opersOnly && !r.client.hasMode('o') {
 			continue
 		}
@@ -216,5 +233,34 @@ func (s *Server) whoxFields(r whoRow, fields, token string, multi bool) string {
 	if has('r') {
 		out = append(out, ":"+u.Realname())
 	}
+	return strings.Join(out, " ")
+}
+
+// whoxRemote renders a 354 for a federated user, in the same field order.
+func (s *Server) whoxRemote(r whoRow, fields, token string) string {
+	ru := r.remote
+	has := func(f byte) bool { return strings.IndexByte(fields, f) >= 0 }
+	var out []string
+	add := func(f byte, v string) {
+		if has(f) {
+			out = append(out, v)
+		}
+	}
+	if token == "" {
+		token = "0"
+	}
+	add('t', token)
+	add('c', r.channel)
+	add('u', ru.Ident)
+	add('i', "255.255.255.255")
+	add('h', ru.Host)
+	add('s', ru.Server)
+	add('n', ru.Nick)
+	add('f', "H")
+	add('d', "1")
+	add('l', "0")
+	add('a', "0")
+	add('o', "n/a")
+	add('r', ":"+ru.Realname)
 	return strings.Join(out, " ")
 }

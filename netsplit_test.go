@@ -16,6 +16,7 @@ func TestNetsplitAndNetjoinBatches(t *testing.T) {
 	modern.join("#f")
 	modern.join("#g")
 	old.join("#f")
+	modern.expect("old!old@irc.test JOIN #f")
 
 	// The peer's users come back after a reconnect: one netjoin batch.
 	s.netjoin.open(s, "peer.example")
@@ -24,7 +25,11 @@ func TestNetsplitAndNetjoinBatches(t *testing.T) {
 		c.events <- evRemoteJoin{user: remoteUser("ru1")}
 		c.events <- evRemoteJoin{user: remoteUser("ru2")}
 	}
-	modern.sync()
+	for _, ch := range []string{"#f", "#g"} { // let both channels take their joins
+		done := make(chan struct{})
+		s.getChannel(ch).events <- evBarrier{done: done}
+		<-done
+	}
 	if got := modern.sync(); containsLine(got, "JOIN") {
 		t.Fatalf("JOINs not held for the netjoin: %v", got)
 	}
@@ -60,3 +65,24 @@ func TestNetsplitAndNetjoinBatches(t *testing.T) {
 type evCountRemote struct{ reply chan int }
 
 func (ev evCountRemote) handle(ch *Channel) { ev.reply <- len(ch.remoteMembers) }
+
+func TestRemoteMembersAreListed(t *testing.T) {
+	s := testServer(t)
+	a := register(t, s, "alice")
+	a.join("#r")
+	s.getChannel("#r").events <- evRemoteJoin{user: remoteUser("faraway")}
+	a.expect("faraway!faraway@peer.example JOIN #r")
+	a.send("NAMES #r")
+	if got := a.until(" 366 "); !containsLine(got, "faraway") {
+		t.Errorf("NAMES: %v", got)
+	}
+	if got := a.run("WHO #r"); !containsLine(got, " 352 alice #r faraway peer.example peer.example faraway H :1 ") {
+		t.Errorf("WHO: %v", got)
+	}
+	if got := a.run("WHO #r %cnsh"); !containsLine(got, " 354 alice #r peer.example peer.example faraway") {
+		t.Errorf("WHOX: %v", got)
+	}
+	if got := a.run("LIST #r"); !containsLine(got, " 322 alice #r 2 ") {
+		t.Errorf("LIST count: %v", got)
+	}
+}
