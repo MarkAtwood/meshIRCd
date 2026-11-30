@@ -1,0 +1,2 @@
+{"id":"01a22d90-ae87-7dd5-be93-876ee666270b","issue_id":"ircd-ock7","event_type":"created","actor":"Mark Atwood","old_value":"","new_value":"","created_at":"2026-11-30T17:46:26.311907358Z"}
+{"id":"01a22d90-af05-748d-af2e-94e701d8c890","issue_id":"ircd-ock7","event_type":"closed","actor":"Mark Atwood","old_value":"","new_value":"dcc_test.go: TestDCCPassiveOfferGoesThroughTheRelay, TestDCCBatchOfOffers","created_at":"2026-11-30T17:46:26.437299522Z"}

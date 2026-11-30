@@ -1,0 +1,14 @@
+{
+  "id": "ircd-ock7",
+  "title": "Test passive (reverse) DCC and XDCC-style batches through the relay",
+  "description": "The passive DCC path (port 0 + token, answered by the receiver's offer) and multiple concurrent offers from one sender had no tests.",
+  "status": "closed",
+  "priority": 3,
+  "issue_type": "task",
+  "owner": "mark@reviewcommit.com",
+  "created_at": "2026-11-30T17:46:26.302982642Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-11-30T17:46:26.430041764Z",
+  "closed_at": "2026-11-30T17:46:26.430041764Z",
+  "close_reason": "dcc_test.go: TestDCCPassiveOfferGoesThroughTheRelay, TestDCCBatchOfOffers"
+}
