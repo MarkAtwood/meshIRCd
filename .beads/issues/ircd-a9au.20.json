@@ -2,13 +2,15 @@
   "id": "ircd-a9au.20",
   "title": "NAMES masks and NAMES with no channel",
   "description": "Modern NAMES: list every visible channel, or the comma list given.",
-  "status": "open",
+  "status": "closed",
   "priority": 3,
   "issue_type": "feature",
   "owner": "mark@reviewcommit.com",
   "created_at": "2026-11-30T03:11:44.664944873Z",
   "created_by": "Mark Atwood",
-  "updated_at": "2026-11-30T03:11:44.664944873Z",
+  "updated_at": "2026-11-30T03:47:26.88848843Z",
+  "closed_at": "2026-11-30T03:47:26.88848843Z",
+  "close_reason": "list.go: LIST with 321, topics, channel names and ELIST CMNTU filters (masks, !masks, \u003en/\u003cn, C\u003e/C\u003c, T\u003e/T\u003c), ELIST and SAFELIST in 005; +s channels hidden from non-members in LIST, NAMES, WHOIS and WHO; +p listed without topic; NAMES hides +i members from non-members and lists visible channels with no parameter (bounded at 100). Tests: list_test.go",
   "dependencies": [
     {
       "issue_id": "ircd-a9au.20",

@@ -78,6 +78,7 @@ const (
 	RPL_WHOISIDLE        = "317"
 	RPL_ENDOFWHOIS       = "318"
 	RPL_WHOISCHANNELS    = "319"
+	RPL_LISTSTART             = "321"
 	RPL_LIST             = "322"
 	RPL_LISTEND          = "323"
 	RPL_CHANNELMODEIS    = "324"
@@ -561,9 +562,6 @@ type evNickChange struct {
 
 type evShutdown struct{}
 
-type evListInfo struct {
-	reply chan int
-}
 
 type evMemberModes struct {
 	target *Client
@@ -1313,9 +1311,18 @@ func (ev evNames) handle(ch *Channel) {
 	c := ev.client
 	multi := c.hasCap("multi-prefix")
 	userhost := c.hasCap("userhost-in-names")
+	inside := ch.isMember(c) || c.hasMode('o')
+	if ch.modes['s'] && !inside {
+		// A secret channel is not shown to a non-member: only the end.
+		c.SendNumeric(RPL_ENDOFNAMES, fmt.Sprintf("%s :End of NAMES list", ch.name))
+		return
+	}
 
 	var names []string
 	for member, modes := range ch.members {
+		if !inside && member.hasMode('i') {
+			continue
+		}
 		entry := member.Nick()
 		if userhost {
 			entry = member.Prefix()
@@ -1379,9 +1386,6 @@ func (ev evNickChange) handle(ch *Channel) {
 
 }
 
-func (ev evListInfo) handle(ch *Channel) {
-	ev.reply <- len(ch.members)
-}
 
 func (ev evMemberModes) handle(ch *Channel) {
 	modes, member := ch.members[ev.target]
@@ -2022,6 +2026,8 @@ func (s *Server) isupportTokens() []string {
 		"BOT=" + string(botMode),
 		"CALLERID=g",
 		"WHOX",
+		"ELIST=CMNTU",
+		"SAFELIST",
 		"DEAF=D",
 		fmt.Sprintf("LINELEN=%d", maxLineLen),
 		fmt.Sprintf("NAMELEN=%d", maxRealnameLen),
@@ -2505,45 +2511,7 @@ func (s *Server) handleTOPIC(c *Client, msg *Message) {
 	ch.trySendChanEvent(evTopic{client: c, newTopic: newTopic})
 }
 
-func (s *Server) handleNAMES(c *Client, msg *Message) {
-	if len(msg.Params) == 0 {
-		c.SendNumeric(RPL_ENDOFNAMES, "* :End of NAMES list")
-		return
-	}
 
-	for _, name := range strings.Split(msg.Params[0], ",") {
-		ch := s.getChannel(name)
-		if ch == nil {
-			c.SendNumeric(RPL_ENDOFNAMES, fmt.Sprintf("%s :End of NAMES list", name))
-			continue
-		}
-		ch.trySendChanEvent(evNames{client: c})
-	}
-}
-
-func (s *Server) handleLIST(c *Client, msg *Message) {
-	s.mu.RLock()
-	chans := make([]*Channel, 0, len(s.channels))
-	for _, ch := range s.channels {
-		chans = append(chans, ch)
-	}
-	s.mu.RUnlock()
-
-	for _, ch := range chans {
-		reply := make(chan int, 1)
-		if !ch.sendChanEventWithTimeout(evListInfo{reply: reply}, 5*time.Second) {
-			continue // skip this channel if event send timed out
-		}
-		// Use select with timeout to prevent blocking forever if channel crashes
-		select {
-		case count := <-reply:
-			c.SendNumeric(RPL_LIST, fmt.Sprintf("%s %d :", ch.name, count))
-		case <-time.After(5 * time.Second):
-			log.Printf("warning: LIST reply timeout for channel %s", ch.name)
-		}
-	}
-	c.SendNumeric(RPL_LISTEND, ":End of LIST")
-}
 
 func (s *Server) handleKICK(c *Client, msg *Message) {
 	if len(msg.Params) < 2 {
