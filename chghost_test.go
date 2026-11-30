@@ -27,7 +27,11 @@ func TestAccountCloakAndCHGHOST(t *testing.T) {
 	}
 
 	// The fallback: a QUIT, then a JOIN and the restored status per shared channel.
-	got := old.until("MODE #c +o")
+	// The shared channels come in any order; read until both rejoins are in.
+	got := old.until("Changing hostname")
+	for !containsLine(got, "JOIN ##") || !containsLine(got, "MODE #c +o") {
+		got = append(got, old.expect(" "))
+	}
 	if !containsLine(got, ":alice!alice@irc.test QUIT :Changing hostname") ||
 		!containsLine(got, ":alice!alice@alice.users.irc.test JOIN ##") ||
 		!containsLine(got, ":alice!alice@alice.users.irc.test JOIN #c") ||

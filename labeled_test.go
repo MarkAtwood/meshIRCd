@@ -58,7 +58,8 @@ func TestLabeledResponseShapes(t *testing.T) {
 	}
 
 	// A response that is already one batch carries the label itself.
-	a.run("PRIVMSG #lr :history")
+	a.send("PRIVMSG #lr :history")
+	a.expect("PRIVMSG #lr :history") // the echo, from the channel goroutine
 	got = a.run("@label=a5 CHATHISTORY LATEST #lr * 5")
 	if !containsLine(got, "@label=a5 :irc.test BATCH +") || containsLine(got, "labeled-response") {
 		t.Errorf("chathistory should carry the label on its own batch: %v", got)

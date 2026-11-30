@@ -682,8 +682,21 @@ func (ch *Channel) sendChanEventWithTimeout(ev chanEvent, timeout time.Duration)
 }
 
 func (ch *Channel) broadcast(line string, exclude *Client) {
+	// draft/oper-tag: a line from an operator is tagged for those who asked.
+	tagged := ""
+	if src := sourceOf(line); src != "" {
+		nick, _, _ := strings.Cut(src[1:], "!")
+		if from := ch.server.getClient(nick); from != nil && from.hasMode('o') {
+			tagged = withTag(line, "draft/oper", "")
+		}
+	}
 	for c := range ch.members {
-		if c != exclude {
+		if c == exclude {
+			continue
+		}
+		if tagged != "" && c.hasCap("draft/oper-tag") {
+			c.Send(tagged)
+		} else {
 			c.Send(line)
 		}
 	}
@@ -1561,6 +1574,7 @@ type Server struct {
 	cmdStats    commandStats
 	reload      reloadable
 	admin       string // ADMIN's contact line
+	icon        string // draft/ICON: the network icon's URL
 
 	registrationOpen bool // REGISTER is offered
 	accountCloaks    bool // a logged-in user's host becomes <account>.users.<server>
@@ -1596,6 +1610,8 @@ func newServer(name, network, password, operPass string) *Server {
 			"echo-message":      "",
 			"extended-join":     "",
 			"extended-monitor":  "",
+			"draft/oper-tag":    "",
+			"draft/extended-isupport": "",
 			"chghost":           "",
 			"draft/pre-away":    "",
 			"draft/no-implicit-names": "",
@@ -1786,6 +1802,11 @@ func (s *Server) handleMessage(c *Client, msg *Message) {
 		return
 	case "PONG":
 		return
+	case "ISUPPORT":
+		if c.registered || c.hasCap("draft/extended-isupport") {
+			s.sendISupport(c)
+			return
+		}
 	case "AWAY":
 		// draft/pre-away: AWAY may come before registration completes.
 		if !c.registered && c.hasCap("draft/pre-away") {
@@ -2141,6 +2162,13 @@ func (s *Server) completeRegistration(c *Client) {
 	s.handleJOIN(c, &Message{Command: "JOIN", Params: []string{"##"}})
 }
 
+func nickOrStar(c *Client) string {
+	if n := c.Nick(); n != "" {
+		return n
+	}
+	return "*"
+}
+
 // isupportTokens is the 005 offer. Each value must be what the server
 // enforces.
 func (s *Server) isupportTokens() []string {
@@ -2179,6 +2207,20 @@ func (s *Server) sendISupport(c *Client) {
 	toks := s.isupportTokens()
 	if s.requireAccount {
 		toks = append(toks, "draft/ACCOUNTREQUIRED")
+	}
+	if s.icon != "" {
+		toks = append(toks, "draft/ICON="+s.icon)
+	}
+	if c.hasCap("draft/extended-isupport") && c.hasCap("batch") {
+		id := fmt.Sprintf("isup%d", time.Now().UnixNano())
+		c.Send(fmt.Sprintf(":%s BATCH +%s draft/isupport", s.name, id))
+		defer c.Send(fmt.Sprintf(":%s BATCH -%s", s.name, id))
+		for len(toks) > 0 {
+			n := min(len(toks), 13)
+			c.Send(fmt.Sprintf("@batch=%s :%s %s %s %s :are supported by this server", id, s.name, RPL_ISUPPORT, nickOrStar(c), strings.Join(toks[:n], " ")))
+			toks = toks[n:]
+		}
+		return
 	}
 	for len(toks) > 0 {
 		n := len(toks)
@@ -2453,12 +2495,20 @@ func (s *Server) handlePRIVMSG(c *Client, msg *Message, cmd string) {
 	if isTag && len(clientTags) == 0 {
 		return // a TAGMSG with nothing to carry
 	}
-	if c.isBot() {
-		// The bot tag goes, like client tags, to recipients with message-tags.
-		if clientTags == nil {
-			clientTags = map[string]string{}
+	if c.isBot() || c.hasMode('o') {
+		// Server-set tags that ride with the client tags: bot (to message-tags
+		// recipients) and draft/oper (to draft/oper-tag ones).
+		merged := map[string]string{}
+		for k, v := range clientTags {
+			merged[k] = v
 		}
-		clientTags["bot"] = ""
+		if c.isBot() {
+			merged["bot"] = ""
+		}
+		if c.hasMode('o') {
+			merged["draft/oper"] = ""
+		}
+		clientTags = merged
 	}
 
 	if len(targets) > maxTargets {
@@ -2588,6 +2638,9 @@ func (s *Server) buildMsgTags(recipient *Client, msgID, serverTime, account, did
 	tags := make(map[string]string)
 	if recipient.hasCap("message-tags") {
 		for k, v := range clientTags {
+			if k == "draft/oper" && !recipient.hasCap("draft/oper-tag") {
+				continue
+			}
 			tags[k] = v
 		}
 	}
@@ -3634,6 +3687,7 @@ func main() {
 	registration := flag.String("registration", "open", "Account registration with REGISTER: open or closed")
 	requireAccount := flag.Bool("require-account", false, "Clients must log in (SASL or REGISTER) before connecting")
 	accountCloak := flag.Bool("account-cloak", true, "Show logged-in users with the host <account>.users.<server>")
+	icon := flag.String("icon", "", "URL of the network's icon, advertised as draft/ICON (may contain {size})")
 	initMode := flag.Bool("init", false, "Initialize server keys and certificate")
 	initHostname := flag.String("hostname", "", "Server hostname for init mode")
 	initAdmin := flag.String("admin", "", "Admin email for init mode")
@@ -3696,6 +3750,7 @@ func main() {
 	}
 	server.requireAccount = *requireAccount || os.Getenv("MESHIRCD_REQUIRE_ACCOUNT") == "true"
 	server.accountCloaks = *accountCloak && os.Getenv("MESHIRCD_ACCOUNT_CLOAK") != "false"
+	server.icon = envOrFlag("MESHIRCD_ICON", *icon)
 	if err := server.ircv3.accounts.load(filepath.Join(dataPath, "accounts.json")); err != nil {
 		log.Fatalf("accounts: %v", err)
 	}

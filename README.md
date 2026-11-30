@@ -378,6 +378,8 @@ verifier in `<data>/accounts.json` (mode 0600).
 
 `REGISTER` is limited to ten new accounts a minute across the server.
 
+`--icon <url>` (`MESHIRCD_ICON`) advertises the network's icon as `draft/ICON`.
+
 ## Channel Modes
 
 Beyond `o`, `v`, `k`, `l`, `i`, `m`, `n`, `p`, `s` and `t`:
