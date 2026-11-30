@@ -154,6 +154,7 @@ type Message struct {
 	Command string
 	Params  []string
 	Tags    map[string]string // IRCv3 tags as the client sent them; nil if none
+	lines   []mlLine          // set when the message came as a draft/multiline batch
 }
 
 func (m *Message) Trailing() string {
@@ -229,6 +230,7 @@ type Client struct {
 	metaSubs          map[string]bool   // draft/metadata-2 subscribed keys
 	noDCC             bool              // a Tor connection: the DCC relay cannot reach it
 	accept            acceptList        // +g ACCEPT list
+	batch             *clientBatch      // open client batch; read loop only
 	sasl              SASLSession // SASL authentication state
 	lastChallengeTime time.Time   // rate limiting for IDENTITY CHALLENGE
 	monitor           map[string]bool // MONITOR list (lowercase nicks)
@@ -521,6 +523,7 @@ type evMessage struct {
 	cmd        string // PRIVMSG, NOTICE or TAGMSG
 	text       string // empty for TAGMSG
 	clientTags map[string]string
+	lines      []mlLine // a multiline message's lines
 	msgID      string // IRCv3 message ID
 	time       string // IRCv3 server-time
 	account    string // sender account
@@ -947,7 +950,7 @@ func (ev evMessage) handle(ch *Channel) {
 		return
 	}
 
-	line := messageLine(c.Prefix(), ev.cmd, ch.name, ev.text)
+	prefix := c.Prefix()
 	for member := range ch.members {
 		if member == c && !c.hasCap("echo-message") {
 			continue
@@ -959,7 +962,7 @@ func (ev evMessage) handle(ch *Channel) {
 			continue // deaf
 		}
 		tags := ch.server.buildMsgTags(member, ev.msgID, ev.time, ev.account, ev.did, ev.clientTags)
-		ch.server.ircv3.SendWithTags(member, tags, line)
+		ch.server.sendMessageTo(member, tags, prefix, ev.cmd, ch.name, ev.text, ev.lines)
 	}
 
 	if ev.cmd == "TAGMSG" {
@@ -976,14 +979,18 @@ func (ev evMessage) handle(ch *Channel) {
 		Command: ev.cmd,
 		Target:  ch.name,
 		Text:    ev.text,
+		Lines:   ev.lines,
 	})
 
-	// Broadcast to federation
+	// Broadcast to federation, a line per message: a line feed must never
+	// reach a peer inside one.
 	if ch.server.federation != nil {
-		if ev.cmd == "NOTICE" {
-			ch.server.federation.BroadcastNotice(c, MakeChannelURN(ch.name), "", ev.text)
-		} else {
-			ch.server.federation.BroadcastChannelMessage(c, ch.name, ev.text)
+		for _, text := range fallbackTexts(ev.text, ev.lines) {
+			if ev.cmd == "NOTICE" {
+				ch.server.federation.BroadcastNotice(c, MakeChannelURN(ch.name), "", text)
+			} else {
+				ch.server.federation.BroadcastChannelMessage(c, ch.name, text)
+			}
 		}
 	}
 }
@@ -1546,6 +1553,7 @@ func newServer(name, network, password, operPass string) *Server {
 			"draft/message-redaction": "",
 			"draft/read-marker": "",
 			"draft/metadata-2":  metadataCapValue,
+			"draft/multiline":   multilineCapValue,
 			"echo-message":      "",
 			"extended-join":     "",
 			"identity":          "",
@@ -1684,6 +1692,16 @@ func (s *Server) handleMessageWithTags(c *Client, parsed *ParsedIRCMessage) {
 	// Handle the message
 	parsed.Message.Tags = parsed.Tags
 	s.cmdStats.note(parsed.Message.Command, parsed.size)
+	if c.registered {
+		if parsed.Message.Command == "BATCH" {
+			s.handleClientBatch(c, parsed.Message)
+			return
+		}
+		if ref, ok := parsed.Tags["batch"]; ok {
+			s.batchLine(c, parsed.Message, ref)
+			return
+		}
+	}
 	s.handleMessage(c, parsed.Message)
 
 	// Clear label after handling
@@ -2405,7 +2423,7 @@ func (s *Server) handlePRIVMSG(c *Client, msg *Message, cmd string) {
 	echo := func(target string) {
 		if c.hasCap("echo-message") && (!isTag || c.hasCap("message-tags")) {
 			tags := s.buildMsgTags(c, msgID, serverTime, account, did, clientTags)
-			s.ircv3.SendWithTags(c, tags, messageLine(c.Prefix(), cmd, target, text))
+			s.sendMessageTo(c, tags, c.Prefix(), cmd, target, text, msg.lines)
 		}
 	}
 
@@ -2431,6 +2449,7 @@ func (s *Server) handlePRIVMSG(c *Client, msg *Message, cmd string) {
 				client:     c,
 				cmd:        cmd,
 				text:       text,
+				lines:      msg.lines,
 				clientTags: clientTags,
 				msgID:      msgID,
 				time:       serverTime,
@@ -2454,10 +2473,12 @@ func (s *Server) handlePRIVMSG(c *Client, msg *Message, cmd string) {
 					if _, deliver := s.filterDCC(c, nil, target, cmd, text); !deliver {
 						continue
 					}
-					if cmd == "NOTICE" {
-						s.federation.BroadcastNotice(c, "", ru.URN, text)
-					} else {
-						s.federation.BroadcastPrivateMessage(c, ru.URN, text)
+					for _, line := range fallbackTexts(text, msg.lines) {
+						if cmd == "NOTICE" {
+							s.federation.BroadcastNotice(c, "", ru.URN, line)
+						} else {
+							s.federation.BroadcastPrivateMessage(c, ru.URN, line)
+						}
 					}
 					echo(target)
 					continue
@@ -2486,7 +2507,7 @@ func (s *Server) handlePRIVMSG(c *Client, msg *Message, cmd string) {
 
 		if !isTag || tgt.hasCap("message-tags") {
 			tags := s.buildMsgTags(tgt, msgID, serverTime, account, did, clientTags)
-			s.ircv3.SendWithTags(tgt, tags, messageLine(c.Prefix(), cmd, tgt.Nick(), dmText))
+			s.sendMessageTo(tgt, tags, c.Prefix(), cmd, tgt.Nick(), dmText, msg.lines)
 		}
 		echo(target)
 
@@ -2501,6 +2522,7 @@ func (s *Server) handlePRIVMSG(c *Client, msg *Message, cmd string) {
 				Command: cmd,
 				Target:  target,
 				Text:    dmText, // as delivered: an original DCC offer names the sender's address
+				Lines:   msg.lines,
 			})
 		}
 	}

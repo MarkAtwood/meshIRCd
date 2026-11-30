@@ -27,6 +27,10 @@ type StoredMessage struct {
 	Target  string    // channel or nick
 	Text    string    // message content
 
+	// Lines, when set, are a draft/multiline message's lines; Text is their
+	// combined value.
+	Lines []mlLine
+
 	// Params, when set, is an event's parameters as sent (JOIN, PART, QUIT,
 	// KICK, TOPIC, MODE, NICK); such entries go only to draft/event-playback.
 	Params string
@@ -626,6 +630,10 @@ func (h *ChatHistoryHandler) sendBatch(c *Client, target string, messages []Stor
 			tags["did"] = msg.DID
 		}
 
+		if msg.Lines != nil {
+			h.server.sendMessageTo(c, h.ircv3.filterTagsForClient(c, tags), msg.Prefix, msg.Command, msg.Target, msg.Text, msg.Lines)
+			continue
+		}
 		line := fmt.Sprintf(":%s %s %s :%s", msg.Prefix, msg.Command, msg.Target, msg.Text)
 		if msg.Params != "" {
 			line = fmt.Sprintf(":%s %s %s", msg.Prefix, msg.Command, msg.Params)
