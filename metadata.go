@@ -27,8 +27,8 @@ const (
 	RPL_METADATASUBS      = "772"
 	RPL_METADATASYNCLATER = "774"
 
-	maxMetaSubs       = 50
-	maxMetaKeys       = 20
+	maxMetaSubs = 50
+	maxMetaKeys = 20
 	// maxMetaValueBytes is what fits in one 512-octet METADATA SET line with a
 	// key and target; a longer value could not arrive anyway.
 	maxMetaValueBytes = 300

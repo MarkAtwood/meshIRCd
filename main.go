@@ -27,6 +27,7 @@ import (
 	"sync"
 	"sync/atomic"
 	"time"
+	"unicode/utf8"
 )
 
 // MeshIRCd: federated IRC server with JSON-LD S2S, DID identity, and GitHub-based discovery
@@ -54,6 +55,7 @@ const (
 	RPL_ISUPPORT            = "005"
 	ERR_INVALIDCAPCMD       = "410"
 	RPL_INVITELIST          = "336"
+	RPL_WHOISBOT            = "335"
 	RPL_ENDOFINVITELIST     = "337"
 	ERR_INPUTTOOLONG        = "417"
 	RPL_UMODEIS             = "221"
@@ -395,6 +397,15 @@ func (c *Client) readLoop() {
 			c.SendNumeric(ERR_INPUTTOOLONG, ":Input line was too long")
 			continue
 		}
+		if !utf8.ValidString(line) {
+			// UTF8ONLY: nothing that is not UTF-8 is relayed (ircv3-utf8-only).
+			cmd := "*"
+			if m := ParseMessageWithTags(strings.ToValidUTF8(line, "?")); m != nil && m.Message != nil {
+				cmd = strings.ToUpper(m.Command)
+			}
+			c.sendFail(cmd, "INVALID_UTF8", "Message rejected, your IRC software MUST use UTF-8 encoding on this network")
+			continue
+		}
 		if parsed := ParseMessageWithTags(line); parsed != nil {
 			// ponytail: token bucket flood control, 5 msg/sec burst 10
 			now := time.Now()
@@ -414,6 +425,17 @@ func (c *Client) readLoop() {
 			c.server.handleMessageWithTags(c, parsed)
 		}
 	}
+}
+
+// truncateUTF8 cuts s to at most n octets without splitting a code point.
+func truncateUTF8(s string, n int) string {
+	if len(s) <= n {
+		return s
+	}
+	for n > 0 && !utf8.RuneStart(s[n]) {
+		n--
+	}
+	return s[:n]
 }
 
 // readIRCLine reads one line ending in LF (a preceding CR is dropped). A line
@@ -1197,7 +1219,7 @@ func (ev evTopic) handle(ch *Channel) {
 	const maxTopicLen = 390
 	topic := *ev.newTopic
 	if len(topic) > maxTopicLen {
-		topic = topic[:maxTopicLen]
+		topic = truncateUTF8(topic, maxTopicLen)
 	}
 
 	ch.topic = topic
@@ -1349,6 +1371,9 @@ func (ev evWho) handle(ch *Channel) {
 		flags := "H"
 		if member.Away() != "" {
 			flags = "G"
+		}
+		if member.isBot() {
+			flags += string(botMode)
 		}
 		flags += memberPrefix(modes, c.hasCap("multi-prefix"))
 		c.SendNumeric(RPL_WHOREPLY, fmt.Sprintf("%s %s %s %s %s %s :0 %s",
@@ -1942,7 +1967,7 @@ func (s *Server) completeRegistration(c *Client) {
 	c.SendNumeric(RPL_WELCOME, fmt.Sprintf(":Welcome to the %s IRC Network %s", s.network, c.Prefix()))
 	c.SendNumeric(RPL_YOURHOST, fmt.Sprintf(":Your host is %s, running version %s", s.name, serverVersion))
 	c.SendNumeric(RPL_CREATED, fmt.Sprintf(":This server was created %s", s.created.Format(time.RFC1123)))
-	c.SendNumeric(RPL_MYINFO, fmt.Sprintf("%s %s iowrs biklmnopstv bklov", s.name, serverVersion))
+	c.SendNumeric(RPL_MYINFO, fmt.Sprintf("%s %s iowrsB biklmnopstv bklov", s.name, serverVersion))
 	s.sendISupport(c)
 	s.handleLUSERS(c)
 	s.sendMOTD(c)
@@ -1976,6 +2001,8 @@ func (s *Server) isupportTokens() []string {
 		"NETWORK=" + s.network,
 		fmt.Sprintf("CHATHISTORY=%d", MaxHistoryRequestSize),
 		"MSGREFTYPES=timestamp,msgid",
+		"UTF8ONLY",
+		"BOT=" + string(botMode),
 		fmt.Sprintf("LINELEN=%d", maxLineLen),
 		fmt.Sprintf("NAMELEN=%d", maxRealnameLen),
 		fmt.Sprintf("TARGMAX=PRIVMSG:%d,NOTICE:%d,KICK:1,WHOIS:1,JOIN:,PART:", maxTargets, maxTargets),
@@ -2241,6 +2268,13 @@ func (s *Server) handlePRIVMSG(c *Client, msg *Message, cmd string) {
 	if isTag && len(clientTags) == 0 {
 		return // a TAGMSG with nothing to carry
 	}
+	if c.isBot() {
+		// The bot tag goes, like client tags, to recipients with message-tags.
+		if clientTags == nil {
+			clientTags = map[string]string{}
+		}
+		clientTags["bot"] = ""
+	}
 
 	if len(targets) > maxTargets {
 		c.SendNumeric(ERR_TOOMANYTARGETS, fmt.Sprintf("%s :Too many targets", msg.Params[0]))
@@ -2291,6 +2325,13 @@ func (s *Server) handlePRIVMSG(c *Client, msg *Message, cmd string) {
 				account:    account,
 				did:        did,
 			})
+			continue
+		}
+
+		if strings.EqualFold(target, s.name) {
+			if cmd == "PRIVMSG" {
+				s.answerServerCTCP(c, text)
+			}
 			continue
 		}
 
@@ -2413,6 +2454,7 @@ func (s *Server) handleUserMode(c *Client, msg *Message) {
 	modeStr := msg.Params[1]
 	add := true
 	var changes string
+	unknown := false
 	c.mu.Lock()
 	for _, ch := range modeStr {
 		switch ch {
@@ -2420,7 +2462,13 @@ func (s *Server) handleUserMode(c *Client, msg *Message) {
 			add = true
 		case '-':
 			add = false
-		case 'i', 'w', 'r', 's':
+		case 'r':
+			// +r (verified) is the server's to grant, after a login.
+			if !add && c.modes['r'] {
+				delete(c.modes, 'r')
+				changes += "-r"
+			}
+		case 'i', 'w', 's', botMode:
 			if add {
 				if !c.modes[ch] {
 					c.modes[ch] = true
@@ -2438,10 +2486,14 @@ func (s *Server) handleUserMode(c *Client, msg *Message) {
 				changes += "-o"
 			}
 		default:
-			c.SendNumeric(ERR_UMODEUNKNOWNFLAG, ":Unknown MODE flag")
+			unknown = true
 		}
 	}
 	c.mu.Unlock()
+	// Sent after unlocking: SendNumeric takes c.mu to read the nick.
+	if unknown {
+		c.SendNumeric(ERR_UMODEUNKNOWNFLAG, ":Unknown MODE flag")
+	}
 
 	if changes != "" {
 		c.SendFrom(c.Prefix(), "MODE", c.Nick(), changes)
@@ -2629,6 +2681,9 @@ func (s *Server) handleWHO(c *Client, msg *Message) {
 			if target.Away() != "" {
 				flags = "G"
 			}
+			if target.isBot() {
+				flags += string(botMode)
+			}
 			c.SendNumeric(RPL_WHOREPLY, fmt.Sprintf("* %s %s %s %s %s :0 %s",
 				target.user, target.Host(), s.name, target.Nick(), flags, target.Realname()))
 		}
@@ -2746,6 +2801,10 @@ func (s *Server) handleWHOIS(c *Client, msg *Message) {
 	away := target.away
 	lastActive := target.lastActive
 	target.mu.RUnlock()
+
+	if target.isBot() {
+		c.SendNumeric(RPL_WHOISBOT, fmt.Sprintf("%s :is a bot on %s", target.Nick(), s.network))
+	}
 
 	if isOper {
 		c.SendNumeric(RPL_WHOISOPERATOR, fmt.Sprintf("%s :is an IRC operator", target.Nick()))
@@ -2908,6 +2967,15 @@ func (s *Server) handleREDACT(c *Client, msg *Message) {
 		peer.Send(redactLine(c.Prefix(), peer.Nick(), msgid, reason))
 	}
 	c.Send(redactLine(c.Prefix(), target, msgid, reason))
+}
+
+// botMode is the user mode marking a bot (ircv3-bot-mode), advertised as BOT.
+const botMode = 'B'
+
+func (c *Client) isBot() bool {
+	c.mu.RLock()
+	defer c.mu.RUnlock()
+	return c.modes[botMode]
 }
 
 // maxRealnameLen bounds SETNAME, and is advertised as NAMELEN.
