@@ -74,7 +74,7 @@ func TestWHOX(t *testing.T) {
 			line = l
 		}
 	}
-	want := " 354 q 42 #x alice 255.255.255.255 irc.test irc.test alice H 0 "
+	want := " 354 q 42 #x alice 255.255.255.255 acct.users.irc.test irc.test alice H 0 " // logged in: account cloak
 	if !strings.Contains(line, want) || !strings.Contains(line, " acct n/a :Real alice") {
 		t.Errorf("WHOX line %q\nwant it to contain %q", line, want)
 	}

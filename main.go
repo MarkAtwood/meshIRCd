@@ -771,6 +771,11 @@ func (s *Server) monitorersOf(c *Client) []*Client {
 // accountChanged tells clients sharing a channel with c, that negotiated
 // account-notify, c's account ("*" when logged out).
 func (s *Server) accountChanged(c *Client) {
+	if s.accountCloaks {
+		if a := c.Account(); a != "" {
+			s.setHost(c, s.accountCloak(a))
+		}
+	}
 	acct := c.Account()
 	if acct == "" {
 		acct = "*"
@@ -1565,6 +1570,7 @@ type Server struct {
 	admin       string // ADMIN's contact line
 
 	registrationOpen bool // REGISTER is offered
+	accountCloaks    bool // a logged-in user's host becomes <account>.users.<server>
 	requireAccount   bool // a client must log in before registration completes
 	registerLimit    registerLimiter
 	floodRate   float64         // lines/sec refilled per client; floodBurst caps the bucket
@@ -1597,6 +1603,7 @@ func newServer(name, network, password, operPass string) *Server {
 			"echo-message":      "",
 			"extended-join":     "",
 			"extended-monitor":  "",
+			"chghost":           "",
 			"draft/pre-away":    "",
 			"draft/no-implicit-names": "",
 			"identity":          "",
@@ -1619,6 +1626,7 @@ func newServer(name, network, password, operPass string) *Server {
 		whowas:      newWhowas(whowasCapacity),
 		dcc:         &DCCRelay{mode: dccModeRelay, offers: make(map[int]*dccOffer)},
 		registrationOpen: true,
+		accountCloaks:    true,
 		floodRate:  5,
 		floodBurst: 10,
 	}
@@ -3628,6 +3636,7 @@ func main() {
 	dccPorts := flag.String("dcc-ports", "", "Port or range for DCC relay listeners, e.g. 50000-50100 (default: any free port)")
 	registration := flag.String("registration", "open", "Account registration with REGISTER: open or closed")
 	requireAccount := flag.Bool("require-account", false, "Clients must log in (SASL or REGISTER) before connecting")
+	accountCloak := flag.Bool("account-cloak", true, "Show logged-in users with the host <account>.users.<server>")
 	initMode := flag.Bool("init", false, "Initialize server keys and certificate")
 	initHostname := flag.String("hostname", "", "Server hostname for init mode")
 	initAdmin := flag.String("admin", "", "Admin email for init mode")
@@ -3689,6 +3698,7 @@ func main() {
 		log.Fatalf("--registration %q: want open or closed", reg)
 	}
 	server.requireAccount = *requireAccount || os.Getenv("MESHIRCD_REQUIRE_ACCOUNT") == "true"
+	server.accountCloaks = *accountCloak && os.Getenv("MESHIRCD_ACCOUNT_CLOAK") != "false"
 	if err := server.ircv3.accounts.load(filepath.Join(dataPath, "accounts.json")); err != nil {
 		log.Fatalf("accounts: %v", err)
 	}

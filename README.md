@@ -374,6 +374,7 @@ verifier in `<data>/accounts.json` (mode 0600).
 |------|-----|---------|---------|
 | `--registration` | `MESHIRCD_REGISTRATION` | `open` | `closed` stops offering `REGISTER` |
 | `--require-account` | `MESHIRCD_REQUIRE_ACCOUNT=true` | off | clients must log in before they finish connecting (`soju.im/account-required`) |
+| `--account-cloak` | `MESHIRCD_ACCOUNT_CLOAK=false` to turn off | on | a logged-in user's host becomes `<account>.users.<server>`, announced with `CHGHOST` (or a QUIT and re-JOIN to clients without it) |
 
 `REGISTER` is limited to ten new accounts a minute across the server.
 
