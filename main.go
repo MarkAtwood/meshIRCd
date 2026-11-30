@@ -552,9 +552,6 @@ type evNames struct {
 	client *Client
 }
 
-type evWho struct {
-	client *Client
-}
 
 type evNickChange struct {
 	client  *Client
@@ -1370,23 +1367,6 @@ func memberPrefix(modes string, multi bool) string {
 	return p
 }
 
-func (ev evWho) handle(ch *Channel) {
-	c := ev.client
-
-	for member, modes := range ch.members {
-		flags := "H"
-		if member.Away() != "" {
-			flags = "G"
-		}
-		if member.isBot() {
-			flags += string(botMode)
-		}
-		flags += memberPrefix(modes, c.hasCap("multi-prefix"))
-		c.SendNumeric(RPL_WHOREPLY, fmt.Sprintf("%s %s %s %s %s %s :0 %s",
-			ch.name, member.user, member.Host(), ch.server.name, member.Nick(), flags, member.Realname()))
-	}
-	c.SendNumeric(RPL_ENDOFWHO, fmt.Sprintf("%s :End of WHO list", ch.name))
-}
 
 func (ev evNickChange) handle(ch *Channel) {
 	// update invite list if old nick was invited
@@ -2041,6 +2021,7 @@ func (s *Server) isupportTokens() []string {
 		"UTF8ONLY",
 		"BOT=" + string(botMode),
 		"CALLERID=g",
+		"WHOX",
 		"DEAF=D",
 		fmt.Sprintf("LINELEN=%d", maxLineLen),
 		fmt.Sprintf("NAMELEN=%d", maxRealnameLen),
@@ -2645,36 +2626,6 @@ func (s *Server) handleINVITE(c *Client, msg *Message) {
 	ch.trySendChanEvent(evInvite{client: c, target: target})
 }
 
-func (s *Server) handleWHO(c *Client, msg *Message) {
-	if len(msg.Params) == 0 {
-		c.SendNumeric(RPL_ENDOFWHO, "* :End of WHO list")
-		return
-	}
-
-	mask := msg.Params[0]
-	if isValidChannel(mask) {
-		ch := s.getChannel(mask)
-		if ch == nil {
-			c.SendNumeric(RPL_ENDOFWHO, fmt.Sprintf("%s :End of WHO list", mask))
-			return
-		}
-		ch.trySendChanEvent(evWho{client: c})
-	} else {
-		target := s.getClient(mask)
-		if target != nil {
-			flags := "H"
-			if target.Away() != "" {
-				flags = "G"
-			}
-			if target.isBot() {
-				flags += string(botMode)
-			}
-			c.SendNumeric(RPL_WHOREPLY, fmt.Sprintf("* %s %s %s %s %s :0 %s",
-				target.user, target.Host(), s.name, target.Nick(), flags, target.Realname()))
-		}
-		c.SendNumeric(RPL_ENDOFWHO, fmt.Sprintf("%s :End of WHO list", mask))
-	}
-}
 
 func (s *Server) handleWHOIS(c *Client, msg *Message) {
 	if len(msg.Params) == 0 {
