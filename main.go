@@ -603,6 +603,7 @@ type Channel struct {
 	members       map[*Client]string      // client -> modes (o, v)
 	remoteMembers map[string]*RemoteUser  // URN -> remote user
 	bans          map[string]banEntry
+	lists         map[rune]map[string]banEntry // e, I, q; b is bans
 	invites   map[string]bool // invited nicks (lowercase)
 	events    chan chanEvent
 	done      chan struct{} // closed when run() exits
@@ -836,12 +837,6 @@ func (ev evJoin) handle(ch *Channel) {
 		return
 	}
 
-	// check invite-only
-	if ch.modes['i'] && !ch.invites[strings.ToLower(c.Nick())] {
-		c.SendNumeric(ERR_INVITEONLYCHAN, fmt.Sprintf("%s :Cannot join channel (+i)", ch.name))
-		return
-	}
-
 	// check key
 	if ch.key != "" && ch.key != ev.key {
 		c.SendNumeric(ERR_BADCHANNELKEY, fmt.Sprintf("%s :Cannot join channel (+k)", ch.name))
@@ -854,13 +849,10 @@ func (ev evJoin) handle(ch *Channel) {
 		return
 	}
 
-	// check bans
-	prefix := c.Prefix()
-	for _, ban := range ch.bans {
-		if matchMask(prefix, ban.mask) {
-			c.SendNumeric(ERR_BANNEDFROMCHAN, fmt.Sprintf("%s :Cannot join channel (+b)", ch.name))
-			return
-		}
+	// +R, bans and exceptions, +i and invite exceptions
+	if num, why, ok := ch.mayJoin(c); !ok {
+		c.SendNumeric(num, fmt.Sprintf("%s :%s", ch.name, why))
+		return
 	}
 
 	// first user gets op
@@ -994,6 +986,22 @@ func (ev evMessage) handle(ch *Channel) {
 		}
 		return
 	}
+	if why, ok := ch.maySpeak(c, ev.cmd, ev.text); !ok {
+		if !quiet {
+			c.SendNumeric(ERR_CANNOTSENDTOCHAN, fmt.Sprintf("%s :%s", ch.name, why))
+		}
+		return
+	}
+	if ch.modes['c'] {
+		ev.text = stripFormatting(ev.text)
+		if ev.lines != nil {
+			stripped := make([]mlLine, len(ev.lines))
+			for i, l := range ev.lines {
+				stripped[i] = mlLine{text: stripFormatting(l.text), concat: l.concat}
+			}
+			ev.lines = stripped
+		}
+	}
 
 	prefix := c.Prefix()
 	for member := range ch.members {
@@ -1066,7 +1074,7 @@ func (ev evMode) handle(ch *Channel) {
 	if len(ev.params) == 0 {
 		listOnly := true
 		for _, m := range ev.modeStr {
-			if m != 'b' && m != 'e' && m != 'I' && m != '+' && m != '-' {
+			if _, isList := listModes[m]; !isList && m != '+' && m != '-' {
 				listOnly = false
 				break
 			}
@@ -1102,21 +1110,11 @@ func (ev evMode) handle(ch *Channel) {
 		return
 	}
 
-	// Handle list mode queries (b, e, I without params) - anyone can query these
+	// List mode queries (b, e, I, q without params): anyone may ask.
 	if isListQuery {
 		for _, m := range ev.modeStr {
-			switch m {
-			case 'b':
-				for _, ban := range ch.bans {
-					c.SendNumeric(RPL_BANLIST, fmt.Sprintf("%s %s", ch.name, ban.mask))
-				}
-				c.SendNumeric(RPL_ENDOFBANLIST, fmt.Sprintf("%s :End of channel ban list", ch.name))
-			case 'e':
-				// Exception list not implemented yet, just send end
-				c.SendNumeric(RPL_ENDOFEXCEPTLIST, fmt.Sprintf("%s :End of channel exception list", ch.name))
-			case 'I':
-				// Invite exception list not implemented yet, just send end
-				c.SendNumeric(RPL_ENDOFINVEXLIST, fmt.Sprintf("%s :End of channel invite list", ch.name))
+			if _, isList := listModes[m]; isList {
+				ch.sendList(c, m)
 			}
 		}
 		return
@@ -1167,24 +1165,19 @@ func (ev evMode) handle(ch *Channel) {
 					changeParams = append(changeParams, target.Nick())
 				}
 			}
-		case 'b':
+		case 'b', 'e', 'I', 'q':
 			if paramIdx >= len(params) {
-				// list bans
-				for _, ban := range ch.bans {
-					c.SendNumeric(RPL_BANLIST, fmt.Sprintf("%s %s %s %d", ch.name, ban.mask, ban.who, ban.when.Unix()))
-				}
-				c.SendNumeric(RPL_ENDOFBANLIST, fmt.Sprintf("%s :End of channel ban list", ch.name))
+				ch.sendList(c, m)
 				continue
 			}
 			mask := params[paramIdx]
 			paramIdx++
-			if add {
-				ch.bans[strings.ToLower(mask)] = banEntry{mask: mask, who: c.Prefix(), when: time.Now()}
-				changes = append(changes, "+b")
-				changeParams = append(changeParams, mask)
-			} else {
-				delete(ch.bans, strings.ToLower(mask))
-				changes = append(changes, "-b")
+			if ch.editList(c, m, mask, add) {
+				sign := "-"
+				if add {
+					sign = "+"
+				}
+				changes = append(changes, sign+string(m))
 				changeParams = append(changeParams, mask)
 			}
 		case 'k':
@@ -1220,7 +1213,7 @@ func (ev evMode) handle(ch *Channel) {
 				ch.limit = 0
 				changes = append(changes, "-l")
 			}
-		case 'i', 'm', 'n', 'p', 's', 't':
+		case 'i', 'm', 'n', 'p', 's', 't', 'C', 'c', 'R', 'M', 'T':
 			if add {
 				if !ch.modes[m] {
 					ch.modes[m] = true
@@ -2129,7 +2122,7 @@ func (s *Server) completeRegistration(c *Client) {
 	c.SendNumeric(RPL_WELCOME, fmt.Sprintf(":Welcome to the %s IRC Network %s", s.network, c.Prefix()))
 	c.SendNumeric(RPL_YOURHOST, fmt.Sprintf(":Your host is %s, running version %s", s.name, serverVersion))
 	c.SendNumeric(RPL_CREATED, fmt.Sprintf(":This server was created %s", s.created.Format(time.RFC1123)))
-	c.SendNumeric(RPL_MYINFO, fmt.Sprintf("%s %s "+userModesMyInfo+" biklmnopstv bklov", s.name, serverVersion))
+	c.SendNumeric(RPL_MYINFO, fmt.Sprintf("%s %s "+userModesMyInfo+" CIMRTbceiklmnopqstv Ibekloqv", s.name, serverVersion))
 	s.sendISupport(c)
 	s.handleLUSERS(c)
 	s.sendMOTD(c)
@@ -2154,7 +2147,11 @@ func (s *Server) isupportTokens() []string {
 	return []string{
 		"CASEMAPPING=ascii",
 		"CHANTYPES=#",
-		"CHANMODES=b,k,l,imnpst",
+		"CHANMODES=beIq,k,l,CMRTcimnpst",
+		"EXCEPTS=e",
+		"INVEX=I",
+		"EXTBAN=~,a",
+		fmt.Sprintf("MAXLIST=beIq:%d", maxListEntries),
 		"NICKLEN=30",
 		"CHANNELLEN=50",
 		"TOPICLEN=390",

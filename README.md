@@ -378,6 +378,25 @@ verifier in `<data>/accounts.json` (mode 0600).
 
 `REGISTER` is limited to ten new accounts a minute across the server.
 
+## Channel Modes
+
+Beyond `o`, `v`, `k`, `l`, `i`, `m`, `n`, `p`, `s` and `t`:
+
+| Mode | Effect |
+|------|--------|
+| `+b` / `+e` | ban / exception: a banned user may neither join nor speak, unless an exception matches |
+| `+I` | invite exception: joins a `+i` channel without an invite |
+| `+q` | quiet: may stay but not speak |
+| `+C` | no CTCP except ACTION |
+| `+c` | colours and formatting are stripped |
+| `+R` | only logged-in users may join |
+| `+M` | only logged-in or voiced users may speak |
+| `+T` | no NOTICE to the channel |
+
+Each list holds up to 100 entries. An entry is a `nick!user@host` mask, or
+the extban `~a:<account mask>` (`~a` alone: anyone logged in). Voice and op
+exempt a member from bans, quiets and `+M`.
+
 ## User Modes
 
 | Mode | Who sets it | Effect |
