@@ -218,6 +218,7 @@ type Client struct {
 	identityVerified  bool        // true only if this server verified the identity proof
 	metadata          map[string]string // draft/metadata-2 user keys other than identity
 	metaSubs          map[string]bool   // draft/metadata-2 subscribed keys
+	noDCC             bool              // a Tor connection: the DCC relay cannot reach it
 	sasl              SASLSession // SASL authentication state
 	lastChallengeTime time.Time   // rate limiting for IDENTITY CHALLENGE
 	monitor           map[string]bool // MONITOR list (lowercase nicks)
@@ -1442,6 +1443,7 @@ type Server struct {
 	challenges  *ChallengeStore // pending identity challenges
 	readMarkers *ReadMarkers
 	chanMeta    *ChannelMetadata
+	dcc         *DCCRelay
 	floodRate   float64         // lines/sec refilled per client; floodBurst caps the bucket
 	floodBurst  float64
 }
@@ -1485,6 +1487,7 @@ func newServer(name, network, password, operPass string) *Server {
 		challenges: newChallengeStore(),
 		readMarkers: newReadMarkers(),
 		chanMeta:    newChannelMetadata(),
+		dcc:         &DCCRelay{mode: dccModeRelay, offers: make(map[int]*dccOffer)},
 		floodRate:  5,
 		floodBurst: 10,
 	}
@@ -1550,6 +1553,7 @@ func (s *Server) removeClient(c *Client) {
 	// Clear pending identity challenge to prevent memory leak (ircd-wjir.1/ircd-pycg.2)
 	s.challenges.Clear(c)
 	s.readMarkers.forget(c)
+	s.dcc.dropClient(c)
 
 	// Broadcast UserOffline to federation before removing from server state
 	if s.federation != nil && nick != "" {
@@ -2254,6 +2258,12 @@ func (s *Server) handlePRIVMSG(c *Client, msg *Message, cmd string) {
 				}
 				continue
 			}
+			if !isTag {
+				var deliver bool
+				if text, deliver = s.filterDCC(c, nil, target, cmd, text); !deliver {
+					continue
+				}
+			}
 			// The channel's goroutine checks the sender may speak, then
 			// delivers, echoes and records, so a refused message is neither
 			// echoed nor kept.
@@ -2274,6 +2284,9 @@ func (s *Server) handlePRIVMSG(c *Client, msg *Message, cmd string) {
 		if tgt == nil {
 			if s.federation != nil && !isTag {
 				if ru := s.federation.GetRemoteUser(target); ru != nil {
+					if _, deliver := s.filterDCC(c, nil, target, cmd, text); !deliver {
+						continue
+					}
 					if cmd == "NOTICE" {
 						s.federation.BroadcastNotice(c, "", ru.URN, text)
 					} else {
@@ -2289,13 +2302,21 @@ func (s *Server) handlePRIVMSG(c *Client, msg *Message, cmd string) {
 			continue
 		}
 
+		dmText := text
+		if !isTag {
+			var deliver bool
+			if dmText, deliver = s.filterDCC(c, tgt, target, cmd, text); !deliver {
+				continue
+			}
+		}
+
 		if away := tgt.Away(); away != "" && cmd == "PRIVMSG" {
 			c.SendNumeric(RPL_AWAY, fmt.Sprintf("%s :%s", tgt.Nick(), away))
 		}
 
 		if !isTag || tgt.hasCap("message-tags") {
 			tags := s.buildMsgTags(tgt, msgID, serverTime, account, did, clientTags)
-			s.ircv3.SendWithTags(tgt, tags, messageLine(c.Prefix(), cmd, tgt.Nick(), text))
+			s.ircv3.SendWithTags(tgt, tags, messageLine(c.Prefix(), cmd, tgt.Nick(), dmText))
 		}
 		echo(target)
 
@@ -2309,7 +2330,7 @@ func (s *Server) handlePRIVMSG(c *Client, msg *Message, cmd string) {
 				DID:     did,
 				Command: cmd,
 				Target:  target,
-				Text:    text,
+				Text:    dmText, // as delivered: an original DCC offer names the sender's address
 			})
 		}
 	}
@@ -3454,6 +3475,9 @@ func main() {
 	oidcClientSecret := flag.String("oidc-client-secret", "", "OIDC client secret (optional for public clients)")
 
 	// Init mode flags
+	dccMode := flag.String("dcc", dccModeRelay, "DCC policy: relay (through the server, keeping hosts cloaked), passthrough, or refuse")
+	dccHost := flag.String("dcc-host", "", "Address DCC receivers are told to connect to (default: the address they reached the server on)")
+	dccPorts := flag.String("dcc-ports", "", "Port or range for DCC relay listeners, e.g. 50000-50100 (default: any free port)")
 	initMode := flag.Bool("init", false, "Initialize server keys and certificate")
 	initHostname := flag.String("hostname", "", "Server hostname for init mode")
 	initAdmin := flag.String("admin", "", "Admin email for init mode")
@@ -3517,6 +3541,11 @@ func main() {
 	defer listener.Close()
 
 	server := newServer(serverName, networkName, *password, *operPass)
+	dccRelay, err := newDCCRelay(envOrFlag("MESHIRCD_DCC", *dccMode), envOrFlag("MESHIRCD_DCC_HOST", *dccHost), envOrFlag("MESHIRCD_DCC_PORTS", *dccPorts))
+	if err != nil {
+		log.Fatalf("%v", err)
+	}
+	server.dcc = dccRelay
 
 	// Load local MOTD: flag > env var > default path
 	motdPath := *motdFile

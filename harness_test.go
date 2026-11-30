@@ -47,6 +47,54 @@ func connect(t *testing.T, s *Server) *testClient {
 	return tc
 }
 
+// connectTCP attaches a client over a real loopback TCP connection, for
+// tests that need addresses (the DCC relay).
+func connectTCP(t *testing.T, s *Server) *testClient {
+	t.Helper()
+	ln, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer ln.Close()
+	accepted := make(chan net.Conn, 1)
+	go func() {
+		conn, err := ln.Accept()
+		if err == nil {
+			accepted <- conn
+		}
+	}()
+	clientSide, err := net.Dial("tcp", ln.Addr().String())
+	if err != nil {
+		t.Fatal(err)
+	}
+	serverSide := <-accepted
+	c := newClient(serverSide, s)
+	go c.writeLoop()
+	go c.readLoop()
+	tc := &testClient{t: t, conn: clientSide, lines: make(chan string, 1024)}
+	go func() {
+		sc := bufio.NewScanner(clientSide)
+		for sc.Scan() {
+			tc.lines <- sc.Text()
+		}
+		close(tc.lines)
+	}()
+	t.Cleanup(func() { clientSide.Close() })
+	return tc
+}
+
+// registerTCP is register over connectTCP.
+func registerTCP(t *testing.T, s *Server, nick string) *testClient {
+	t.Helper()
+	tc := connectTCP(t, s)
+	tc.nick = nick
+	tc.send("NICK " + nick)
+	tc.send("USER " + nick + " 0 * :Real " + nick)
+	tc.expect(" 366 " + nick + " ## ")
+	tc.sync()
+	return tc
+}
+
 // register connects and registers nick, negotiating caps first when any are
 // given, and waits for the end of the welcome burst.
 func register(t *testing.T, s *Server, nick string, caps ...string) *testClient {

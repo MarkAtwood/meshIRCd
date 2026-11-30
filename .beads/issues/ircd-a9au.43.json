@@ -1,0 +1,22 @@
+{
+  "id": "ircd-a9au.43",
+  "title": "soju.im/FILEHOST: upload once, share a link (DCC's async/federated fallback)",
+  "description": "Mark approved 2026-11-29 the DCC relay (ircd-a9au.42) with FILEHOST as the fallback for what the relay cannot carry: federated users, Tor users, offline recipients, channels. HTTP upload endpoint authenticated per connection, FILEHOST ISUPPORT token, size and retention limits.",
+  "status": "open",
+  "priority": 3,
+  "issue_type": "feature",
+  "owner": "mark@reviewcommit.com",
+  "created_at": "2026-11-30T03:37:50.122486716Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-11-30T03:37:50.122486716Z",
+  "dependencies": [
+    {
+      "issue_id": "ircd-a9au.43",
+      "depends_on_id": "ircd-a9au",
+      "type": "parent-child",
+      "created_at": "2026-11-30T03:37:50.159641323Z",
+      "created_by": "Mark Atwood",
+      "metadata": "{}"
+    }
+  ]
+}

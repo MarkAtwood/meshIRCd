@@ -362,6 +362,33 @@ The `alice` in `alice@host` is the GitHub username claim. Server fetches `github
 
 - `MESHIRCD_SSH_ADDR` — SSH listener address (e.g., :2222)
 
+## DCC
+
+Every host is cloaked as the server name, but a DCC offer names the
+offerer's own address. So by default (`--dcc=relay`) the server rewrites
+each `DCC SEND`, `SSEND`, `CHAT` and `SCHAT` offer to one of its own ports;
+when the receiver connects there, it dials the offerer at the address its
+IRC connection really comes from (never the one written in the message)
+and splices the two. Neither side learns the other's IP. `RESUME` and
+`ACCEPT` are translated to match, and passive (port 0) offers work too.
+
+```bash
+meshircd --dcc-host=irc.example.com --dcc-ports=50000-50100 ...
+```
+
+| Flag | Env | Default | Meaning |
+|------|-----|---------|---------|
+| `--dcc` | `MESHIRCD_DCC` | `relay` | `relay`, `passthrough` (deliver offers as sent, exposing addresses) or `refuse` |
+| `--dcc-host` | `MESHIRCD_DCC_HOST` | the address the receiver reached the server on | the address receivers are told to connect to; needed behind NAT and for SSH users |
+| `--dcc-ports` | `MESHIRCD_DCC_PORTS` | any free port | the relay's port range, to open in a firewall |
+
+Not relayed, with a NOTICE to the sender saying why: DCC to a channel or to
+a federated user, DCC to or from a Tor connection (the relay would have to
+dial the local Tor daemon), offers naming a port below 1024, and other DCC
+types. A relay port waits two minutes, accepts only the receiver's own
+address, carries one transfer, and closes after five idle minutes. Other
+CTCP passes between users untouched.
+
 ## Design Principles
 
 - **TLS only** — no plaintext, no STARTTLS upgrade dance

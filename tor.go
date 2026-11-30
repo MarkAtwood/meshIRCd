@@ -381,6 +381,7 @@ func (t *TorClientListener) acceptLoop() {
 		}
 		// Normal IRC client, just no identity verification available
 		client := newClient(conn, t.server)
+		client.noDCC = true // it arrives from the local Tor daemon; the relay must not dial back
 		go client.writeLoop()
 		go client.readLoop()
 	}
