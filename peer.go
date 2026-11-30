@@ -12,6 +12,7 @@ import (
 	"io"
 	"net"
 	"sync"
+	"sync/atomic"
 	"time"
 )
 
@@ -72,6 +73,7 @@ type PeerConnection struct {
 	lastPong     time.Time
 	pendingPing  string // nonce of pending ping
 	reconnectCnt int    // number of consecutive reconnect attempts
+	held         atomic.Bool // set by SQUIT: do not reconnect until CONNECT
 
 	onMessage func(*PeerConnection, *Envelope, map[string]interface{})
 	onConnect func(*PeerConnection)
@@ -520,6 +522,10 @@ func (p *PeerConnection) ReconnectWithBackoff(ownCert tls.Certificate) {
 	}
 
 	time.Sleep(backoff)
+
+	if p.held.Load() {
+		return // an operator split this link
+	}
 
 	// Check if we should still reconnect
 	p.mu.RLock()

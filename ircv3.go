@@ -156,6 +156,7 @@ func (t *LabeledResponseTracker) ClearLabel(c *Client) {
 type ParsedIRCMessage struct {
 	*Message
 	Tags map[string]string
+	size int // octets of the line as received, for STATS m
 }
 
 // ParseMessageWithTags parses an IRC message including IRCv3 tags
@@ -164,6 +165,7 @@ func ParseMessageWithTags(line string) *ParsedIRCMessage {
 	if line == "" {
 		return nil
 	}
+	size := len(line) + 2
 
 	tags := make(map[string]string)
 
@@ -195,6 +197,7 @@ func ParseMessageWithTags(line string) *ParsedIRCMessage {
 	return &ParsedIRCMessage{
 		Message: msg,
 		Tags:    tags,
+		size:    size,
 	}
 }
 

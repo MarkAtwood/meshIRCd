@@ -1484,6 +1484,9 @@ type Server struct {
 	chanMeta    *ChannelMetadata
 	dcc         *DCCRelay
 	whowas      *Whowas
+	cmdStats    commandStats
+	reload      reloadable
+	admin       string // ADMIN's contact line
 	floodRate   float64         // lines/sec refilled per client; floodBurst caps the bucket
 	floodBurst  float64
 }
@@ -1645,6 +1648,7 @@ func (s *Server) handleMessageWithTags(c *Client, parsed *ParsedIRCMessage) {
 
 	// Handle the message
 	parsed.Message.Tags = parsed.Tags
+	s.cmdStats.note(parsed.Message.Command, parsed.size)
 	s.handleMessage(c, parsed.Message)
 
 	// Clear label after handling
@@ -1734,6 +1738,7 @@ func (s *Server) handleMessage(c *Client, msg *Message) {
 		s.sendMOTD(c)
 	case "VERSION":
 		c.SendNumeric(RPL_VERSION, fmt.Sprintf("%s %s :TLS-only modern IRC", serverVersion, s.name))
+		s.sendISupport(c) // Modern: VERSION is followed by the ISUPPORT replies
 	case "TIME":
 		c.SendNumeric(RPL_TIME, fmt.Sprintf("%s :%s", s.name, time.Now().Format(time.RFC1123)))
 	case "OPER":
@@ -1751,7 +1756,9 @@ func (s *Server) handleMessage(c *Client, msg *Message) {
 	case "WATCH":
 		s.handleWATCH(c, msg)
 	default:
-		c.SendNumeric(ERR_UNKNOWNCOMMAND, fmt.Sprintf("%s :Unknown command", msg.Command))
+		if !s.serverVerb(c, msg) {
+			c.SendNumeric(ERR_UNKNOWNCOMMAND, fmt.Sprintf("%s :Unknown command", msg.Command))
+		}
 	}
 }
 
@@ -2120,8 +2127,11 @@ func (s *Server) sendMOTD(c *Client) {
 	if s.federation != nil && s.federation.discovery != nil {
 		networkMOTD = s.federation.discovery.GetMOTD()
 	}
+	s.mu.RLock()
+	localMOTD := s.motd // REHASH replaces the slice under s.mu
+	s.mu.RUnlock()
 
-	if len(networkMOTD) == 0 && len(s.motd) == 0 {
+	if len(networkMOTD) == 0 && len(localMOTD) == 0 {
 		c.SendNumeric(ERR_NOMOTD, ":MOTD File is missing")
 		return
 	}
@@ -2134,14 +2144,14 @@ func (s *Server) sendMOTD(c *Client) {
 	}
 
 	// Separator if both exist
-	if len(networkMOTD) > 0 && len(s.motd) > 0 {
+	if len(networkMOTD) > 0 && len(localMOTD) > 0 {
 		c.SendNumeric(RPL_MOTD, ":- ")
 		c.SendNumeric(RPL_MOTD, ":- === Local Server Info ===")
 		c.SendNumeric(RPL_MOTD, ":- ")
 	}
 
 	// Local MOTD
-	for _, line := range s.motd {
+	for _, line := range localMOTD {
 		c.SendNumeric(RPL_MOTD, ":- "+line)
 	}
 
@@ -3177,6 +3187,13 @@ func (s *Server) handleKILL(c *Client, msg *Message) {
 
 	reason := msg.Trailing()
 	target.Send(fmt.Sprintf(":%s KILL %s :%s", c.Prefix(), target.Nick(), reason))
+	quit := fmt.Sprintf("Killed (%s (%s))", c.Nick(), reason)
+	target.mu.RLock()
+	for _, ch := range target.channels {
+		ch.trySendChanEvent(evQuit{client: target, reason: quit})
+	}
+	target.mu.RUnlock()
+	s.snotice(fmt.Sprintf("%s killed %s (%s)", c.Nick(), target.Nick(), reason))
 	s.removeClient(target)
 }
 
@@ -3515,14 +3532,24 @@ func main() {
 		return
 	}
 
+	server := newServer(serverName, networkName, *password, *operPass)
+	dccRelay, err := newDCCRelay(envOrFlag("MESHIRCD_DCC", *dccMode), envOrFlag("MESHIRCD_DCC_HOST", *dccHost), envOrFlag("MESHIRCD_DCC_PORTS", *dccPorts))
+	if err != nil {
+		log.Fatalf("%v", err)
+	}
+	server.dcc = dccRelay
+	server.admin = envOrFlag("MESHIRCD_ADMIN", *initAdmin)
+
 	cert, err := tls.LoadX509KeyPair(certPath, keyPath)
 	if err != nil {
 		log.Fatalf("Failed to load TLS cert: %v", err)
 	}
 
+	server.reload.certPath, server.reload.keyPath = certPath, keyPath
+	server.reload.cert.Store(&cert)
 	config := &tls.Config{
-		Certificates: []tls.Certificate{cert},
-		MinVersion:   tls.VersionTLS12,
+		GetCertificate: server.getCertificate, // REHASH replaces the certificate
+		MinVersion:     tls.VersionTLS12,
 		ClientAuth:   tls.RequestClientCert, // Request but don't require for SASL EXTERNAL
 	}
 
@@ -3532,12 +3559,6 @@ func main() {
 	}
 	defer listener.Close()
 
-	server := newServer(serverName, networkName, *password, *operPass)
-	dccRelay, err := newDCCRelay(envOrFlag("MESHIRCD_DCC", *dccMode), envOrFlag("MESHIRCD_DCC_HOST", *dccHost), envOrFlag("MESHIRCD_DCC_PORTS", *dccPorts))
-	if err != nil {
-		log.Fatalf("%v", err)
-	}
-	server.dcc = dccRelay
 
 	// Load local MOTD: flag > env var > default path
 	motdPath := *motdFile
@@ -3551,12 +3572,8 @@ func main() {
 			motdPath = defaultMOTD
 		}
 	}
-	if motdPath != "" {
-		data, err := os.ReadFile(motdPath)
-		if err == nil {
-			server.motd = strings.Split(strings.TrimSpace(string(data)), "\n")
-		}
-	}
+	server.reload.motdPath = motdPath
+	server.loadMOTD()
 
 	// Initialize Tor if configured
 	torSOCKS := envOrFlag("TOR_SOCKS", *torSocks)

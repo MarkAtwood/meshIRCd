@@ -308,8 +308,42 @@ func (fm *FederationManager) handlePeerDisconnect(peer *PeerConnection, err erro
 	// Remove all remote users from this server
 	fm.removeUsersFromServer(peer.Hostname)
 
-	// Schedule reconnect
-	go peer.ReconnectWithBackoff(fm.tlsCert)
+	// Schedule reconnect, unless an operator split the link
+	if !peer.held.Load() {
+		go peer.ReconnectWithBackoff(fm.tlsCert)
+	}
+}
+
+// Peers lists the federation peers, connected or not.
+func (fm *FederationManager) Peers() []*PeerConnection { return fm.peers.GetAll() }
+
+// ConnectPeer (operator CONNECT) releases a split peer and dials it now.
+func (fm *FederationManager) ConnectPeer(host string) bool {
+	p := fm.peers.Get(host)
+	if p == nil {
+		return false
+	}
+	p.held.Store(false)
+	if !p.IsConnected() {
+		go func() {
+			if err := p.Connect(fm.tlsCert); err != nil {
+				log.Printf("federation: CONNECT %s: %v", host, err)
+				go p.ReconnectWithBackoff(fm.tlsCert)
+			}
+		}()
+	}
+	return true
+}
+
+// SquitPeer (operator SQUIT) drops a peer and holds it down until CONNECT.
+func (fm *FederationManager) SquitPeer(host string) bool {
+	p := fm.peers.Get(host)
+	if p == nil {
+		return false
+	}
+	p.held.Store(true)
+	p.Disconnect()
+	return true
 }
 
 // handlePeerMessage processes an incoming S2S message
