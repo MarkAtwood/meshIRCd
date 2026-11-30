@@ -229,6 +229,9 @@ type Client struct {
 	metadata          map[string]string // draft/metadata-2 user keys other than identity
 	metaSubs          map[string]bool   // draft/metadata-2 subscribed keys
 	noDCC             bool              // a Tor connection: the DCC relay cannot reach it
+	realIP            net.IP            // from WEBIRC: the gateway's user's address
+	webircInsecure    bool              // from WEBIRC without the secure flag
+	seenCommands      int               // lines handled; read loop only
 	accept            acceptList        // +g ACCEPT list
 	batch             *clientBatch      // open client batch; read loop only
 	capture           atomic.Pointer[labelCapture] // set while a labeled command is handled
@@ -1574,6 +1577,7 @@ type Server struct {
 	cmdStats    commandStats
 	reload      reloadable
 	admin       string // ADMIN's contact line
+	webircPassword string // gateways presenting it may send WEBIRC
 	icon        string // draft/ICON: the network icon's URL
 
 	registrationOpen bool // REGISTER is offered
@@ -1772,7 +1776,11 @@ func (s *Server) dispatch(c *Client, parsed *ParsedIRCMessage) {
 }
 
 func (s *Server) handleMessage(c *Client, msg *Message) {
+	c.seenCommands++
 	switch msg.Command {
+	case "WEBIRC":
+		s.handleWEBIRC(c, msg)
+		return
 	case "CAP":
 		s.handleCAP(c, msg)
 		return
@@ -3687,6 +3695,9 @@ func main() {
 	registration := flag.String("registration", "open", "Account registration with REGISTER: open or closed")
 	requireAccount := flag.Bool("require-account", false, "Clients must log in (SASL or REGISTER) before connecting")
 	accountCloak := flag.Bool("account-cloak", true, "Show logged-in users with the host <account>.users.<server>")
+	webircPass := flag.String("webirc-password", "", "Password a WebIRC gateway presents with WEBIRC (default: WEBIRC refused)")
+	wsAddr := flag.String("ws-addr", "", "Listen address for IRC over WebSocket (TLS), e.g. :8097")
+	wsOrigins := flag.String("ws-origins", "", "Comma-separated Origin values allowed to open a WebSocket (default: any)")
 	icon := flag.String("icon", "", "URL of the network's icon, advertised as draft/ICON (may contain {size})")
 	initMode := flag.Bool("init", false, "Initialize server keys and certificate")
 	initHostname := flag.String("hostname", "", "Server hostname for init mode")
@@ -3751,6 +3762,7 @@ func main() {
 	server.requireAccount = *requireAccount || os.Getenv("MESHIRCD_REQUIRE_ACCOUNT") == "true"
 	server.accountCloaks = *accountCloak && os.Getenv("MESHIRCD_ACCOUNT_CLOAK") != "false"
 	server.icon = envOrFlag("MESHIRCD_ICON", *icon)
+	server.webircPassword = envOrFlag("MESHIRCD_WEBIRC_PASSWORD", *webircPass)
 	if err := server.ircv3.accounts.load(filepath.Join(dataPath, "accounts.json")); err != nil {
 		log.Fatalf("accounts: %v", err)
 	}
@@ -3773,6 +3785,20 @@ func main() {
 		log.Fatalf("Failed to listen: %v", err)
 	}
 	defer listener.Close()
+
+	// IRC over WebSocket, for web clients
+	if wsListen := envOrFlag("MESHIRCD_WS_ADDR", *wsAddr); wsListen != "" {
+		wsl, err := tls.Listen("tcp", wsListen, config)
+		if err != nil {
+			log.Fatalf("WebSocket listen: %v", err)
+		}
+		var origins []string
+		if o := envOrFlag("MESHIRCD_WS_ORIGINS", *wsOrigins); o != "" {
+			origins = strings.Split(o, ",")
+		}
+		go serveWebSocket(wsl, server, origins)
+		log.Printf("WebSocket listener on %s", wsListen)
+	}
 
 
 	// Load local MOTD: flag > env var > default path

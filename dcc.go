@@ -157,6 +157,11 @@ func (r *DCCRelay) advertised(to *Client) (net.IP, error) {
 		}
 		return ips[0], nil
 	}
+	if to.viaGateway() {
+		// Through a WebIRC gateway: the address the gateway reached us on
+		// says nothing about what its user can reach.
+		return nil, errors.New("the server has no relay address it can give this receiver (set -dcc-host)")
+	}
 	local, remote := tcpIP(to.conn.LocalAddr()), tcpIP(to.conn.RemoteAddr())
 	if local == nil || local.IsUnspecified() || (local.IsLoopback() && (remote == nil || !remote.IsLoopback())) {
 		return nil, errors.New("the server has no relay address it can give this receiver (set -dcc-host)")
@@ -255,7 +260,7 @@ func (r *DCCRelay) rewrite(from, to *Client, args []string) (string, error) {
 
 // open starts a relay port for an offer from from to to.
 func (r *DCCRelay) open(from, to *Client, origPort int) (*dccOffer, error) {
-	ip := tcpIP(from.conn.RemoteAddr())
+	ip := from.peerIP()
 	if !dialable(ip) && !(r.allowLoopback && ip != nil && ip.IsLoopback()) {
 		return nil, errors.New("the relay cannot reach your client")
 	}
@@ -304,7 +309,7 @@ func (o *dccOffer) close() {
 func (o *dccOffer) serve() {
 	defer o.close()
 	deadline := time.Now().Add(dccOfferTTL)
-	want := tcpIP(o.to.conn.RemoteAddr())
+	want := o.to.peerIP()
 	for {
 		if tl, ok := o.ln.(*net.TCPListener); ok {
 			_ = tl.SetDeadline(deadline)

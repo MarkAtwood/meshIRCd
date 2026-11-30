@@ -137,7 +137,11 @@ func (s *Server) handleUserMode(c *Client, msg *Message) {
 // grantConnectionModes sets the modes every connection here has.
 func (c *Client) grantConnectionModes() {
 	c.mu.Lock()
-	c.modes['Z'] = true // TLS, SSH or Tor: there is no cleartext listener
+	// TLS, SSH or Tor: there is no cleartext listener. A WebIRC gateway's
+	// user is secure only when the gateway says the user's leg is.
+	if !c.webircInsecure {
+		c.modes['Z'] = true
+	}
 	c.modes['x'] = true // every host is the server's cloak
 	c.mu.Unlock()
 }

@@ -421,6 +421,18 @@ exempt a member from bans, quiets and `+M`.
 list is held by connection, so someone who later takes an accepted nick is
 not let in. Operators bypass `+R`, `+T` and `+g`.
 
+## Web Clients
+
+`--ws-addr=:8097` (`MESHIRCD_WS_ADDR`) serves IRC over WebSocket (IRCv3
+`text.ircv3.net` and `binary.ircv3.net`) over TLS with the server's
+certificate, so browser clients such as Gamja and Kiwi connect directly.
+`--ws-origins` limits which pages may open a connection.
+
+A WebIRC gateway that presents `--webirc-password` (`MESHIRCD_WEBIRC_PASSWORD`)
+may pass on its user's address with `WEBIRC`. Hosts stay cloaked; the address
+is what the DCC relay dials. A gateway user is `+Z` only if the gateway sends
+the `secure` flag.
+
 ## DCC
 
 Every host is cloaked as the server name, but a DCC offer names the
