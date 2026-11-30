@@ -72,6 +72,7 @@ const (
 	RPL_NOWAWAY          = "306"
 	RPL_WHOISUSER        = "311"
 	RPL_WHOISSERVER      = "312"
+	RPL_WHOISACCOUNT     = "330"
 	RPL_WHOISOPERATOR    = "313"
 	RPL_ENDOFWHO         = "315"
 	RPL_WHOISIDLE        = "317"
@@ -1481,6 +1482,7 @@ type Server struct {
 	readMarkers *ReadMarkers
 	chanMeta    *ChannelMetadata
 	dcc         *DCCRelay
+	whowas      *Whowas
 	floodRate   float64         // lines/sec refilled per client; floodBurst caps the bucket
 	floodBurst  float64
 }
@@ -1524,6 +1526,7 @@ func newServer(name, network, password, operPass string) *Server {
 		challenges: newChallengeStore(),
 		readMarkers: newReadMarkers(),
 		chanMeta:    newChannelMetadata(),
+		whowas:      newWhowas(whowasCapacity),
 		dcc:         &DCCRelay{mode: dccModeRelay, offers: make(map[int]*dccOffer)},
 		floodRate:  5,
 		floodBurst: 10,
@@ -1590,6 +1593,9 @@ func (s *Server) removeClient(c *Client) {
 	// Clear pending identity challenge to prevent memory leak (ircd-wjir.1/ircd-pycg.2)
 	s.challenges.Clear(c)
 	s.readMarkers.forget(c)
+	if nick != "" && c.registered {
+		s.whowas.record(c, nick)
+	}
 	s.dcc.dropClient(c)
 
 	// Broadcast UserOffline to federation before removing from server state
@@ -1706,6 +1712,8 @@ func (s *Server) handleMessage(c *Client, msg *Message) {
 		s.handleAWAY(c, msg)
 	case "SETNAME":
 		s.handleSETNAME(c, msg)
+	case "WHOWAS":
+		s.handleWHOWAS(c, msg)
 	case "REDACT":
 		s.handleREDACT(c, msg)
 	case "MARKREAD":
@@ -1900,6 +1908,11 @@ func (s *Server) handleNICK(c *Client, msg *Message) {
 	c.mu.RUnlock()
 
 	if c.registered && oldNick != nick {
+		s.whowas.record(c, oldNick)
+		if !strings.EqualFold(oldNick, nick) {
+			s.notifyWatchersOf(c, oldNick, false)
+			s.notifyWatchersOf(c, nick, true)
+		}
 		// notify the client and everyone sharing a channel, once each
 		s.notifyCommon(c, "", fmt.Sprintf(":%s!%s@%s NICK %s", oldNick, c.user, c.Host(), nick), true)
 
@@ -2024,8 +2037,15 @@ func (s *Server) sendISupport(c *Client) {
 
 // notifyWatchers sends MONITOR/WATCH notifications when a user comes online or goes offline
 func (s *Server) notifyWatchers(target *Client, online bool) {
-	targetNick := target.Nick()
-	targetNickLower := strings.ToLower(targetNick)
+	s.notifyWatchersOf(target, target.Nick(), online)
+}
+
+// notifyWatchersOf tells MONITOR and WATCH lists naming nick that target,
+// under that nick, came online or went offline. A nick change is the old
+// nick going offline and the new one coming online.
+func (s *Server) notifyWatchersOf(target *Client, nick string, online bool) {
+	lower := strings.ToLower(nick)
+	user, host, signon := target.user, target.Host(), target.signon.Unix()
 
 	s.mu.RLock()
 	clients := make([]*Client, 0, len(s.clients))
@@ -2039,25 +2059,23 @@ func (s *Server) notifyWatchers(target *Client, online bool) {
 			continue
 		}
 		c.mu.RLock()
-		inMonitor := c.monitor[targetNickLower]
-		inWatch := c.watch[targetNickLower]
+		inMonitor := c.monitor[lower]
+		inWatch := c.watch[lower]
 		c.mu.RUnlock()
 
 		if inMonitor {
 			if online {
-				c.SendNumeric(RPL_MONONLINE, ":"+targetNick)
+				c.SendNumeric(RPL_MONONLINE, fmt.Sprintf(":%s!%s@%s", nick, user, host))
 			} else {
-				c.SendNumeric(RPL_MONOFFLINE, ":"+targetNick)
+				c.SendNumeric(RPL_MONOFFLINE, ":"+nick)
 			}
 		}
 		if inWatch {
-			target.mu.RLock()
 			if online {
-				c.SendNumeric(RPL_LOGON, fmt.Sprintf("%s %s %s %d :logged on", targetNick, target.user, target.Host(), target.signon.Unix()))
+				c.SendNumeric(RPL_LOGON, fmt.Sprintf("%s %s %s %d :logged on", nick, user, host, signon))
 			} else {
-				c.SendNumeric(RPL_LOGOFF, fmt.Sprintf("%s %s %s %d :logged off", targetNick, target.user, target.Host(), target.signon.Unix()))
+				c.SendNumeric(RPL_LOGOFF, fmt.Sprintf("%s %s %s %d :logged off", nick, user, host, signon))
 			}
-			target.mu.RUnlock()
 		}
 	}
 }
@@ -2729,7 +2747,7 @@ func (s *Server) handleWHOIS(c *Client, msg *Message) {
 	identityVerified := target.identityVerified
 	target.mu.RUnlock()
 	if account != "" {
-		c.SendNumeric("330", fmt.Sprintf("%s %s :is logged in as", target.Nick(), account))
+		c.SendNumeric(RPL_WHOISACCOUNT, fmt.Sprintf("%s %s :is logged in as", target.Nick(), account))
 	}
 
 	// Show identity info in WHOIS (per IDENTITY.md spec)
