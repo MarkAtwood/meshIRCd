@@ -362,6 +362,21 @@ The `alice` in `alice@host` is the GitHub username claim. Server fetches `github
 
 - `MESHIRCD_SSH_ADDR` — SSH listener address (e.g., :2222)
 
+## Accounts
+
+Clients create accounts in-band with `REGISTER` (IRCv3
+`draft/account-registration`, also before connecting), and log in with SASL
+`PLAIN` or `SCRAM-SHA-256`; `EXTERNAL` binds a client certificate's DID.
+Passwords are never stored: each account keeps a salted SCRAM-SHA-256
+verifier in `<data>/accounts.json` (mode 0600).
+
+| Flag | Env | Default | Meaning |
+|------|-----|---------|---------|
+| `--registration` | `MESHIRCD_REGISTRATION` | `open` | `closed` stops offering `REGISTER` |
+| `--require-account` | `MESHIRCD_REQUIRE_ACCOUNT=true` | off | clients must log in before they finish connecting (`soju.im/account-required`) |
+
+`REGISTER` is limited to ten new accounts a minute across the server.
+
 ## User Modes
 
 | Mode | Who sets it | Effect |

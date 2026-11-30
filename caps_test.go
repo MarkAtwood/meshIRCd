@@ -8,8 +8,7 @@ import (
 func TestCapLS302CarriesValuesAndOnlyHonouredCaps(t *testing.T) {
 	s := testServer(t)
 	c := connect(t, s)
-	c.send("CAP LS 302")
-	ls := c.expect(" CAP * LS ")
+		ls := c.capLS()
 	if !strings.Contains(ls, "sasl=EXTERNAL,PLAIN") {
 		t.Errorf("302 LS lacks sasl value: %q", ls)
 	}

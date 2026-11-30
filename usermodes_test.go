@@ -25,7 +25,7 @@ func TestConnectionModesAndUMODEIS(t *testing.T) {
 
 func TestUserModeR(t *testing.T) {
 	s := testServer(t)
-	s.ircv3.accounts.Register(&Account{Name: "carol", Password: "pw"})
+	addAccount(s, "carol", "pw")
 	a := register(t, s, "alice")
 	b := register(t, s, "bob")
 	carol := register(t, s, "carol", "sasl")

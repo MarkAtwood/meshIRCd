@@ -10,8 +10,7 @@ var metaCaps = []string{"draft/metadata-2", "batch"}
 func TestMetadataCapValueAndGate(t *testing.T) {
 	s := testServer(t)
 	c := connect(t, s)
-	c.send("CAP LS 302")
-	if ls := c.expect(" LS "); !strings.Contains(ls, "draft/metadata-2=max-subs=50,max-keys=20,max-value-bytes=300") {
+		if ls := c.capLS(); !strings.Contains(ls, "draft/metadata-2=max-subs=50,max-keys=20,max-value-bytes=300") {
 		t.Errorf("LS: %q", ls)
 	}
 	plain := register(t, s, "plain")
@@ -101,11 +100,9 @@ func TestMetadataSubscriptionsAndNotify(t *testing.T) {
 	late := register(t, s, "dave", metaCaps...)
 	late.run("METADATA * SUB display-name url")
 	late.send("JOIN #one")
-	got := late.until(" 366 dave #one ")
-	got = append(got, late.sync()...)
-	if !containsLine(got, "METADATA #one url * :https://x") || !containsLine(got, "METADATA alice display-name * :Alice") {
-		t.Errorf("JOIN sync: %v", got)
-	}
+	// Sent by the channel goroutine after 366, so each is waited for.
+	late.expect("METADATA #one url * :https://x")
+	late.expect("METADATA alice display-name * :Alice")
 
 	if got := sub.run("METADATA * UNSUB display-name"); !containsLine(got, " 771 bob display-name") {
 		t.Errorf("UNSUB: %v", got)

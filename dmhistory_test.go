@@ -31,7 +31,7 @@ func TestDMHistoryDoesNotPassWithANick(t *testing.T) {
 
 func TestDMHistoryFollowsTheAccount(t *testing.T) {
 	s := testServer(t)
-	s.ircv3.accounts.Register(&Account{Name: "alice", Password: "pw"})
+	addAccount(s, "alice", "pw")
 	phone := register(t, s, "alice", histCap, "sasl")
 	login(t, phone, "alice", "pw")
 	bob := register(t, s, "bob", histCap)

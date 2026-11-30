@@ -1516,6 +1516,10 @@ type Server struct {
 	cmdStats    commandStats
 	reload      reloadable
 	admin       string // ADMIN's contact line
+
+	registrationOpen bool // REGISTER is offered
+	requireAccount   bool // a client must log in before registration completes
+	registerLimit    registerLimiter
 	floodRate   float64         // lines/sec refilled per client; floodBurst caps the bucket
 	floodBurst  float64
 }
@@ -1550,7 +1554,7 @@ func newServer(name, network, password, operPass string) *Server {
 			"message-ids":       "",
 			"message-tags":      "",
 			"multi-prefix":      "",
-			"sasl":              "EXTERNAL,PLAIN",
+			"sasl":              saslMechanisms,
 			"server-time":       "",
 			"setname":           "",
 			"standard-replies":  "",
@@ -1562,6 +1566,7 @@ func newServer(name, network, password, operPass string) *Server {
 		chanMeta:    newChannelMetadata(),
 		whowas:      newWhowas(whowasCapacity),
 		dcc:         &DCCRelay{mode: dccModeRelay, offers: make(map[int]*dccOffer)},
+		registrationOpen: true,
 		floodRate:  5,
 		floodBurst: 10,
 	}
@@ -1704,6 +1709,12 @@ func (s *Server) handleMessage(c *Client, msg *Message) {
 	case "AUTHENTICATE":
 		s.ircv3.HandleAUTHENTICATE(c, msg)
 		return
+	case "REGISTER":
+		s.handleREGISTER(c, msg)
+		return
+	case "VERIFY":
+		s.handleVERIFY(c, msg)
+		return
 	case "QUIT":
 		s.handleQUIT(c, msg)
 		return
@@ -1792,6 +1803,21 @@ func (s *Server) handleMessage(c *Client, msg *Message) {
 	}
 }
 
+// offeredCaps is s.caps plus those that depend on configuration.
+func (s *Server) offeredCaps() map[string]string {
+	out := make(map[string]string, len(s.caps)+2)
+	for k, v := range s.caps {
+		out[k] = v
+	}
+	if s.registrationOpen {
+		out["draft/account-registration"] = registrationCapValue
+	}
+	if s.requireAccount {
+		out["soju.im/account-required"] = ""
+	}
+	return out
+}
+
 // capLSChunk bounds the capability list on one CAP LS line, so the whole
 // line stays inside 512 octets with the prefix, nick and the "*" marker.
 const capLSChunk = 400
@@ -1821,7 +1847,7 @@ func (s *Server) handleCAP(c *Client, msg *Message) {
 			c.setCap("cap-notify", true)
 		}
 		var caps []string
-		for name, value := range s.caps {
+		for name, value := range s.offeredCaps() {
 			if version >= 302 && value != "" {
 				caps = append(caps, name+"="+value)
 			} else {
@@ -1845,7 +1871,7 @@ func (s *Server) handleCAP(c *Client, msg *Message) {
 		requested := strings.Fields(msg.Params[len(msg.Params)-1])
 		// A request is atomic: one unknown capability refuses the whole set.
 		for _, cp := range requested {
-			if _, ok := s.caps[strings.TrimPrefix(cp, "-")]; !ok || cp == "-" {
+			if _, ok := s.offeredCaps()[strings.TrimPrefix(cp, "-")]; !ok || cp == "-" {
 				c.Send(fmt.Sprintf(":%s CAP %s NAK :%s", s.name, nick, msg.Params[len(msg.Params)-1]))
 				return
 			}
@@ -2012,6 +2038,9 @@ func (s *Server) tryRegister(c *Client) {
 	if c.registered || c.capNeg || nick == "" || c.user == "" {
 		return
 	}
+	if !s.accountGate(c) {
+		return
+	}
 
 	c.registered = true
 	s.completeRegistration(c)
@@ -2075,6 +2104,9 @@ func (s *Server) isupportTokens() []string {
 // sendISupport writes the 005 tokens, at most 13 to a line as Modern advises.
 func (s *Server) sendISupport(c *Client) {
 	toks := s.isupportTokens()
+	if s.requireAccount {
+		toks = append(toks, "draft/ACCOUNTREQUIRED")
+	}
 	for len(toks) > 0 {
 		n := len(toks)
 		if n > 13 {
@@ -3517,6 +3549,8 @@ func main() {
 	dccMode := flag.String("dcc", dccModeRelay, "DCC policy: relay (through the server, keeping hosts cloaked), passthrough, or refuse")
 	dccHost := flag.String("dcc-host", "", "Address DCC receivers are told to connect to (default: the address they reached the server on)")
 	dccPorts := flag.String("dcc-ports", "", "Port or range for DCC relay listeners, e.g. 50000-50100 (default: any free port)")
+	registration := flag.String("registration", "open", "Account registration with REGISTER: open or closed")
+	requireAccount := flag.Bool("require-account", false, "Clients must log in (SASL or REGISTER) before connecting")
 	initMode := flag.Bool("init", false, "Initialize server keys and certificate")
 	initHostname := flag.String("hostname", "", "Server hostname for init mode")
 	initAdmin := flag.String("admin", "", "Admin email for init mode")
@@ -3569,6 +3603,18 @@ func main() {
 	}
 	server.dcc = dccRelay
 	server.admin = envOrFlag("MESHIRCD_ADMIN", *initAdmin)
+	switch reg := envOrFlag("MESHIRCD_REGISTRATION", *registration); reg {
+	case "open":
+		server.registrationOpen = true
+	case "closed":
+		server.registrationOpen = false
+	default:
+		log.Fatalf("--registration %q: want open or closed", reg)
+	}
+	server.requireAccount = *requireAccount || os.Getenv("MESHIRCD_REQUIRE_ACCOUNT") == "true"
+	if err := server.ircv3.accounts.load(filepath.Join(dataPath, "accounts.json")); err != nil {
+		log.Fatalf("accounts: %v", err)
+	}
 
 	cert, err := tls.LoadX509KeyPair(certPath, keyPath)
 	if err != nil {

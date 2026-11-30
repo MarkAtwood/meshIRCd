@@ -222,3 +222,25 @@ func (tc *testClient) join(ch string) {
 	tc.expect(" 366 " + tc.nick + " " + ch + " ")
 	tc.sync()
 }
+
+// addAccount registers a password account.
+func addAccount(s *Server, name, password string) {
+	a := &Account{Name: name}
+	a.setPassword(password)
+	s.ircv3.accounts.Register(a)
+}
+
+// capLS sends CAP LS 302 and returns every capability offered, across the
+// continuation lines, space-separated.
+func (tc *testClient) capLS() string {
+	tc.t.Helper()
+	tc.send("CAP LS 302")
+	var all []string
+	for {
+		l := tc.expect(" LS ")
+		all = append(all, l[strings.LastIndex(l, " :")+2:])
+		if !strings.Contains(l, " LS * :") {
+			return " " + strings.Join(all, " ") + " "
+		}
+	}
+}

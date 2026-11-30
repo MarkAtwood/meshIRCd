@@ -61,7 +61,7 @@ func TestWHOChannelVisibility(t *testing.T) {
 
 func TestWHOX(t *testing.T) {
 	s := testServer(t)
-	s.ircv3.accounts.Register(&Account{Name: "acct", Password: "pw"})
+	addAccount(s, "acct", "pw")
 	a := register(t, s, "alice", "sasl")
 	login(t, a, "acct", "pw")
 	q := register(t, s, "q")

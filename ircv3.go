@@ -3,7 +3,6 @@ package main
 import (
 	"context"
 	"crypto/ed25519"
-	"crypto/subtle"
 	"crypto/tls"
 	"encoding/base64"
 	"fmt"
@@ -42,65 +41,7 @@ type SASLSession struct {
 	State     SASLState
 	Mechanism string
 	Buffer    []byte // accumulated AUTHENTICATE data
-}
-
-// Account represents an authenticated user account
-type Account struct {
-	Name     string // nick/account name
-	DID      string // did:key or did:web
-	Password string // plaintext password for PLAIN (ponytail: production would use argon2/bcrypt)
-}
-
-// AccountStore manages user accounts
-type AccountStore struct {
-	mu       sync.RWMutex
-	accounts map[string]*Account  // lowercase account name -> account
-	byDID    map[string]*Account  // did -> account
-}
-
-func newAccountStore() *AccountStore {
-	return &AccountStore{
-		accounts: make(map[string]*Account),
-		byDID:    make(map[string]*Account),
-	}
-}
-
-func (s *AccountStore) Register(account *Account) {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	key := strings.ToLower(account.Name)
-	s.accounts[key] = account
-	if account.DID != "" {
-		s.byDID[account.DID] = account
-	}
-}
-
-func (s *AccountStore) GetByName(name string) *Account {
-	s.mu.RLock()
-	defer s.mu.RUnlock()
-	return s.accounts[strings.ToLower(name)]
-}
-
-func (s *AccountStore) GetByDID(did string) *Account {
-	s.mu.RLock()
-	defer s.mu.RUnlock()
-	return s.byDID[did]
-}
-
-// RegisterOrGet atomically registers a new account or returns the existing one if the DID is already registered.
-// This prevents race conditions where two connections with the same DID register simultaneously.
-func (s *AccountStore) RegisterOrGet(account *Account) *Account {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	if existing := s.byDID[account.DID]; existing != nil {
-		return existing
-	}
-	key := strings.ToLower(account.Name)
-	s.accounts[key] = account
-	if account.DID != "" {
-		s.byDID[account.DID] = account
-	}
-	return account
+	scram     *scramExchange
 }
 
 // MessageIDGenerator generates unique message IDs in server/seq format
@@ -361,7 +302,7 @@ func (h *IRCv3Handler) HandleAUTHENTICATE(c *Client, msg *Message) {
 			c.sasl.State = SASLWaitingResponse
 			c.sasl.Mechanism = mechanism
 			c.Send(fmt.Sprintf(":%s AUTHENTICATE +", h.server.name))
-		case "PLAIN":
+		case "PLAIN", "SCRAM-SHA-256":
 			c.sasl.State = SASLWaitingResponse
 			c.sasl.Mechanism = mechanism
 			c.Send(fmt.Sprintf(":%s AUTHENTICATE +", h.server.name))
@@ -378,7 +319,7 @@ func (h *IRCv3Handler) HandleAUTHENTICATE(c *Client, msg *Message) {
 			c.SendNumeric(ERR_SASLABORTED, ":SASL authentication aborted")
 		default:
 			c.SendNumeric(ERR_SASLFAIL, fmt.Sprintf(":SASL mechanism %s not supported", mechanism))
-			mechs := "EXTERNAL,PLAIN"
+			mechs := saslMechanisms
 			if OIDCEnabled() {
 				mechs += ",OIDC"
 			}
@@ -399,7 +340,7 @@ func (h *IRCv3Handler) HandleAUTHENTICATE(c *Client, msg *Message) {
 		}
 
 		if param == "+" {
-			// Empty response, valid for EXTERNAL
+			// Empty response: EXTERNAL's, or the end of a SCRAM exchange
 			h.finishSASL(c, nil)
 			return
 		}
@@ -439,6 +380,11 @@ func (h *IRCv3Handler) HandleAUTHENTICATE(c *Client, msg *Message) {
 
 // finishSASL completes SASL authentication
 func (h *IRCv3Handler) finishSASL(c *Client, data []byte) {
+	if c.sasl.Mechanism == "SCRAM-SHA-256" {
+		// SCRAM takes several steps; it resets the session when it ends.
+		h.authSCRAM(c, data)
+		return
+	}
 	defer func() {
 		c.sasl = SASLSession{}
 	}()
@@ -486,14 +432,7 @@ func (h *IRCv3Handler) authPlain(c *Client, data []byte) {
 	}
 
 	account := h.accounts.GetByName(authcid)
-	if account == nil || account.Password == "" {
-		c.SendNumeric(ERR_SASLFAIL, ":SASL authentication failed")
-		return
-	}
-
-	// ponytail: simple password check, production would use argon2/bcrypt
-	// Use constant-time comparison to prevent timing attacks
-	if subtle.ConstantTimeCompare([]byte(account.Password), []byte(password)) != 1 {
+	if account == nil || !account.checkPassword(password) {
 		c.SendNumeric(ERR_SASLFAIL, ":SASL authentication failed")
 		return
 	}

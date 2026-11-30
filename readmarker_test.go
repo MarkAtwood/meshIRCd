@@ -16,7 +16,7 @@ func login(t *testing.T, c *testClient, account, password string) {
 
 func TestMARKREAD(t *testing.T) {
 	s := testServer(t)
-	s.ircv3.accounts.Register(&Account{Name: "alice", Password: "pw"})
+	addAccount(s, "alice", "pw")
 	phone := register(t, s, "alice", "draft/read-marker", "sasl")
 	laptop := register(t, s, "alice2", "draft/read-marker", "sasl")
 	login(t, phone, "alice", "pw")

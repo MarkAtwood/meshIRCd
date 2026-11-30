@@ -99,7 +99,7 @@ func TestSETNAME(t *testing.T) {
 
 func TestAccountNotifyOnSASLAfterRegistration(t *testing.T) {
 	s := testServer(t)
-	s.ircv3.accounts.Register(&Account{Name: "alice", Password: "pw"})
+	addAccount(s, "alice", "pw")
 	a := register(t, s, "alice", "sasl")
 	b := register(t, s, "bob", "account-notify")
 	plain := register(t, s, "carol")
