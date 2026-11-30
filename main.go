@@ -746,6 +746,25 @@ func (c *Client) inChannel(name string) bool {
 	return ok
 }
 
+// recordEvent keeps a channel event (JOIN, PART, QUIT, KICK, TOPIC, MODE,
+// NICK) in history, as the line members were sent, for clients with
+// draft/event-playback.
+func (ch *Channel) recordEvent(line string) {
+	prefix, rest, ok := strings.Cut(strings.TrimPrefix(line, ":"), " ")
+	if !ok {
+		return
+	}
+	cmd, params, _ := strings.Cut(rest, " ")
+	ch.server.history.StoreChannelMessage(StoredMessage{
+		MsgID:   ch.server.ircv3.msgIDGen.Next(),
+		Time:    time.Now(),
+		Prefix:  prefix,
+		Command: cmd,
+		Target:  ch.name,
+		Params:  params,
+	})
+}
+
 // isMember, isOp and isVoice read ch.members, so they may be called only on
 // the channel's own goroutine (from an event handler).
 func (ch *Channel) isMember(c *Client) bool {
@@ -835,6 +854,8 @@ func (ev evJoin) handle(ch *Channel) {
 		member.Send(joinMsg)
 	}
 
+	ch.recordEvent(fmt.Sprintf(":%s JOIN %s", c.Prefix(), ch.name))
+
 	// send topic
 	if ch.topic != "" {
 		c.SendNumeric(RPL_TOPIC, fmt.Sprintf("%s :%s", ch.name, ch.topic))
@@ -872,6 +893,7 @@ func (ev evPart) handle(ch *Channel) {
 		partMsg += " :" + ev.reason
 	}
 	ch.broadcast(partMsg, nil)
+	ch.recordEvent(partMsg)
 
 	delete(ch.members, c)
 
@@ -898,6 +920,7 @@ func (ev evQuit) handle(ch *Channel) {
 
 	quitMsg := fmt.Sprintf(":%s QUIT :%s", c.Prefix(), ev.reason)
 	ch.broadcast(quitMsg, c)
+	ch.recordEvent(quitMsg)
 
 	delete(ch.members, c)
 
@@ -1180,6 +1203,7 @@ func (ev evMode) handle(ch *Channel) {
 		allParams = append(allParams, changeParams...)
 		line := fmt.Sprintf(":%s MODE %s", c.Prefix(), strings.Join(allParams, " "))
 		ch.broadcast(line, nil)
+		ch.recordEvent(line)
 
 		// Broadcast Mode to federation
 		if ch.server.federation != nil {
@@ -1227,7 +1251,9 @@ func (ev evTopic) handle(ch *Channel) {
 	ch.topicWho = c.Prefix()
 	ch.topicTime = time.Now()
 
-	ch.broadcast(fmt.Sprintf(":%s TOPIC %s :%s", c.Prefix(), ch.name, ch.topic), nil)
+	topicMsg := fmt.Sprintf(":%s TOPIC %s :%s", c.Prefix(), ch.name, ch.topic)
+	ch.broadcast(topicMsg, nil)
+	ch.recordEvent(topicMsg)
 
 	// Broadcast Topic to federation
 	if ch.server.federation != nil {
@@ -1248,7 +1274,9 @@ func (ev evKick) handle(ch *Channel) {
 		return
 	}
 
-	ch.broadcast(fmt.Sprintf(":%s KICK %s %s :%s", c.Prefix(), ch.name, ev.target.Nick(), ev.reason), nil)
+	kickMsg := fmt.Sprintf(":%s KICK %s %s :%s", c.Prefix(), ch.name, ev.target.Nick(), ev.reason)
+	ch.broadcast(kickMsg, nil)
+	ch.recordEvent(kickMsg)
 
 	delete(ch.members, ev.target)
 
@@ -1376,6 +1404,7 @@ func memberPrefix(modes string, multi bool) string {
 
 
 func (ev evNickChange) handle(ch *Channel) {
+	ch.recordEvent(fmt.Sprintf(":%s!%s@%s NICK %s", ev.oldNick, ev.client.user, ev.client.Host(), ev.newNick))
 	// update invite list if old nick was invited
 	oldLower := strings.ToLower(ev.oldNick)
 	newLower := strings.ToLower(ev.newNick)
@@ -1509,6 +1538,7 @@ func newServer(name, network, password, operPass string) *Server {
 			"batch":             "",
 			"cap-notify":        "", // the offer never changes at runtime, so there is nothing to notify
 			"draft/chathistory": "",
+			"draft/event-playback": "",
 			"draft/message-redaction": "",
 			"draft/read-marker": "",
 			"draft/metadata-2":  metadataCapValue,

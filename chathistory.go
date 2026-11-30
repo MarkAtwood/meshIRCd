@@ -27,6 +27,10 @@ type StoredMessage struct {
 	Target  string    // channel or nick
 	Text    string    // message content
 
+	// Params, when set, is an event's parameters as sent (JOIN, PART, QUIT,
+	// KICK, TOPIC, MODE, NICK); such entries go only to draft/event-playback.
+	Params string
+
 	// Redacted marks a message withdrawn by REDACT; it is no longer served.
 	Redacted bool
 	// sender is the connection that sent it, so an unauthenticated sender
@@ -87,7 +91,7 @@ func (b *HistoryBuffer) GetAll() []StoredMessage {
 func (b *HistoryBuffer) redact(msgid string, allow func(StoredMessage) bool) (found, allowed bool) {
 	for i := 0; i < b.size; i++ {
 		m := &b.messages[i]
-		if m.MsgID != msgid || m.Redacted {
+		if m.MsgID != msgid || m.Redacted || m.Params != "" { // events are not redactable
 			continue
 		}
 		if !allow(*m) {
@@ -290,6 +294,8 @@ func (h *ChatHistoryHandler) Handle(c *Client, msg *Message, label string) {
 		h.handleAround(c, target, msg.Params[2:], label)
 	case "BETWEEN":
 		h.handleBetween(c, target, msg.Params[2:], label)
+	case "TARGETS":
+		h.handleTargets(c, msg.Params[1:])
 	default:
 		c.sendFail("CHATHISTORY", "INVALID_PARAMS", "Unknown subcommand", subcommand)
 	}
@@ -512,6 +518,21 @@ func (h *ChatHistoryHandler) handleBetween(c *Client, target string, params []st
 	h.sendBatch(c, target, filtered, label)
 }
 
+// playable keeps only PRIVMSG and NOTICE unless c negotiated
+// draft/event-playback.
+func playable(c *Client, msgs []StoredMessage) []StoredMessage {
+	if c.hasCap("draft/event-playback") {
+		return msgs
+	}
+	out := msgs[:0:0]
+	for _, m := range msgs {
+		if m.Params == "" {
+			out = append(out, m)
+		}
+	}
+	return out
+}
+
 // getHistory retrieves history for a target, checking permissions. ok is
 // false when the target may not be read, and a FAIL has been sent.
 func (h *ChatHistoryHandler) getHistory(c *Client, sub, target string) (msgs []StoredMessage, ok bool) {
@@ -528,7 +549,7 @@ func (h *ChatHistoryHandler) getHistory(c *Client, sub, target string) (msgs []S
 			c.sendFail("CHATHISTORY", "INVALID_TARGET", "You're not on that channel", sub, target)
 			return nil, false
 		}
-		return h.store.GetChannelHistory(target), true
+		return playable(c, h.store.GetChannelHistory(target)), true
 	case target == "*":
 		// All DMs for this user - returns only DMs where requesting user is a participant
 		return h.store.GetAllDMsForUser(historyID(c)), true
@@ -606,6 +627,9 @@ func (h *ChatHistoryHandler) sendBatch(c *Client, target string, messages []Stor
 		}
 
 		line := fmt.Sprintf(":%s %s %s :%s", msg.Prefix, msg.Command, msg.Target, msg.Text)
+		if msg.Params != "" {
+			line = fmt.Sprintf(":%s %s %s", msg.Prefix, msg.Command, msg.Params)
+		}
 		h.ircv3.SendWithTags(c, h.ircv3.filterTagsForClient(c, tags), line)
 	}
 
@@ -639,4 +663,97 @@ func parseLimit(s string) int {
 		return MaxHistoryRequestSize
 	}
 	return limit
+}
+
+// latestMessage returns the time of the newest PRIVMSG/NOTICE in buf.
+func latestMessage(buf *HistoryBuffer) (time.Time, bool) {
+	var t time.Time
+	found := false
+	for _, m := range buf.GetAll() {
+		if m.Params == "" && m.Time.After(t) {
+			t, found = m.Time, true
+		}
+	}
+	return t, found
+}
+
+// historyTarget is one CHATHISTORY TARGETS row.
+type historyTarget struct {
+	name   string
+	latest time.Time
+}
+
+// Targets lists the channels in chans and owner's DM peers whose latest
+// message falls in (from, to), by peer's last nick.
+func (s *ChatHistoryStore) Targets(owner string, chans []string, from, to time.Time) []historyTarget {
+	s.mu.RLock()
+	defer s.mu.RUnlock()
+	var out []historyTarget
+	in := func(t time.Time) bool { return t.After(from) && t.Before(to) }
+	for _, name := range chans {
+		if buf := s.channels[strings.ToLower(name)]; buf != nil {
+			if t, ok := latestMessage(buf); ok && in(t) {
+				out = append(out, historyTarget{name, t})
+			}
+		}
+	}
+	for peer, nick := range s.peers[owner] {
+		if buf := s.dms[dmKey(owner, peer)]; buf != nil {
+			if t, ok := latestMessage(buf); ok && in(t) {
+				out = append(out, historyTarget{nick, t})
+			}
+		}
+	}
+	sort.Slice(out, func(i, j int) bool { return out[i].latest.Before(out[j].latest) })
+	return out
+}
+
+// handleTargets answers CHATHISTORY TARGETS <timestamp> <timestamp> <limit>.
+func (h *ChatHistoryHandler) handleTargets(c *Client, params []string) {
+	if len(params) < 3 {
+		c.sendFail("CHATHISTORY", "NEED_MORE_PARAMS", "Not enough parameters", "TARGETS")
+		return
+	}
+	parse := func(p string) (time.Time, bool) {
+		if !strings.HasPrefix(p, "timestamp=") {
+			return time.Time{}, false
+		}
+		t, err := time.Parse(time.RFC3339Nano, p[len("timestamp="):])
+		return t, err == nil
+	}
+	a, ok1 := parse(params[0])
+	b, ok2 := parse(params[1])
+	if !ok1 || !ok2 {
+		c.sendFail("CHATHISTORY", "INVALID_PARAMS", "TARGETS takes two timestamps", "TARGETS")
+		return
+	}
+	if b.Before(a) {
+		a, b = b, a
+	}
+	limit := parseLimit(params[2])
+
+	c.mu.RLock()
+	chans := make([]string, 0, len(c.channels))
+	for _, ch := range c.channels {
+		chans = append(chans, ch.name)
+	}
+	c.mu.RUnlock()
+	targets := h.store.Targets(historyID(c), chans, a, b)
+	if len(targets) > limit {
+		targets = targets[:limit]
+	}
+
+	send := func(tag string) {
+		for _, t := range targets {
+			c.Send(tag + fmt.Sprintf(":%s CHATHISTORY TARGETS %s %s", h.server.name, t.name, t.latest.UTC().Format("2006-01-02T15:04:05.000Z")))
+		}
+	}
+	if !c.hasCap("batch") {
+		send("")
+		return
+	}
+	id := fmt.Sprintf("targets%d", time.Now().UnixNano())
+	c.Send(fmt.Sprintf(":%s BATCH +%s draft/chathistory-targets", h.server.name, id))
+	send("@batch=" + id + " ")
+	c.Send(fmt.Sprintf(":%s BATCH -%s", h.server.name, id))
 }

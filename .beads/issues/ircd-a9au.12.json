@@ -2,13 +2,15 @@
   "id": "ircd-a9au.12",
   "title": "CHATHISTORY TARGETS and msgid references",
   "description": "Check that TARGETS subcommand and msgid= references exist; MSGREFTYPES=timestamp,msgid.",
-  "status": "open",
+  "status": "closed",
   "priority": 3,
   "issue_type": "feature",
   "owner": "mark@reviewcommit.com",
   "created_at": "2026-11-30T03:11:43.723204249Z",
   "created_by": "Mark Atwood",
-  "updated_at": "2026-11-30T03:11:43.723204249Z",
+  "updated_at": "2026-11-30T03:51:52.286447956Z",
+  "closed_at": "2026-11-30T03:51:52.286447956Z",
+  "close_reason": "draft/event-playback: JOIN/PART/QUIT/KICK/TOPIC/MODE/NICK recorded in channel history as sent, replayed only to clients that negotiated it; events not redactable. CHATHISTORY TARGETS: channels the user is in and DM peers (by identity, shown by last nick) with latest message in the window, in a draft/chathistory-targets batch, ascending, limited. msgid references already existed; MSGREFTYPES advertised in .2. Tests: playback_test.go",
   "dependencies": [
     {
       "issue_id": "ircd-a9au.12",
