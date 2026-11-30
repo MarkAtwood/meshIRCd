@@ -15,6 +15,7 @@ func testServer(t *testing.T) *Server {
 	s := newServer("irc.test", "TestNet", "", "operpass")
 	s.floodRate = 1e6
 	s.floodBurst = 1e6
+	s.challengeEvery = 0
 	return s
 }
 
@@ -244,3 +245,4 @@ func (tc *testClient) capLS() string {
 		}
 	}
 }
+

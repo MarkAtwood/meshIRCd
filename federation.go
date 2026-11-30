@@ -21,7 +21,7 @@ type RemoteUser struct {
 	Server   string // hostname of the server they're on
 	Seq      int64  // sequence number from their UserOnline event
 	Origin   string // origin server URN of their UserOnline event
-	Identity string // JSON-LD identity document (if set)
+	Identity string // the user's DID, as their home server verified it (same as DID)
 	DID      string // DID extracted from identity
 }
 
@@ -610,17 +610,8 @@ func (fm *FederationManager) handleUserOnline(peer *PeerConnection, env *Envelop
 	}
 
 	// Extract identity if present (trusted because we verified origin above)
-	var identity, did string
-	if identityData, ok := userMap["identity"]; ok && identityData != nil {
-		if identityMap, ok := identityData.(map[string]interface{}); ok {
-			if data, err := json.Marshal(identityMap); err == nil {
-				identity = string(data)
-			}
-			if didStr, ok := identityMap["id"].(string); ok {
-				did = didStr
-			}
-		}
-	}
+	did := identityDID(userMap["identity"])
+	identity := did
 
 	// Extract server from user URN
 	parts := strings.Split(userURN, ":")
@@ -1032,17 +1023,8 @@ func (fm *FederationManager) processFullSyncUsers(peer *PeerConnection, users []
 		}
 
 		// Extract identity if present (trusted because we verified origin above)
-		var identity, did string
-		if identityData, ok := uMap["identity"]; ok && identityData != nil {
-			if identityMap, ok := identityData.(map[string]interface{}); ok {
-				if data, err := json.Marshal(identityMap); err == nil {
-					identity = string(data)
-				}
-				if didStr, ok := identityMap["id"].(string); ok {
-					did = didStr
-				}
-			}
-		}
+		did := identityDID(uMap["identity"])
+		identity := did
 
 		parts := strings.Split(userURN, ":")
 		server := ""
@@ -1199,9 +1181,7 @@ func (fm *FederationManager) notifyRemoteNickChange(oldNick, newNick string) {
 func (fm *FederationManager) BroadcastUserOnline(c *Client) {
 	env := NewEnvelope(TypeUserOnline, fm.serverURN, fm.clock)
 
-	c.mu.RLock()
-	identity := c.identity
-	c.mu.RUnlock()
+	identity := c.verifiedDID()
 
 	userPayload := map[string]interface{}{
 		"@type":    "User",
@@ -1212,12 +1192,9 @@ func (fm *FederationManager) BroadcastUserOnline(c *Client) {
 		"realname": c.Realname(),
 	}
 
-	// Include identity if set
+	// Include the verified DID, if any
 	if identity != "" {
-		var identityDoc interface{}
-		if err := json.Unmarshal([]byte(identity), &identityDoc); err == nil {
-			userPayload["identity"] = identityDoc
-		}
+		userPayload["identity"] = identity
 	}
 
 	env.Payload["user"] = userPayload
@@ -1339,25 +1316,31 @@ func (fm *FederationManager) BroadcastNotice(from *Client, channelURN, toURN, te
 }
 
 // BroadcastIdentityUpdate broadcasts an identity set or clear
-func (fm *FederationManager) BroadcastIdentityUpdate(c *Client, identityJSON string) {
+func (fm *FederationManager) BroadcastIdentityUpdate(c *Client, did string) {
 	env := NewEnvelope(TypeIdentityUpdate, fm.serverURN, fm.clock)
 	env.Payload["user"] = MakeUserURN(fm.hostname, c.Nick())
-
-	if identityJSON == "" {
-		// Clear identity
-		env.Payload["identity"] = nil
+	if did == "" {
+		env.Payload["identity"] = nil // cleared
 	} else {
-		// Parse and include identity document
-		var identity interface{}
-		if err := json.Unmarshal([]byte(identityJSON), &identity); err != nil {
-			// Corrupted identity data should not be broadcast
-			log.Printf("federation: failed to parse identity JSON for broadcast: %v", err)
-			return
-		}
-		env.Payload["identity"] = identity
+		env.Payload["identity"] = did
 	}
-
 	fm.broadcastEnvelope(env)
+}
+
+// identityDID reads an identity from a peer: the DID string this server
+// sends, or the identity document older servers sent, whose "id" is it.
+func identityDID(v interface{}) string {
+	switch id := v.(type) {
+	case string:
+		if strings.HasPrefix(id, "did:") && len(id) <= maxDIDLen && !strings.ContainsAny(id, " \r\n") {
+			return id
+		}
+	case map[string]interface{}:
+		if s, ok := id["id"].(string); ok {
+			return identityDID(s)
+		}
+	}
+	return ""
 }
 
 // handleIdentityUpdate processes an IdentityUpdate message
@@ -1396,26 +1379,9 @@ func (fm *FederationManager) handleIdentityUpdate(peer *PeerConnection, env *Env
 		fm.mu.Unlock()
 		log.Printf("federation: remote user %s cleared identity", nick)
 	} else {
-		// Identity set
-		if identityMap, ok := identity.(map[string]interface{}); ok {
-			// Extract DID from identity document
-			if did, ok := identityMap["id"].(string); ok {
-				ru.DID = did
-			}
-			// Store as JSON string
-			if data, err := json.Marshal(identityMap); err == nil {
-				ru.Identity = string(data)
-			}
-		} else if identityStr, ok := identity.(string); ok {
-			ru.Identity = identityStr
-			// Try to parse and extract DID
-			var doc map[string]interface{}
-			if json.Unmarshal([]byte(identityStr), &doc) == nil {
-				if did, ok := doc["id"].(string); ok {
-					ru.DID = did
-				}
-			}
-		}
+		// Identity set: the user's DID, verified by their home server
+		ru.DID = identityDID(identity)
+		ru.Identity = ru.DID
 		nick := ru.Nick
 		did := ru.DID
 		fm.mu.Unlock()

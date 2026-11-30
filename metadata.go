@@ -3,15 +3,11 @@ package main
 // draft/metadata-2 (ircv3-metadata.md): user and channel key/value metadata,
 // key subscriptions, and notifications to subscribers.
 //
-// The "identity" user key is meshIRCd's own (IDENTITY.md): it can be set only
-// with a proof answering an IDENTITY CHALLENGE, is stored on the client as
-// c.identity, and is exempt from maxMetaValueBytes because a DID document is
-// larger; its own bound is maxIdentitySize.
+// The "identity" user key is meshIRCd's own (IDENTITY.md): the user's DID,
+// set only by IDENTITY PROVE, and removable with METADATA SET or CLEAR.
 
 import (
-	"encoding/json"
 	"fmt"
-	"log"
 	"sort"
 	"strings"
 	"sync"
@@ -112,8 +108,8 @@ func (c *Client) userMetadata() map[string]string {
 	for k, v := range c.metadata {
 		out[k] = v
 	}
-	if c.identity != "" {
-		out[identityKey] = c.identity
+	if c.identityVerified && c.did != "" {
+		out[identityKey] = c.did
 	}
 	return out
 }
@@ -322,7 +318,8 @@ func (s *Server) handleMETADATA(c *Client, msg *Message) {
 				c.sendFail("METADATA", "KEY_NO_PERMISSION", "permission denied", name, key)
 				return
 			}
-			if !del && !s.verifyIdentityValue(c, value) {
+			if !del {
+				c.sendFail("METADATA", "KEY_NO_PERMISSION", "The identity key is set by IDENTITY PROVE", name, key)
 				return
 			}
 		} else if len(value) > maxMetaValueBytes {
@@ -377,9 +374,9 @@ func (s *Server) applyMetadata(setter, user *Client, ch *Channel, name, key, val
 	if user != nil {
 		user.mu.Lock()
 		if key == identityKey {
-			if del {
-				user.identity, user.did, user.identityVerified = "", "", false
-			} // a value was stored by verifyIdentityValue
+			user.mu.Unlock()
+			s.clearIdentity(user) // tells subscribers and peers itself
+			return true
 		} else {
 			if user.metadata == nil {
 				user.metadata = make(map[string]string)
@@ -395,9 +392,6 @@ func (s *Server) applyMetadata(setter, user *Client, ch *Channel, name, key, val
 			}
 		}
 		user.mu.Unlock()
-		if key == identityKey && s.federation != nil {
-			s.federation.BroadcastIdentityUpdate(user, value)
-		}
 		line := metadataLine(s.name, name, key, value)
 		for _, m := range s.metadataAudience(user) {
 			if m != setter && m.wantsMetadata(key) {
@@ -564,48 +558,8 @@ func (s *Server) whoisMetadata(c, target *Client) {
 	vals := target.userMetadata()
 	for _, k := range sortedKeys(vals) {
 		if k == identityKey {
-			continue // a whole DID document is too long for WHOIS; 320 names the DID
+			continue // 320 already names the DID
 		}
 		c.SendNumeric(RPL_WHOISKEYVALUE, fmt.Sprintf("%s %s * :%s", target.Nick(), k, vals[k]))
 	}
-}
-
-// verifyIdentityValue checks an identity document against c's pending
-// challenge and, if it verifies, stores it. On failure a FAIL is sent.
-func (s *Server) verifyIdentityValue(c *Client, value string) bool {
-	fail := func(why string) bool {
-		c.sendFail("METADATA", "VALUE_INVALID", why, identityKey)
-		return false
-	}
-	if len(value) > maxIdentitySize {
-		return fail(fmt.Sprintf("Identity document too large (max %d bytes)", maxIdentitySize))
-	}
-	if err := validateJSONDepth([]byte(value), maxJSONDepth); err != nil {
-		log.Printf("METADATA SET identity: JSON too deeply nested from %s", c.Nick())
-		return fail("JSON nesting too deep")
-	}
-	var doc IdentityDocument
-	if err := json.Unmarshal([]byte(value), &doc); err != nil {
-		log.Printf("METADATA SET identity: JSON parse error from %s: %v", c.Nick(), err)
-		return fail("Invalid JSON-LD document")
-	}
-	pending := s.challenges.Get(c)
-	if pending == "" {
-		return fail("No pending challenge; use IDENTITY CHALLENGE first")
-	}
-	if doc.Proof == nil || doc.Proof.Challenge != pending {
-		return fail("Challenge mismatch; proof must use server-issued challenge")
-	}
-	// One-shot: cleared before verifying, so a failed proof cannot be replayed.
-	s.challenges.Clear(c)
-	if err := VerifyIdentityProof(&doc, c.Nick(), s.name); err != nil {
-		log.Printf("METADATA SET identity: signature verification failed for %s: %v", c.Nick(), err)
-		return fail("Signature verification failed")
-	}
-	c.mu.Lock()
-	c.identity = value
-	c.did = doc.ID
-	c.identityVerified = true
-	c.mu.Unlock()
-	return true
 }

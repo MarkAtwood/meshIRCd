@@ -2,11 +2,15 @@
   "id": "ircd-bigt",
   "title": "IDENTITY documents cannot fit in one client line, so METADATA SET identity fails for real DID documents",
   "description": "IDENTITY.md sets a JSON-LD DID document with proof via METADATA * SET identity :\u003cdoc\u003e. Client lines are 512 octets (LINELEN), so any realistic document is refused with 417 (before ircd-a9au.2 the connection was dropped). maxIdentitySize is far larger than can arrive. Fix: accept the value via draft/multiline (ircd-a9au.32) or a chunked SET, or have the client set only the DID and the server fetch/resolve the document. Found 2026-11-29 during ircd-a9au.10.",
-  "status": "open",
+  "status": "closed",
   "priority": 2,
   "issue_type": "bug",
+  "assignee": "Mark Atwood",
   "owner": "mark@reviewcommit.com",
   "created_at": "2026-11-30T03:29:36.599215853Z",
   "created_by": "Mark Atwood",
-  "updated_at": "2026-11-30T03:29:36.599215853Z"
+  "updated_at": "2026-11-30T04:29:54.460569317Z",
+  "started_at": "2026-11-30T04:22:16.711284636Z",
+  "closed_at": "2026-11-30T04:29:54.460569317Z",
+  "close_reason": "Superseded by Mark's call (2026-11-29): identity is a DID URI, not a document. IDENTITY PROVE \u003cdid\u003e \u003csig\u003e (Ed25519 over the challenge; did:key key from the DID, did:web resolved) fits one line, so nothing needs chunking. METADATA identity is the bare DID, set only by PROVE; federation carries the DID string and still reads older servers' documents; full-document proof code removed; IDENTITY.md, S2S.md and README rewritten. Tests: identityprove_test.go"
 }

@@ -297,10 +297,7 @@ User identity changed (set or cleared). See [IDENTITY.md](IDENTITY.md) for full 
   "origin": "urn:irc:server:irc.example.com",
   "ts": "2026-08-05T14:05:30Z",
   "user": "urn:irc:user:irc.example.com:alice",
-  "identity": {
-    "id": "did:key:z6Mk...",
-    "proof": {...}
-  },
+  "identity": "did:key:z6Mk...",
   "sig": "...",
   "sigAlg": "ed25519"
 }
@@ -309,7 +306,7 @@ User identity changed (set or cleared). See [IDENTITY.md](IDENTITY.md) for full 
 | Field | Type | Description |
 |-------|------|-------------|
 | `user` | URN | User whose identity changed |
-| `identity` | object/null | Identity document with proof, or `null` to clear |
+| `identity` | string/null | The user's DID, proved to their home server, or `null` to clear. A receiver also accepts an identity document (older servers) and takes its `id`. |
 
 ### Channel Events
 

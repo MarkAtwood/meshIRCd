@@ -3,7 +3,6 @@ package main
 import (
 	"context"
 	"crypto/ed25519"
-	"crypto/sha256"
 	"crypto/subtle"
 	"encoding/base64"
 	"encoding/json"
@@ -536,79 +535,6 @@ func (c *Challenge) Matches(nick, server string) bool {
 	return nickMatch && serverMatch
 }
 
-// VerifyIdentityProof verifies an identity document's proof
-func VerifyIdentityProof(doc *IdentityDocument, expectedNick, expectedServer string) error {
-	if doc.Proof == nil {
-		return errors.New("verify identity: document has no proof")
-	}
-
-	// Parse and validate challenge
-	challenge, err := ParseChallenge(doc.Proof.Challenge)
-	if err != nil {
-		return fmt.Errorf("invalid challenge: %w", err)
-	}
-
-	if !challenge.IsValid() {
-		return errors.New("verify identity: challenge expired")
-	}
-
-	if !challenge.Matches(expectedNick, expectedServer) {
-		return errors.New("verify identity: challenge does not match nick/server")
-	}
-
-	// Parse DID from document
-	did, err := ParseDID(doc.ID)
-	if err != nil {
-		return fmt.Errorf("invalid DID: %w", err)
-	}
-
-	// Get public key based on DID method
-	var pubkey ed25519.PublicKey
-	switch did.Method {
-	case DIDMethodKey:
-		pubkey, err = DeriveEd25519FromDIDKey(did)
-		if err != nil {
-			return fmt.Errorf("derive key from did:key: %w", err)
-		}
-	case DIDMethodWeb:
-		// For did:web, we need to resolve the document and get the key
-		pubkey, err = resolveVerificationMethod(doc, doc.Proof.VerificationMethod)
-		if err != nil {
-			return fmt.Errorf("resolve verification method: %w", err)
-		}
-	default:
-		return fmt.Errorf("unsupported DID method: %s", did.Method)
-	}
-
-	// Verify signature
-	if doc.Proof.Type != ProofTypeEd25519Sig2020 {
-		return fmt.Errorf("unsupported proof type: %s", doc.Proof.Type)
-	}
-
-	// Decode signature
-	sig, err := decodeProofValue(doc.Proof.ProofValue)
-	if err != nil {
-		return fmt.Errorf("decode signature: %w", err)
-	}
-
-	// Validate signature length (Ed25519 signatures are exactly 64 bytes)
-	if len(sig) != ed25519.SignatureSize {
-		return fmt.Errorf("invalid signature length: got %d, want %d", len(sig), ed25519.SignatureSize)
-	}
-
-	// Build signing input per W3C Data Integrity spec for Ed25519Signature2020:
-	// signingInput = hash(canonicalize(proof_options)) || hash(canonicalize(document))
-	signingInput, err := dataIntegritySigningInput(doc)
-	if err != nil {
-		return fmt.Errorf("compute signing input: %w", err)
-	}
-
-	if !ed25519.Verify(pubkey, signingInput, sig) {
-		return errors.New("verify identity: signature verification failed")
-	}
-
-	return nil
-}
 
 // resolveVerificationMethod gets the public key for a verification method
 func resolveVerificationMethod(doc *IdentityDocument, method string) (ed25519.PublicKey, error) {
@@ -686,48 +612,6 @@ func resolveVerificationMethod(doc *IdentityDocument, method string) (ed25519.Pu
 	return nil, fmt.Errorf("verification method not found: %s", method)
 }
 
-// dataIntegritySigningInput computes the signing input per W3C Data Integrity spec.
-// For Ed25519Signature2020: signingInput = hash(canonicalize(proof_options)) || hash(canonicalize(document))
-// where proof_options is the proof without proofValue, and document is the doc without proof.
-func dataIntegritySigningInput(doc *IdentityDocument) ([]byte, error) {
-	if doc.Proof == nil {
-		return nil, errors.New("document has no proof")
-	}
-
-	// Create proof options (proof without proofValue)
-	proofOptions := &Proof{
-		Type:               doc.Proof.Type,
-		Created:            doc.Proof.Created,
-		VerificationMethod: doc.Proof.VerificationMethod,
-		Challenge:          doc.Proof.Challenge,
-		ProofPurpose:       doc.Proof.ProofPurpose,
-		// ProofValue intentionally omitted
-	}
-
-	proofOptionsJSON, err := CanonicalJSON(proofOptions)
-	if err != nil {
-		return nil, fmt.Errorf("canonical proof options: %w", err)
-	}
-
-	// Create document without proof
-	docCopy := *doc
-	docCopy.Proof = nil
-
-	docJSON, err := CanonicalJSON(&docCopy)
-	if err != nil {
-		return nil, fmt.Errorf("canonical document: %w", err)
-	}
-
-	// Hash both and concatenate
-	proofHash := sha256.Sum256(proofOptionsJSON)
-	docHash := sha256.Sum256(docJSON)
-
-	signingInput := make([]byte, 64)
-	copy(signingInput[:32], proofHash[:])
-	copy(signingInput[32:], docHash[:])
-
-	return signingInput, nil
-}
 
 // decodeProofValue decodes the proof value using multibase or base64.
 // Supports z prefix (base58btc) per W3C Data Integrity spec.
@@ -752,42 +636,6 @@ func decodeProofValue(value string) ([]byte, error) {
 // verificationMethod should be the full key ID (e.g., "did:key:z...#key-1" or "did:web:example.com#key-1")
 // If empty, defaults to did + "#key-1" (conventional for did:key)
 //
-// Ed25519 signatures use deterministic nonces per RFC 8032 - no external RNG is needed
-// for signing. The nonce is derived from the private key and message, making signatures
-// reproducible and eliminating nonce-reuse vulnerabilities.
-func CreateIdentityProof(did string, verificationMethod string, challenge string, privKey ed25519.PrivateKey) (*IdentityDocument, error) {
-	doc := &IdentityDocument{
-		Context: []string{DIDContextURL, IdentityContextURL},
-		ID:      did,
-	}
-
-	// Use provided verificationMethod or default to conventional key-1
-	if verificationMethod == "" {
-		verificationMethod = did + "#key-1"
-	}
-
-	// Construct proof options (without proofValue) per W3C Data Integrity spec
-	doc.Proof = &Proof{
-		Type:               ProofTypeEd25519Sig2020,
-		Created:            time.Now().UTC().Format(time.RFC3339),
-		VerificationMethod: verificationMethod,
-		Challenge:          challenge,
-		ProofPurpose:       "authentication",
-		ProofValue:         "", // Will be set after signing
-	}
-
-	// Compute signing input per W3C Data Integrity spec:
-	// signingInput = hash(canonicalize(proof_options)) || hash(canonicalize(document))
-	signingInput, err := dataIntegritySigningInput(doc)
-	if err != nil {
-		return nil, fmt.Errorf("compute signing input: %w", err)
-	}
-
-	sig := ed25519.Sign(privKey, signingInput)
-	doc.Proof.ProofValue = "z" + EncodeBase58(sig)
-
-	return doc, nil
-}
 
 // EncodeBase58 encodes bytes to base58btc
 func EncodeBase58(data []byte) string {

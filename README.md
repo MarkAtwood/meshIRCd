@@ -137,14 +137,16 @@ Priority: flags > env vars > config file.
 
 ## Identity
 
-Users can attach DIDs to their IRC presence:
+Users prove control of a DID (`did:key` or `did:web`) by signing a challenge:
 
 ```
 /quote IDENTITY CHALLENGE
-/quote METADATA * SET identity :{"@context":[...],"id":"did:key:z6Mk...","proof":{...}}
+/quote IDENTITY PROVE did:key:z6Mk... <Ed25519 signature of the challenge>
 ```
 
-Identity shows in WHOIS and propagates across the federation.
+Only the DID URI is sent; the server takes the key from the DID itself or
+resolves its `did:web` document. The DID shows in WHOIS and the `identity`
+metadata key, and propagates across the federation.
 
 ## Specs
 

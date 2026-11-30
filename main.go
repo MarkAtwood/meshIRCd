@@ -43,7 +43,6 @@ const (
 	// (ircv3-message-tags "Size limit").
 	maxClientTagsLen = 4096
 	maxTargets      = 4
-	maxIdentitySize = 16384 // 16KB limit for identity JSON documents
 )
 
 // Numeric replies
@@ -224,7 +223,6 @@ type Client struct {
 	pass       string // stored during registration
 	account    string // logged-in account name
 	did               string      // DID (did:key or did:web) if authenticated
-	identity          string      // Full JSON-LD identity document (set via METADATA)
 	identityVerified  bool        // true only if this server verified the identity proof
 	metadata          map[string]string // draft/metadata-2 user keys other than identity
 	metaSubs          map[string]bool   // draft/metadata-2 subscribed keys
@@ -1599,6 +1597,7 @@ type Server struct {
 	reload      reloadable
 	admin       string // ADMIN's contact line
 	webircPassword string // gateways presenting it may send WEBIRC
+	challengeEvery time.Duration // the least time between one client's IDENTITY CHALLENGEs
 	stsDuration    int    // sts persistence policy in seconds; -1 offers none
 	icon        string // draft/ICON: the network icon's URL
 
@@ -1664,6 +1663,7 @@ func newServer(name, network, password, operPass string) *Server {
 		registrationOpen: true,
 		accountCloaks:    true,
 		stsDuration:      -1,
+		challengeEvery:   10 * time.Second,
 		floodRate:  5,
 		floodBurst: 10,
 	}
@@ -2892,7 +2892,6 @@ func (s *Server) handleWHOIS(c *Client, msg *Message) {
 	target.mu.RLock()
 	account := target.account
 	did := target.did
-	identityJSON := target.identity
 	identityVerified := target.identityVerified
 	target.mu.RUnlock()
 	if account != "" {
@@ -2900,28 +2899,9 @@ func (s *Server) handleWHOIS(c *Client, msg *Message) {
 	}
 
 	// Show identity info in WHOIS (per IDENTITY.md spec)
-	if identityJSON != "" {
-		// Parse the identity document to extract fields
-		var doc IdentityDocument
-		// Validate depth before parsing to prevent stack exhaustion
-		if err := validateJSONDepth([]byte(identityJSON), maxJSONDepth); err == nil {
-			if err := json.Unmarshal([]byte(identityJSON), &doc); err == nil {
-				// DID line
-				c.SendNumeric(RPL_WHOISIDENTITY, fmt.Sprintf("%s :DID %s", target.Nick(), doc.ID))
-				// Verified line (only true if this server verified the proof)
-				c.SendNumeric(RPL_WHOISIDENTITY, fmt.Sprintf("%s :Verified %t", target.Nick(), identityVerified))
-				// AKA lines for each alsoKnownAs
-				for _, aka := range doc.AlsoKnownAs {
-					c.SendNumeric(RPL_WHOISIDENTITY, fmt.Sprintf("%s :AKA %s", target.Nick(), aka))
-				}
-				// Homepage from LinkedDomains service
-				for _, svc := range doc.Service {
-					if svc.Type == "LinkedDomains" {
-						c.SendNumeric(RPL_WHOISIDENTITY, fmt.Sprintf("%s :Homepage %s", target.Nick(), svc.ServiceEndpoint))
-					}
-				}
-			}
-		}
+	if identityVerified && did != "" {
+		c.SendNumeric(RPL_WHOISIDENTITY, fmt.Sprintf("%s :DID %s", target.Nick(), did))
+		c.SendNumeric(RPL_WHOISIDENTITY, fmt.Sprintf("%s :Verified true", target.Nick()))
 	} else if did != "" && c.hasCap("identity") {
 		// Fallback: show basic DID from SASL if no full identity
 		c.SendNumeric(RPL_WHOISIDENTITY, fmt.Sprintf("%s :DID %s", target.Nick(), did))
@@ -3003,30 +2983,10 @@ func (s *Server) sendRemoteWhois(c *Client, ru *RemoteUser) {
 
 	// Show identity info if present
 	// Remote identities are NOT verified by this server - the origin server verified them
-	if ru.Identity != "" {
-		var doc IdentityDocument
-		// Validate depth before parsing to prevent stack exhaustion
-		if err := validateJSONDepth([]byte(ru.Identity), maxJSONDepth); err == nil {
-			if err := json.Unmarshal([]byte(ru.Identity), &doc); err == nil {
-				// DID line
-				c.SendNumeric(RPL_WHOISIDENTITY, fmt.Sprintf("%s :DID %s", ru.Nick, doc.ID))
-				// Verified false - this server did not verify the proof; origin server did
-				c.SendNumeric(RPL_WHOISIDENTITY, fmt.Sprintf("%s :Verified false", ru.Nick))
-				// AKA lines
-				for _, aka := range doc.AlsoKnownAs {
-					c.SendNumeric(RPL_WHOISIDENTITY, fmt.Sprintf("%s :AKA %s", ru.Nick, aka))
-				}
-				// Homepage from LinkedDomains service
-				for _, svc := range doc.Service {
-					if svc.Type == "LinkedDomains" {
-						c.SendNumeric(RPL_WHOISIDENTITY, fmt.Sprintf("%s :Homepage %s", ru.Nick, svc.ServiceEndpoint))
-					}
-				}
-			}
-		}
-	} else if ru.DID != "" && c.hasCap("identity") {
-		// Fallback: show basic DID
+	if ru.DID != "" {
+		// Verified by the user's home server, not by this one.
 		c.SendNumeric(RPL_WHOISIDENTITY, fmt.Sprintf("%s :DID %s", ru.Nick, ru.DID))
+		c.SendNumeric(RPL_WHOISIDENTITY, fmt.Sprintf("%s :Verified false", ru.Nick))
 	}
 
 	c.SendNumeric(RPL_ENDOFWHOIS, fmt.Sprintf("%s :End of WHOIS list", ru.Nick))
@@ -3476,10 +3436,9 @@ func (s *Server) handleIDENTITY(c *Client, msg *Message) {
 	subcmd := strings.ToUpper(msg.Params[0])
 	switch subcmd {
 	case "CHALLENGE":
-		// Rate limit: max 1 challenge per 10 seconds per client
-		const challengeRateLimit = 10 * time.Second
+		// Rate limit: one challenge per s.challengeEvery per client
 		c.mu.Lock()
-		if time.Since(c.lastChallengeTime) < challengeRateLimit {
+		if time.Since(c.lastChallengeTime) < s.challengeEvery {
 			c.mu.Unlock()
 			c.sendFail("IDENTITY", "RATE_LIMITED", "Too many challenge requests; try again later")
 			return
@@ -3493,6 +3452,11 @@ func (s *Server) handleIDENTITY(c *Client, msg *Message) {
 		// A server IDENTITY message, not a numeric: 761 is metadata-2's
 		// RPL_KEYVALUE and 903 is RPL_SASLSUCCESS.
 		c.Send(fmt.Sprintf(":%s IDENTITY CHALLENGE :%s", s.name, challenge.Raw))
+	case "PROVE":
+		s.identityProve(c, msg)
+	case "CLEAR":
+		s.clearIdentity(c)
+		c.Send(fmt.Sprintf(":%s IDENTITY CLEARED", s.name))
 	default:
 		c.SendNumeric(ERR_UNKNOWNCOMMAND, fmt.Sprintf("IDENTITY %s :Unknown subcommand", subcmd))
 	}
