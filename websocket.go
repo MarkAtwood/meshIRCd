@@ -296,7 +296,7 @@ func (h *wsHandler) ServeHTTP(rw http.ResponseWriter, r *http.Request) {
 // serveWebSocket listens for IRC over WebSocket on l (already TLS).
 func serveWebSocket(l net.Listener, s *Server, origins []string) {
 	srv := &http.Server{
-		Handler:           &wsHandler{server: s, origins: origins},
+		Handler:           webMux(&wsHandler{server: s, origins: origins}, s.filehost),
 		ReadHeaderTimeout: 10 * time.Second,
 	}
 	if err := srv.Serve(l); err != nil && !errors.Is(err, http.ErrServerClosed) {

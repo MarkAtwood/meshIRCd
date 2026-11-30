@@ -1594,6 +1594,7 @@ type Server struct {
 	renamed     renames
 	netjoin     netjoins
 	webpush     *WebPush // nil when push is off
+	filehost    *FileHost // nil when uploads are off
 	cmdStats    commandStats
 	reload      reloadable
 	admin       string // ADMIN's contact line
@@ -2257,6 +2258,9 @@ func (s *Server) sendISupport(c *Client) {
 	}
 	if s.webpush != nil {
 		toks = append(toks, "VAPID="+s.webpush.public)
+	}
+	if s.filehost != nil {
+		toks = append(toks, "soju.im/FILEHOST="+s.filehost.publicURL)
 	}
 	if c.hasCap("draft/extended-isupport") && c.hasCap("batch") {
 		id := fmt.Sprintf("isup%d", time.Now().UnixNano())
@@ -3744,6 +3748,10 @@ func main() {
 	registration := flag.String("registration", "open", "Account registration with REGISTER: open or closed")
 	requireAccount := flag.Bool("require-account", false, "Clients must log in (SASL or REGISTER) before connecting")
 	accountCloak := flag.Bool("account-cloak", true, "Show logged-in users with the host <account>.users.<server>")
+	filehostOn := flag.Bool("filehost", true, "Offer file uploads (soju.im/FILEHOST) on the --ws-addr listener")
+	filehostURL := flag.String("filehost-url", "", "Public URL of the upload endpoint (default: https://<server name><ws port>/upload)")
+	filehostMax := flag.Int("filehost-max-mb", 25, "Largest upload, in MB; an account may keep ten times this")
+	filehostDays := flag.Int("filehost-days", 30, "Days an upload is kept")
 	webpushOn := flag.Bool("webpush", true, "Offer soju.im/webpush push notifications to logged-in clients")
 	stsDuration := flag.Int("sts-duration", 2592000, "Seconds clients must keep to TLS for this host (IRCv3 sts); 0 clears a policy, -1 offers none")
 	webircPass := flag.String("webirc-password", "", "Password a WebIRC gateway presents with WEBIRC (default: WEBIRC refused)")
@@ -3845,8 +3853,24 @@ func main() {
 	}
 	defer listener.Close()
 
-	// IRC over WebSocket, for web clients
+	// IRC over WebSocket, for web clients, and the file host beside it
 	if wsListen := envOrFlag("MESHIRCD_WS_ADDR", *wsAddr); wsListen != "" {
+		if *filehostOn && os.Getenv("MESHIRCD_FILEHOST") != "false" {
+			public := envOrFlag("MESHIRCD_FILEHOST_URL", *filehostURL)
+			if public == "" {
+				_, port, _ := net.SplitHostPort(wsListen)
+				public = "https://" + serverName + ":" + port + "/upload"
+			}
+			var origins []string
+			if o := envOrFlag("MESHIRCD_WS_ORIGINS", *wsOrigins); o != "" {
+				origins = strings.Split(o, ",")
+			}
+			fh, err := newFileHost(server, filepath.Join(dataPath, "uploads"), public, *filehostMax, *filehostDays, origins)
+			if err != nil {
+				log.Fatalf("filehost: %v", err)
+			}
+			server.filehost = fh
+		}
 		wsl, err := tls.Listen("tcp", wsListen, config)
 		if err != nil {
 			log.Fatalf("WebSocket listen: %v", err)

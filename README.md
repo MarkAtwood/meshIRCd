@@ -439,6 +439,15 @@ not let in. Operators bypass `+R`, `+T` and `+g`.
 certificate, so browser clients such as Gamja and Kiwi connect directly.
 `--ws-origins` limits which pages may open a connection.
 
+The same listener takes file uploads (`soju.im/FILEHOST`) at `/upload`:
+logged-in users POST with HTTP Basic and their account password and get a
+link back, for sharing what DCC cannot carry (channels, federated and Tor
+users, people who are offline). `--filehost-max-mb` (25) bounds a file and
+ten times that an account; `--filehost-days` (30) is how long uploads are
+kept; `--filehost-url` sets the advertised URL. Uploads are served with
+`nosniff` and a sandboxing CSP, and anything but images, audio, video and
+plain text downloads rather than opening.
+
 A WebIRC gateway that presents `--webirc-password` (`MESHIRCD_WEBIRC_PASSWORD`)
 may pass on its user's address with `WEBIRC`. Hosts stay cloaked; the address
 is what the DCC relay dials. A gateway user is `+Z` only if the gateway sends
