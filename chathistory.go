@@ -111,11 +111,11 @@ func (s *ChatHistoryStore) RedactChannelMessage(channel, msgid string, allow fun
 	return buf.redact(msgid, allow)
 }
 
-// RedactDMMessage redacts msgid in the history between two nicks; see redact.
-func (s *ChatHistoryStore) RedactDMMessage(nick1, nick2, msgid string, allow func(StoredMessage) bool) (found, allowed bool) {
+// RedactDMMessage redacts msgid in the history between two identities; see redact.
+func (s *ChatHistoryStore) RedactDMMessage(id1, id2, msgid string, allow func(StoredMessage) bool) (found, allowed bool) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	buf := s.dms[dmKey(nick1, nick2)]
+	buf := s.dms[dmKey(id1, id2)]
 	if buf == nil {
 		return false, false
 	}
@@ -135,24 +135,37 @@ func (m StoredMessage) sentBy(c *Client) bool {
 type ChatHistoryStore struct {
 	mu       sync.RWMutex            // guards channels and dms maps
 	channels map[string]*HistoryBuffer // lowercase channel -> buffer
-	dms      map[string]*HistoryBuffer // sorted nick pair -> buffer
+	dms      map[string]*HistoryBuffer // dmKey(identity, identity) -> buffer
+	// peers maps an identity to each identity it has DMed, with that peer's
+	// most recent nick, so history with an offline peer is found by nick.
+	peers map[string]map[string]string
 }
 
 func newChatHistoryStore() *ChatHistoryStore {
 	return &ChatHistoryStore{
 		channels: make(map[string]*HistoryBuffer),
 		dms:      make(map[string]*HistoryBuffer),
+		peers:    make(map[string]map[string]string),
 	}
 }
 
-// dmKey creates a canonical key for DM history between two nicks
-func dmKey(nick1, nick2 string) string {
-	n1 := strings.ToLower(nick1)
-	n2 := strings.ToLower(nick2)
-	if n1 < n2 {
-		return n1 + ":" + n2
+// historyID is whose DM history this is: "a:<account>" for a logged-in user,
+// shared by all their connections, or "c:<n>" for one unauthenticated
+// connection. Nicks are not identities: a later holder of a nick must not
+// read the DMs of an earlier one (bead ircd-cvhe).
+func historyID(c *Client) string {
+	if a := c.Account(); a != "" {
+		return "a:" + strings.ToLower(a)
 	}
-	return n2 + ":" + n1
+	return "c:" + strconv.FormatUint(c.id, 10)
+}
+
+// dmKey creates a canonical key for DM history between two identities.
+func dmKey(id1, id2 string) string {
+	if id1 < id2 {
+		return id1 + "|" + id2
+	}
+	return id2 + "|" + id1
 }
 
 // StoreChannelMessage stores a message in channel history
@@ -169,18 +182,30 @@ func (s *ChatHistoryStore) StoreChannelMessage(msg StoredMessage) {
 	buf.Add(msg)
 }
 
-// StoreDMMessage stores a message in DM history
-func (s *ChatHistoryStore) StoreDMMessage(sender, recipient string, msg StoredMessage) {
+// StoreDMMessage stores a DM between two identities, noting each side's
+// current nick.
+func (s *ChatHistoryStore) StoreDMMessage(fromID, fromNick, toID, toNick string, msg StoredMessage) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 
-	key := dmKey(sender, recipient)
+	key := dmKey(fromID, toID)
 	buf, ok := s.dms[key]
 	if !ok {
 		buf = newHistoryBuffer(MaxHistoryPerTarget)
 		s.dms[key] = buf
 	}
 	buf.Add(msg)
+	s.notePeer(fromID, toID, toNick)
+	s.notePeer(toID, fromID, fromNick)
+}
+
+func (s *ChatHistoryStore) notePeer(owner, peer, nick string) {
+	m := s.peers[owner]
+	if m == nil {
+		m = make(map[string]string)
+		s.peers[owner] = m
+	}
+	m[peer] = nick
 }
 
 // GetChannelHistory returns messages for a channel
@@ -195,38 +220,37 @@ func (s *ChatHistoryStore) GetChannelHistory(channel string) []StoredMessage {
 	return buf.GetAll()
 }
 
-// GetDMHistory returns messages between two users
-func (s *ChatHistoryStore) GetDMHistory(nick1, nick2 string) []StoredMessage {
+// GetDMHistory returns owner's DMs with peerNick: with the identity now
+// using that nick (peerID, empty if none is online) and with any identity
+// whose last nick it was. Only owner's own conversations are ever returned.
+func (s *ChatHistoryStore) GetDMHistory(owner, peerID, peerNick string) []StoredMessage {
 	s.mu.RLock()
 	defer s.mu.RUnlock()
 
-	buf := s.dms[dmKey(nick1, nick2)]
-	if buf == nil {
-		return nil
+	var all []StoredMessage
+	for peer, nick := range s.peers[owner] {
+		if peer == peerID || strings.EqualFold(nick, peerNick) {
+			if buf := s.dms[dmKey(owner, peer)]; buf != nil {
+				all = append(all, buf.GetAll()...)
+			}
+		}
 	}
-	return buf.GetAll()
+	sort.Slice(all, func(i, j int) bool { return all[i].Time.Before(all[j].Time) })
+	return all
 }
 
-// GetAllDMsForUser returns all DM history for a user (aggregated)
-func (s *ChatHistoryStore) GetAllDMsForUser(nick string) []StoredMessage {
+// GetAllDMsForUser returns all of owner's DM history, in time order.
+func (s *ChatHistoryStore) GetAllDMsForUser(owner string) []StoredMessage {
 	s.mu.RLock()
 	defer s.mu.RUnlock()
 
-	nickLower := strings.ToLower(nick)
 	var all []StoredMessage
-
-	for key, buf := range s.dms {
-		parts := strings.SplitN(key, ":", 2)
-		if len(parts) == 2 && (parts[0] == nickLower || parts[1] == nickLower) {
+	for peer := range s.peers[owner] {
+		if buf := s.dms[dmKey(owner, peer)]; buf != nil {
 			all = append(all, buf.GetAll()...)
 		}
 	}
-
-	// Sort by time
-	sort.Slice(all, func(i, j int) bool {
-		return all[i].Time.Before(all[j].Time)
-	})
-
+	sort.Slice(all, func(i, j int) bool { return all[i].Time.Before(all[j].Time) })
 	return all
 }
 
@@ -507,12 +531,14 @@ func (h *ChatHistoryHandler) getHistory(c *Client, sub, target string) (msgs []S
 		return h.store.GetChannelHistory(target), true
 	case target == "*":
 		// All DMs for this user - returns only DMs where requesting user is a participant
-		return h.store.GetAllDMsForUser(c.Nick()), true
+		return h.store.GetAllDMsForUser(historyID(c)), true
 	default:
-		// DM with specific user - GetDMHistory uses dmKey which canonicalizes the pair,
-		// and the key includes c.Nick(), so this only returns history the requester
-		// participated in. No additional access control needed.
-		return h.store.GetDMHistory(c.Nick(), target), true
+		// DM history is the requester's own, by identity, never by nick alone.
+		peerID := ""
+		if p := h.server.getClient(target); p != nil {
+			peerID = historyID(p)
+		}
+		return h.store.GetDMHistory(historyID(c), peerID, target), true
 	}
 }
 

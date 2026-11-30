@@ -25,6 +25,7 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 )
 
@@ -192,7 +193,11 @@ func parseMessage(line string) *Message {
 }
 
 // Client represents a connected IRC client
+// nextClientID numbers connections, for identities that must not be a nick.
+var nextClientID atomic.Uint64
+
 type Client struct {
+	id         uint64 // unique per connection, never reused
 	conn       net.Conn
 	server     *Server
 	send       chan string
@@ -230,6 +235,7 @@ type Client struct {
 func newClient(conn net.Conn, server *Server) *Client {
 	// Cloak all users with server name - no IP exposure
 	return &Client{
+		id:         nextClientID.Add(1),
 		conn:       conn,
 		server:     server,
 		send:       make(chan string, 256),
@@ -377,7 +383,10 @@ func (c *Client) readLoop() {
 	for {
 		line, tooLong, err := readIRCLine(r)
 		if err != nil {
-			if err != io.EOF {
+			c.mu.RLock()
+			quitting := c.quit // removal set a read deadline to end this loop
+			c.mu.RUnlock()
+			if err != io.EOF && !quitting {
 				log.Printf("read error from %s: %v", c.Nick(), err)
 			}
 			return
@@ -449,7 +458,10 @@ func readIRCLine(r *bufio.Reader) (line string, tooLong bool, err error) {
 	return line, false, nil
 }
 
+// writeLoop writes queued lines until the queue is closed, then closes the
+// connection, so lines queued before removal (QUIT's ERROR) are delivered.
 func (c *Client) writeLoop() {
+	defer c.conn.Close()
 	for line := range c.send {
 		_ = c.conn.SetWriteDeadline(time.Now().Add(30 * time.Second))
 		_, err := fmt.Fprintf(c.conn, "%s\r\n", line)
@@ -1586,8 +1598,10 @@ func (s *Server) removeClient(c *Client) {
 		}
 	}
 
+	// The write loop drains the queue and then closes the connection; the
+	// read deadline ends the read loop now.
 	c.closeSendChannel()
-	_ = c.conn.Close()
+	_ = c.conn.SetReadDeadline(time.Now())
 }
 
 func (s *Server) handleMessageWithTags(c *Client, parsed *ParsedIRCMessage) {
@@ -2321,7 +2335,7 @@ func (s *Server) handlePRIVMSG(c *Client, msg *Message, cmd string) {
 		echo(target)
 
 		if !isTag {
-			s.history.StoreDMMessage(c.Nick(), tgt.Nick(), StoredMessage{
+			s.history.StoreDMMessage(historyID(c), c.Nick(), historyID(tgt), tgt.Nick(), StoredMessage{
 				sender:  c,
 				MsgID:   msgID,
 				Time:    time.Now(),
@@ -2879,7 +2893,7 @@ func (s *Server) handleREDACT(c *Client, msg *Message) {
 		c.sendFail("REDACT", "INVALID_TARGET", "No such nick", target)
 		return
 	}
-	found, allowed := s.history.RedactDMMessage(c.Nick(), peer.Nick(), msgid, func(m StoredMessage) bool {
+	found, allowed := s.history.RedactDMMessage(historyID(c), historyID(peer), msgid, func(m StoredMessage) bool {
 		return m.sentBy(c)
 	})
 	switch {

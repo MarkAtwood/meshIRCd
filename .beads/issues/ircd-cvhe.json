@@ -2,11 +2,15 @@
   "id": "ircd-cvhe",
   "title": "CHATHISTORY DM history is keyed by nick, so a later holder of a nick reads the earlier holder's DMs",
   "description": "chathistory.go getHistory: GetDMHistory(c.Nick(), target) and GetAllDMsForUser(c.Nick()). Nicks are reusable: alice quits, mallory takes NICK alice, CHATHISTORY LATEST bob * 50 returns alice\u003c-\u003ebob DMs. Key DM history by account (or a per-connection identity when unauthenticated, giving unauthenticated users no history across sessions). Found 2026-11-29 during ircd-a9au.4.",
-  "status": "open",
+  "status": "closed",
   "priority": 1,
   "issue_type": "bug",
+  "assignee": "Mark Atwood",
   "owner": "mark@reviewcommit.com",
   "created_at": "2026-11-30T03:17:06.712318561Z",
   "created_by": "Mark Atwood",
-  "updated_at": "2026-11-30T03:17:06.712318561Z"
+  "updated_at": "2026-11-30T03:39:31.257781543Z",
+  "started_at": "2026-11-30T03:37:59.846256927Z",
+  "closed_at": "2026-11-30T03:39:31.257781543Z",
+  "close_reason": "DM history keyed by identity (account, or one connection when unauthenticated) with each peer's last nick; CHATHISTORY returns only the requester's own conversations; REDACT uses the same identities. Regression test reproduces the nick-takeover read. Also fixed: QUIT's ERROR line was never delivered (connection closed before the write queue drained). Tests: dmhistory_test.go"
 }

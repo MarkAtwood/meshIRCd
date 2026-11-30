@@ -185,6 +185,7 @@ func (s *SSHServer) handleIRC(channel ssh.Channel, remoteAddr net.Addr, username
 
 	// Create IRC client using the standard pattern
 	client := &Client{
+		id:            nextClientID.Add(1),
 		conn:          conn,
 		server:        s.ircServer,
 		send:          make(chan string, 256),
