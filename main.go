@@ -1579,6 +1579,7 @@ type Server struct {
 	dcc         *DCCRelay
 	whowas      *Whowas
 	renamed     renames
+	netjoin     netjoins
 	cmdStats    commandStats
 	reload      reloadable
 	admin       string // ADMIN's contact line

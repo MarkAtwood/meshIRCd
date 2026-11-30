@@ -297,6 +297,9 @@ func (fm *FederationManager) handlePeerConnect(peer *PeerConnection) {
 	log.Printf("federation: connected to %s", peer.Hostname)
 	peer.setState(PeerStateConnected)
 
+	// Hold the JOINs the peer brings back for one netjoin batch
+	fm.server.netjoin.open(fm.server, peer.Hostname)
+
 	// Send Hello
 	fm.sendHello(peer)
 }
@@ -305,7 +308,9 @@ func (fm *FederationManager) handlePeerConnect(peer *PeerConnection) {
 func (fm *FederationManager) handlePeerDisconnect(peer *PeerConnection, err error) {
 	log.Printf("federation: disconnected from %s: %v", peer.Hostname, err)
 
-	// Remove all remote users from this server
+	// Take this server's users out of every channel, in a netsplit batch,
+	// then forget them
+	fm.server.netsplit(peer.Hostname)
 	fm.removeUsersFromServer(peer.Hostname)
 
 	// Schedule reconnect, unless an operator split the link
@@ -988,6 +993,16 @@ func (fm *FederationManager) handleSyncResponse(peer *PeerConnection, env *Envel
 	if channels, ok := raw["channels"].([]interface{}); ok {
 		fm.processFullSyncChannels(peer, channels)
 	}
+	// The resync is in: send the netjoin once the channels have taken it.
+	go func() {
+		for _, ch := range fm.server.allChannels() {
+			done := make(chan struct{})
+			if ch.sendChanEventWithTimeout(evBarrier{done: done}, time.Second) {
+				<-done
+			}
+		}
+		fm.server.netjoin.flush(fm.server, peer.Hostname)
+	}()
 }
 
 // processFullSyncUsers processes users from a full sync
@@ -1562,10 +1577,13 @@ func handleRemoteJoin(ch *Channel, ev evRemoteJoin) {
 	// Store remote member
 	ch.remoteMembers[ev.user.URN] = ev.user
 
-	// Broadcast join to local members
+	// Broadcast join to local members, held for the netjoin batch when the
+	// user's server has just come back
 	joinMsg := fmt.Sprintf(":%s JOIN %s", ev.user.Prefix(), ch.Name())
 	for member := range ch.members {
-		member.Send(joinMsg)
+		if !ch.server.netjoin.hold(ev.user.Server, member, joinMsg) {
+			member.Send(joinMsg)
+		}
 	}
 
 	log.Printf("federation: remote user %s joined %s", ev.user.Nick, ch.Name())

@@ -1,0 +1,12 @@
+{
+  "id": "ircd-bs7x",
+  "title": "Federated channel members are invisible to NAMES, WHO and LIST counts",
+  "description": "evNames, evWhoRows and listRow read ch.members only; ch.remoteMembers (federation peers' users) are never listed, so a local client sees a JOIN from a remote user but cannot find them in NAMES/WHO, and LIST undercounts. Include remote members (with their server's host) in NAMES/WHO/LIST. Found 2026-11-29 during ircd-a9au.41.",
+  "status": "open",
+  "priority": 2,
+  "issue_type": "bug",
+  "owner": "mark@reviewcommit.com",
+  "created_at": "2026-11-30T04:14:16.471649021Z",
+  "created_by": "Mark Atwood",
+  "updated_at": "2026-11-30T04:14:16.471649021Z"
+}
