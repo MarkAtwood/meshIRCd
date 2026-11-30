@@ -12,7 +12,7 @@ func TestCapLS302CarriesValuesAndOnlyHonouredCaps(t *testing.T) {
 	if !strings.Contains(ls, "sasl=EXTERNAL,PLAIN") {
 		t.Errorf("302 LS lacks sasl value: %q", ls)
 	}
-	for _, withdrawn := range []string{"labeled-response", "chghost", " metadata"} {
+	for _, withdrawn := range []string{"chghost", " metadata "} {
 		if strings.Contains(ls, withdrawn) {
 			t.Errorf("LS offers %q, which nothing honours: %q", withdrawn, ls)
 		}

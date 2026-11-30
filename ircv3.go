@@ -8,7 +8,6 @@ import (
 	"fmt"
 	"sort"
 	"strings"
-	"sync"
 	"sync/atomic"
 	"time"
 )
@@ -57,40 +56,6 @@ func newMessageIDGenerator(serverName string) *MessageIDGenerator {
 func (g *MessageIDGenerator) Next() string {
 	seq := atomic.AddUint64(&g.seq, 1)
 	return fmt.Sprintf("%s/%d", g.serverName, seq)
-}
-
-// LabeledResponse tracks client labels for response correlation
-type LabeledResponseTracker struct {
-	mu     sync.RWMutex
-	labels map[*Client]string // current label per client
-}
-
-func newLabeledResponseTracker() *LabeledResponseTracker {
-	return &LabeledResponseTracker{
-		labels: make(map[*Client]string),
-	}
-}
-
-func (t *LabeledResponseTracker) SetLabel(c *Client, label string) {
-	t.mu.Lock()
-	defer t.mu.Unlock()
-	if label == "" {
-		delete(t.labels, c)
-	} else {
-		t.labels[c] = label
-	}
-}
-
-func (t *LabeledResponseTracker) GetLabel(c *Client) string {
-	t.mu.RLock()
-	defer t.mu.RUnlock()
-	return t.labels[c]
-}
-
-func (t *LabeledResponseTracker) ClearLabel(c *Client) {
-	t.mu.Lock()
-	defer t.mu.Unlock()
-	delete(t.labels, c)
 }
 
 // ParsedIRCMessage extends Message with IRCv3 message tags
@@ -253,7 +218,6 @@ type IRCv3Handler struct {
 	server       *Server
 	msgIDGen     *MessageIDGenerator
 	accounts     *AccountStore
-	labelTracker *LabeledResponseTracker
 }
 
 func newIRCv3Handler(server *Server) *IRCv3Handler {
@@ -261,7 +225,6 @@ func newIRCv3Handler(server *Server) *IRCv3Handler {
 		server:       server,
 		msgIDGen:     newMessageIDGenerator(server.name),
 		accounts:     newAccountStore(),
-		labelTracker: newLabeledResponseTracker(),
 	}
 }
 
@@ -631,24 +594,6 @@ func (h *IRCv3Handler) filterTagsForClient(c *Client, tags map[string]string) ma
 	return result
 }
 
-// HandleLabeledRequest extracts label from request and tracks it
-func (h *IRCv3Handler) HandleLabeledRequest(c *Client, tags map[string]string) string {
-	if !c.hasCap("labeled-response") {
-		return ""
-	}
-	label := tags["label"]
-	h.labelTracker.SetLabel(c, label)
-	return label
-}
-
-// SendACK sends an ACK for commands that produce no other response
-func (h *IRCv3Handler) SendACK(c *Client, label string) {
-	if label == "" {
-		return
-	}
-	tags := map[string]string{"label": label}
-	h.SendWithTags(c, tags, fmt.Sprintf(":%s ACK", h.server.name))
-}
 
 // sendStandardReply writes a FAIL, WARN or NOTE (ircv3-standard-replies).
 // command is the verb the reply concerns, or "*"; context parameters follow

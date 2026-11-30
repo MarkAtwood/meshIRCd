@@ -231,6 +231,7 @@ type Client struct {
 	noDCC             bool              // a Tor connection: the DCC relay cannot reach it
 	accept            acceptList        // +g ACCEPT list
 	batch             *clientBatch      // open client batch; read loop only
+	capture           atomic.Pointer[labelCapture] // set while a labeled command is handled
 	sasl              SASLSession // SASL authentication state
 	lastChallengeTime time.Time   // rate limiting for IDENTITY CHALLENGE
 	monitor           map[string]bool // MONITOR list (lowercase nicks)
@@ -334,6 +335,9 @@ func (c *Client) DID() string {
 }
 
 func (c *Client) Send(line string) {
+	if lc := c.capture.Load(); lc != nil && lc.take(line) {
+		return // part of a labeled response, written when it is complete
+	}
 	// The send is non-blocking and made under the read lock, and the channel
 	// is closed only under the write lock after quit is set, so a send can
 	// never meet a closed channel.
@@ -1557,6 +1561,7 @@ func newServer(name, network, password, operPass string) *Server {
 			"echo-message":      "",
 			"extended-join":     "",
 			"identity":          "",
+			"labeled-response":  "",
 			"invite-notify":     "",
 			"account-notify":    "",
 			"message-ids":       "",
@@ -1686,10 +1691,15 @@ func (s *Server) removeClient(c *Client) {
 }
 
 func (s *Server) handleMessageWithTags(c *Client, parsed *ParsedIRCMessage) {
-	// Extract label for labeled-response
-	label := s.ircv3.HandleLabeledRequest(c, parsed.Tags)
+	if label, ok := labelable(c, parsed.Tags); ok && parsed.Tags["batch"] == "" && parsed.Message.Command != "BATCH" {
+		s.handleLabeled(c, parsed.Message, label, func() { s.dispatch(c, parsed) })
+		return
+	}
+	s.dispatch(c, parsed)
+}
 
-	// Handle the message
+// dispatch handles one parsed line.
+func (s *Server) dispatch(c *Client, parsed *ParsedIRCMessage) {
 	parsed.Message.Tags = parsed.Tags
 	s.cmdStats.note(parsed.Message.Command, parsed.size)
 	if c.registered {
@@ -1703,11 +1713,6 @@ func (s *Server) handleMessageWithTags(c *Client, parsed *ParsedIRCMessage) {
 		}
 	}
 	s.handleMessage(c, parsed.Message)
-
-	// Clear label after handling
-	if label != "" {
-		s.ircv3.labelTracker.ClearLabel(c)
-	}
 }
 
 func (s *Server) handleMessage(c *Client, msg *Message) {
