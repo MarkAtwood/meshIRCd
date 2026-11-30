@@ -399,6 +399,17 @@ Each list holds up to 100 entries. An entry is a `nick!user@host` mask, or
 the extban `~a:<account mask>` (`~a` alone: anyone logged in). Voice and op
 exempt a member from bans, quiets and `+M`.
 
+## Push Notifications
+
+Logged-in clients that support `soju.im/webpush` (Goguma, for one) register a
+Web Push subscription, and are pushed private messages, channel messages
+that name them, invites, and read-marker moves (so their other devices clear
+notifications). Each push is encrypted to the device (RFC 8291) and padded
+to one size, so the push service sees neither text nor sender; it is signed
+with a VAPID key (RFC 8292) kept in `<data>/vapid.pem`. Subscriptions are in
+`<data>/webpush.json`, ten per account at most. The server will not POST to
+loopback, private or link-local addresses. `--webpush=false` turns it off.
+
 ## User Modes
 
 | Mode | Who sets it | Effect |

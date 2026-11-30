@@ -130,6 +130,7 @@ func (s *Server) handleMARKREAD(c *Client, msg *Message) {
 		return
 	}
 	line := s.markReadLine(c, target)
+	s.webpush.pushTo(c.Account(), line, nil, "normal") // other devices clear what was read
 	for _, other := range s.clientsOfOwner(c) {
 		if other.hasCap("draft/read-marker") {
 			other.Send(line)

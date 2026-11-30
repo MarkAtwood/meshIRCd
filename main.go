@@ -1036,6 +1036,10 @@ func (ev evMessage) handle(ch *Channel) {
 		}
 		tags := ch.server.buildMsgTags(member, ev.msgID, ev.time, ev.account, ev.did, ev.clientTags)
 		ch.server.sendMessageTo(member, tags, prefix, ev.cmd, ch.Name(), ev.text, ev.lines)
+		if member != c && ev.cmd == "PRIVMSG" && ch.server.webpush != nil && mentions(ev.text, member.Nick()) {
+			ch.server.webpush.pushTo(member.Account(), messageLine(prefix, ev.cmd, ch.Name(), pushText(ev.text)),
+				map[string]string{"msgid": ev.msgID, "time": ev.time}, "high")
+		}
 	}
 
 	if ev.cmd == "TAGMSG" {
@@ -1381,6 +1385,7 @@ func (ev evInvite) handle(ch *Channel) {
 
 	c.SendNumeric(RPL_INVITING, fmt.Sprintf("%s %s", ev.target.Nick(), ch.Name()))
 	ev.target.SendFrom(c.Prefix(), "INVITE", ev.target.Nick(), ch.Name())
+	ch.server.webpush.pushTo(ev.target.Account(), fmt.Sprintf(":%s INVITE %s %s", c.Prefix(), ev.target.Nick(), ch.Name()), nil, "high")
 
 	// invite-notify: the other members see it, only the ops when +i, since
 	// on an invite-only channel an invite is an op's business.
@@ -1588,6 +1593,7 @@ type Server struct {
 	whowas      *Whowas
 	renamed     renames
 	netjoin     netjoins
+	webpush     *WebPush // nil when push is off
 	cmdStats    commandStats
 	reload      reloadable
 	admin       string // ADMIN's contact line
@@ -1882,6 +1888,8 @@ func (s *Server) handleMessage(c *Client, msg *Message) {
 		s.handleACCEPT(c, msg)
 	case "RENAME":
 		s.handleRENAME(c, msg)
+	case "WEBPUSH":
+		s.handleWEBPUSH(c, msg)
 	case "REDACT":
 		s.handleREDACT(c, msg)
 	case "MARKREAD":
@@ -1931,6 +1939,9 @@ func (s *Server) offeredCaps(c *Client) map[string]string {
 	}
 	if s.requireAccount {
 		out["soju.im/account-required"] = ""
+	}
+	if s.webpush != nil {
+		out["soju.im/webpush"] = ""
 	}
 	// sts: every listener but Tor's is TLS, so only the persistence policy
 	// is offered. A Tor client must not be told to leave Tor for a port.
@@ -2243,6 +2254,9 @@ func (s *Server) sendISupport(c *Client) {
 	}
 	if s.icon != "" {
 		toks = append(toks, "draft/ICON="+s.icon)
+	}
+	if s.webpush != nil {
+		toks = append(toks, "VAPID="+s.webpush.public)
 	}
 	if c.hasCap("draft/extended-isupport") && c.hasCap("batch") {
 		id := fmt.Sprintf("isup%d", time.Now().UnixNano())
@@ -2649,6 +2663,10 @@ func (s *Server) handlePRIVMSG(c *Client, msg *Message, cmd string) {
 			c.SendNumeric(RPL_AWAY, fmt.Sprintf("%s :%s", tgt.Nick(), away))
 		}
 
+		if cmd == "PRIVMSG" && tgt != c {
+			s.webpush.pushTo(tgt.Account(), messageLine(c.Prefix(), cmd, tgt.Nick(), pushText(dmText)),
+				map[string]string{"msgid": msgID, "time": serverTime}, "high")
+		}
 		if !isTag || tgt.hasCap("message-tags") {
 			tags := s.buildMsgTags(tgt, msgID, serverTime, account, did, clientTags)
 			s.sendMessageTo(tgt, tags, c.Prefix(), cmd, tgt.Nick(), dmText, msg.lines)
@@ -3726,6 +3744,7 @@ func main() {
 	registration := flag.String("registration", "open", "Account registration with REGISTER: open or closed")
 	requireAccount := flag.Bool("require-account", false, "Clients must log in (SASL or REGISTER) before connecting")
 	accountCloak := flag.Bool("account-cloak", true, "Show logged-in users with the host <account>.users.<server>")
+	webpushOn := flag.Bool("webpush", true, "Offer soju.im/webpush push notifications to logged-in clients")
 	stsDuration := flag.Int("sts-duration", 2592000, "Seconds clients must keep to TLS for this host (IRCv3 sts); 0 clears a policy, -1 offers none")
 	webircPass := flag.String("webirc-password", "", "Password a WebIRC gateway presents with WEBIRC (default: WEBIRC refused)")
 	wsAddr := flag.String("ws-addr", "", "Listen address for IRC over WebSocket (TLS), e.g. :8097")
@@ -3796,6 +3815,13 @@ func main() {
 	server.icon = envOrFlag("MESHIRCD_ICON", *icon)
 	server.webircPassword = envOrFlag("MESHIRCD_WEBIRC_PASSWORD", *webircPass)
 	server.stsDuration = *stsDuration
+	if *webpushOn && os.Getenv("MESHIRCD_WEBPUSH") != "false" {
+		wp, err := newWebPush(server, dataPath)
+		if err != nil {
+			log.Fatalf("webpush: %v", err)
+		}
+		server.webpush = wp
+	}
 	if err := server.ircv3.accounts.load(filepath.Join(dataPath, "accounts.json")); err != nil {
 		log.Fatalf("accounts: %v", err)
 	}
